@@ -1,0 +1,83 @@
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import path from 'node:path';
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'prompt',
+      includeAssets: ['icon.svg'],
+      manifest: {
+        name: 'Vật Lí 11 — Ôn thi Kết nối tri thức',
+        short_name: 'Vật Lí 11',
+        description:
+          'Ứng dụng ôn thi Vật lí 11 GDPT 2018 (Kết nối tri thức) chống mất gốc, luyện đủ 4 dạng bài và thi thử 45 phút offline.',
+        lang: 'vi',
+        theme_color: '#1e3a8a',
+        background_color: '#0f172a',
+        display: 'standalone',
+        orientation: 'portrait',
+        start_url: '/',
+        icons: [
+          {
+            src: 'icon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any maskable',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2,ttf}'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+      },
+      devOptions: {
+        enabled: false,
+      },
+    }),
+  ],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes('node_modules/katex')) return 'katex';
+          if (id.includes('node_modules/dexie')) return 'dexie';
+          if (id.includes('node_modules/zod')) return 'zod';
+          if (id.includes('node_modules/lucide-react')) return 'icons';
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/react-router-dom/') ||
+            id.includes('node_modules/react-router/')
+          ) {
+            return 'react-vendor';
+          }
+          if (id.includes('src/content/question-factory-hk2')) return 'content-q-hk2';
+          if (id.includes('src/content/question-factory') || id.includes('src/content/seed-questions')) {
+            return 'content-q-hk1';
+          }
+          if (
+            id.includes('src/content/lessons-extra') ||
+            id.includes('src/content/sample-lessons') ||
+            id.includes('src/content/formulas')
+          ) {
+            return 'content-lessons';
+          }
+        },
+      },
+    },
+  },
+  test: {
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+  },
+});

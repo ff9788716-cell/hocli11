@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   WCAG 2.2 AA Design Tokens (>= 4.5:1 on both page & card)
+   Light: #F8FAFC page / #FFFFFF card
+   Dark : #020617 page / #0F172A card
+   ========================================================= */
+
+:root {
+  --font-scale: 1;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+
+  --accent-ch1: #4f46e5;
+  --accent-ch1-ink: #ffffff;
+  --accent-ch1-soft: #eef2ff;
+
+  --accent-ch2: #0e7490;
+  --accent-ch2-soft: #ecfeff;
+
+  --accent-ch3: #b45309;
+  --accent-ch3-soft: #fffbeb;
+
+  --accent-ch4: #be185d;
+  --accent-ch4-soft: #fdf2f8;
+
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
+
+  --color-error: #dc2626;
+  --color-error-soft: #fef2f2;
+
+  --color-warn: #b45309;
+  --color-warn-soft: #fffbeb;
+}
+
+.dark {
+  --bg-page: #020617;
+  --bg-card: #0f172a;
+  --bg-subtle: #1e293b;
+  --border: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+
+  --accent-ch1: #818cf8;
+  --accent-ch1-ink: #020617;
+  --accent-ch1-soft: #1e1b4b;
+
+  --accent-ch2: #22d3ee;
+  --accent-ch2-soft: #083344;
+
+  --accent-ch3: #fbbf24;
+  --accent-ch3-soft: #451a03;
+
+  --accent-ch4: #f472b6;
+  --accent-ch4-soft: #500724;
+
+  --color-success: #4ade80;
+  --color-success-soft: #052e16;
+
+  --color-error: #f87171;
+  --color-error-soft: #450a0a;
+
+  --color-warn: #fcd34d;
+  --color-warn-soft: #451a03;
+}
+
+@layer base {
+  html {
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: calc(16px * var(--font-scale, 1));
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-ch1);
+    outline-offset: 2px;
+  }
+}
+
+/* Safe area padding for iOS home indicator */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Prevent KaTeX display formulas from breaking 360px layout */
+.formula-block {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.formula-block .katex-display {
+  margin: 0.15rem 0;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 3D Flashcard flip */
+.flashcard-scene {
+  perspective: 1100px;
+}
+
+.flashcard-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease;
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}

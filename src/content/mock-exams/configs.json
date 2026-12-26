@@ -1,0 +1,94 @@
+[
+  {
+    "id": "giua-ki-1-2026",
+    "title": "Đề kiểm tra Giữa kì I · Vật lí 11 (2026–2027)",
+    "durationMinutes": 45,
+    "tfScoring": "bac_thang",
+    "matrixSlots": [
+      { "topicId": "c1-dddh", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c1-dddh", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c1-mo-ta", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c1-mo-ta", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c1-mo-ta", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c1-van-toc-gia-toc", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c1-van-toc-gia-toc", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c1-van-toc-gia-toc", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c1-nang-luong", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c1-nang-luong", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c1-nang-luong", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c1-nang-luong", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c1-tat-dan-cong-huong", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c1-dddh", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["1a", "1b", "1c"], "partTopics": ["c1-dddh", "c1-mo-ta", "c1-van-toc-gia-toc"], "partLevels": ["biet", "hieu", "van_dung"] },
+      { "topicId": "c1-nang-luong", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["2a", "2b", "2c"], "partTopics": ["c1-nang-luong", "c1-nang-luong", "c1-nang-luong"], "partLevels": ["biet", "hieu", "van_dung"] }
+    ]
+  },
+  {
+    "id": "cuoi-ki-1-2026",
+    "title": "Đề kiểm tra Cuối kì I · Vật lí 11 (2026–2027)",
+    "durationMinutes": 45,
+    "tfScoring": "bac_thang",
+    "matrixSlots": [
+      { "topicId": "c2-mo-ta-song", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c2-mo-ta-song", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c2-mo-ta-song", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c2-mo-ta-song", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c2-song-ngang-doc", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c2-song-ngang-doc", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c2-song-dien-tu", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c2-song-dien-tu", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c2-giao-thoa", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c2-giao-thoa", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c2-giao-thoa", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c2-song-dung", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c2-song-dung", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c2-mo-ta-song", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["1a", "1b", "1c"], "partTopics": ["c2-mo-ta-song", "c2-mo-ta-song", "c2-mo-ta-song"], "partLevels": ["biet", "hieu", "van_dung"] },
+      { "topicId": "c2-giao-thoa", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["2a", "2b", "2c"], "partTopics": ["c2-giao-thoa", "c2-giao-thoa", "c2-giao-thoa"], "partLevels": ["biet", "hieu", "van_dung"] }
+    ]
+  },
+  {
+    "id": "giua-ki-2-2026",
+    "title": "Đề kiểm tra Giữa kì II · Vật lí 11 (2026–2027)",
+    "durationMinutes": 45,
+    "tfScoring": "bac_thang",
+    "matrixSlots": [
+      { "topicId": "c3-coulomb", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c3-coulomb", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c3-dien-truong", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c3-dien-truong", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c3-dien-truong", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c3-dien-truong-deu", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c3-dien-truong-deu", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c3-the-nang-dien", "type": "multiple_choice", "difficulty": "biet", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c3-the-nang-dien", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c3-dien-the", "type": "multiple_choice", "difficulty": "biet", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c3-tu-dien", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c3-tu-dien", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c3-tu-dien", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c3-tu-dien", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c3-dien-truong-deu", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["1a", "1b", "1c"], "partTopics": ["c3-dien-truong-deu", "c3-the-nang-dien", "c3-dien-the"], "partLevels": ["biet", "hieu", "van_dung"] },
+      { "topicId": "c3-tu-dien", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["2a", "2b", "2c"], "partTopics": ["c3-tu-dien", "c3-tu-dien", "c3-tu-dien"], "partLevels": ["biet", "hieu", "van_dung"] }
+    ]
+  },
+  {
+    "id": "cuoi-ki-2-2026",
+    "title": "Đề kiểm tra Cuối kì II · Vật lí 11 (2026–2027)",
+    "durationMinutes": 45,
+    "tfScoring": "bac_thang",
+    "matrixSlots": [
+      { "topicId": "c4-cuong-do", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c4-cuong-do", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c4-dien-tro", "type": "multiple_choice", "difficulty": "biet", "count": 3, "pointsPerItem": 0.25 },
+      { "topicId": "c4-dien-tro", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c4-dien-tro", "type": "short_answer", "difficulty": "hieu", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c4-nguon-dien", "type": "multiple_choice", "difficulty": "biet", "count": 3, "pointsPerItem": 0.25 },
+      { "topicId": "c4-nguon-dien", "type": "multiple_choice", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.25 },
+      { "topicId": "c4-nguon-dien", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c4-nguon-dien", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c4-cong-suat", "type": "multiple_choice", "difficulty": "biet", "count": 2, "pointsPerItem": 0.25 },
+      { "topicId": "c4-cong-suat", "type": "true_false", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.0, "statementLevels": ["biet", "hieu", "hieu", "van_dung"] },
+      { "topicId": "c4-cong-suat", "type": "short_answer", "difficulty": "van_dung", "count": 1, "pointsPerItem": 0.5 },
+      { "topicId": "c4-nguon-dien", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["1a", "1b", "1c"], "partTopics": ["c4-nguon-dien", "c4-nguon-dien", "c4-nguon-dien"], "partLevels": ["biet", "hieu", "van_dung"] },
+      { "topicId": "c4-cong-suat", "type": "essay", "difficulty": "hieu", "count": 1, "pointsPerItem": 1.5, "partLabels": ["2a", "2b", "2c"], "partTopics": ["c4-cong-suat", "c4-cong-suat", "c4-cong-suat"], "partLevels": ["biet", "hieu", "van_dung"] }
+    ]
+  }
+]
