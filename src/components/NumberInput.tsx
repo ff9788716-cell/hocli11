@@ -8,6 +8,7 @@ interface NumberInputProps {
   unit?: string;
   placeholder?: string;
   helperText?: string;
+  maxChars?: number;
 }
 
 export function NumberInput({
@@ -18,7 +19,10 @@ export function NumberInput({
   unit,
   placeholder = 'VD: 0,5 hoặc -1,2',
   helperText,
+  maxChars,
 }: NumberInputProps) {
+  const normalizedLen = value.trim().replace(/\s+/g, '').replace('.', ',').replace('−', '-').length;
+  const exceedsMax = maxChars !== undefined && normalizedLen > maxChars;
   const inputRef = useRef<HTMLInputElement>(null);
 
   const insertToken = (token: string) => {
@@ -99,6 +103,11 @@ export function NumberInput({
         </button>
       </div>
 
+      {exceedsMax && (
+        <p role="alert" className="text-sm font-semibold text-[var(--color-warn)]">
+          Cảnh báo: đáp số đang dài {normalizedLen} ký tự (tối đa {maxChars} ký tự kể cả dấu - và dấu ,).
+        </p>
+      )}
       {helperText && <p className="text-base text-[var(--text-secondary)]">{helperText}</p>}
     </div>
   );

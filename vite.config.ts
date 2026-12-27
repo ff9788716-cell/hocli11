@@ -61,6 +61,7 @@ export default defineConfig({
           ) {
             return 'react-vendor';
           }
+          if (id.includes('src/lib/parametric-engine')) return 'parametric-engine';
           if (id.includes('src/content/question-factory-hk2')) return 'content-q-hk2';
           if (id.includes('src/content/question-factory') || id.includes('src/content/seed-questions')) {
             return 'content-q-hk1';

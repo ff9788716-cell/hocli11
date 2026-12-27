@@ -1,21 +1,28 @@
 import { FormulaItemSchema, type FormulaItem } from './schemas';
 
 const RAW_FORMULAS: FormulaItem[] = [
-  // ===== CHƯƠNG 1: DAO ĐỘNG (9 công thức) =====
+  // =====================================================================
+  // CHƯƠNG 1: DAO ĐỘNG (Bài 1 → Bài 7 · 10 công thức)
+  // =====================================================================
   {
     id: 'f-c1-pt',
     chapter: 'ch1',
     topicId: 'c1-dddh',
     title: 'Phương trình li độ dao động điều hòa',
     latex: 'x = A\\cos(\\omega t + \\varphi)',
-    derived: ['L = 2A', 'S_{1T} = 4A'],
+    derived: [
+      'L = 2A \\Rightarrow A = \\frac{L}{2}',
+      'S_{1T} = 4A',
+      'S_{T/2} = 2A',
+      'x_{\\max} = +A,\\; x_{\\min} = -A',
+    ],
     symbols: [
       { symbol: 'x', meaning: 'Li độ tại thời điểm t', unitSI: 'm (hoặc cm)' },
       { symbol: 'A', meaning: 'Biên độ dao động (luôn > 0)', unitSI: 'm (hoặc cm)' },
       { symbol: '\\omega', meaning: 'Tần số góc', unitSI: 'rad/s' },
       { symbol: '\\varphi', meaning: 'Pha ban đầu (tại t = 0)', unitSI: 'rad' },
     ],
-    condition: 'Chiều dài quỹ đạo thẳng là L = 2A; quãng đường đi được trong 1 chu kì là 4A.',
+    condition: 'Chiều dài quỹ đạo thẳng là L = 2A; quãng đường trong 1 chu kì là 4A, nửa chu kì là 2A.',
     trap: 'Nhầm biên độ A với chiều dài quỹ đạo L (A = L/2, không phải L/4).',
     flashcardPrompt: 'Phương trình li độ DĐĐH và công thức liên hệ biên độ A với chiều dài quỹ đạo L?',
     flashcardHint: 'Hàm cos theo thời gian, L nối từ −A đến +A.',
@@ -26,7 +33,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c1-mo-ta',
     title: 'Chu kì, tần số và tần số góc',
     latex: 'T = \\frac{\\Delta t}{N} = \\frac{1}{f} = \\frac{2\\pi}{\\omega}',
-    derived: ['f = \\frac{1}{T} = \\frac{N}{\\Delta t}', '\\omega = 2\\pi f = \\frac{2\\pi}{T}'],
+    derived: [
+      'f = \\frac{1}{T} = \\frac{N}{\\Delta t} = \\frac{\\omega}{2\\pi}',
+      '\\omega = 2\\pi f = \\frac{2\\pi}{T}',
+      '\\Delta t = N \\cdot T',
+      '\\Delta\\varphi = \\varphi_2 - \\varphi_1',
+    ],
     symbols: [
       { symbol: 'T', meaning: 'Chu kì (thời gian 1 dao động)', unitSI: 's' },
       { symbol: 'f', meaning: 'Tần số (số dao động trong 1 s)', unitSI: 'Hz' },
@@ -43,7 +55,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c1-van-toc-gia-toc',
     title: 'Phương trình vận tốc',
     latex: 'v = -\\omega A\\sin(\\omega t + \\varphi)',
-    derived: ['v_{\\max} = \\omega A'],
+    derived: [
+      'v = \\omega A\\cos\\left(\\omega t + \\varphi + \\frac{\\pi}{2}\\right)',
+      'v_{\\max} = \\omega A',
+      'A = \\frac{v_{\\max}}{\\omega}',
+      '\\omega = \\frac{v_{\\max}}{A}',
+    ],
     symbols: [
       { symbol: 'v', meaning: 'Vận tốc tức thời', unitSI: 'm/s (hoặc cm/s)' },
       { symbol: 'v_{\\max}', meaning: 'Tốc độ cực đại (tại VTCB x = 0)', unitSI: 'm/s (hoặc cm/s)' },
@@ -61,7 +78,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c1-van-toc-gia-toc',
     title: 'Phương trình gia tốc',
     latex: 'a = -\\omega^2 x = -\\omega^2 A\\cos(\\omega t + \\varphi)',
-    derived: ['a_{\\max} = \\omega^2 A'],
+    derived: [
+      'a_{\\max} = \\omega^2 A = \\omega \\cdot v_{\\max}',
+      '\\omega = \\frac{a_{\\max}}{v_{\\max}} = \\sqrt{\\frac{|a|}{|x|}}',
+      'A = \\frac{v_{\\max}^2}{a_{\\max}}',
+      'x = -\\frac{a}{\\omega^2}',
+    ],
     symbols: [
       { symbol: 'a', meaning: 'Gia tốc tức thời', unitSI: 'm/s² (hoặc cm/s²)' },
       { symbol: 'x', meaning: 'Li độ', unitSI: 'm (hoặc cm)' },
@@ -78,7 +100,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c1-van-toc-gia-toc',
     title: 'Hệ thức độc lập theo thời gian',
     latex: 'A^2 = x^2 + \\frac{v^2}{\\omega^2}',
-    derived: ['\\left(\\frac{x}{A}\\right)^2 + \\left(\\frac{v}{v_{\\max}}\\right)^2 = 1'],
+    derived: [
+      '|v| = \\omega\\sqrt{A^2 - x^2}',
+      '|x| = \\sqrt{A^2 - \\frac{v^2}{\\omega^2}}',
+      '\\left(\\frac{x}{A}\\right)^2 + \\left(\\frac{v}{v_{\\max}}\\right)^2 = 1',
+      '\\left(\\frac{v}{v_{\\max}}\\right)^2 + \\left(\\frac{a}{a_{\\max}}\\right)^2 = 1',
+    ],
     symbols: [
       { symbol: 'A', meaning: 'Biên độ', unitSI: 'cm hoặc m' },
       { symbol: 'x', meaning: 'Li độ tức thời', unitSI: 'cùng đơn vị A' },
@@ -91,12 +118,42 @@ const RAW_FORMULAS: FormulaItem[] = [
     flashcardHint: 'Từ sin² + cos² = 1.',
   },
   {
+    id: 'f-c1-luc-keo-ve',
+    chapter: 'ch1',
+    topicId: 'c1-van-toc-gia-toc',
+    title: 'Lực kéo về (lực hồi phục)',
+    latex: 'F = ma = -m\\omega^2 x = -kx',
+    derived: [
+      'F_{\\max} = m\\omega^2 A = kA',
+      '|F| = k|x| = m\\omega^2 |x|',
+      'k = m\\omega^2',
+      'a = \\frac{F}{m}',
+    ],
+    symbols: [
+      { symbol: 'F', meaning: 'Lực kéo về (hợp lực tác dụng lên vật)', unitSI: 'N' },
+      { symbol: 'm', meaning: 'Khối lượng vật', unitSI: 'kg' },
+      { symbol: 'k', meaning: 'Độ cứng (hệ số lực)', unitSI: 'N/m' },
+      { symbol: 'x', meaning: 'Li độ', unitSI: 'm' },
+    ],
+    condition: 'Lực kéo về luôn hướng về vị trí cân bằng và biến thiên điều hòa cùng pha với gia tốc a.',
+    trap: 'Tính F bằng Newton bắt buộc đổi m sang kg và x, A sang mét!',
+    flashcardPrompt: 'Công thức lực kéo về F và độ lớn cực đại F_max trong dao động điều hòa?',
+    flashcardHint: 'Theo định luật II Newton: F = ma = −kx.',
+  },
+  {
     id: 'f-c1-nang-luong',
     chapter: 'ch1',
     topicId: 'c1-nang-luong',
     title: 'Động năng, thế năng và cơ năng',
     latex: 'W = W_{\\text{đ}} + W_t = \\frac{1}{2}m\\omega^2 A^2 = \\frac{1}{2}kA^2',
-    derived: ['W_{\\text{đ}} = \\frac{1}{2}mv^2', 'W_t = \\frac{1}{2}kx^2 = \\frac{1}{2}m\\omega^2 x^2', 'T\' = \\frac{T}{2},\\; f\' = 2f'],
+    derived: [
+      'W_{\\text{đ}} = \\frac{1}{2}mv^2 = W - W_t',
+      'W_t = \\frac{1}{2}kx^2 = \\frac{1}{2}m\\omega^2 x^2',
+      'A = \\sqrt{\\frac{2W}{k}}',
+      'k = \\frac{2W}{A^2}',
+      'W_{\\text{đ}} = nW_t \\Rightarrow x = \\pm\\frac{A}{\\sqrt{n+1}}',
+      'T\' = \\frac{T}{2},\\; f\' = 2f',
+    ],
     symbols: [
       { symbol: 'W', meaning: 'Cơ năng (bảo toàn khi bỏ qua ma sát)', unitSI: 'J' },
       { symbol: 'm', meaning: 'Khối lượng vật', unitSI: 'kg' },
@@ -114,7 +171,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c1-nang-luong',
     title: 'Chu kì con lắc lò xo',
     latex: 'T = 2\\pi\\sqrt{\\frac{m}{k}}',
-    derived: ['\\omega = \\sqrt{\\frac{k}{m}}', 'f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}'],
+    derived: [
+      '\\omega = \\sqrt{\\frac{k}{m}}',
+      'f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}}',
+      'k = m\\omega^2 = \\frac{4\\pi^2 m}{T^2}',
+      'm = \\frac{k}{\\omega^2} = \\frac{kT^2}{4\\pi^2}',
+    ],
     symbols: [
       { symbol: 'T', meaning: 'Chu kì dao động riêng', unitSI: 's' },
       { symbol: 'm', meaning: 'Khối lượng vật nặng', unitSI: 'kg' },
@@ -130,7 +192,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c1-nang-luong',
     title: 'Chu kì con lắc đơn (góc nhỏ)',
     latex: 'T = 2\\pi\\sqrt{\\frac{l}{g}}',
-    derived: ['\\omega = \\sqrt{\\frac{g}{l}}'],
+    derived: [
+      '\\omega = \\sqrt{\\frac{g}{l}}',
+      'f = \\frac{1}{2\\pi}\\sqrt{\\frac{g}{l}}',
+      'l = \\frac{gT^2}{4\\pi^2}',
+      'g = \\frac{4\\pi^2 l}{T^2}',
+    ],
     symbols: [
       { symbol: 'T', meaning: 'Chu kì dao động riêng', unitSI: 's' },
       { symbol: 'l', meaning: 'Chiều dài dây treo', unitSI: 'm' },
@@ -147,6 +214,11 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c1-tat-dan-cong-huong',
     title: 'Điều kiện cộng hưởng cơ',
     latex: 'f = f_0 \\quad \\text{hoặc} \\quad \\omega = \\omega_0',
+    derived: [
+      'T = T_0',
+      'v_{\\text{nguy hiểm}} = \\frac{L_{\\text{nhịp}}}{T_0}',
+      'A_{\\text{cb}} = A_{\\max} \\text{ khi } f = f_0',
+    ],
     symbols: [
       { symbol: 'f', meaning: 'Tần số của lực cưỡng bức', unitSI: 'Hz' },
       { symbol: 'f_0', meaning: 'Tần số dao động riêng của hệ', unitSI: 'Hz' },
@@ -157,14 +229,21 @@ const RAW_FORMULAS: FormulaItem[] = [
     flashcardHint: 'Lực đẩy đúng nhịp riêng của hệ.',
   },
 
-  // ===== CHƯƠNG 2: SÓNG (9 công thức) =====
+  // =====================================================================
+  // CHƯƠNG 2: SÓNG (Bài 8 → Bài 15 · 10 công thức)
+  // =====================================================================
   {
     id: 'f-c2-buoc-song',
     chapter: 'ch2',
     topicId: 'c2-mo-ta-song',
     title: 'Bước sóng, tốc độ và chu kì / tần số',
     latex: '\\lambda = v \\cdot T = \\frac{v}{f}',
-    derived: ['f = \\frac{v}{\\lambda}', 'v = \\lambda \\cdot f'],
+    derived: [
+      'v = \\lambda \\cdot f = \\frac{\\lambda}{T}',
+      'f = \\frac{v}{\\lambda}',
+      'T = \\frac{\\lambda}{v}',
+      'v = \\frac{s}{t} \\text{ (quãng đường sóng truyền)}',
+    ],
     symbols: [
       { symbol: '\\lambda', meaning: 'Bước sóng', unitSI: 'm (hoặc cm)' },
       { symbol: 'v', meaning: 'Tốc độ truyền sóng', unitSI: 'm/s (hoặc cm/s)' },
@@ -182,6 +261,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c2-mo-ta-song',
     title: 'Cường độ sóng',
     latex: 'I = \\frac{P}{S}',
+    derived: [
+      'P = I \\cdot S',
+      'S = \\frac{P}{I}',
+      'S_{\\text{cầu}} = 4\\pi R^2 \\Rightarrow I = \\frac{P}{4\\pi R^2}',
+      '\\frac{I_1}{I_2} = \\left(\\frac{R_2}{R_1}\\right)^2',
+    ],
     symbols: [
       { symbol: 'I', meaning: 'Cường độ sóng', unitSI: 'W/m²' },
       { symbol: 'P', meaning: 'Công suất sóng truyền qua mặt', unitSI: 'W' },
@@ -197,7 +282,13 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c2-mo-ta-song',
     title: 'Độ lệch pha giữa 2 điểm trên phương truyền sóng',
     latex: '\\Delta\\varphi = \\frac{2\\pi d}{\\lambda}',
-    derived: ['\\text{Cùng pha: } d = k\\lambda', '\\text{Ngược pha: } d = (k + 0{,}5)\\lambda', '\\text{Vuông pha: } d = (k + 0{,}5)\\frac{\\lambda}{2}'],
+    derived: [
+      'd = \\frac{\\Delta\\varphi \\cdot \\lambda}{2\\pi}',
+      '\\lambda = \\frac{2\\pi d}{\\Delta\\varphi}',
+      '\\text{Cùng pha: } d = k\\lambda',
+      '\\text{Ngược pha: } d = (k + 0{,}5)\\lambda',
+      '\\text{Vuông pha: } d = (k + 0{,}5)\\frac{\\lambda}{2}',
+    ],
     symbols: [
       { symbol: '\\Delta\\varphi', meaning: 'Độ lệch pha', unitSI: 'rad' },
       { symbol: 'd', meaning: 'Khoảng cách 2 điểm', unitSI: 'cùng đơn vị λ' },
@@ -213,7 +304,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c2-mo-ta-song',
     title: 'Phương trình truyền sóng',
     latex: 'u_M = A\\cos\\left(\\omega t - \\frac{2\\pi d}{\\lambda}\\right)',
-    derived: ['v = \\frac{\\text{hệ số trước } t}{\\text{hệ số trước } x}', 'd_{1\\to n} = (n - 1)\\lambda'],
+    derived: [
+      'u = A\\cos(\\omega t - ax) \\Rightarrow v = \\frac{\\omega}{a}',
+      '\\lambda = \\frac{2\\pi}{a}',
+      'd_{1\\to n} = (n - 1)\\lambda',
+      'v_{\\text{phần tử max}} = \\omega A \\neq v_{\\text{sóng}}',
+    ],
     symbols: [
       { symbol: 'u_M', meaning: 'Li độ tại điểm M', unitSI: 'cm hoặc mm' },
       { symbol: 'd', meaning: 'Khoảng cách từ nguồn O đến M', unitSI: 'cùng đơn vị λ' },
@@ -230,6 +326,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c2-song-dien-tu',
     title: 'Bước sóng của sóng điện từ (chân không)',
     latex: '\\lambda = \\frac{c}{f} = c \\cdot T',
+    derived: [
+      'f = \\frac{c}{\\lambda}',
+      'T = \\frac{\\lambda}{c}',
+      'c = \\lambda \\cdot f = 3 \\cdot 10^8\\,\\text{m/s}',
+      's = c \\cdot t',
+    ],
     symbols: [
       { symbol: 'c', meaning: 'Tốc độ ánh sáng chân không (3·10⁸)', unitSI: 'm/s' },
       { symbol: 'f', meaning: 'Tần số sóng điện từ', unitSI: 'Hz' },
@@ -246,7 +348,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c2-giao-thoa',
     title: 'Giao thoa sóng cơ (2 nguồn cùng pha)',
     latex: 'd_2 - d_1 = k\\lambda \\quad \\text{(CĐ)}',
-    derived: ['d_2 - d_1 = (k + 0{,}5)\\lambda \\quad \\text{(CT)}', '-\\frac{L}{\\lambda} < k < \\frac{L}{\\lambda}'],
+    derived: [
+      'd_2 - d_1 = (k + 0{,}5)\\lambda \\quad \\text{(CT)}',
+      '-\\frac{L}{\\lambda} < k_{\\text{CĐ}} < \\frac{L}{\\lambda}',
+      '-\\frac{L}{\\lambda} - 0{,}5 < k_{\\text{CT}} < \\frac{L}{\\lambda} - 0{,}5',
+      'd_{\\text{CĐ-CĐ}} = \\frac{\\lambda}{2},\\quad d_{\\text{CĐ-CT}} = \\frac{\\lambda}{4}',
+    ],
     symbols: [
       { symbol: 'd_1, d_2', meaning: 'Khoảng cách từ M đến 2 nguồn', unitSI: 'cm hoặc m' },
       { symbol: 'k', meaning: 'Bậc giao thoa (số nguyên ∈ ℤ)', unitSI: '(không đơn vị)' },
@@ -263,6 +370,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c2-giao-thoa',
     title: 'Khoảng vân giao thoa khe Young',
     latex: 'i = \\frac{\\lambda D}{a}',
+    derived: [
+      '\\lambda = \\frac{ai}{D}',
+      'a = \\frac{\\lambda D}{i}',
+      'D = \\frac{ai}{\\lambda}',
+      'i = \\frac{L}{n - 1} \\text{ (n vân sáng liên tiếp dài L)}',
+    ],
     symbols: [
       { symbol: 'i', meaning: 'Khoảng vân (2 vân sáng/tối liên tiếp)', unitSI: 'mm (theo mẹo)' },
       { symbol: '\\lambda', meaning: 'Bước sóng ánh sáng đơn sắc', unitSI: 'μm (theo mẹo)' },
@@ -280,7 +393,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c2-giao-thoa',
     title: 'Vị trí vân sáng & vân tối (khe Young)',
     latex: 'x_s = \\pm k i, \\quad x_t = \\pm (n - 0{,}5)i',
-    derived: ['\\text{Cùng phía: } d = |x_1 - x_2|', '\\text{Khác phía: } d = |x_1| + |x_2|'],
+    derived: [
+      '\\text{Cùng phía: } d = |x_1 - x_2|',
+      '\\text{Khác phía: } d = |x_1| + |x_2|',
+      '\\text{Tìm bậc: } k = \\frac{x}{i}',
+      'N_{\\text{sáng}} = 2\\left\\lfloor\\frac{L}{2i}\\right\\rfloor + 1',
+    ],
     symbols: [
       { symbol: 'x_s', meaning: 'Vị trí vân sáng bậc k', unitSI: 'mm' },
       { symbol: 'x_t', meaning: 'Vị trí vân tối thứ n (n ≥ 1)', unitSI: 'mm' },
@@ -294,27 +412,63 @@ const RAW_FORMULAS: FormulaItem[] = [
     id: 'f-c2-song-dung',
     chapter: 'ch2',
     topicId: 'c2-song-dung',
-    title: 'Điều kiện sóng dừng trên dây',
-    latex: 'L = n\\frac{\\lambda}{2} \\quad \\text{(2 đầu cố định)}',
-    derived: ['L = (2n + 1)\\frac{\\lambda}{4} \\quad \\text{(1 đầu tự do)}', 'd_{\\text{bụng 1}\\to k} = (k - 1)\\frac{\\lambda}{2}'],
+    title: 'Sóng dừng: 2 đầu cố định',
+    latex: 'L = n\\frac{\\lambda}{2}',
+    derived: [
+      '\\lambda = \\frac{2L}{n}',
+      'v = \\frac{2Lf}{n}',
+      'f = n\\frac{v}{2L}',
+      '\\text{Số bụng} = n,\\quad \\text{Số nút} = n + 1',
+      'd_{\\text{bụng 1}\\to k} = (k - 1)\\frac{\\lambda}{2}',
+    ],
     symbols: [
       { symbol: 'L', meaning: 'Chiều dài dây', unitSI: 'cm hoặc m' },
       { symbol: '\\lambda', meaning: 'Bước sóng', unitSI: 'cùng đơn vị L' },
-      { symbol: 'n', meaning: 'Số bó/bụng (2 đầu cố định: bụng = n, nút = n + 1)', unitSI: '(nguyên dương)' },
+      { symbol: 'n', meaning: 'Số bó / số bụng sóng (n ≥ 1)', unitSI: '(nguyên dương)' },
     ],
-    condition: '1 đầu cố định – 1 đầu tự do: số bụng = số nút = n + 1.',
-    trap: 'Luôn gạch chân đề xem dây 2 đầu cố định hay 1 đầu tự do trước khi chọn công thức.',
-    flashcardPrompt: 'Điều kiện chiều dài L, số bụng và số nút cho cả 2 loại sóng dừng?',
-    flashcardHint: '2 đầu cố định thì bội của λ/2; 1 đầu tự do thì lẻ lần λ/4.',
+    condition: 'Nút–nút / bụng–bụng liên tiếp cách λ/2; nút–bụng liền kề cách λ/4.',
+    trap: 'Quên cộng 2 đầu dây vào số nút (nút luôn = bụng + 1).',
+    flashcardPrompt: 'Điều kiện chiều dài L, số bụng, số nút và công thức f khi 2 đầu cố định?',
+    flashcardHint: '2 đầu cố định thì bội nguyên của λ/2.',
+  },
+  {
+    id: 'f-c2-song-dung-tu-do',
+    chapter: 'ch2',
+    topicId: 'c2-song-dung',
+    title: 'Sóng dừng: 1 đầu cố định – 1 đầu tự do',
+    latex: 'L = (2n + 1)\\frac{\\lambda}{4}',
+    derived: [
+      '\\lambda = \\frac{4L}{2n + 1}',
+      'v = \\frac{4Lf}{2n + 1}',
+      'f = (2n + 1)\\frac{v}{4L}',
+      '\\text{Số bụng} = \\text{Số nút} = n + 1',
+    ],
+    symbols: [
+      { symbol: 'L', meaning: 'Chiều dài dây / cột khí 1 đầu kín', unitSI: 'cm hoặc m' },
+      { symbol: '\\lambda', meaning: 'Bước sóng', unitSI: 'cùng đơn vị L' },
+      { symbol: 'n', meaning: 'Số nguyên không âm (n = 0, 1, 2, ...)', unitSI: '(nguyên ≥ 0)' },
+    ],
+    condition: 'Áp dụng cho dây 1 đầu tự do hoặc ống khí 1 đầu kín – 1 đầu hở (Bài 15).',
+    trap: 'Nhầm công thức (2n + 1)λ/4 thành nλ/2 hoặc đếm sai số bụng/nút.',
+    flashcardPrompt: 'Điều kiện chiều dài L, số bụng và số nút khi 1 đầu cố định – 1 đầu tự do?',
+    flashcardHint: 'Lẻ lần λ/4; số bụng BẰNG số nút (= n + 1).',
   },
 
-  // ===== CHƯƠNG 3: ĐIỆN TRƯỜNG — HK2 (5 công thức) =====
+  // =====================================================================
+  // CHƯƠNG 3: ĐIỆN TRƯỜNG — HK2 (Bài 16 → Bài 21 · 8 công thức)
+  // =====================================================================
   {
     id: 'f-c3-coulomb',
     chapter: 'ch3',
     topicId: 'c3-coulomb',
     title: 'Định luật Coulomb',
     latex: 'F = k\\frac{|q_1 q_2|}{\\varepsilon r^2}',
+    derived: [
+      'r = \\sqrt{\\frac{k|q_1 q_2|}{\\varepsilon F}}',
+      '|q_1 q_2| = \\frac{\\varepsilon F r^2}{k}',
+      '\\frac{F_1}{F_2} = \\frac{\\varepsilon_2 r_2^2}{\\varepsilon_1 r_1^2}',
+      'F_{\\text{môi trường}} = \\frac{F_0}{\\varepsilon}',
+    ],
     symbols: [
       { symbol: 'F', meaning: 'Độ lớn lực điện', unitSI: 'N' },
       { symbol: 'k', meaning: 'Hằng số 9·10⁹', unitSI: 'N·m²/C²' },
@@ -332,6 +486,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c3-dien-truong',
     title: 'Cường độ điện trường',
     latex: 'E = \\frac{F}{|q|} = k\\frac{|Q|}{\\varepsilon r^2}',
+    derived: [
+      'F = |q| \\cdot E',
+      '|Q| = \\frac{\\varepsilon E r^2}{k}',
+      'r = \\sqrt{\\frac{k|Q|}{\\varepsilon E}}',
+      '\\frac{E_1}{E_2} = \\left(\\frac{r_2}{r_1}\\right)^2',
+    ],
     symbols: [
       { symbol: 'E', meaning: 'Cường độ điện trường', unitSI: 'V/m (hoặc N/C)' },
       { symbol: 'Q', meaning: 'Điện tích nguồn gây ra điện trường', unitSI: 'C' },
@@ -342,12 +502,37 @@ const RAW_FORMULAS: FormulaItem[] = [
     flashcardHint: 'Dương tỏa ra, âm hút vào.',
   },
   {
+    id: 'f-c3-chong-chat',
+    chapter: 'ch3',
+    topicId: 'c3-dien-truong',
+    title: 'Nguyên lí chồng chất điện trường',
+    latex: '\\vec{E} = \\vec{E}_1 + \\vec{E}_2',
+    derived: [
+      '\\text{Cùng chiều: } E = E_1 + E_2',
+      '\\text{Ngược chiều: } E = |E_1 - E_2|',
+      '\\text{Vuông góc: } E = \\sqrt{E_1^2 + E_2^2}',
+      '\\text{Góc } \\alpha: E = \\sqrt{E_1^2 + E_2^2 + 2E_1 E_2 \\cos\\alpha}',
+    ],
+    symbols: [
+      { symbol: 'E', meaning: 'Cường độ điện trường tổng hợp', unitSI: 'V/m' },
+      { symbol: 'E_1, E_2', meaning: 'Điện trường thành phần do q₁, q₂ gây ra', unitSI: 'V/m' },
+    ],
+    condition: 'Luôn vẽ chiều vectơ E₁, E₂ trước (điện tích + hướng ra xa, − hướng vào gần) rồi mới chọn công thức cộng.',
+    trap: 'Cộng đại số E₁ + E₂ ngay cả khi hai vectơ ngược chiều hoặc vuông góc.',
+    flashcardPrompt: 'Ba trường hợp đặc biệt khi tổng hợp hai vectơ cường độ điện trường E₁ và E₂?',
+    flashcardHint: 'Cùng chiều cộng, ngược chiều trừ, vuông góc dùng Pythagoras.',
+  },
+  {
     id: 'f-c3-deu',
     chapter: 'ch3',
     topicId: 'c3-dien-truong-deu',
     title: 'Liên hệ E, U, d trong điện trường đều',
     latex: 'U = E \\cdot d',
-    derived: ['E = \\frac{U}{d}'],
+    derived: [
+      'E = \\frac{U}{d}',
+      'd = \\frac{U}{E}',
+      'a = \\frac{qE}{m} = \\frac{qU}{md}',
+    ],
     symbols: [
       { symbol: 'U', meaning: 'Hiệu điện thế giữa 2 bản phẳng', unitSI: 'V' },
       { symbol: 'E', meaning: 'Cường độ điện trường đều', unitSI: 'V/m' },
@@ -361,134 +546,22 @@ const RAW_FORMULAS: FormulaItem[] = [
     id: 'f-c3-cong',
     chapter: 'ch3',
     topicId: 'c3-the-nang-dien',
-    title: 'Công của lực điện & điện thế',
+    title: 'Công của lực điện & thế năng điện',
     latex: 'A = qEd = qU',
-    derived: ['V = \\frac{W}{q}', 'U_{MN} = V_M - V_N'],
+    derived: [
+      'U = \\frac{A}{q}',
+      'q = \\frac{A}{U} = \\frac{A}{Ed}',
+      'd = s\\cos\\alpha',
+      'A_{MN} = W_M - W_N',
+    ],
     symbols: [
       { symbol: 'A', meaning: 'Công của lực điện', unitSI: 'J' },
       { symbol: 'q', meaning: 'Điện tích di chuyển (lấy CẢ DẤU)', unitSI: 'C' },
-      { symbol: 'U_{MN}', meaning: 'Hiệu điện thế giữa M và N', unitSI: 'V' },
+      { symbol: 'U', meaning: 'Hiệu điện thế giữa M và N', unitSI: 'V' },
     ],
     trap: 'Nhớ giữ nguyên dấu của q và d (cùng chiều đường sức: d > 0).',
-    flashcardPrompt: 'Công thức tính công của lực điện A và hiệu điện thế U_MN?',
+    flashcardPrompt: 'Công thức tính công của lực điện A và liên hệ với thế năng điện?',
     flashcardHint: 'A = qEd ("Anh quên Em đi").',
-  },
-  {
-    id: 'f-c3-tu-dien',
-    chapter: 'ch3',
-    topicId: 'c3-tu-dien',
-    title: 'Điện dung & năng lượng tụ điện',
-    latex: 'C = \\frac{Q}{U}, \\quad W = \\frac{1}{2}CU^2 = \\frac{1}{2}QU',
-    derived: ['Q = C \\cdot U', 'W = \\frac{Q^2}{2C}'],
-    symbols: [
-      { symbol: 'C', meaning: 'Điện dung tụ điện', unitSI: 'F (μF = 10⁻⁶ F, nF = 10⁻⁹ F)' },
-      { symbol: 'Q', meaning: 'Điện tích tụ', unitSI: 'C' },
-      { symbol: 'U', meaning: 'Hiệu điện thế giữa 2 bản tụ', unitSI: 'V' },
-    ],
-    trap: 'Ghép tụ NGƯỢC với ghép điện trở (song song: C = C₁ + C₂; nối tiếp: 1/C = 1/C₁ + 1/C₂).',
-    flashcardPrompt: 'Công thức điện dung C, năng lượng tụ W và quy tắc ghép tụ?',
-    flashcardHint: 'Q = C·U ("Quả Chanh Úp").',
-  },
-
-  // ===== CHƯƠNG 4: DÒNG ĐIỆN, MẠCH ĐIỆN — HK2 (5 công thức) =====
-  {
-    id: 'f-c4-cuong-do-i',
-    chapter: 'ch4',
-    topicId: 'c4-cuong-do',
-    title: 'Cường độ dòng điện',
-    latex: 'I = \\frac{\\Delta q}{\\Delta t} = Snve',
-    symbols: [
-      { symbol: 'I', meaning: 'Cường độ dòng điện', unitSI: 'A (mA = 10⁻³ A)' },
-      { symbol: '\\Delta q', meaning: 'Điện lượng chạy qua tiết diện', unitSI: 'C' },
-      { symbol: '\\Delta t', meaning: 'Thời gian', unitSI: 's' },
-    ],
-    trap: 'Đổi tiết diện S từ mm² sang m² bằng cách nhân 10⁻⁶.',
-    flashcardPrompt: 'Hai công thức tính cường độ dòng điện I?',
-    flashcardHint: 'Điện lượng chia thời gian, hoặc biểu thức vi mô Snve.',
-  },
-  {
-    id: 'f-c4-om-doan-mach',
-    chapter: 'ch4',
-    topicId: 'c4-dien-tro',
-    title: 'Định luật Ôm & điện trở dây dẫn',
-    latex: 'I = \\frac{U}{R}, \\quad R = \\rho\\frac{l}{S}',
-    symbols: [
-      { symbol: 'R', meaning: 'Điện trở', unitSI: 'Ω' },
-      { symbol: '\\rho', meaning: 'Điện trở suất', unitSI: 'Ω·m' },
-      { symbol: 'l', meaning: 'Chiều dài dây dẫn', unitSI: 'm' },
-      { symbol: 'S', meaning: 'Tiết diện dây', unitSI: 'm²' },
-    ],
-    trap: 'Nhầm đơn vị tiết diện mm² thành m².',
-    flashcardPrompt: 'Định luật Ôm cho đoạn mạch và công thức điện trở dây dẫn theo ρ, l, S?',
-    flashcardHint: 'Dây càng dài R càng lớn, dây càng to (S lớn) R càng nhỏ.',
-  },
-  {
-    id: 'f-c4-toan-mach',
-    chapter: 'ch4',
-    topicId: 'c4-nguon-dien',
-    title: 'Định luật Ôm cho toàn mạch',
-    latex: 'I = \\frac{\\xi}{R + r}, \\quad U = \\xi - I \\cdot r',
-    symbols: [
-      { symbol: '\\xi', meaning: 'Suất điện động của nguồn', unitSI: 'V' },
-      { symbol: 'r', meaning: 'Điện trở trong của nguồn', unitSI: 'Ω' },
-      { symbol: 'R', meaning: 'Điện trở mạch ngoài', unitSI: 'Ω' },
-      { symbol: 'U', meaning: 'Hiệu điện thế hai cực nguồn', unitSI: 'V' },
-    ],
-    trap: 'Quên cộng điện trở trong r dưới mẫu số!',
-    flashcardPrompt: 'Công thức cường độ dòng điện toàn mạch và hiệu điện thế hai cực nguồn?',
-    flashcardHint: 'Dưới mẫu luôn có R + r.',
-  },
-  {
-    id: 'f-c4-cong-suat',
-    chapter: 'ch4',
-    topicId: 'c4-cong-suat',
-    title: 'Điện năng tiêu thụ, công suất & nhiệt lượng',
-    latex: 'A = UIt, \\quad P = UI, \\quad Q = RI^2 t',
-    derived: ['1\\,\\text{kWh} = 3{,}6 \\cdot 10^6\\,\\text{J}'],
-    symbols: [
-      { symbol: 'A, Q', meaning: 'Điện năng / nhiệt lượng tỏa ra', unitSI: 'J' },
-      { symbol: 'P', meaning: 'Công suất điện', unitSI: 'W' },
-      { symbol: 't', meaning: 'Thời gian', unitSI: 's' },
-    ],
-    trap: 'Nhầm 1 kWh = 3600 J (thiếu hệ số 1000 của kilo).',
-    flashcardPrompt: 'Công thức A, P, Q (Joule–Lenz) và quy đổi 1 kWh sang Jun?',
-    flashcardHint: '1 kWh = 1000 W × 3600 s.',
-  },
-  {
-    id: 'f-c4-ghep-r',
-    chapter: 'ch4',
-    topicId: 'c4-dien-tro',
-    title: 'Ghép điện trở nối tiếp & song song',
-    latex: 'R_{\\text{nt}} = R_1 + R_2, \\quad \\frac{1}{R_{\\text{ss}}} = \\frac{1}{R_1} + \\frac{1}{R_2}',
-    derived: ['R_{\\text{ss}} = \\frac{R_1 R_2}{R_1 + R_2}'],
-    symbols: [
-      { symbol: 'R_{\\text{nt}}', meaning: 'Điện trở tương đương nối tiếp', unitSI: 'Ω' },
-      { symbol: 'R_{\\text{ss}}', meaning: 'Điện trở tương đương song song', unitSI: 'Ω' },
-    ],
-    trap: 'Cộng trực tiếp R₁ + R₂ khi mạch song song (sai!).',
-    flashcardPrompt: 'Công thức điện trở tương đương nối tiếp và song song cho 2 điện trở?',
-    flashcardHint: 'Song song: tích chia tổng.',
-  },
-  // ===== BỔ SUNG HK2 (6 công thức -> tổng 34) =====
-  {
-    id: 'f-c3-chong-chat',
-    chapter: 'ch3',
-    topicId: 'c3-dien-truong',
-    title: 'Nguyên lí chồng chất điện trường',
-    latex: '\\vec{E} = \\vec{E}_1 + \\vec{E}_2',
-    derived: [
-      '\\text{Cùng chiều: } E = E_1 + E_2',
-      '\\text{Ngược chiều: } E = |E_1 - E_2|',
-      '\\text{Vuông góc: } E = \\sqrt{E_1^2 + E_2^2}',
-    ],
-    symbols: [
-      { symbol: 'E', meaning: 'Cường độ điện trường tổng hợp', unitSI: 'V/m' },
-      { symbol: 'E_1, E_2', meaning: 'Điện trường thành phần do q₁, q₂ gây ra', unitSI: 'V/m' },
-    ],
-    condition: 'Luôn vẽ chiều vectơ E₁, E₂ trước (điện tích + hướng ra xa, − hướng vào gần) rồi mới chọn công thức cộng.',
-    trap: 'Cộng đại số E₁ + E₂ ngay cả khi hai vectơ ngược chiều hoặc vuông góc.',
-    flashcardPrompt: 'Ba trường hợp đặc biệt khi tổng hợp hai vectơ cường độ điện trường E₁ và E₂?',
-    flashcardHint: 'Cùng chiều cộng, ngược chiều trừ, vuông góc dùng Pythagoras.',
   },
   {
     id: 'f-c3-dien-the',
@@ -496,6 +569,12 @@ const RAW_FORMULAS: FormulaItem[] = [
     topicId: 'c3-dien-the',
     title: 'Điện thế & hiệu điện thế',
     latex: 'V_M = \\frac{W_M}{q}, \\quad U_{MN} = V_M - V_N = \\frac{A_{MN}}{q}',
+    derived: [
+      'W_M = q \\cdot V_M',
+      'A_{MN} = q(V_M - V_N)',
+      'U_{NM} = -U_{MN}',
+      'V_{\\infty} = 0',
+    ],
     symbols: [
       { symbol: 'V_M', meaning: 'Điện thế tại điểm M', unitSI: 'V' },
       { symbol: 'W_M', meaning: 'Thế năng của điện tích q tại M', unitSI: 'J' },
@@ -507,12 +586,38 @@ const RAW_FORMULAS: FormulaItem[] = [
     flashcardHint: 'V bằng thế năng chia q; U_MN = V_M − V_N = A_MN / q.',
   },
   {
+    id: 'f-c3-tu-dien',
+    chapter: 'ch3',
+    topicId: 'c3-tu-dien',
+    title: 'Điện dung & năng lượng tụ điện',
+    latex: 'C = \\frac{Q}{U}, \\quad W = \\frac{1}{2}CU^2 = \\frac{1}{2}QU',
+    derived: [
+      'Q = C \\cdot U',
+      'U = \\frac{Q}{C}',
+      'W = \\frac{Q^2}{2C}',
+      'U_{\\max} = \\sqrt{\\frac{2W_{\\max}}{C}}',
+    ],
+    symbols: [
+      { symbol: 'C', meaning: 'Điện dung tụ điện', unitSI: 'F (μF = 10⁻⁶ F, nF = 10⁻⁹ F)' },
+      { symbol: 'Q', meaning: 'Điện tích tụ', unitSI: 'C' },
+      { symbol: 'U', meaning: 'Hiệu điện thế giữa 2 bản tụ', unitSI: 'V' },
+    ],
+    trap: 'Khi tính W (J), bắt buộc đổi μF → F (×10⁻⁶), nF → F (×10⁻⁹), pF → F (×10⁻¹²).',
+    flashcardPrompt: 'Công thức điện dung C và 3 dạng năng lượng điện trường trong tụ điện?',
+    flashcardHint: 'Q = C·U ("Quả Chanh Úp").',
+  },
+  {
     id: 'f-c3-ghep-tu',
     chapter: 'ch3',
     topicId: 'c3-tu-dien',
     title: 'Ghép tụ điện song song & nối tiếp',
     latex: 'C_{\\text{ss}} = C_1 + C_2, \\quad \\frac{1}{C_{\\text{nt}}} = \\frac{1}{C_1} + \\frac{1}{C_2}',
-    derived: ['C_{\\text{nt}} = \\frac{C_1 C_2}{C_1 + C_2}'],
+    derived: [
+      'C_{\\text{nt}} = \\frac{C_1 C_2}{C_1 + C_2}',
+      '\\text{Song song: } U = U_1 = U_2,\\; Q = Q_1 + Q_2',
+      '\\text{Nối tiếp: } Q = Q_1 = Q_2,\\; U = U_1 + U_2',
+      'n \\text{ tụ giống nhau nt: } C_{\\text{nt}} = \\frac{C}{n}',
+    ],
     symbols: [
       { symbol: 'C_{\\text{ss}}', meaning: 'Điện dung tương đương khi ghép song song', unitSI: 'F (hoặc μF)' },
       { symbol: 'C_{\\text{nt}}', meaning: 'Điện dung tương đương khi ghép nối tiếp', unitSI: 'F (hoặc μF)' },
@@ -522,13 +627,84 @@ const RAW_FORMULAS: FormulaItem[] = [
     flashcardPrompt: 'Công thức tính điện dung tương đương khi ghép tụ song song và nối tiếp?',
     flashcardHint: 'Tụ ghép song song cộng thẳng; nối tiếp tích chia tổng.',
   },
+
+  // =====================================================================
+  // CHƯƠNG 4: DÒNG ĐIỆN, MẠCH ĐIỆN — HK2 (Bài 22 → Bài 26 · 8 công thức)
+  // =====================================================================
+  {
+    id: 'f-c4-cuong-do-i',
+    chapter: 'ch4',
+    topicId: 'c4-cuong-do',
+    title: 'Cường độ dòng điện',
+    latex: 'I = \\frac{\\Delta q}{\\Delta t} = Snve',
+    derived: [
+      '\\Delta q = I \\cdot \\Delta t',
+      '\\Delta t = \\frac{\\Delta q}{I}',
+      'N_e = \\frac{|\\Delta q|}{|e|} = \\frac{I \\cdot \\Delta t}{1{,}6 \\cdot 10^{-19}}',
+      'v = \\frac{I}{Sne}',
+    ],
+    symbols: [
+      { symbol: 'I', meaning: 'Cường độ dòng điện', unitSI: 'A (mA = 10⁻³ A)' },
+      { symbol: '\\Delta q', meaning: 'Điện lượng chạy qua tiết diện', unitSI: 'C' },
+      { symbol: '\\Delta t', meaning: 'Thời gian', unitSI: 's' },
+    ],
+    trap: 'Đổi tiết diện S từ mm² sang m² bằng cách nhân 10⁻⁶.',
+    flashcardPrompt: 'Hai công thức tính cường độ dòng điện I và số electron chạy qua dây?',
+    flashcardHint: 'Điện lượng chia thời gian, hoặc biểu thức vi mô Snve.',
+  },
+  {
+    id: 'f-c4-om-doan-mach',
+    chapter: 'ch4',
+    topicId: 'c4-dien-tro',
+    title: 'Định luật Ôm & điện trở dây dẫn',
+    latex: 'I = \\frac{U}{R}, \\quad R = \\rho\\frac{l}{S}',
+    derived: [
+      'U = I \\cdot R',
+      'R = \\frac{U}{I}',
+      'l = \\frac{RS}{\\rho}',
+      'S = \\frac{\\rho l}{R} = \\frac{\\pi d^2}{4}',
+    ],
+    symbols: [
+      { symbol: 'R', meaning: 'Điện trở', unitSI: 'Ω' },
+      { symbol: '\\rho', meaning: 'Điện trở suất', unitSI: 'Ω·m' },
+      { symbol: 'l', meaning: 'Chiều dài dây dẫn', unitSI: 'm' },
+      { symbol: 'S', meaning: 'Tiết diện dây', unitSI: 'm²' },
+    ],
+    trap: 'Nhầm đơn vị tiết diện mm² thành m² (1 mm² = 10⁻⁶ m²).',
+    flashcardPrompt: 'Định luật Ôm cho đoạn mạch và công thức điện trở dây dẫn theo ρ, l, S?',
+    flashcardHint: 'Dây càng dài R càng lớn, dây càng to (S lớn) R càng nhỏ.',
+  },
+  {
+    id: 'f-c4-ghep-r',
+    chapter: 'ch4',
+    topicId: 'c4-dien-tro',
+    title: 'Ghép điện trở nối tiếp & song song',
+    latex: 'R_{\\text{nt}} = R_1 + R_2, \\quad \\frac{1}{R_{\\text{ss}}} = \\frac{1}{R_1} + \\frac{1}{R_2}',
+    derived: [
+      'R_{\\text{ss}} = \\frac{R_1 R_2}{R_1 + R_2}',
+      '\\text{Nối tiếp: } I = I_1 = I_2,\\; U = U_1 + U_2',
+      '\\text{Song song: } U = U_1 = U_2,\\; I = I_1 + I_2',
+      'n \\text{ điện trở giống nhau ss: } R_{\\text{ss}} = \\frac{R}{n}',
+    ],
+    symbols: [
+      { symbol: 'R_{\\text{nt}}', meaning: 'Điện trở tương đương nối tiếp', unitSI: 'Ω' },
+      { symbol: 'R_{\\text{ss}}', meaning: 'Điện trở tương đương song song', unitSI: 'Ω' },
+    ],
+    trap: 'Cộng trực tiếp R₁ + R₂ khi mạch song song (sai!).',
+    flashcardPrompt: 'Công thức điện trở tương đương nối tiếp và song song cho 2 điện trở?',
+    flashcardHint: 'Song song: tích chia tổng.',
+  },
   {
     id: 'f-c4-nhiet-tro',
     chapter: 'ch4',
     topicId: 'c4-dien-tro',
     title: 'Điện trở kim loại theo nhiệt độ & đặc tuyến V–A',
     latex: 'R = R_0[1 + \\alpha(t - t_0)]',
-    derived: ['R = \\frac{U}{I} \\text{ (độ dốc đồ thị } U\\text{–}I\\text{)}'],
+    derived: [
+      'R = \\frac{U}{I} \\text{ (độ dốc đồ thị } U\\text{–}I\\text{)}',
+      '\\alpha = \\frac{R - R_0}{R_0(t - t_0)}',
+      't - t_0 = \\frac{R - R_0}{\\alpha R_0}',
+    ],
     symbols: [
       { symbol: 'R_0', meaning: 'Điện trở ở nhiệt độ mốc t₀', unitSI: 'Ω' },
       { symbol: '\\alpha', meaning: 'Hệ số nhiệt điện trở', unitSI: 'K⁻¹' },
@@ -540,11 +716,39 @@ const RAW_FORMULAS: FormulaItem[] = [
     flashcardHint: 'Nhiệt tăng → R tăng theo hệ số nhiệt α.',
   },
   {
+    id: 'f-c4-toan-mach',
+    chapter: 'ch4',
+    topicId: 'c4-nguon-dien',
+    title: 'Định luật Ôm cho toàn mạch',
+    latex: 'I = \\frac{\\xi}{R + r}, \\quad U = \\xi - I \\cdot r',
+    derived: [
+      '\\xi = I(R + r) = U + Ir',
+      'R + r = \\frac{\\xi}{I} \\Rightarrow r = \\frac{\\xi - U}{I}',
+      'U = I \\cdot R = \\xi\\frac{R}{R + r}',
+      'I_{\\text{ngắn mạch}} = \\frac{\\xi}{r}',
+    ],
+    symbols: [
+      { symbol: '\\xi', meaning: 'Suất điện động của nguồn', unitSI: 'V' },
+      { symbol: 'r', meaning: 'Điện trở trong của nguồn', unitSI: 'Ω' },
+      { symbol: 'R', meaning: 'Điện trở mạch ngoài', unitSI: 'Ω' },
+      { symbol: 'U', meaning: 'Hiệu điện thế hai cực nguồn', unitSI: 'V' },
+    ],
+    trap: 'Quên cộng điện trở trong r dưới mẫu số!',
+    flashcardPrompt: 'Công thức cường độ dòng điện toàn mạch và hiệu điện thế hai cực nguồn?',
+    flashcardHint: 'Dưới mẫu luôn có R + r.',
+  },
+  {
     id: 'f-c4-cong-suat-nguon',
     chapter: 'ch4',
     topicId: 'c4-nguon-dien',
     title: 'Công, công suất & hiệu suất nguồn điện',
     latex: 'A_{\\text{ng}} = \\xi I t, \\quad P_{\\text{ng}} = \\xi I, \\quad H = \\frac{U}{\\xi} = \\frac{R}{R + r}',
+    derived: [
+      'P_{\\text{ngoài}} = UI = RI^2 = \\frac{R\\xi^2}{(R+r)^2}',
+      'P_r = rI^2 = P_{\\text{ng}} - P_{\\text{ngoài}}',
+      'P_{\\text{ngoài max}} = \\frac{\\xi^2}{4r} \\text{ khi } R = r',
+      'H(\\%) = \\frac{R}{R + r} \\cdot 100\\%',
+    ],
     symbols: [
       { symbol: 'A_{\\text{ng}}', meaning: 'Công của nguồn điện', unitSI: 'J' },
       { symbol: 'P_{\\text{ng}}', meaning: 'Công suất nguồn điện', unitSI: 'W' },
@@ -555,12 +759,37 @@ const RAW_FORMULAS: FormulaItem[] = [
     flashcardHint: 'Nguồn gắn với ξ; hiệu suất H = U/ξ = R/(R + r).',
   },
   {
+    id: 'f-c4-cong-suat',
+    chapter: 'ch4',
+    topicId: 'c4-cong-suat',
+    title: 'Điện năng tiêu thụ, công suất & nhiệt lượng',
+    latex: 'A = UIt, \\quad P = UI, \\quad Q = RI^2 t',
+    derived: [
+      'P = UI = RI^2 = \\frac{U^2}{R}',
+      'A = P \\cdot t = UIt = \\frac{U^2}{R}t',
+      'R_{\\text{định mức}} = \\frac{U_{\\text{đm}}^2}{P_{\\text{đm}}},\\quad I_{\\text{đm}} = \\frac{P_{\\text{đm}}}{U_{\\text{đm}}}',
+      '1\\,\\text{kWh} = 3{,}6 \\cdot 10^6\\,\\text{J}',
+    ],
+    symbols: [
+      { symbol: 'A, Q', meaning: 'Điện năng / nhiệt lượng tỏa ra', unitSI: 'J' },
+      { symbol: 'P', meaning: 'Công suất điện', unitSI: 'W' },
+      { symbol: 't', meaning: 'Thời gian', unitSI: 's' },
+    ],
+    trap: 'Nhầm 1 kWh = 3600 J (thiếu hệ số 1000 của kilo).',
+    flashcardPrompt: 'Công thức A, P, Q (Joule–Lenz) và quy đổi 1 kWh sang Jun?',
+    flashcardHint: '1 kWh = 1000 W × 3600 s.',
+  },
+  {
     id: 'f-c4-do-thi-ui',
     chapter: 'ch4',
     topicId: 'c4-nguon-dien',
-    title: 'Đọc ξ và r từ đồ thị U–I',
+    title: 'Thực hành: Đọc ξ và r từ đồ thị U–I',
     latex: 'U = \\xi - r \\cdot I',
-    derived: ['I = 0 \\Rightarrow U = \\xi', 'U = 0 \\Rightarrow I_{\\text{ngắn}} = \\frac{\\xi}{r}'],
+    derived: [
+      'I = 0 \\Rightarrow U = \\xi',
+      'U = 0 \\Rightarrow I_{\\text{ngắn}} = \\frac{\\xi}{r}',
+      'r = \\frac{|U_2 - U_1|}{|I_2 - I_1|}',
+    ],
     symbols: [
       { symbol: '\\xi', meaning: 'Tung độ giao điểm trục U (khi I = 0)', unitSI: 'V' },
       { symbol: 'r', meaning: 'Độ lớn hệ số góc đường thẳng U(I)', unitSI: 'Ω' },

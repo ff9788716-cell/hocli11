@@ -8,6 +8,8 @@ import {
   ChevronRight,
   Flag,
   Lightbulb,
+  RefreshCw,
+  Sparkles,
   StickyNote,
   XCircle,
 } from 'lucide-react';
@@ -31,6 +33,11 @@ import {
 } from '@/lib/db';
 import { gradeQuestion, type GradeQuestionResult } from '@/lib/grading';
 import { formatNumberVN } from '@/lib/number-parse';
+import {
+  generatePracticeCluster,
+  generateSimilarQuestion,
+  resolveParametricQuestionById,
+} from '@/lib/parametric-engine';
 import {
   applyReviewOverrides,
   filterByReleaseMode,
@@ -75,6 +82,7 @@ export function PracticePage() {
     (searchParams.get('source') as 'custom') || 'all',
   );
   const [customQuestions, setCustomQuestions] = useState<Question[]>([]);
+  const [generatedQuestions, setGeneratedQuestions] = useState<Question[]>([]);
   const [reviewOverrides, setReviewOverrides] = useState<ReviewOverridesMap>({});
   const [onlyReviewedMode, setOnlyReviewedMode] = useState(false);
   const [chapterFilter, setChapterFilter] = useState<'all' | ChapterId>(
@@ -128,14 +136,35 @@ export function PracticePage() {
   }, []);
 
   const poolQuestions = useMemo(() => {
-    const rawPool =
+    const baseRaw =
       sourceFilter === 'builtin'
-        ? PRACTICE_QUESTIONS
+        ? [...generatedQuestions, ...PRACTICE_QUESTIONS]
         : sourceFilter === 'custom'
           ? customQuestions
-          : [...PRACTICE_QUESTIONS, ...customQuestions];
+          : [...generatedQuestions, ...PRACTICE_QUESTIONS, ...customQuestions];
+    const seen = new Set<string>();
+    const rawPool: Question[] = [];
+    for (const q of baseRaw) {
+      if (!seen.has(q.id)) {
+        seen.add(q.id);
+        rawPool.push(q);
+      }
+    }
+    // Reconstruct any bookmarked/wrong/due dynamic parametric question IDs after reload
+    if (sourceFilter !== 'custom') {
+      const savedIds = new Set<string>([...wrongIds, ...dueIds, ...bookmarkedIds]);
+      for (const sid of savedIds) {
+        if (!seen.has(sid) && sid.startsWith('gen-')) {
+          const restored = resolveParametricQuestionById(sid);
+          if (restored) {
+            seen.add(sid);
+            rawPool.push(restored);
+          }
+        }
+      }
+    }
     return filterByReleaseMode(applyReviewOverrides(rawPool, reviewOverrides), onlyReviewedMode);
-  }, [sourceFilter, customQuestions, reviewOverrides, onlyReviewedMode]);
+  }, [sourceFilter, generatedQuestions, customQuestions, reviewOverrides, onlyReviewedMode, wrongIds, dueIds, bookmarkedIds]);
 
   const filtered = useMemo(() => {
     return poolQuestions.filter((q) => {
@@ -246,6 +275,39 @@ export function PracticePage() {
     await saveNote(db, qId, noteDraft);
     await reload();
     showToast('Đã lưu ghi chú cá nhân!');
+  };
+
+  const handleGenerateCluster = () => {
+    const exclude = new Set<string>([
+      ...poolQuestions.map((q) => q.id),
+      ...seenIds,
+    ]);
+    const fresh = generatePracticeCluster(
+      { chapter: chapterFilter, type: typeFilter, difficulty: difficultyFilter },
+      CLUSTER_SIZE,
+      exclude,
+      Date.now(),
+    );
+    setGeneratedQuestions((prev) => [...fresh, ...prev]);
+    setStatusFilter('all');
+    setSourceFilter((prev) => (prev === 'custom' ? 'all' : prev));
+    setClusterPage(0);
+    setIndexInCluster(0);
+    showToast(`Đã tạo cụm ${fresh.length} câu hỏi mới hoàn toàn!`);
+  };
+
+  const handleGenerateSimilar = (ref: Question) => {
+    const exclude = new Set<string>([
+      ...poolQuestions.map((q) => q.id),
+      ...seenIds,
+    ]);
+    const nextQ = generateSimilarQuestion(ref, exclude, Date.now());
+    setGeneratedQuestions((prev) => [nextQ, ...prev]);
+    setStatusFilter('all');
+    setSourceFilter((prev) => (prev === 'custom' ? 'all' : prev));
+    setClusterPage(0);
+    setIndexInCluster(0);
+    showToast('Đã tạo câu hỏi mới tương tự (đổi số liệu)!');
   };
 
   const handleCopyBug = async () => {
@@ -406,17 +468,23 @@ export function PracticePage() {
                 </Link>
               </>
             ) : (
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setChapterFilter('all');
-                  setDifficultyFilter('all');
-                  setTypeFilter('all');
-                  setStatusFilter('all');
-                }}
-              >
-                Đặt lại bộ lọc
-              </Button>
+              <>
+                <Button onClick={handleGenerateCluster}>
+                  <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  <span>Sinh cụm 5 câu mới</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setChapterFilter('all');
+                    setDifficultyFilter('all');
+                    setTypeFilter('all');
+                    setStatusFilter('all');
+                  }}
+                >
+                  Đặt lại bộ lọc
+                </Button>
+              </>
             )}
           </div>
         </Card>
@@ -424,9 +492,21 @@ export function PracticePage() {
         <>
           {/* Cluster indicator */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[var(--text-secondary)]">
-            <span>
-              Cụm {safeCluster + 1}/{totalClusters} · Câu {indexInCluster + 1}/{cluster.length} (tổng {filtered.length} câu khớp)
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span>
+                Cụm {safeCluster + 1}/{totalClusters} · Câu {indexInCluster + 1}/{cluster.length} (tổng {filtered.length} câu khớp)
+              </span>
+              {!onlyReviewedMode && (
+                <button
+                  type="button"
+                  onClick={handleGenerateCluster}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] px-3 text-sm font-bold text-[var(--accent-ch1)] hover:opacity-90"
+                >
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <span>Sinh cụm 5 câu mới</span>
+                </button>
+              )}
+            </div>
             <div className="flex gap-1.5">
               {cluster.map((cq, i) => {
                 const r = resultsMap[cq.id];
@@ -463,6 +543,11 @@ export function PracticePage() {
                 <span className="rounded-lg border border-[var(--border)] px-2 py-0.5 text-sm font-semibold text-[var(--text-secondary)]">
                   {currentQ.topic}
                 </span>
+                {currentQ.source === 'parametric' && (
+                  <span className="rounded-lg border border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] px-2 py-0.5 text-sm font-semibold text-[var(--accent-ch2)]">
+                    Tự sinh
+                  </span>
+                )}
                 {!currentQ.reviewed && (
                   <span className="rounded-lg border border-[var(--color-warn)] bg-[var(--color-warn-soft)] px-2 py-0.5 text-sm font-semibold text-[var(--color-warn)]">
                     Chưa duyệt
@@ -847,6 +932,13 @@ export function PracticePage() {
                     <RichText text={currentQ.solution.finalAnswerAndTrap} />
                   </p>
                 </div>
+
+                {!onlyReviewedMode && currentQ.type !== 'essay' && (
+                  <Button variant="secondary" fullWidth onClick={() => handleGenerateSimilar(currentQ)}>
+                    <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                    <span>Tạo câu mới tương tự (đổi số)</span>
+                  </Button>
+                )}
               </div>
             )}
 
@@ -870,6 +962,11 @@ export function PracticePage() {
                 >
                   <span>Sang cụm tiếp</span>
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </Button>
+              ) : !onlyReviewedMode ? (
+                <Button onClick={handleGenerateCluster}>
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <span>Sinh 5 câu mới</span>
                 </Button>
               ) : (
                 <span className="text-sm font-semibold text-[var(--color-success)]">Đã hết cụm!</span>

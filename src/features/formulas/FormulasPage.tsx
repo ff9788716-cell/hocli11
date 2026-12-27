@@ -2,10 +2,13 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, Layers, Search } from 'lucide-react';
 import { Card } from '@/components/Card';
+import { Casio580Calculator } from '@/components/Casio580Calculator';
 import { Formula } from '@/components/Formula';
 import { UnitConverterMini } from '@/components/UnitConverterMini';
+import { TOPIC_LABELS } from '@/content/curriculum';
 import { FORMULAS, normalizeViText } from '@/content/formulas';
 import type { ChapterId } from '@/content/schemas';
+import { UNIT_PAIRS } from '@/lib/unit-converter';
 
 const CHAPTER_FILTERS: { id: 'all' | ChapterId; label: string }[] = [
   { id: 'all', label: `Tất cả (${FORMULAS.length})` },
@@ -16,7 +19,7 @@ const CHAPTER_FILTERS: { id: 'all' | ChapterId; label: string }[] = [
 ];
 
 export function FormulasPage() {
-  const [tab, setTab] = useState<'formulas' | 'converter'>('formulas');
+  const [tab, setTab] = useState<'formulas' | 'converter' | 'casio'>('formulas');
   const [chapter, setChapter] = useState<'all' | ChapterId>('all');
   const [query, setQuery] = useState('');
 
@@ -26,7 +29,7 @@ export function FormulasPage() {
       if (chapter !== 'all' && f.chapter !== chapter) return false;
       if (!q) return true;
       const haystack = normalizeViText(
-        `${f.title} ${f.topicId} ${f.condition ?? ''} ${f.trap ?? ''} ${f.symbols.map((s) => s.meaning).join(' ')}`,
+        `${f.title} ${TOPIC_LABELS[f.topicId] ?? ''} ${f.topicId} ${f.condition ?? ''} ${f.trap ?? ''} ${f.symbols.map((s) => s.meaning).join(' ')}`,
       );
       return haystack.includes(q);
     });
@@ -37,10 +40,11 @@ export function FormulasPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-            Sổ tay công thức &amp; Đổi đơn vị
+            Sổ công thức · Đổi đơn vị · Casio 580
           </h1>
           <p className="mt-1 text-base text-[var(--text-secondary)]">
-            Đủ <strong>{FORMULAS.length} công thức</strong> cả năm lớp 11, dùng chung với Flashcard 3D.
+            Đủ <strong>{FORMULAS.length} công thức</strong> sắp xếp đúng thứ tự SGK,{' '}
+            <strong>{UNIT_PAIRS.length} cặp đổi đơn vị</strong> và máy tính Casio fx-580VN X.
           </p>
         </div>
         <Link
@@ -52,39 +56,56 @@ export function FormulasPage() {
         </Link>
       </div>
 
-      {/* Mode tabs */}
-      <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Chọn công cụ">
+      {/* 3 Mode tabs */}
+      <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="Chọn công cụ">
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'formulas'}
           onClick={() => setTab('formulas')}
-          className={`min-h-[48px] rounded-xl border px-3 text-base font-bold ${
+          className={`min-h-[48px] rounded-xl border px-1.5 text-sm font-bold ${
             tab === 'formulas'
               ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
               : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
           }`}
         >
-          Sổ công thức ({FORMULAS.length})
+          Công thức ({FORMULAS.length})
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'converter'}
           onClick={() => setTab('converter')}
-          className={`min-h-[48px] rounded-xl border px-3 text-base font-bold ${
+          className={`min-h-[48px] rounded-xl border px-1.5 text-sm font-bold ${
             tab === 'converter'
               ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]'
               : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
           }`}
         >
-          Đổi đơn vị 2 chiều
+          Đổi đơn vị ({UNIT_PAIRS.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'casio'}
+          onClick={() => setTab('casio')}
+          className={`min-h-[48px] rounded-xl border px-1.5 text-sm font-bold ${
+            tab === 'casio'
+              ? 'border-[var(--color-warn)] bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
+              : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+          }`}
+        >
+          Casio 580
         </button>
       </div>
 
       {tab === 'converter' ? (
         <Card>
           <UnitConverterMini />
+        </Card>
+      ) : tab === 'casio' ? (
+        <Card className="p-2.5 sm:p-4">
+          <Casio580Calculator />
         </Card>
       ) : (
         <>
@@ -100,7 +121,7 @@ export function FormulasPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Tìm nhanh (VD: Young, chu kì, Coulomb, sóng dừng...)"
+                placeholder="Tìm nhanh (VD: Young, lực kéo về, chu kì, Coulomb, sóng dừng...)"
                 className="min-h-[48px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] pl-10 pr-3 text-base text-[var(--text-primary)]"
               />
             </div>
@@ -130,31 +151,40 @@ export function FormulasPage() {
           {filtered.length === 0 ? (
             <Card className="text-center">
               <p className="text-lg font-bold">Không tìm thấy công thức phù hợp</p>
-              <p className="mt-1 text-base text-[var(--text-secondary)]">Thử từ khóa khác hoặc chọn "Tất cả (28)".</p>
+              <p className="mt-1 text-base text-[var(--text-secondary)]">
+                Thử từ khóa khác hoặc chọn &quot;Tất cả ({FORMULAS.length})&quot;.
+              </p>
             </Card>
           ) : (
             <div className="space-y-3">
               {filtered.map((item) => (
                 <Card key={item.id} className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-lg font-bold text-[var(--text-primary)]">{item.title}</h2>
-                    <span className="rounded-lg bg-[var(--bg-subtle)] px-2.5 py-0.5 text-sm font-bold text-[var(--text-secondary)]">
-                      {item.chapter.toUpperCase()}
-                    </span>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-[var(--accent-ch1)]">
+                        {item.chapter.toUpperCase()} · {TOPIC_LABELS[item.topicId] ?? item.topicId}
+                      </div>
+                      <h2 className="text-lg font-bold text-[var(--text-primary)]">{item.title}</h2>
+                    </div>
                   </div>
 
                   <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3">
                     <Formula latex={item.latex} block />
                     {item.derived && item.derived.length > 0 && (
-                      <div className="mt-2 flex flex-wrap gap-2 border-t border-[var(--border)] pt-2">
-                        {item.derived.map((d, idx) => (
-                          <span
-                            key={idx}
-                            className="max-w-full overflow-x-auto rounded-lg bg-[var(--bg-subtle)] px-2.5 py-1 text-sm"
-                          >
-                            <Formula latex={d} />
-                          </span>
-                        ))}
+                      <div className="mt-2.5 space-y-1.5 border-t border-[var(--border)] pt-2.5">
+                        <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+                          Công thức biến đổi / rút nhanh:
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {item.derived.map((d, idx) => (
+                            <span
+                              key={idx}
+                              className="max-w-full overflow-x-auto rounded-lg border border-[var(--border)]/60 bg-[var(--bg-subtle)] px-2.5 py-1 text-sm"
+                            >
+                              <Formula latex={d} />
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -10,6 +10,7 @@ import {
   Flag,
   Grid2X2,
   Send,
+  Shuffle,
   XCircle,
 } from 'lucide-react';
 import { Button } from '@/components/Button';
@@ -18,10 +19,10 @@ import { FigureSvg } from '@/components/FigureSvg';
 import { NumberInput } from '@/components/NumberInput';
 import { RichText } from '@/components/RichText';
 import { TOPIC_LABELS } from '@/content/curriculum';
-import { ALL_BUILTIN_QUESTIONS, MOCK_EXAM_CONFIGS } from '@/content/question-bank';
+import { ALL_BUILTIN_QUESTIONS, ALL_EXAM_CONFIGS, resolveQuestionById } from '@/content/question-bank';
 import type { ExamResult, ExamSession, Question, TfScoringMode } from '@/content/schemas';
 import { db, getTfScoringMode } from '@/lib/db';
-import { getQuestionCompletionState } from '@/lib/exam-generator';
+import { buildCustomRandomExam, buildFreshRandomExam, getQuestionCompletionState } from '@/lib/exam-generator';
 import { gradeExam } from '@/lib/grading';
 import { formatNumberVN } from '@/lib/number-parse';
 
@@ -32,14 +33,14 @@ function formatClock(ms: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-function sectionLabel(type: Question['type']): string {
+function sectionLabel(type: Question['type'], saPoints = 0.5): string {
   switch (type) {
     case 'multiple_choice':
       return 'Phần I · Nhiều lựa chọn (0,25đ/câu)';
     case 'true_false':
       return 'Phần II · Đúng / Sai (1,0đ/câu · bậc thang)';
     case 'short_answer':
-      return 'Phần III · Trả lời ngắn (0,5đ/câu)';
+      return `Phần III · Trả lời ngắn (${formatNumberVN(saPoints, 2)}đ/câu)`;
     case 'essay':
       return 'Phần IV · Tự luận (1,5đ/bài · tự chấm)';
   }
@@ -47,6 +48,7 @@ function sectionLabel(type: Question['type']): string {
 
 export function ExamSessionPage() {
   const { sessionId } = useParams();
+  const navigate = useNavigate();
   const [session, setSession] = useState<ExamSession | null>(null);
   const [result, setResult] = useState<ExamResult | null>(null);
   const [tfScoring, setTfScoring] = useState<TfScoringMode>('bac_thang');
@@ -82,8 +84,9 @@ export function ExamSessionPage() {
 
   const questions = useMemo(() => {
     if (!session) return [];
-    const map = new Map(ALL_BUILTIN_QUESTIONS.map((q) => [q.id, q]));
-    return session.questionIds.map((id) => map.get(id)).filter((q): q is Question => Boolean(q));
+    return session.questionIds
+      .map((id) => resolveQuestionById(id, session.generatedQuestions))
+      .filter((q): q is Question => Boolean(q));
   }, [session]);
 
   const persistSession = useCallback(async (next: ExamSession) => {
@@ -97,7 +100,11 @@ export function ExamSessionPage() {
       if (!isAuto && !window.confirm('Em chắc chắn muốn nộp bài thi ngay bây giờ?')) return;
 
       const submittedAt = Date.now();
-      const graded = gradeExam(questions, session.answers, { tfScoring });
+      const graded = gradeExam(questions, session.answers, {
+        tfScoring,
+        shortAnswerPoints: session.shortAnswerPoints,
+        shortAnswerMaxChars: session.shortAnswerMaxChars,
+      });
       const durationSeconds = Math.max(0, Math.round((submittedAt - session.startedAt) / 1000));
 
       const nextSession: ExamSession = { ...session, submittedAt };
@@ -143,7 +150,11 @@ export function ExamSessionPage() {
 
     // If already submitted (post-submit essay rubric self-grading), recalculate live!
     if (session.submittedAt && result) {
-      const graded = gradeExam(questions, next.answers, { tfScoring });
+      const graded = gradeExam(questions, next.answers, {
+        tfScoring,
+        shortAnswerPoints: next.shortAnswerPoints,
+        shortAnswerMaxChars: next.shortAnswerMaxChars,
+      });
       const updatedRes: ExamResult = {
         ...result,
         machineScore: graded.machineScore,
@@ -167,8 +178,46 @@ export function ExamSessionPage() {
 
   const gradedDetails = useMemo(() => {
     if (!session || !session.submittedAt) return null;
-    return gradeExam(questions, session.answers, { tfScoring });
+    return gradeExam(questions, session.answers, {
+      tfScoring,
+      shortAnswerPoints: session.shortAnswerPoints,
+      shortAnswerMaxChars: session.shortAnswerMaxChars,
+    });
   }, [session, questions, tfScoring]);
+
+  const handleGenerateSimilarExam = async () => {
+    if (!session) return;
+    const matchedCfg = ALL_EXAM_CONFIGS.find((c) => c.id === session.configId);
+    const seed = Date.now();
+    const built = matchedCfg
+      ? buildFreshRandomExam(matchedCfg, ALL_BUILTIN_QUESTIONS, seed)
+      : buildCustomRandomExam({
+          chapters: Array.from(new Set(questions.map((q) => q.chapter).filter((c) => c !== 'ch0'))),
+          preset: session.configId.includes('thpt')
+            ? 'thpt_50'
+            : session.configId.includes('15p')
+              ? 'quick_15'
+              : 'standard_45',
+          basePool: ALL_BUILTIN_QUESTIONS,
+          seed,
+        });
+    const newSessionId = `${built.configId}-${seed}`;
+    const nextSession: ExamSession = {
+      id: newSessionId,
+      configId: built.configId,
+      questionIds: built.questions.map((q) => q.id),
+      startedAt: seed,
+      endTime: seed + built.durationMinutes * 60_000,
+      answers: {},
+      flaggedIds: [],
+      customTitle: built.title,
+      generatedQuestions: built.questions.filter((q) => q.id.startsWith('gen-')),
+      shortAnswerPoints: built.shortAnswerPoints,
+      shortAnswerMaxChars: built.shortAnswerMaxChars,
+    };
+    await db.examSessions.put(nextSession);
+    navigate(`/thi/${newSessionId}`);
+  };
 
   if (loading) {
     return (
@@ -193,7 +242,10 @@ export function ExamSessionPage() {
     );
   }
 
-  const configTitle = MOCK_EXAM_CONFIGS.find((c) => c.id === session.configId)?.title ?? 'Đề thi thử';
+  const configTitle =
+    session.customTitle ??
+    ALL_EXAM_CONFIGS.find((c) => c.id === session.configId)?.title ??
+    'Đề thi thử';
   const remainingMs = session.endTime - nowMs;
   const isLowTime = remainingMs < 5 * 60_000;
   const currentQ = questions[currentIdx] ?? questions[0];
@@ -224,31 +276,40 @@ export function ExamSessionPage() {
             </h1>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className={`grid grid-cols-1 gap-3 ${gradedDetails.maxSelfGradedScore > 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
             <div className="rounded-2xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] p-4 text-center">
               <div className="text-sm font-semibold text-[var(--text-secondary)]">Điểm máy chấm</div>
               <div className="mt-1 text-2xl font-bold text-[var(--accent-ch1)]">
-                {formatNumberVN(result.machineScore, 2)} / 7,0
+                {formatNumberVN(result.machineScore, 2)} / {formatNumberVN(gradedDetails.maxMachineScore, 2)}
               </div>
             </div>
-            <div className="rounded-2xl border border-[var(--color-warn)] bg-[var(--color-warn-soft)] p-4 text-center">
-              <div className="text-sm font-semibold text-[var(--text-secondary)]">Điểm tự chấm</div>
-              <div className="mt-1 text-2xl font-bold text-[var(--color-warn)]">
-                {formatNumberVN(result.selfGradedScore, 2)} / 3,0
+            {gradedDetails.maxSelfGradedScore > 0 && (
+              <div className="rounded-2xl border border-[var(--color-warn)] bg-[var(--color-warn-soft)] p-4 text-center">
+                <div className="text-sm font-semibold text-[var(--text-secondary)]">Điểm tự chấm</div>
+                <div className="mt-1 text-2xl font-bold text-[var(--color-warn)]">
+                  {formatNumberVN(result.selfGradedScore, 2)} / {formatNumberVN(gradedDetails.maxSelfGradedScore, 2)}
+                </div>
               </div>
-            </div>
+            )}
             <div className="rounded-2xl border border-[var(--color-success)] bg-[var(--color-success-soft)] p-4 text-center">
               <div className="text-sm font-semibold text-[var(--text-secondary)]">Tổng điểm</div>
               <div className="mt-1 text-3xl font-bold text-[var(--color-success)]">
-                {formatNumberVN(result.totalScore, 2)} / 10
+                {formatNumberVN(result.totalScore, 2)} / {formatNumberVN(gradedDetails.maxTotalScore, 2)}
               </div>
             </div>
           </div>
 
           <p className="text-sm text-[var(--text-secondary)]">
             Chấm Đúng/Sai theo chế độ <strong>{tfScoring === 'bac_thang' ? 'bậc thang (0,1 / 0,25 / 0,5 / 1,0)' : 'đều (0,25đ/ý)'}</strong>.
-            Kéo xuống 2 bài Tự luận để tích thang điểm và cập nhật <strong>Điểm tự chấm</strong> trực tiếp!
+            {gradedDetails.maxSelfGradedScore > 0 && (
+              <> Kéo xuống bài Tự luận để tích thang điểm và cập nhật <strong>Điểm tự chấm</strong> trực tiếp!</>
+            )}
           </p>
+
+          <Button fullWidth onClick={() => void handleGenerateSimilarExam()}>
+            <Shuffle className="h-4 w-4" aria-hidden="true" />
+            <span>Tạo đề mới tương tự (đổi số liệu)</span>
+          </Button>
         </Card>
 
         {/* Per-topic Breakdown */}
@@ -299,7 +360,7 @@ export function ExamSessionPage() {
               <Card key={q.id} className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-bold text-[var(--accent-ch1)]">
-                    Câu {idx + 1} · {sectionLabel(q.type)}
+                    Câu {idx + 1} · {sectionLabel(q.type, session.shortAnswerPoints)}
                   </span>
                   <span
                     className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-sm font-bold ${
@@ -529,7 +590,7 @@ export function ExamSessionPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-sm font-bold text-[var(--accent-ch1)]">
-              Câu {currentIdx + 1}/{questions.length} · {sectionLabel(currentQ.type)}
+              Câu {currentIdx + 1}/{questions.length} · {sectionLabel(currentQ.type, session.shortAnswerPoints)}
             </div>
             <div className="text-xs text-[var(--text-secondary)]">{currentQ.topic}</div>
           </div>
@@ -642,7 +703,12 @@ export function ExamSessionPage() {
             value={String(session.answers[currentQ.id] ?? '')}
             onChange={(v) => void updateAnswer(currentQ.id, v)}
             unit={currentQ.unit}
-            helperText="Nhập số (chấp nhận cả dấu phẩy và dấu chấm)."
+            maxChars={session.shortAnswerMaxChars}
+            helperText={
+              session.shortAnswerMaxChars
+                ? `Nhập số (chấp nhận dấu phẩy/chấm, tối đa ${session.shortAnswerMaxChars} ký tự).`
+                : 'Nhập số (chấp nhận cả dấu phẩy và dấu chấm).'
+            }
           />
         )}
 

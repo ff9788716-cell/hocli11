@@ -282,6 +282,7 @@ export const MockExamConfigSchema = z.object({
   tfScoring: TfScoringModeSchema,
   matrixSlots: z.array(MatrixSlotSchema).min(1),
   shortAnswerMaxChars: z.number().int().positive().optional(),
+  shortAnswerPoints: z.number().positive().optional(),
 });
 
 export const AttemptRecordSchema = z.object({
@@ -349,6 +350,10 @@ export const ExamSessionSchema = z.object({
   ),
   flaggedIds: z.array(z.string()),
   submittedAt: z.number().int().positive().optional(),
+  customTitle: z.string().optional(),
+  generatedQuestions: z.array(QuestionSchema).optional(),
+  shortAnswerPoints: z.number().positive().optional(),
+  shortAnswerMaxChars: z.number().int().positive().optional(),
 });
 
 export const ExamResultSchema = z.object({

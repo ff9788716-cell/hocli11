@@ -5,6 +5,7 @@ import { ALL_BUILTIN_QUESTIONS } from '@/content/question-bank';
 import { SAMPLE_LESSONS } from '@/content/sample-lessons';
 import { gradeQuestion } from '@/lib/grading';
 import { formatNumberVN } from '@/lib/number-parse';
+import { verifyParametricQuestion } from '@/lib/parametric-engine';
 import { INDEPENDENT_SOLVERS, answersMatch } from '../scripts/independent-solvers';
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
@@ -15,9 +16,14 @@ function collectStrings(value: unknown, out: string[] = []): string[] {
 }
 
 describe('Layer 1 Physics Re-solver, Strict KaTeX & Semantic Consistency', () => {
-  it('independently re-solves 100% of short_answer, true_false, and essay questions', () => {
+  it('independently re-solves 100% of short_answer, true_false, essay, and parametric questions', () => {
     let checked = 0;
     for (const q of ALL_BUILTIN_QUESTIONS) {
+      if (q.id.startsWith('gen-')) {
+        expect(verifyParametricQuestion(q), `Parametric mismatch on ${q.id}`).toBe(true);
+        checked++;
+        continue;
+      }
       const solver = INDEPENDENT_SOLVERS[q.id];
       if (q.type === 'short_answer' || q.type === 'true_false' || q.type === 'essay') {
         expect(solver, `Missing independent solver for ${q.id} (${q.type})`).toBeTypeOf('function');
@@ -28,7 +34,7 @@ describe('Layer 1 Physics Re-solver, Strict KaTeX & Semantic Consistency', () =>
         checked++;
       }
     }
-    expect(checked).toBeGreaterThanOrEqual(170);
+    expect(checked).toBeGreaterThanOrEqual(300);
   });
 
   it('passes strict KaTeX parsing (trust: false) across all 34 formulas, 34 lessons, and 301 questions', () => {

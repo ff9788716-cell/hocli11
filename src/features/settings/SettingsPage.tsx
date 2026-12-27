@@ -22,7 +22,7 @@ import {
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import type { TfScoringMode } from '@/content/schemas';
-import type { FontScale, ThemeMode } from '@/hooks/useTheme';
+import { FONT_SCALE_OPTIONS, stepFontScaleValue, type FontScale, type ThemeMode } from '@/hooks/useTheme';
 import { exportBackup, importBackup, type RestoreMode } from '@/lib/backup';
 import {
   clearSyncMeta,
@@ -51,12 +51,6 @@ const THEME_OPTIONS: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
   { value: 'system', label: 'Theo máy', Icon: Monitor },
   { value: 'light', label: 'Sáng', Icon: Sun },
   { value: 'dark', label: 'Tối', Icon: Moon },
-];
-
-const SCALE_OPTIONS: { value: FontScale; label: string }[] = [
-  { value: 1, label: 'Mặc định (16px)' },
-  { value: 1.12, label: 'Lớn (18px)' },
-  { value: 1.25, label: 'Rất lớn (20px)' },
 ];
 
 export function SettingsPage({
@@ -291,12 +285,34 @@ export function SettingsPage({
       </Card>
 
       <Card className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Type className="h-5 w-5 text-[var(--accent-ch1)]" aria-hidden="true" />
-          <h2 className="text-lg font-bold text-[var(--text-primary)]">Cỡ chữ hiển thị</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Type className="h-5 w-5 text-[var(--accent-ch1)]" aria-hidden="true" />
+            <h2 className="text-lg font-bold text-[var(--text-primary)]">Cỡ chữ hiển thị (7 mức)</h2>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => onChangeFontScale(stepFontScaleValue(fontScale, -1))}
+              disabled={fontScale === FONT_SCALE_OPTIONS[0].value}
+              aria-label="Giảm cỡ chữ"
+              className="min-h-[44px] min-w-[48px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeFontScale(stepFontScaleValue(fontScale, 1))}
+              disabled={fontScale === FONT_SCALE_OPTIONS[FONT_SCALE_OPTIONS.length - 1].value}
+              aria-label="Tăng cỡ chữ"
+              className="min-h-[44px] min-w-[48px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
+            >
+              A+
+            </button>
+          </div>
         </div>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" role="group" aria-label="Chọn cỡ chữ">
-          {SCALE_OPTIONS.map(({ value, label }) => {
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Chọn cỡ chữ">
+          {FONT_SCALE_OPTIONS.map(({ value, px, label }) => {
             const active = fontScale === value;
             return (
               <button
@@ -304,16 +320,20 @@ export function SettingsPage({
                 type="button"
                 onClick={() => onChangeFontScale(value)}
                 aria-pressed={active}
-                className={`min-h-[44px] rounded-xl border px-3 py-2 text-base font-semibold ${
+                className={`min-h-[48px] rounded-xl border px-2 py-1.5 text-center font-semibold ${
                   active
-                    ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+                    ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
                     : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
                 }`}
               >
-                {label}
+                <div className="text-sm font-bold">{px}px</div>
+                <div className="text-xs opacity-90">{label}</div>
               </button>
             );
           })}
+        </div>
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3 text-base text-[var(--text-primary)]">
+          <strong>Xem trước:</strong> Bước sóng λ = v/f. Đổi nhanh bất kỳ lúc nào bằng nút <strong>Aa</strong> ở thanh trên cùng!
         </div>
       </Card>
 

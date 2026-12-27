@@ -11,9 +11,22 @@ import {
 } from '@/lib/db';
 
 describe('Stage 3/6 content, flashcards & lesson completion', () => {
-  it('provides 34 formulas covering all 4 chapters and Vietnamese accent-insensitive search', () => {
-    expect(FORMULAS).toHaveLength(34);
+  it('provides 36 formulas in strict SGK order with derived forms and Vietnamese search', () => {
+    expect(FORMULAS).toHaveLength(36);
     expect(new Set(FORMULAS.map((f) => f.chapter))).toEqual(new Set(['ch1', 'ch2', 'ch3', 'ch4']));
+    expect(FORMULAS.filter((f) => f.chapter === 'ch1')).toHaveLength(10);
+    expect(FORMULAS.filter((f) => f.chapter === 'ch2')).toHaveLength(10);
+    expect(FORMULAS.filter((f) => f.chapter === 'ch3')).toHaveLength(8);
+    expect(FORMULAS.filter((f) => f.chapter === 'ch4')).toHaveLength(8);
+    // Strict non-decreasing chapter order (ch1 -> ch2 -> ch3 -> ch4)
+    const chOrder = { ch0: 0, ch1: 1, ch2: 2, ch3: 3, ch4: 4 };
+    for (let i = 1; i < FORMULAS.length; i++) {
+      expect(chOrder[FORMULAS[i].chapter]).toBeGreaterThanOrEqual(chOrder[FORMULAS[i - 1].chapter]);
+    }
+    // Every formula includes at least 2 derived transformations
+    for (const f of FORMULAS) {
+      expect(f.derived?.length ?? 0, `Formula ${f.id} missing derived forms`).toBeGreaterThanOrEqual(2);
+    }
     expect(normalizeViText('Động năng, thế năng')).toBe('dong nang, the nang');
   });
 

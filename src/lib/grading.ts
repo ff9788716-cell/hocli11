@@ -126,6 +126,9 @@ export interface GradeExamResult {
   machineScore: number;
   selfGradedScore: number;
   totalScore: number;
+  maxMachineScore: number;
+  maxSelfGradedScore: number;
+  maxTotalScore: number;
   byTopic: Record<string, { earned: number; max: number }>;
   details: Record<string, GradeQuestionResult>;
 }
@@ -133,10 +136,12 @@ export interface GradeExamResult {
 export function gradeExam(
   questions: Question[],
   answers: Record<string, unknown>,
-  options?: { tfScoring?: TfScoringMode; shortAnswerMaxChars?: number },
+  options?: { tfScoring?: TfScoringMode; shortAnswerMaxChars?: number; shortAnswerPoints?: number },
 ): GradeExamResult {
   let machineScore = 0;
   let selfGradedScore = 0;
+  let maxMachineScore = 0;
+  let maxSelfGradedScore = 0;
   const byTopic: Record<string, { earned: number; max: number }> = {};
   const details: Record<string, GradeQuestionResult> = {};
 
@@ -144,13 +149,19 @@ export function gradeExam(
     const res = gradeQuestion(q, answers[q.id], {
       tfScoring: options?.tfScoring ?? 'bac_thang',
       maxChars: options?.shortAnswerMaxChars,
+      points:
+        q.type === 'short_answer' && options?.shortAnswerPoints !== undefined
+          ? options.shortAnswerPoints
+          : undefined,
     });
     details[q.id] = res;
 
     if (q.type === 'essay') {
       selfGradedScore += res.earned;
+      maxSelfGradedScore += res.maxPoints;
     } else {
       machineScore += res.earned;
+      maxMachineScore += res.maxPoints;
     }
 
     if (!byTopic[q.topicId]) byTopic[q.topicId] = { earned: 0, max: 0 };
@@ -160,11 +171,16 @@ export function gradeExam(
 
   machineScore = roundToDecimals(machineScore, 2);
   selfGradedScore = roundToDecimals(selfGradedScore, 2);
+  maxMachineScore = roundToDecimals(maxMachineScore, 2);
+  maxSelfGradedScore = roundToDecimals(maxSelfGradedScore, 2);
 
   return {
     machineScore,
     selfGradedScore,
     totalScore: roundToDecimals(machineScore + selfGradedScore, 2),
+    maxMachineScore,
+    maxSelfGradedScore,
+    maxTotalScore: roundToDecimals(maxMachineScore + maxSelfGradedScore, 2),
     byTopic,
     details,
   };

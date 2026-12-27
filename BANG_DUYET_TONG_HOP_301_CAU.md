@@ -1,8 +1,8 @@
 # Bảng Duyệt Tổng Hợp Toàn Năm (301 câu · 34 bài 7 bước · 34 công thức)
 
-> Xuất tự động từ `npm run verify:content` · Ngày: `2026-12-26`
+> Xuất tự động từ `npm run verify:content` · Ngày: `2026-12-27`
 > **Kiểm tra tự động (Lớp 1 & Lớp 2):**
-> - **301** câu hỏi (221 luyện + 80 `examPoolOnly`): **180** câu đã pass code giải lại độc lập (**100% câu trả lời ngắn, Đúng/Sai và Tự luận**).
+> - **445** câu hỏi (365 luyện + 80 `examPoolOnly`): **324** câu đã pass code giải lại độc lập (**100% câu trả lời ngắn, Đúng/Sai và Tự luận**).
 > - **0** lỗi KaTeX strict (`trust: false`), **0** thẻ HTML thô, **0** lệch giải thích Đúng/Sai hay phương án nhiễu.
 > - **34/34** bài học 7 bước đủ liên kết · **4/4** ma trận đề thử (`GKI, CKI, GKII, CKII`) khớp **20 câu · 10,0đ · 4B/3H/3VD · 0 cảnh báo**.
 > **Lưu ý:** Toàn bộ câu hỏi gốc vẫn giữ `reviewed: false` cho đến khi giáo viên hoàn tất **Lớp 3**.
@@ -312,3 +312,147 @@
 | `exam-cuoi-ki-2-2026-c4-p-sa1` | CH4 | `short_answer` | `van_dung` | Đề thi | 500 đồng | ✅ Khớp code | [ ] |
 | `exam-cuoi-ki-2-2026-e1` | CH4 | `essay` | `hieu` | Đề thi | 1a: R=4Ω / 1b: I=2A, U=8V / 1c: H=66,7%, I1=I2=1A | ✅ Khớp code | [ ] |
 | `exam-cuoi-ki-2-2026-e2` | CH4 | `essay` | `hieu` | Đề thi | 2a: I=0,5A, R=440Ω / 2b: A=0,44kWh / 2c: Q=1,584MJ, Tien=26400đ | ✅ Khớp code | [ ] |
+| `gen-tpl-c0-unit-mc-s1` | CH0 | `multiple_choice` | `biet` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c0-unit-mc-s2` | CH0 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c0-unit-mc-s3` | CH0 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c0-unit-mc-s4` | CH0 | `multiple_choice` | `biet` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-amp-mc-s1` | CH1 | `multiple_choice` | `biet` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-amp-mc-s2` | CH1 | `multiple_choice` | `biet` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-amp-mc-s3` | CH1 | `multiple_choice` | `biet` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-amp-mc-s4` | CH1 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-freq-mc-s1` | CH1 | `multiple_choice` | `biet` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-freq-mc-s2` | CH1 | `multiple_choice` | `biet` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-freq-mc-s3` | CH1 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-freq-mc-s4` | CH1 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-vmax-mc-s1` | CH1 | `multiple_choice` | `hieu` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-vmax-mc-s2` | CH1 | `multiple_choice` | `hieu` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-vmax-mc-s3` | CH1 | `multiple_choice` | `hieu` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-vmax-mc-s4` | CH1 | `multiple_choice` | `hieu` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-energy-mc-s1` | CH1 | `multiple_choice` | `van_dung` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-energy-mc-s2` | CH1 | `multiple_choice` | `van_dung` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-energy-mc-s3` | CH1 | `multiple_choice` | `van_dung` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-energy-mc-s4` | CH1 | `multiple_choice` | `van_dung` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-res-mc-s1` | CH1 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-res-mc-s2` | CH1 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-res-mc-s3` | CH1 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-res-mc-s4` | CH1 | `multiple_choice` | `biet` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-mc-s1` | CH2 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-mc-s2` | CH2 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-mc-s3` | CH2 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-mc-s4` | CH2 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-crest-mc-s1` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-crest-mc-s2` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-crest-mc-s3` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-crest-mc-s4` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-mc-s1` | CH2 | `multiple_choice` | `biet` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-mc-s2` | CH2 | `multiple_choice` | `biet` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-mc-s3` | CH2 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-mc-s4` | CH2 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-mc-s1` | CH2 | `multiple_choice` | `hieu` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-mc-s2` | CH2 | `multiple_choice` | `hieu` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-mc-s3` | CH2 | `multiple_choice` | `hieu` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-mc-s4` | CH2 | `multiple_choice` | `hieu` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-mc-s1` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-mc-s2` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-mc-s3` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-mc-s4` | CH2 | `multiple_choice` | `van_dung` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-mc-s1` | CH3 | `multiple_choice` | `hieu` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-mc-s2` | CH3 | `multiple_choice` | `hieu` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-mc-s3` | CH3 | `multiple_choice` | `hieu` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-mc-s4` | CH3 | `multiple_choice` | `hieu` | Tự sinh | A | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-mc-s1` | CH3 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-mc-s2` | CH3 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-mc-s3` | CH3 | `multiple_choice` | `biet` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-mc-s4` | CH3 | `multiple_choice` | `biet` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-mc-s1` | CH4 | `multiple_choice` | `hieu` | Tự sinh | B | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-mc-s2` | CH4 | `multiple_choice` | `hieu` | Tự sinh | D | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-mc-s3` | CH4 | `multiple_choice` | `hieu` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-mc-s4` | CH4 | `multiple_choice` | `hieu` | Tự sinh | C | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-dddh-tf-s1` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-dddh-tf-s2` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-dddh-tf-s3` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-dddh-tf-s4` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-va-tf-s1` | CH1 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-va-tf-s2` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-va-tf-s3` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-va-tf-s4` | CH1 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-tf-s1` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-tf-s2` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-tf-s3` | CH1 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-tf-s4` | CH1 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-tf-s1` | CH2 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-tf-s2` | CH2 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-tf-s3` | CH2 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-tf-s4` | CH2 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-tf-s1` | CH2 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-tf-s2` | CH2 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-tf-s3` | CH2 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-tf-s4` | CH2 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-tf-s1` | CH2 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-tf-s2` | CH2 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-tf-s3` | CH2 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-tf-s4` | CH2 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-efield-tf-s1` | CH3 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-efield-tf-s2` | CH3 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-efield-tf-s3` | CH3 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-efield-tf-s4` | CH3 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-tf-s1` | CH3 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-tf-s2` | CH3 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-tf-s3` | CH3 | `true_false` | `hieu` | Tự sinh | a=Đ, b=Đ, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-cap-tf-s4` | CH3 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-src-tf-s1` | CH4 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-src-tf-s2` | CH4 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-src-tf-s3` | CH4 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-src-tf-s4` | CH4 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=Đ, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-pwr-tf-s1` | CH4 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=S, d=Đ | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-pwr-tf-s2` | CH4 | `true_false` | `hieu` | Tự sinh | a=S, b=S, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-pwr-tf-s3` | CH4 | `true_false` | `hieu` | Tự sinh | a=S, b=Đ, c=Đ, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-pwr-tf-s4` | CH4 | `true_false` | `hieu` | Tự sinh | a=Đ, b=S, c=S, d=S | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-T-sa-s1` | CH1 | `short_answer` | `hieu` | Tự sinh | 0.5 s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-T-sa-s2` | CH1 | `short_answer` | `hieu` | Tự sinh | 3 s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-T-sa-s3` | CH1 | `short_answer` | `hieu` | Tự sinh | 2.5 s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-T-sa-s4` | CH1 | `short_answer` | `hieu` | Tự sinh | 1.5 s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-indep-sa-s1` | CH1 | `short_answer` | `van_dung` | Tự sinh | 24 cm/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-indep-sa-s2` | CH1 | `short_answer` | `van_dung` | Tự sinh | 16 cm/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-indep-sa-s3` | CH1 | `short_answer` | `van_dung` | Tự sinh | 24 cm/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-indep-sa-s4` | CH1 | `short_answer` | `van_dung` | Tự sinh | 36 cm/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-sa-s1` | CH1 | `short_answer` | `van_dung` | Tự sinh | 128 mJ | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-sa-s2` | CH1 | `short_answer` | `van_dung` | Tự sinh | 16 mJ | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-sa-s3` | CH1 | `short_answer` | `van_dung` | Tự sinh | 160 mJ | ✅ Khớp template | [ ] |
+| `gen-tpl-c1-nl-sa-s4` | CH1 | `short_answer` | `van_dung` | Tự sinh | 150 mJ | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-sa-s1` | CH2 | `short_answer` | `hieu` | Tự sinh | 4 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-sa-s2` | CH2 | `short_answer` | `hieu` | Tự sinh | 10 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-sa-s3` | CH2 | `short_answer` | `hieu` | Tự sinh | 10 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-wave-sa-s4` | CH2 | `short_answer` | `hieu` | Tự sinh | 2.4 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-sa-s1` | CH2 | `short_answer` | `hieu` | Tự sinh | 15 m | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-sa-s2` | CH2 | `short_answer` | `hieu` | Tự sinh | 4 m | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-sa-s3` | CH2 | `short_answer` | `hieu` | Tự sinh | 3 m | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-em-sa-s4` | CH2 | `short_answer` | `hieu` | Tự sinh | 4 m | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-gt-sa-s1` | CH2 | `short_answer` | `van_dung` | Tự sinh | 13 điểm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-gt-sa-s2` | CH2 | `short_answer` | `van_dung` | Tự sinh | 13 điểm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-gt-sa-s3` | CH2 | `short_answer` | `van_dung` | Tự sinh | 9 điểm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-gt-sa-s4` | CH2 | `short_answer` | `van_dung` | Tự sinh | 13 điểm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-sa-s1` | CH2 | `short_answer` | `van_dung` | Tự sinh | 5.4 mm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-sa-s2` | CH2 | `short_answer` | `van_dung` | Tự sinh | 2.8 mm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-sa-s3` | CH2 | `short_answer` | `van_dung` | Tự sinh | 3.3 mm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-young-sa-s4` | CH2 | `short_answer` | `van_dung` | Tự sinh | 0.5 mm | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-sa-s1` | CH2 | `short_answer` | `van_dung` | Tự sinh | 30 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-sa-s2` | CH2 | `short_answer` | `van_dung` | Tự sinh | 20 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-sa-s3` | CH2 | `short_answer` | `van_dung` | Tự sinh | 80 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c2-sw-sa-s4` | CH2 | `short_answer` | `van_dung` | Tự sinh | 20 m/s | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-sa-s1` | CH3 | `short_answer` | `hieu` | Tự sinh | 2.4 N | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-sa-s2` | CH3 | `short_answer` | `hieu` | Tự sinh | 1.8 N | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-sa-s3` | CH3 | `short_answer` | `hieu` | Tự sinh | 5.4 N | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-coulomb-sa-s4` | CH3 | `short_answer` | `hieu` | Tự sinh | 3 N | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-work-sa-s1` | CH3 | `short_answer` | `van_dung` | Tự sinh | 250 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-work-sa-s2` | CH3 | `short_answer` | `van_dung` | Tự sinh | 30 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-work-sa-s3` | CH3 | `short_answer` | `van_dung` | Tự sinh | 400 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c3-work-sa-s4` | CH3 | `short_answer` | `van_dung` | Tự sinh | 150 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-sa-s1` | CH4 | `short_answer` | `van_dung` | Tự sinh | 40 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-sa-s2` | CH4 | `short_answer` | `van_dung` | Tự sinh | 6 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-sa-s3` | CH4 | `short_answer` | `van_dung` | Tự sinh | 18 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-ohm-sa-s4` | CH4 | `short_answer` | `van_dung` | Tự sinh | 21 V | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-eff-sa-s1` | CH4 | `short_answer` | `van_dung` | Tự sinh | 60 % | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-eff-sa-s2` | CH4 | `short_answer` | `van_dung` | Tự sinh | 75 % | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-eff-sa-s3` | CH4 | `short_answer` | `van_dung` | Tự sinh | 75 % | ✅ Khớp template | [ ] |
+| `gen-tpl-c4-eff-sa-s4` | CH4 | `short_answer` | `van_dung` | Tự sinh | 70 % | ✅ Khớp template | [ ] |

@@ -5,11 +5,12 @@ import { FULL_CURRICULUM } from '../src/content/curriculum';
 import { FORMULAS } from '../src/content/formulas';
 import { SAMPLE_LESSONS } from '../src/content/sample-lessons';
 import { FormulaItemSchema, LessonSchema, QuestionSchema, type Question } from '../src/content/schemas';
-import { ALL_BUILTIN_QUESTIONS, EXAM_ONLY_QUESTIONS, MOCK_EXAM_CONFIGS, PRACTICE_QUESTIONS } from '../src/content/question-bank';
+import { ALL_BUILTIN_QUESTIONS, EXAM_ONLY_QUESTIONS, EXTRA_EXAM_CONFIGS, MOCK_EXAM_CONFIGS, PRACTICE_QUESTIONS } from '../src/content/question-bank';
 import { buildExamFromConfig } from '../src/lib/exam-generator';
 import { gradeQuestion } from '../src/lib/grading';
 import { scanParsedTextIssues } from '../src/lib/latex-guard';
 import { formatNumberVN } from '../src/lib/number-parse';
+import { verifyParametricQuestion } from '../src/lib/parametric-engine';
 import { INDEPENDENT_SOLVERS, answersMatch } from './independent-solvers';
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
@@ -142,7 +143,7 @@ function run() {
     }
   }
 
-  // 6) Verify all 4 official mock exam matrices build cleanly with 0 warnings
+  // 6) Verify all 4 official + 4 extra mock exam matrices build cleanly with 0 warnings
   for (const cfg of MOCK_EXAM_CONFIGS) {
     const built = buildExamFromConfig(cfg, ALL_BUILTIN_QUESTIONS);
     if (built.questions.length !== 20) {
@@ -162,12 +163,36 @@ function run() {
       errors.push(`Đề [${cfg.id}] có cảnh báo thiếu câu: ${built.warnings.join(' | ')}`);
     }
   }
+  for (const cfg of EXTRA_EXAM_CONFIGS) {
+    const built = buildExamFromConfig(cfg, ALL_BUILTIN_QUESTIONS);
+    if (built.warnings.length > 0) {
+      errors.push(`Đề mở rộng [${cfg.id}] có cảnh báo thiếu câu: ${built.warnings.join(' | ')}`);
+    }
+  }
 
-  // 7) Layer-1 independent physics re-solvers (100% coverage required for SA, TF, Essay)
+  // 7) Layer-1 independent physics re-solvers (100% coverage for SA, TF, Essay & all parametric questions)
   const masterRows: string[] = [];
   let solvedCount = 0;
 
   for (const q of ALL_BUILTIN_QUESTIONS as Question[]) {
+    if (q.id.startsWith('gen-')) {
+      const ok = verifyParametricQuestion(q);
+      solvedCount++;
+      if (!ok) {
+        errors.push(`LỆCH ĐÁP ÁN PARAMETRIC [${q.id}]`);
+      }
+      const ansLabel =
+        typeof q.correctAnswer === 'number'
+          ? `${q.correctAnswer} ${q.unit ?? ''}`.trim()
+          : Array.isArray(q.correctAnswer)
+            ? q.correctAnswer.map((b, i) => `${['a', 'b', 'c', 'd'][i]}=${b ? 'Đ' : 'S'}`).join(', ')
+            : q.correctAnswer;
+      masterRows.push(
+        `| \`${q.id}\` | ${q.chapter.toUpperCase()} | \`${q.type}\` | \`${q.difficulty}\` | Tự sinh | ${String(ansLabel).replace(/\|/g, '/')} | ${ok ? '✅ Khớp template' : '❌ LỆCH'} | [ ] |`,
+      );
+      continue;
+    }
+
     const solver = INDEPENDENT_SOLVERS[q.id];
     let solverStatus = 'Lý thuyết (Lớp 2 soát nhất quán ✅)';
 

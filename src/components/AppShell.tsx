@@ -1,17 +1,22 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { BookOpen, Calculator, Moon, Search, Sun } from 'lucide-react';
 import { BottomNav } from './BottomNav';
+import { Casio580Calculator } from './Casio580Calculator';
 import { Drawer } from './Drawer';
 import { Formula } from './Formula';
 import { OfflineBanner } from './OfflineBanner';
 import { PwaUpdateBanner } from './PwaUpdateBanner';
 import { UnitConverterMini } from './UnitConverterMini';
+import { TOPIC_LABELS } from '@/content/curriculum';
 import { FORMULAS, normalizeViText } from '@/content/formulas';
+import { FONT_SCALE_OPTIONS, stepFontScaleValue, type FontScale } from '@/hooks/useTheme';
 
 interface AppShellProps {
   resolvedTheme: 'light' | 'dark';
   onToggleTheme: () => void;
+  fontScale: FontScale;
+  onChangeFontScale: (scale: FontScale) => void;
   children: ReactNode;
 }
 
@@ -24,11 +29,19 @@ const DESKTOP_LINKS = [
   { to: '/toi', label: 'Tôi', end: false },
 ] as const;
 
-export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellProps) {
+export function AppShell({
+  resolvedTheme,
+  onToggleTheme,
+  fontScale,
+  onChangeFontScale,
+  children,
+}: AppShellProps) {
   const { pathname } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerTab, setDrawerTab] = useState<'formulas' | 'unit'>('formulas');
+  const [drawerTab, setDrawerTab] = useState<'formulas' | 'unit' | 'casio'>('formulas');
   const [drawerQuery, setDrawerQuery] = useState('');
+  const [fontOpen, setFontOpen] = useState(false);
+  const fontMenuRef = useRef<HTMLDivElement>(null);
 
   const isMockExamSession = /^\/thi\/[^/]+/.test(pathname);
   const isDiagnostic = pathname === '/chan-doan';
@@ -37,11 +50,24 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
   const showBottomNav = !isMockExamSession && !isDiagnostic && !isLessonView;
   const showHelpTools = !isMockExamSession && !isDiagnostic;
 
+  const currentPx = FONT_SCALE_OPTIONS.find((o) => o.value === fontScale)?.px ?? 16;
+
+  useEffect(() => {
+    if (!fontOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (fontMenuRef.current && !fontMenuRef.current.contains(e.target as Node)) {
+        setFontOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, [fontOpen]);
+
   const drawerFormulas = useMemo(() => {
     const q = normalizeViText(drawerQuery.trim());
     if (!q) return FORMULAS;
     return FORMULAS.filter((f) =>
-      normalizeViText(`${f.title} ${f.condition ?? ''} ${f.trap ?? ''}`).includes(q),
+      normalizeViText(`${f.title} ${TOPIC_LABELS[f.topicId] ?? ''} ${f.condition ?? ''} ${f.trap ?? ''}`).includes(q),
     );
   }, [drawerQuery]);
 
@@ -50,10 +76,10 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
       <OfflineBanner />
 
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-card)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-1.5 px-2.5 py-2 sm:px-4">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-xl px-1.5 font-bold text-[var(--text-primary)]"
+            className="inline-flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl px-1 font-bold text-[var(--text-primary)]"
           >
             <span
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-ch1)] text-lg font-bold text-[var(--accent-ch1-ink)]"
@@ -85,19 +111,37 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
             </nav>
           )}
 
-          <div className="flex items-center gap-1.5">
+          <div className="relative flex shrink-0 items-center gap-1" ref={fontMenuRef}>
             {showHelpTools && (
               <button
                 type="button"
-                onClick={() => setDrawerOpen(true)}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 text-base font-semibold text-[var(--text-primary)] hover:opacity-90"
-                aria-label="Mở sổ tay công thức nhanh"
-                title="Sổ công thức & Đổi đơn vị"
+                onClick={() => {
+                  setFontOpen(false);
+                  setDrawerOpen(true);
+                }}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2 text-base font-semibold text-[var(--text-primary)] hover:opacity-90"
+                aria-label="Mở sổ tay công thức, đổi đơn vị và máy tính Casio 580"
+                title="Sổ CT · Đổi đơn vị · Casio 580"
               >
                 <Calculator className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">Sổ CT</span>
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setFontOpen((v) => !v)}
+              aria-expanded={fontOpen}
+              aria-label={`Chỉnh cỡ chữ (hiện tại ${currentPx}px)`}
+              title={`Cỡ chữ: ${currentPx}px`}
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border px-1.5 text-sm font-bold ${
+                fontOpen
+                  ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+                  : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+              }`}
+            >
+              Aa
+            </button>
 
             <button
               type="button"
@@ -112,6 +156,60 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
                 <Moon className="h-5 w-5" aria-hidden="true" />
               )}
             </button>
+
+            {fontOpen && (
+              <div
+                role="dialog"
+                aria-label="Chọn cỡ chữ hiển thị"
+                className="fixed right-2 top-[64px] z-40 w-[calc(100vw-16px)] max-w-[320px] space-y-2.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-3 shadow-lg sm:absolute sm:right-0 sm:top-[52px]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-[var(--text-primary)]">
+                    Cỡ chữ: <span className="text-[var(--accent-ch1)]">{currentPx}px</span>
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => onChangeFontScale(stepFontScaleValue(fontScale, -1))}
+                      disabled={fontScale === FONT_SCALE_OPTIONS[0].value}
+                      aria-label="Giảm cỡ chữ"
+                      className="min-h-[40px] min-w-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
+                    >
+                      A−
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onChangeFontScale(stepFontScaleValue(fontScale, 1))}
+                      disabled={fontScale === FONT_SCALE_OPTIONS[FONT_SCALE_OPTIONS.length - 1].value}
+                      aria-label="Tăng cỡ chữ"
+                      className="min-h-[40px] min-w-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
+                    >
+                      A+
+                    </button>
+                  </div>
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {FONT_SCALE_OPTIONS.map((opt) => {
+                    const active = opt.value === fontScale;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => onChangeFontScale(opt.value)}
+                        aria-pressed={active}
+                        className={`min-h-[44px] rounded-xl border px-1 text-center text-xs font-bold ${
+                          active
+                            ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
+                            : 'border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {opt.px}px
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -131,27 +229,27 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
         <Drawer
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
-          title="Sổ tay & Đổi đơn vị nhanh"
+          title="Sổ tay · Đổi đơn vị · Casio 580"
         >
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-1.5">
               <button
                 type="button"
                 onClick={() => setDrawerTab('formulas')}
                 aria-pressed={drawerTab === 'formulas'}
-                className={`min-h-[44px] rounded-xl border px-3 text-sm font-bold ${
+                className={`min-h-[44px] rounded-xl border px-1.5 text-xs font-bold ${
                   drawerTab === 'formulas'
                     ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
                     : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
                 }`}
               >
-                Công thức ({FORMULAS.length})
+                Công thức
               </button>
               <button
                 type="button"
                 onClick={() => setDrawerTab('unit')}
                 aria-pressed={drawerTab === 'unit'}
-                className={`min-h-[44px] rounded-xl border px-3 text-sm font-bold ${
+                className={`min-h-[44px] rounded-xl border px-1.5 text-xs font-bold ${
                   drawerTab === 'unit'
                     ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]'
                     : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
@@ -159,10 +257,24 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
               >
                 Đổi đơn vị
               </button>
+              <button
+                type="button"
+                onClick={() => setDrawerTab('casio')}
+                aria-pressed={drawerTab === 'casio'}
+                className={`min-h-[44px] rounded-xl border px-1.5 text-xs font-bold ${
+                  drawerTab === 'casio'
+                    ? 'border-[var(--color-warn)] bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
+                    : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                }`}
+              >
+                Casio 580
+              </button>
             </div>
 
             {drawerTab === 'unit' ? (
               <UnitConverterMini />
+            ) : drawerTab === 'casio' ? (
+              <Casio580Calculator />
             ) : (
               <>
                 <div className="relative">
@@ -174,7 +286,7 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
                     type="search"
                     value={drawerQuery}
                     onChange={(e) => setDrawerQuery(e.target.value)}
-                    placeholder="Tìm nhanh công thức..."
+                    placeholder={`Tìm trong ${FORMULAS.length} công thức...`}
                     aria-label="Tìm nhanh công thức"
                     className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] pl-9 pr-3 text-base text-[var(--text-primary)]"
                   />
@@ -187,13 +299,25 @@ export function AppShell({ resolvedTheme, onToggleTheme, children }: AppShellPro
                     >
                       <div className="mb-1 flex items-center justify-between gap-2">
                         <span className="text-base font-bold text-[var(--text-primary)]">{item.title}</span>
-                        <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                        <span className="shrink-0 text-xs font-semibold text-[var(--text-secondary)]">
                           {item.chapter.toUpperCase()}
                         </span>
                       </div>
                       <Formula latex={item.latex} block />
+                      {item.derived && item.derived.length > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-1.5 border-t border-[var(--border)] pt-2">
+                          {item.derived.map((d, idx) => (
+                            <span
+                              key={idx}
+                              className="max-w-full overflow-x-auto rounded-lg bg-[var(--bg-subtle)] px-2 py-1 text-xs"
+                            >
+                              <Formula latex={d} />
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       {item.trap && (
-                        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                        <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
                           <strong>Bẫy:</strong> {item.trap}
                         </p>
                       )}

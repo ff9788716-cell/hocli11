@@ -1,12 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Clock, History, Play, Trash2 } from 'lucide-react';
+import { ArrowRight, Clock, History, Play, Shuffle, Sparkles, Trash2 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { ALL_BUILTIN_QUESTIONS, MOCK_EXAM_CONFIGS } from '@/content/question-bank';
-import type { ExamResult, ExamSession, MockExamConfig } from '@/content/schemas';
+import {
+  ALL_BUILTIN_QUESTIONS,
+  ALL_EXAM_CONFIGS,
+  EXTRA_EXAM_CONFIGS,
+  MOCK_EXAM_CONFIGS,
+} from '@/content/question-bank';
+import type { ChapterId, ExamResult, ExamSession, MockExamConfig } from '@/content/schemas';
 import { db, getTfScoringMode } from '@/lib/db';
-import { buildExamFromConfig } from '@/lib/exam-generator';
+import {
+  buildCustomRandomExam,
+  buildExamFromConfig,
+  buildFreshRandomExam,
+  type CustomExamPreset,
+} from '@/lib/exam-generator';
 import { formatNumberVN } from '@/lib/number-parse';
 
 function formatCountdown(ms: number): string {
@@ -16,6 +26,81 @@ function formatCountdown(ms: number): string {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
+const SCOPE_OPTIONS: { id: string; label: string; chapters: ChapterId[] }[] = [
+  { id: 'ch1', label: 'Ch.1 Dao động', chapters: ['ch1'] },
+  { id: 'ch2', label: 'Ch.2 Sóng', chapters: ['ch2'] },
+  { id: 'hk1', label: 'Tổng hợp HK1', chapters: ['ch1', 'ch2'] },
+  { id: 'ch3', label: 'Ch.3 Điện trường', chapters: ['ch3'] },
+  { id: 'ch4', label: 'Ch.4 Dòng điện', chapters: ['ch4'] },
+  { id: 'hk2', label: 'Tổng hợp HK2', chapters: ['ch3', 'ch4'] },
+  { id: 'all', label: 'Cả năm', chapters: ['ch1', 'ch2', 'ch3', 'ch4'] },
+];
+
+const PRESET_OPTIONS: { id: CustomExamPreset; label: string; detail: string }[] = [
+  { id: 'standard_45', label: 'Đề 45 phút', detail: '20 câu · 10,0đ (7,0 máy + 3,0 tự luận)' },
+  { id: 'thpt_50', label: 'Kiểu TN THPT 50p', detail: '28 câu · 10,0đ (18 MC + 4 Đ/S + 6 TLN)' },
+  { id: 'quick_15', label: 'Nhanh 15 phút', detail: '13 câu · 5,0đ (8 MC + 1 Đ/S + 4 TLN)' },
+];
+
+const META_MAP: Record<string, { label: string; semester: string; accent: string; soft: string; summary: string[] }> = {
+  'giua-ki-1-2026': {
+    label: '100% Ch.1 Dao động',
+    semester: 'HK1 · Chính thức',
+    accent: 'var(--accent-ch1)',
+    soft: 'var(--accent-ch1-soft)',
+    summary: ['12 nhiều lựa chọn (3,0đ)', '2 Đúng/Sai 4 ý (2,0đ)', '4 trả lời ngắn (2,0đ)', '2 tự luận × 3 ý (3,0đ)'],
+  },
+  'cuoi-ki-1-2026': {
+    label: '100% Ch.2 Sóng',
+    semester: 'HK1 · Chính thức',
+    accent: 'var(--accent-ch2)',
+    soft: 'var(--accent-ch2-soft)',
+    summary: ['12 nhiều lựa chọn (3,0đ)', '2 Đúng/Sai 4 ý (2,0đ)', '4 trả lời ngắn (2,0đ)', '2 tự luận × 3 ý (3,0đ)'],
+  },
+  'giua-ki-2-2026': {
+    label: '100% Ch.3 Điện trường',
+    semester: 'HK2 · Chính thức',
+    accent: 'var(--accent-ch3)',
+    soft: 'var(--accent-ch3-soft)',
+    summary: ['12 nhiều lựa chọn (3,0đ)', '2 Đúng/Sai 4 ý (2,0đ)', '4 trả lời ngắn (2,0đ)', '2 tự luận × 3 ý (3,0đ)'],
+  },
+  'cuoi-ki-2-2026': {
+    label: '100% Ch.4 Dòng điện',
+    semester: 'HK2 · Chính thức',
+    accent: 'var(--accent-ch4)',
+    soft: 'var(--accent-ch4-soft)',
+    summary: ['12 nhiều lựa chọn (3,0đ)', '2 Đúng/Sai 4 ý (2,0đ)', '4 trả lời ngắn (2,0đ)', '2 tự luận × 3 ý (3,0đ)'],
+  },
+  'tong-hop-hk1-2026': {
+    label: 'Ch.1 + Ch.2',
+    semester: 'HK1 · Mở rộng',
+    accent: 'var(--accent-ch1)',
+    soft: 'var(--accent-ch1-soft)',
+    summary: ['12 nhiều lựa chọn (3,0đ)', '2 Đúng/Sai 4 ý (2,0đ)', '4 trả lời ngắn (2,0đ)', '2 tự luận × 3 ý (3,0đ)'],
+  },
+  'tong-hop-hk2-2026': {
+    label: 'Ch.3 + Ch.4',
+    semester: 'HK2 · Mở rộng',
+    accent: 'var(--accent-ch3)',
+    soft: 'var(--accent-ch3-soft)',
+    summary: ['12 nhiều lựa chọn (3,0đ)', '2 Đúng/Sai 4 ý (2,0đ)', '4 trả lời ngắn (2,0đ)', '2 tự luận × 3 ý (3,0đ)'],
+  },
+  'thpt-chuan-2026': {
+    label: 'Cả năm · 100% Máy chấm',
+    semester: 'Kiểu TN THPT',
+    accent: 'var(--color-success)',
+    soft: 'var(--color-success-soft)',
+    summary: ['18 nhiều lựa chọn (4,5đ)', '4 Đúng/Sai 4 ý (4,0đ)', '6 trả lời ngắn × 0,25đ (tối đa 4 ký tự)'],
+  },
+  'nhanh-15-phut': {
+    label: 'Cả năm · Ôn nhanh',
+    semester: 'Kiểm tra 15p',
+    accent: 'var(--color-warn)',
+    soft: 'var(--color-warn-soft)',
+    summary: ['8 nhiều lựa chọn (2,0đ)', '1 Đúng/Sai 4 ý (1,0đ)', '4 trả lời ngắn (2,0đ)'],
+  },
+};
+
 export function ExamHubPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -23,14 +108,24 @@ export function ExamHubPage() {
 
   const [unfinished, setUnfinished] = useState<ExamSession[]>([]);
   const [history, setHistory] = useState<ExamResult[]>([]);
-  const [startingId, setStartingId] = useState<string | null>(null);
+  const [sessionTitleMap, setSessionTitleMap] = useState<Record<string, string>>({});
+  const [startingKey, setStartingKey] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
+
+  // Custom random exam builder state
+  const [scopeId, setScopeId] = useState('hk1');
+  const [preset, setPreset] = useState<CustomExamPreset>('standard_45');
 
   const loadData = async () => {
     const [sessions, results] = await Promise.all([
       db.examSessions.toArray(),
       db.examResults.orderBy('submittedAt').reverse().toArray(),
     ]);
+    const tMap: Record<string, string> = {};
+    for (const s of sessions) {
+      if (s.customTitle) tMap[s.id] = s.customTitle;
+    }
+    setSessionTitleMap(tMap);
     setUnfinished(
       sessions.filter((s) => !s.submittedAt).sort((a, b) => b.startedAt - a.startedAt),
     );
@@ -43,27 +138,63 @@ export function ExamHubPage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const handleStartExam = async (config: MockExamConfig) => {
-    setStartingId(config.id);
+  const persistAndLaunch = async (
+    configId: string,
+    built: ReturnType<typeof buildExamFromConfig>,
+    isFreshRandom: boolean,
+  ) => {
+    const now = Date.now();
+    const sessionId = `${configId}-${now}`;
+    const session: ExamSession = {
+      id: sessionId,
+      configId,
+      questionIds: built.questions.map((q) => q.id),
+      startedAt: now,
+      endTime: now + built.durationMinutes * 60_000,
+      answers: {},
+      flaggedIds: [],
+      customTitle: isFreshRandom ? built.title : undefined,
+      generatedQuestions: isFreshRandom
+        ? built.questions.filter((q) => q.id.startsWith('gen-'))
+        : undefined,
+      shortAnswerPoints: built.shortAnswerPoints,
+      shortAnswerMaxChars: built.shortAnswerMaxChars,
+    };
+    await db.examSessions.put(session);
+    await getTfScoringMode(db);
+    navigate(`/thi/${sessionId}`);
+  };
+
+  const handleStartExam = async (config: MockExamConfig, freshRandom = false) => {
+    const key = `${config.id}:${freshRandom ? 'fresh' : 'std'}`;
+    setStartingKey(key);
     try {
-      const built = buildExamFromConfig(config, ALL_BUILTIN_QUESTIONS);
-      const now = Date.now();
-      const sessionId = `${config.id}-${now}`;
-      const session: ExamSession = {
-        id: sessionId,
-        configId: config.id,
-        questionIds: built.questions.map((q) => q.id),
-        startedAt: now,
-        endTime: now + config.durationMinutes * 60_000,
-        answers: {},
-        flaggedIds: [],
-      };
-      await db.examSessions.put(session);
-      // Save preferred scoring snapshot if user changed global setting
-      await getTfScoringMode(db);
-      navigate(`/thi/${sessionId}`);
+      const built = freshRandom
+        ? buildFreshRandomExam(config, ALL_BUILTIN_QUESTIONS, Date.now())
+        : {
+            ...buildExamFromConfig(config, ALL_BUILTIN_QUESTIONS),
+            shortAnswerPoints: config.shortAnswerPoints,
+            shortAnswerMaxChars: config.shortAnswerMaxChars,
+          };
+      await persistAndLaunch(config.id, built, freshRandom);
     } finally {
-      setStartingId(null);
+      setStartingKey(null);
+    }
+  };
+
+  const handleCreateCustomExam = async () => {
+    setStartingKey('custom-builder');
+    try {
+      const scope = SCOPE_OPTIONS.find((s) => s.id === scopeId) ?? SCOPE_OPTIONS[2];
+      const built = buildCustomRandomExam({
+        chapters: scope.chapters,
+        preset,
+        basePool: ALL_BUILTIN_QUESTIONS,
+        seed: Date.now(),
+      });
+      await persistAndLaunch(built.configId, built, true);
+    } finally {
+      setStartingKey(null);
     }
   };
 
@@ -73,19 +204,85 @@ export function ExamHubPage() {
     await loadData();
   };
 
-  const configTitle = (id: string) =>
-    MOCK_EXAM_CONFIGS.find((c) => c.id === id)?.title ?? id;
+  const resolveTitle = (sessionId: string, configId: string) =>
+    sessionTitleMap[sessionId] ??
+    ALL_EXAM_CONFIGS.find((c) => c.id === configId)?.title ??
+    configId;
+
+  const renderExamCard = (cfg: MockExamConfig, isExtra: boolean) => {
+    const meta = META_MAP[cfg.id] ?? {
+      label: 'Tổng hợp',
+      semester: isExtra ? 'Mở rộng' : 'Chính thức',
+      accent: 'var(--accent-ch1)',
+      soft: 'var(--accent-ch1-soft)',
+      summary: ['Đầy đủ cấu trúc chuẩn GDPT 2018'],
+    };
+    const isHighlighted = highlightConfig === cfg.id;
+    return (
+      <Card
+        key={cfg.id}
+        className="flex flex-col justify-between space-y-4"
+        style={isHighlighted ? { borderColor: meta.accent, boxShadow: `0 0 0 2px ${meta.soft}` } : undefined}
+      >
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span
+                className="rounded-lg px-2.5 py-0.5 text-sm font-bold"
+                style={{ backgroundColor: meta.soft, color: meta.accent }}
+              >
+                {meta.label}
+              </span>
+              <span className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
+                {meta.semester}
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--text-secondary)]">
+              <Clock className="h-4 w-4" aria-hidden="true" />
+              {cfg.durationMinutes} phút
+            </span>
+          </div>
+
+          <h3 className="text-lg font-bold text-[var(--text-primary)]">{cfg.title}</h3>
+          <ul className="space-y-1 text-sm text-[var(--text-secondary)]">
+            {meta.summary.map((line) => (
+              <li key={line}>• {line}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Button
+            fullWidth
+            disabled={startingKey === `${cfg.id}:std`}
+            onClick={() => void handleStartExam(cfg, false)}
+          >
+            <span>{startingKey === `${cfg.id}:std` ? 'Đang tạo đề...' : 'Thi đề chuẩn'}</span>
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Button>
+          <Button
+            variant="secondary"
+            fullWidth
+            disabled={startingKey === `${cfg.id}:fresh`}
+            onClick={() => void handleStartExam(cfg, true)}
+          >
+            <Shuffle className="h-4 w-4" aria-hidden="true" />
+            <span>{startingKey === `${cfg.id}:fresh` ? 'Đang đổi số...' : 'Tạo đề mới (đổi số)'}</span>
+          </Button>
+        </div>
+      </Card>
+    );
+  };
 
   return (
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-          Thi thử 45 phút (Ma trận 2026–2027)
+          Thi thử &amp; Tạo đề mới (Ma trận 2026–2027)
         </h1>
         <p className="mt-1 text-base text-[var(--text-secondary)]">
-          Đúng <strong>10,0 điểm</strong> · <strong>40% Biết / 30% Hiểu / 30% Vận dụng</strong> ·
-          Đúng/Sai chấm <strong>bậc thang (0,1 / 0,25 / 0,5 / 1,0)</strong>. Khi vào phòng thi,
-          thanh công cụ trợ giúp và Sổ công thức sẽ tự ẩn.
+          Đầy đủ <strong>8 mẫu đề</strong> + bộ <strong>tự sinh đề ngẫu nhiên vô hạn</strong> (đổi số liệu mỗi lần bấm).
+          Đúng/Sai chấm <strong>bậc thang (0,1 / 0,25 / 0,5 / 1,0)</strong>. Khi vào phòng thi, thanh công cụ trợ giúp tự ẩn.
         </p>
       </div>
 
@@ -103,7 +300,7 @@ export function ExamHubPage() {
                 className="flex flex-col gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <div className="font-bold text-[var(--text-primary)]">{configTitle(s.configId)}</div>
+                  <div className="font-bold text-[var(--text-primary)]">{resolveTitle(s.id, s.configId)}</div>
                   <div className="text-sm text-[var(--text-secondary)]">
                     Còn lại:{' '}
                     <strong className={leftMs < 300_000 ? 'text-[var(--color-error)]' : ''}>
@@ -134,65 +331,95 @@ export function ExamHubPage() {
         </Card>
       )}
 
-      {/* 4 Official Mock Exam Cards (HK1 & HK2) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {MOCK_EXAM_CONFIGS.map((cfg) => {
-          const META_MAP: Record<string, { label: string; semester: string; accent: string; soft: string }> = {
-            'giua-ki-1-2026': { label: '100% Ch.1 Dao động', semester: 'HK1', accent: 'var(--accent-ch1)', soft: 'var(--accent-ch1-soft)' },
-            'cuoi-ki-1-2026': { label: '100% Ch.2 Sóng', semester: 'HK1', accent: 'var(--accent-ch2)', soft: 'var(--accent-ch2-soft)' },
-            'giua-ki-2-2026': { label: '100% Ch.3 Điện trường', semester: 'HK2', accent: 'var(--accent-ch3)', soft: 'var(--accent-ch3-soft)' },
-            'cuoi-ki-2-2026': { label: '100% Ch.4 Dòng điện', semester: 'HK2', accent: 'var(--accent-ch4)', soft: 'var(--accent-ch4-soft)' },
-          };
-          const meta = META_MAP[cfg.id] ?? { label: 'Tổng hợp', semester: 'Năm học', accent: 'var(--accent-ch1)', soft: 'var(--accent-ch1-soft)' };
-          const isHighlighted = highlightConfig === cfg.id;
-          return (
-            <Card
-              key={cfg.id}
-              className="flex flex-col justify-between space-y-4"
-              style={isHighlighted ? { borderColor: meta.accent, boxShadow: `0 0 0 2px ${meta.soft}` } : undefined}
-            >
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className="rounded-lg px-2.5 py-0.5 text-sm font-bold"
-                      style={{
-                        backgroundColor: meta.soft,
-                        color: meta.accent,
-                      }}
-                    >
-                      {meta.label}
-                    </span>
-                    <span className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
-                      {meta.semester}
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--text-secondary)]">
-                    <Clock className="h-4 w-4" aria-hidden="true" />
-                    {cfg.durationMinutes} phút
-                  </span>
-                </div>
+      {/* Infinite Custom Random Exam Generator */}
+      <Card className="space-y-4 border-[var(--accent-ch1)]">
+        <div className="flex items-start gap-2.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
+            <Sparkles className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="text-lg font-bold text-[var(--text-primary)]">
+              Tự tạo đề thi mới (Ngẫu nhiên vô hạn)
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Chọn phạm vi chương và cấu trúc đề → app tự đổi số liệu sinh ra một đề mới toanh!
+            </p>
+          </div>
+        </div>
 
-                <h2 className="text-lg font-bold text-[var(--text-primary)]">{cfg.title}</h2>
-                <ul className="space-y-1 text-sm text-[var(--text-secondary)]">
-                  <li>• Phần I: 12 câu nhiều lựa chọn (3,0đ)</li>
-                  <li>• Phần II: 2 câu Đúng/Sai 4 ý (2,0đ · bậc thang)</li>
-                  <li>• Phần III: 4 câu trả lời ngắn (2,0đ)</li>
-                  <li>• Phần IV: 2 bài tự luận × 3 ý × 0,5đ (3,0đ tự chấm)</li>
-                </ul>
-              </div>
+        <div className="space-y-2">
+          <div className="text-sm font-bold text-[var(--text-secondary)]">1. Chọn phạm vi kiến thức</div>
+          <div className="flex flex-wrap gap-2">
+            {SCOPE_OPTIONS.map((opt) => {
+              const active = scopeId === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setScopeId(opt.id)}
+                  aria-pressed={active}
+                  className={`min-h-[44px] rounded-xl border px-3 text-sm font-bold ${
+                    active
+                      ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
+                      : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-              <Button
-                fullWidth
-                disabled={startingId === cfg.id}
-                onClick={() => void handleStartExam(cfg)}
-              >
-                <span>{startingId === cfg.id ? 'Đang tạo đề...' : 'Bắt đầu thi ngay'}</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Button>
-            </Card>
-          );
-        })}
+        <div className="space-y-2">
+          <div className="text-sm font-bold text-[var(--text-secondary)]">2. Chọn cấu trúc đề</div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {PRESET_OPTIONS.map((opt) => {
+              const active = preset === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setPreset(opt.id)}
+                  aria-pressed={active}
+                  className={`min-h-[56px] rounded-xl border p-3 text-left ${
+                    active
+                      ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+                      : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                  }`}
+                >
+                  <div className="text-base font-bold">{opt.label}</div>
+                  <div className="text-xs text-[var(--text-secondary)]">{opt.detail}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <Button
+          fullWidth
+          disabled={startingKey === 'custom-builder'}
+          onClick={() => void handleCreateCustomExam()}
+        >
+          <Sparkles className="h-5 w-5" aria-hidden="true" />
+          <span>{startingKey === 'custom-builder' ? 'Đang tạo đề mới...' : 'Tạo đề mới & vào thi ngay'}</span>
+        </Button>
+      </Card>
+
+      {/* 4 Official Mock Exam Cards */}
+      <div className="space-y-3">
+        <h2 className="text-xl font-bold text-[var(--text-primary)]">4 đề kiểm tra chính thức (2026–2027)</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {MOCK_EXAM_CONFIGS.map((cfg) => renderExamCard(cfg, false))}
+        </div>
+      </div>
+
+      {/* 4 Extra Mock Exam Cards */}
+      <div className="space-y-3">
+        <h2 className="text-xl font-bold text-[var(--text-primary)]">4 mẫu đề mở rộng &amp; Kiểu Tốt nghiệp THPT</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {EXTRA_EXAM_CONFIGS.map((cfg) => renderExamCard(cfg, true))}
+        </div>
       </div>
 
       {/* History */}
@@ -204,7 +431,7 @@ export function ExamHubPage() {
 
         {history.length === 0 ? (
           <p className="text-base text-[var(--text-secondary)]">
-            Chưa có bài thi nào đã nộp. Hãy chọn 1 đề phía trên để làm thử nhé!
+            Chưa có bài thi nào đã nộp. Hãy chọn 1 đề phía trên hoặc tự tạo đề mới nhé!
           </p>
         ) : (
           <div className="space-y-2.5">
@@ -214,16 +441,20 @@ export function ExamHubPage() {
                 className="flex flex-col gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <div className="font-bold text-[var(--text-primary)]">{configTitle(r.configId)}</div>
+                  <div className="font-bold text-[var(--text-primary)]">{resolveTitle(r.sessionId, r.configId)}</div>
                   <div className="text-sm text-[var(--text-secondary)]">
-                    Máy chấm: <strong>{formatNumberVN(r.machineScore, 2)}/7,0</strong> · Tự chấm:{' '}
-                    <strong>{formatNumberVN(r.selfGradedScore, 2)}/3,0</strong> ·{' '}
-                    {new Date(r.submittedAt).toLocaleDateString('vi-VN')}
+                    Máy chấm: <strong>{formatNumberVN(r.machineScore, 2)}đ</strong>
+                    {r.selfGradedScore > 0 && (
+                      <>
+                        {' '}· Tự chấm: <strong>{formatNumberVN(r.selfGradedScore, 2)}đ</strong>
+                      </>
+                    )}{' '}
+                    · {new Date(r.submittedAt).toLocaleDateString('vi-VN')}
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <span className="rounded-xl bg-[var(--accent-ch1-soft)] px-3 py-1.5 text-base font-bold text-[var(--accent-ch1)]">
-                    {formatNumberVN(r.totalScore, 2)}/10
+                    {formatNumberVN(r.totalScore, 2)}đ
                   </span>
                   <Link
                     to={`/thi/${r.sessionId}`}

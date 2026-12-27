@@ -56,7 +56,12 @@ export function App() {
   const { theme, resolvedTheme, setTheme, toggleQuick, fontScale, setFontScale } = useTheme();
 
   return (
-    <AppShell resolvedTheme={resolvedTheme} onToggleTheme={toggleQuick}>
+    <AppShell
+      resolvedTheme={resolvedTheme}
+      onToggleTheme={toggleQuick}
+      fontScale={fontScale}
+      onChangeFontScale={setFontScale}
+    >
       <Suspense fallback={<RouteLoadingFallback />}>
         <Routes>
           <Route path="/" element={<DashboardPage />} />
