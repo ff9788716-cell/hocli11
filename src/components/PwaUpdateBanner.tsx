@@ -1,14 +1,34 @@
 import { useEffect, useRef } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useLocation } from 'react-router-dom';
-import { RefreshCw, X } from 'lucide-react';
 
 const CHECK_THROTTLE_MS = 30_000;
+const PERIODIC_CHECK_MS = 5 * 60_000;
 
+function isProtectedRoute(pathname: string): boolean {
+  return /^\/thi\/[^/]+/.test(pathname) || pathname === '/de-cuong' || pathname === '/quan-tri';
+}
+
+function isTypingInField(): boolean {
+  const el = document.activeElement as HTMLElement | null;
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
+/**
+ * Silent safe PWA auto-updater:
+ * - Automatically checks for new builds on load, app focus, network reconnect, and every 5 minutes.
+ * - Applies updates silently without showing an annoying banner whenever the user is NOT mid-exam,
+ *   NOT on `/de-cuong` or `/quan-tri`, and NOT actively typing in a form field.
+ * - If an update arrives during a protected activity, it waits quietly and applies automatically
+ *   as soon as the user navigates away or finishes typing.
+ */
 export function PwaUpdateBanner() {
   const { pathname } = useLocation();
   const regRef = useRef<ServiceWorkerRegistration | null>(null);
   const lastCheckRef = useRef(0);
+  const reloadingRef = useRef(false);
 
   const checkForUpdate = () => {
     const reg = regRef.current;
@@ -22,7 +42,7 @@ export function PwaUpdateBanner() {
   };
 
   const {
-    needRefresh: [needRefresh, setNeedRefresh],
+    needRefresh: [needRefresh],
     updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW(_swUrl, reg) {
@@ -44,50 +64,43 @@ export function PwaUpdateBanner() {
     };
     const onFocus = () => checkForUpdate();
     const onOnline = () => checkForUpdate();
+    const timer = window.setInterval(checkForUpdate, PERIODIC_CHECK_MS);
 
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('focus', onFocus);
     window.addEventListener('online', onOnline);
     return () => {
+      window.clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('focus', onFocus);
       window.removeEventListener('online', onOnline);
     };
   }, []);
 
-  // Never show update prompt or interrupt during mock exam session, custom JSON import, or admin authoring
-  const isBlockedRoute =
-    /^\/thi\/[^/]+/.test(pathname) || pathname === '/de-cuong' || pathname === '/quan-tri';
-  if (!needRefresh || isBlockedRoute) return null;
+  useEffect(() => {
+    if (!needRefresh || reloadingRef.current) return;
 
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="fixed bottom-20 left-3 right-3 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl border border-[var(--accent-ch1)] bg-[var(--bg-card)] p-3.5 shadow-lg md:bottom-4"
-    >
-      <div className="min-w-0 text-sm text-[var(--text-primary)]">
-        <strong className="block">Có phiên bản mới!</strong>
-        <span>Cập nhật để dùng nội dung và sửa lỗi mới nhất.</span>
-      </div>
-      <div className="flex shrink-0 items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => void updateServiceWorker(true)}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent-ch1)] px-3 text-sm font-bold text-[var(--accent-ch1-ink)]"
-        >
-          <RefreshCw className="h-4 w-4" aria-hidden="true" />
-          <span>Cập nhật</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setNeedRefresh(false)}
-          aria-label="Để sau"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
-        >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  );
+    const tryAutoApply = () => {
+      if (reloadingRef.current) return;
+      if (isProtectedRoute(pathname) || isTypingInField()) return;
+      reloadingRef.current = true;
+      void updateServiceWorker(true);
+    };
+
+    tryAutoApply();
+
+    if (isProtectedRoute(pathname)) return;
+    let focusTimer: number | undefined;
+    const onFocusOut = () => {
+      window.clearTimeout(focusTimer);
+      focusTimer = window.setTimeout(tryAutoApply, 150);
+    };
+    document.addEventListener('focusout', onFocusOut);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener('focusout', onFocusOut);
+    };
+  }, [needRefresh, pathname, updateServiceWorker]);
+
+  return null;
 }

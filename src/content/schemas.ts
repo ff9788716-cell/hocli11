@@ -349,6 +349,7 @@ export const ExamSessionSchema = z.object({
     ]),
   ),
   flaggedIds: z.array(z.string()),
+  essayDrafts: z.record(z.string(), z.record(z.string(), z.string())).optional(),
   submittedAt: z.number().int().positive().optional(),
   customTitle: z.string().optional(),
   generatedQuestions: z.array(QuestionSchema).optional(),
@@ -410,6 +411,40 @@ export type BookmarkRecord = z.infer<typeof BookmarkRecordSchema>;
 export type ExamSession = z.infer<typeof ExamSessionSchema>;
 export type ExamResult = z.infer<typeof ExamResultSchema>;
 export type BackupFile = z.infer<typeof BackupFileSchema>;
+
+export const StudyGuideItemKindSchema = z.enum(['mc', 'tf', 'sa', 'essay']);
+export const StudyGuideItemSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  kind: StudyGuideItemKindSchema,
+  userAnswer: z.string(),
+  answerKey: z.string().optional(),
+  note: z.string().optional(),
+  bookmarked: z.boolean().optional(),
+});
+
+export const StudyGuidePageSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  dataUrl: z.string().min(1),
+  note: z.string().optional(),
+  mastered: z.boolean().optional(),
+  items: z.array(StudyGuideItemSchema),
+});
+
+export const StudyGuideDeckSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  chapter: ChapterIdSchema,
+  createdAt: z.number().int().positive(),
+  updatedAt: z.number().int().positive(),
+  pages: z.array(StudyGuidePageSchema),
+});
+
+export type StudyGuideItemKind = z.infer<typeof StudyGuideItemKindSchema>;
+export type StudyGuideItem = z.infer<typeof StudyGuideItemSchema>;
+export type StudyGuidePage = z.infer<typeof StudyGuidePageSchema>;
+export type StudyGuideDeck = z.infer<typeof StudyGuideDeckSchema>;
 
 export interface ParametricTemplate {
   id: string;

@@ -7,6 +7,7 @@ import {
   Clock,
   Compass,
   Flame,
+  ImagePlus,
   Layers,
   RefreshCw,
 } from 'lucide-react';
@@ -175,6 +176,27 @@ export function DashboardPage() {
           </Link>
         ))}
       </section>
+
+      {/* Compact Study Guide Image Shortcut */}
+      <Link
+        to="/de-cuong"
+        className="flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 shadow-xs transition-colors hover:bg-[var(--bg-subtle)]"
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
+            <ImagePlus className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-sm font-bold text-[var(--text-primary)]">
+              Dán ảnh đề cương của lớp để học ngay
+            </span>
+            <span className="block text-xs text-[var(--text-secondary)]">
+              Chụp/dán nhiều trang · Phiếu trả lời &amp; tự chấm offline
+            </span>
+          </span>
+        </span>
+        <ArrowRight className="h-4 w-4 shrink-0 text-[var(--accent-ch1)]" aria-hidden="true" />
+      </Link>
 
       {/* Full-year Roadmap */}
       <section aria-label="Toàn bộ chương trình Vật lí 11" className="space-y-3">

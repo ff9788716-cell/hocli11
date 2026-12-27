@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { EssayEditor } from '@/components/EssayEditor';
 import { FigureSvg } from '@/components/FigureSvg';
 import { NumberInput } from '@/components/NumberInput';
 import { RichText } from '@/components/RichText';
@@ -32,6 +33,11 @@ import {
   toggleBookmark,
   updateAttemptErrorReason,
 } from '@/lib/db';
+import {
+  checkEssayAgainstAnswer,
+  normalizePhysicsNotation,
+  type EssayCheckSummary,
+} from '@/lib/essay-checker';
 import { gradeQuestion, type GradeQuestionResult } from '@/lib/grading';
 import { formatNumberVN } from '@/lib/number-parse';
 import {
@@ -100,7 +106,8 @@ export function PracticePage() {
 
   // Per-question interaction state
   const [answersMap, setAnswersMap] = useState<Record<string, unknown>>({});
-  const [essayDrafts, setEssayDrafts] = useState<Record<string, string>>({});
+  const [essayDrafts, setEssayDrafts] = useState<Record<string, Record<string, string>>>({});
+  const [essayCheckMap, setEssayCheckMap] = useState<Record<string, EssayCheckSummary>>({});
   const [resultsMap, setResultsMap] = useState<Record<string, GradeQuestionResult>>({});
   const [attemptIdsMap, setAttemptIdsMap] = useState<Record<string, number>>({});
   const [selectedErrorMap, setSelectedErrorMap] = useState<Record<string, ErrorReason>>({});
@@ -201,7 +208,22 @@ export function PracticePage() {
     if (!currentQ) return;
     const tfScoring = await getTfScoringMode(db);
     const examDate = await getSetting(db, 'examDate');
-    const ans = answersMap[currentQ.id];
+    let ans = answersMap[currentQ.id];
+
+    if (currentQ.type === 'essay') {
+      const partDrafts = essayDrafts[currentQ.id] ?? {};
+      const check = checkEssayAgainstAnswer(currentQ, partDrafts);
+      setEssayCheckMap((prev) => ({ ...prev, [currentQ.id]: check }));
+      const existing =
+        ans && typeof ans === 'object' && !Array.isArray(ans)
+          ? (ans as Record<string, boolean>)
+          : {};
+      if (Object.keys(existing).length === 0) {
+        ans = check.suggestedRubric;
+        setAnswersMap((prev) => ({ ...prev, [currentQ.id]: check.suggestedRubric }));
+      }
+    }
+
     const graded = gradeQuestion(currentQ, ans, { tfScoring });
 
     setResultsMap((prev) => ({ ...prev, [currentQ.id]: graded }));
@@ -230,7 +252,7 @@ export function PracticePage() {
       setAttemptIdsMap((prev) => ({ ...prev, [currentQ.id]: savedAttempt.id! }));
     }
     await reload();
-  }, [currentQ, answersMap, hintsShownMap, reload]);
+  }, [currentQ, answersMap, essayDrafts, hintsShownMap, reload]);
 
   const handlePrev = useCallback(() => {
     setIndexInCluster((i) => Math.max(0, i - 1));
@@ -512,7 +534,7 @@ export function PracticePage() {
                 to="/de-cuong"
                 className="inline-flex min-h-[44px] items-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 text-sm font-semibold text-[var(--accent-ch1)] hover:opacity-90"
               >
-                + Nhập đề cương JSON
+                + Dán ảnh / Đề cương
               </Link>
             </div>
           </div>
@@ -863,40 +885,59 @@ export function PracticePage() {
 
             {currentQ.type === 'essay' && currentQ.rubric && (
               <div className="space-y-3">
-                <textarea
-                  value={essayDrafts[currentQ.id] ?? ''}
-                  onChange={(e) => setEssayDrafts((prev) => ({ ...prev, [currentQ.id]: e.target.value }))}
-                  rows={4}
-                  placeholder="Ghi tóm tắt và bài làm các ý 1a, 1b, 1c tại đây..."
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3 text-base text-[var(--text-primary)]"
+                <EssayEditor
+                  questionId={currentQ.id}
+                  rubric={currentQ.rubric}
+                  partDrafts={essayDrafts[currentQ.id] ?? {}}
+                  checkSummary={graded ? essayCheckMap[currentQ.id] ?? null : null}
+                  onChangePart={(label, nextVal) =>
+                    setEssayDrafts((prev) => ({
+                      ...prev,
+                      [currentQ.id]: { ...(prev[currentQ.id] ?? {}), [label]: nextVal },
+                    }))
+                  }
+                  onNormalizeAll={() => {
+                    const cur = essayDrafts[currentQ.id] ?? {};
+                    const next: Record<string, string> = {};
+                    for (const [k, v] of Object.entries(cur)) {
+                      next[k] = normalizePhysicsNotation(v);
+                    }
+                    setEssayDrafts((prev) => ({ ...prev, [currentQ.id]: next }));
+                    showToast('Đã chuẩn hóa ký hiệu Vật lí (λ, π, ω, μ, Ω, ²...)!');
+                  }}
                 />
-                <div className="space-y-2 rounded-xl border border-dashed border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] p-3">
-                  <div className="text-sm font-bold text-[var(--accent-ch1)]">
-                    Tự chấm theo thang điểm từng ý (tích vào ý em làm đúng):
+
+                {graded && (
+                  <div className="space-y-2 rounded-xl border border-dashed border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] p-3">
+                    <div className="text-sm font-bold text-[var(--accent-ch1)]">
+                      Tự chấm từng ý (hệ thống đã gợi ý theo số &amp; đơn vị, em có thể chỉnh lại):
+                    </div>
+                    {currentQ.rubric.map((r) => {
+                      const checkedMap = (answersMap[currentQ.id] as Record<string, boolean>) ?? {};
+                      return (
+                        <label key={r.label} className="flex min-h-[44px] items-start gap-2.5 text-base text-[var(--text-primary)]">
+                          <input
+                            type="checkbox"
+                            className="mt-1 h-5 w-5 accent-[var(--accent-ch1)]"
+                            checked={Boolean(checkedMap[r.label])}
+                            onChange={(e) => {
+                              const nextMap = { ...checkedMap, [r.label]: e.target.checked };
+                              setAnswersMap((prev) => ({ ...prev, [currentQ.id]: nextMap }));
+                              setResultsMap((prev) => ({
+                                ...prev,
+                                [currentQ.id]: gradeQuestion(currentQ, nextMap),
+                              }));
+                            }}
+                          />
+                          <span>
+                            <strong>{r.label} (+{formatNumberVN(r.points, 2)}đ):</strong>{' '}
+                            <RichText text={r.criterion} />
+                          </span>
+                        </label>
+                      );
+                    })}
                   </div>
-                  {currentQ.rubric.map((r) => {
-                    const checkedMap = (answersMap[currentQ.id] as Record<string, boolean>) ?? {};
-                    return (
-                      <label key={r.label} className="flex min-h-[44px] items-start gap-2.5 text-base text-[var(--text-primary)]">
-                        <input
-                          type="checkbox"
-                          className="mt-1 h-5 w-5 accent-[var(--accent-ch1)]"
-                          checked={Boolean(checkedMap[r.label])}
-                          onChange={(e) =>
-                            setAnswersMap((prev) => ({
-                              ...prev,
-                              [currentQ.id]: { ...checkedMap, [r.label]: e.target.checked },
-                            }))
-                          }
-                        />
-                        <span>
-                          <strong>{r.label} (+{formatNumberVN(r.points, 2)}đ):</strong>{' '}
-                          <RichText text={r.criterion} />
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
+                )}
               </div>
             )}
 

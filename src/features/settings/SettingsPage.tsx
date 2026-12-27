@@ -313,7 +313,7 @@ export function SettingsPage({
           >
             <span className="inline-flex items-center gap-3">
               <FileUp className="h-5 w-5 shrink-0 text-[var(--accent-ch1)]" aria-hidden="true" />
-              <span>Đề cương của tôi (Nhập JSON)</span>
+              <span>Đề cương của tôi (Dán ảnh / JSON)</span>
             </span>
             <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
           </Link>

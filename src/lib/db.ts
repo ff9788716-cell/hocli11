@@ -8,6 +8,7 @@ import type {
   NoteRecord,
   Question,
   SrsRecord,
+  StudyGuideDeck,
   TfScoringMode,
 } from '@/content/schemas';
 import { computeNextSrsRecord } from './spaced-repetition';
@@ -26,6 +27,7 @@ export class VatLi11DB extends Dexie {
   examSessions!: Table<ExamSession, string>;
   examResults!: Table<ExamResult, string>;
   customQuestions!: Table<Question, string>;
+  studyGuides!: Table<StudyGuideDeck, string>;
   settings!: Table<SettingRecord, string>;
 
   constructor(dbName = 'vatli11_kntt_db') {
@@ -39,6 +41,18 @@ export class VatLi11DB extends Dexie {
       examSessions: 'id, configId, submittedAt',
       examResults: 'sessionId, configId, submittedAt',
       customQuestions: 'id, chapter, topicId, type',
+      settings: 'key',
+    });
+    this.version(2).stores({
+      attempts: '++id, questionId, topicId, answeredAt, [questionId+questionVersion]',
+      srsQueue: 'questionId, dueAt, questionVersion',
+      flashcardSrs: 'formulaId, dueAt',
+      notes: 'questionId, updatedAt',
+      bookmarks: 'questionId, createdAt',
+      examSessions: 'id, configId, submittedAt',
+      examResults: 'sessionId, configId, submittedAt',
+      customQuestions: 'id, chapter, topicId, type',
+      studyGuides: 'id, chapter, updatedAt',
       settings: 'key',
     });
   }

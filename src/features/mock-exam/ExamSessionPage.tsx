@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { EssayEditor } from '@/components/EssayEditor';
 import { FigureSvg } from '@/components/FigureSvg';
 import { NumberInput } from '@/components/NumberInput';
 import { RichText } from '@/components/RichText';
@@ -22,6 +23,11 @@ import { TOPIC_LABELS } from '@/content/curriculum';
 import { ALL_BUILTIN_QUESTIONS, ALL_EXAM_CONFIGS, resolveQuestionById } from '@/content/question-bank';
 import type { ExamResult, ExamSession, Question, TfScoringMode } from '@/content/schemas';
 import { db, getTfScoringMode } from '@/lib/db';
+import {
+  checkEssayAgainstAnswer,
+  combineEssayDrafts,
+  normalizePhysicsNotation,
+} from '@/lib/essay-checker';
 import { buildCustomRandomExam, buildFreshRandomExam, getQuestionCompletionState } from '@/lib/exam-generator';
 import { gradeExam } from '@/lib/grading';
 import { formatNumberVN } from '@/lib/number-parse';
@@ -100,14 +106,31 @@ export function ExamSessionPage() {
       if (!isAuto && !window.confirm('Em chắc chắn muốn nộp bài thi ngay bây giờ?')) return;
 
       const submittedAt = Date.now();
-      const graded = gradeExam(questions, session.answers, {
+      // Preserve written essay drafts and seed smart rubric suggestions before grading
+      const nextAnswers: ExamSession['answers'] = { ...session.answers };
+      const nextDrafts: Record<string, Record<string, string>> = { ...(session.essayDrafts ?? {}) };
+      for (const q of questions) {
+        if (q.type === 'essay') {
+          const drafts = nextDrafts[q.id] ?? {};
+          nextDrafts[q.id] = drafts;
+          const check = checkEssayAgainstAnswer(q, drafts);
+          nextAnswers[q.id] = check.suggestedRubric;
+        }
+      }
+
+      const graded = gradeExam(questions, nextAnswers, {
         tfScoring,
         shortAnswerPoints: session.shortAnswerPoints,
         shortAnswerMaxChars: session.shortAnswerMaxChars,
       });
       const durationSeconds = Math.max(0, Math.round((submittedAt - session.startedAt) / 1000));
 
-      const nextSession: ExamSession = { ...session, submittedAt };
+      const nextSession: ExamSession = {
+        ...session,
+        answers: nextAnswers,
+        essayDrafts: nextDrafts,
+        submittedAt,
+      };
       const examRes: ExamResult = {
         sessionId: session.id,
         configId: session.configId,
@@ -165,6 +188,37 @@ export function ExamSessionPage() {
       setResult(updatedRes);
       await db.examResults.put(updatedRes);
     }
+  };
+
+  const updateEssayPart = async (q: Question, label: string, nextValue: string) => {
+    if (!session || session.submittedAt) return;
+    const prevDrafts = session.essayDrafts?.[q.id] ?? {};
+    const updatedPartDrafts = { ...prevDrafts, [label]: nextValue };
+    const labels = q.rubric?.map((r) => r.label) ?? ['Bài làm'];
+    const combined = combineEssayDrafts(updatedPartDrafts, labels);
+    const next: ExamSession = {
+      ...session,
+      essayDrafts: { ...(session.essayDrafts ?? {}), [q.id]: updatedPartDrafts },
+      answers: { ...session.answers, [q.id]: combined },
+    };
+    await persistSession(next);
+  };
+
+  const normalizeEssayQuestion = async (q: Question) => {
+    if (!session || session.submittedAt) return;
+    const prevDrafts = session.essayDrafts?.[q.id] ?? {};
+    const normDrafts: Record<string, string> = {};
+    for (const [k, v] of Object.entries(prevDrafts)) {
+      normDrafts[k] = normalizePhysicsNotation(v);
+    }
+    const labels = q.rubric?.map((r) => r.label) ?? ['Bài làm'];
+    const combined = combineEssayDrafts(normDrafts, labels);
+    const next: ExamSession = {
+      ...session,
+      essayDrafts: { ...(session.essayDrafts ?? {}), [q.id]: normDrafts },
+      answers: { ...session.answers, [q.id]: combined },
+    };
+    await persistSession(next);
   };
 
   const toggleFlag = async (questionId: string) => {
@@ -424,29 +478,43 @@ export function ExamSessionPage() {
                   </p>
                 )}
 
-                {q.type === 'essay' && q.rubric && (
-                  <div className="space-y-2 rounded-xl border border-dashed border-[var(--color-warn)] bg-[var(--color-warn-soft)] p-3">
-                    <div className="text-sm font-bold text-[var(--text-primary)]">
-                      Tự chấm từng ý (tích vào ý em làm đúng để cập nhật điểm ngay):
+                {q.type === 'essay' && q.rubric && (() => {
+                  const savedDrafts = session.essayDrafts?.[q.id] ?? {};
+                  const essayCheck = checkEssayAgainstAnswer(q, savedDrafts);
+                  return (
+                    <div className="space-y-3">
+                      <EssayEditor
+                        questionId={q.id}
+                        rubric={q.rubric}
+                        partDrafts={savedDrafts}
+                        readOnly
+                        checkSummary={essayCheck}
+                        onChangePart={() => {}}
+                      />
+                      <div className="space-y-2 rounded-xl border border-dashed border-[var(--color-warn)] bg-[var(--color-warn-soft)] p-3">
+                        <div className="text-sm font-bold text-[var(--text-primary)]">
+                          Tự chấm từng ý (đã gợi ý tự động theo bài làm, em có thể chỉnh lại):
+                        </div>
+                        {q.rubric.map((r) => (
+                          <label key={r.label} className="flex min-h-[44px] items-start gap-2.5 text-sm">
+                            <input
+                              type="checkbox"
+                              className="mt-1 h-5 w-5 accent-[var(--accent-ch1)]"
+                              checked={Boolean(rubricMap[r.label])}
+                              onChange={(e) =>
+                                void updateAnswer(q.id, { ...rubricMap, [r.label]: e.target.checked })
+                              }
+                            />
+                            <span>
+                              <strong>{r.label} (+{formatNumberVN(r.points, 2)}đ):</strong>{' '}
+                              <RichText text={r.criterion} />
+                            </span>
+                          </label>
+                        ))}
+                      </div>
                     </div>
-                    {q.rubric.map((r) => (
-                      <label key={r.label} className="flex min-h-[44px] items-start gap-2.5 text-sm">
-                        <input
-                          type="checkbox"
-                          className="mt-1 h-5 w-5 accent-[var(--accent-ch1)]"
-                          checked={Boolean(rubricMap[r.label])}
-                          onChange={(e) =>
-                            void updateAnswer(q.id, { ...rubricMap, [r.label]: e.target.checked })
-                          }
-                        />
-                        <span>
-                          <strong>{r.label} (+{formatNumberVN(r.points, 2)}đ):</strong>{' '}
-                          <RichText text={r.criterion} />
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                )}
+                  );
+                })()}
 
                 <div className="space-y-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3 text-sm">
                   <p>
@@ -715,16 +783,16 @@ export function ExamSessionPage() {
         {/* Essay */}
         {currentQ.type === 'essay' && (
           <div className="space-y-2">
-            <label htmlFor={`exam-essay-${currentQ.id}`} className="block text-sm font-semibold text-[var(--text-secondary)]">
-              Nháp / bài làm tự luận (sau khi nộp bài em sẽ đối chiếu thang điểm 3 ý × 0,5đ để tự chấm):
-            </label>
-            <textarea
-              id={`exam-essay-${currentQ.id}`}
-              value={typeof session.answers[currentQ.id] === 'string' ? (session.answers[currentQ.id] as string) : ''}
-              onChange={(e) => void updateAnswer(currentQ.id, e.target.value)}
-              rows={5}
-              placeholder="Trình bày các bước giải cho từng ý a, b, c..."
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3 text-base text-[var(--text-primary)]"
+            <div className="text-sm font-semibold text-[var(--text-secondary)]">
+              Trình bày tự luận theo từng ý (dùng thanh ký hiệu &amp; đơn vị để ghi chuẩn — sau khi nộp bài sẽ tự kiểm tra số, đơn vị và gợi ý chấm điểm):
+            </div>
+            <EssayEditor
+              questionId={currentQ.id}
+              rubric={currentQ.rubric}
+              partDrafts={session.essayDrafts?.[currentQ.id] ?? {}}
+              hideCriteria
+              onChangePart={(label, val) => void updateEssayPart(currentQ, label, val)}
+              onNormalizeAll={() => void normalizeEssayQuestion(currentQ)}
             />
           </div>
         )}
