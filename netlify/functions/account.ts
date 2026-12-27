@@ -11,6 +11,7 @@ export interface ServerAccountRecord {
   deviceId: string;
   createdAt: string;
   lastSeenAt: string;
+  banned?: boolean;
 }
 
 // shortcut: in-memory fallback & rate limit reset on serverless cold start, upgrade to durable store/Redis when scaling
@@ -41,6 +42,8 @@ interface StorageAdapter {
   kind: 'blobs' | 'memory';
   get(key: string): Promise<string | null>;
   set(key: string, value: string): Promise<void>;
+  delete(key: string): Promise<void>;
+  list(prefix: string): Promise<string[]>;
 }
 
 function resolveStorage(): StorageAdapter {
@@ -55,6 +58,11 @@ function resolveStorage(): StorageAdapter {
         set: async (k, v) => {
           await store.set(k, v);
         },
+        delete: (k) => store.delete(k),
+        list: async (prefix) => {
+          const res = await store.list({ prefix });
+          return res.blobs.map((b) => b.key);
+        },
       };
     } catch {
       // Fall through to memory store locally
@@ -66,7 +74,44 @@ function resolveStorage(): StorageAdapter {
     set: async (k, v) => {
       memoryStore.set(k, v);
     },
+    delete: async (k) => {
+      memoryStore.delete(k);
+    },
+    list: async (prefix) => Array.from(memoryStore.keys()).filter((k) => k.startsWith(prefix)),
   };
+}
+
+function timingSafeEqualStr(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function verifyAdminRequest(req: Request, extraHeaders: Record<string, string>): Response | null {
+  const secret = (getServerEnv().ADMIN_SECRET ?? '').trim();
+  if (!secret) {
+    return jsonResponse(
+      {
+        ok: false,
+        error: 'ADMIN_DISABLED',
+        message: 'Chưa cấu hình biến môi trường ADMIN_SECRET trên Netlify Dashboard.',
+      },
+      503,
+      extraHeaders,
+    );
+  }
+  const provided = (req.headers.get('x-admin-secret') ?? '').trim();
+  if (!provided || !timingSafeEqualStr(provided, secret)) {
+    return jsonResponse(
+      { ok: false, error: 'UNAUTHORIZED', message: 'Mật khẩu quản trị không đúng.' },
+      401,
+      extraHeaders,
+    );
+  }
+  return null;
 }
 
 function getClientIp(req: Request): string {
@@ -133,6 +178,7 @@ function parseRecord(raw: string | null): ServerAccountRecord | null {
         deviceId: obj.deviceId,
         createdAt: obj.createdAt,
         lastSeenAt: typeof obj.lastSeenAt === 'string' ? obj.lastSeenAt : obj.createdAt,
+        banned: Boolean(obj.banned),
       };
     }
   } catch {
@@ -151,6 +197,19 @@ export async function handleAccountRequest(req: Request): Promise<Response> {
 
   if (req.method === 'GET') {
     const url = new URL(req.url);
+    if (url.searchParams.get('admin') === '1') {
+      const denied = verifyAdminRequest(req, extraHeaders);
+      if (denied) return denied;
+      const keys = await storage.list('user:');
+      const users: ServerAccountRecord[] = [];
+      for (const k of keys) {
+        const rec = parseRecord(await storage.get(k));
+        if (rec) users.push(rec);
+      }
+      users.sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt));
+      return jsonResponse({ ok: true, users }, 200, extraHeaders);
+    }
+
     const deviceId = (url.searchParams.get('deviceId') ?? '').trim();
     if (!DEVICE_ID_RE.test(deviceId)) {
       return jsonResponse({ ok: false, error: 'INVALID_DEVICE', message: 'Mã thiết bị không hợp lệ.' }, 400, extraHeaders);
@@ -159,7 +218,52 @@ export async function handleAccountRequest(req: Request): Promise<Response> {
     if (!existing) {
       return jsonResponse({ ok: false, error: 'NOT_FOUND', message: 'Thiết bị chưa gắn tài khoản.' }, 404, extraHeaders);
     }
+    if (existing.banned) {
+      return jsonResponse({ ok: false, error: 'ACCOUNT_BANNED', message: 'Tài khoản này đã bị quản trị viên khóa.' }, 403, extraHeaders);
+    }
     return jsonResponse({ ok: true, account: existing }, 200, extraHeaders);
+  }
+
+  if (req.method === 'PATCH') {
+    const denied = verifyAdminRequest(req, extraHeaders);
+    if (denied) return denied;
+    let patchBody: { action?: unknown; usernameKey?: unknown };
+    try {
+      patchBody = (await req.json()) as { action?: unknown; usernameKey?: unknown };
+    } catch {
+      return jsonResponse({ ok: false, error: 'INVALID_JSON', message: 'Dữ liệu không hợp lệ.' }, 400, extraHeaders);
+    }
+    const uKey = typeof patchBody.usernameKey === 'string' ? patchBody.usernameKey.trim().toLowerCase() : '';
+    const action = patchBody.action;
+    if (!uKey || (action !== 'ban' && action !== 'unban')) {
+      return jsonResponse({ ok: false, error: 'INVALID_ACTION', message: 'Thao tác không hợp lệ.' }, 400, extraHeaders);
+    }
+    const rec = parseRecord(await storage.get(`user:${uKey}`));
+    if (!rec) {
+      return jsonResponse({ ok: false, error: 'NOT_FOUND', message: 'Không tìm thấy tài khoản.' }, 404, extraHeaders);
+    }
+    const updated: ServerAccountRecord = { ...rec, banned: action === 'ban' };
+    const serialized = JSON.stringify(updated);
+    await storage.set(`user:${rec.usernameKey}`, serialized);
+    await storage.set(`device:${rec.deviceId}`, serialized);
+    return jsonResponse({ ok: true, account: updated }, 200, extraHeaders);
+  }
+
+  if (req.method === 'DELETE') {
+    const denied = verifyAdminRequest(req, extraHeaders);
+    if (denied) return denied;
+    const url = new URL(req.url);
+    const uKey = (url.searchParams.get('usernameKey') ?? '').trim().toLowerCase();
+    if (!uKey) {
+      return jsonResponse({ ok: false, error: 'INVALID_USERNAME', message: 'Thiếu usernameKey.' }, 400, extraHeaders);
+    }
+    const rec = parseRecord(await storage.get(`user:${uKey}`));
+    if (!rec) {
+      return jsonResponse({ ok: false, error: 'NOT_FOUND', message: 'Không tìm thấy tài khoản.' }, 404, extraHeaders);
+    }
+    await storage.delete(`user:${rec.usernameKey}`);
+    await storage.delete(`device:${rec.deviceId}`);
+    return jsonResponse({ ok: true, deleted: rec.username }, 200, extraHeaders);
   }
 
   if (req.method !== 'POST') {
@@ -200,6 +304,13 @@ export async function handleAccountRequest(req: Request): Promise<Response> {
   // 1. Check if this device is already bound to an account
   const existingByDevice = parseRecord(await storage.get(deviceKey));
   if (existingByDevice) {
+    if (existingByDevice.banned) {
+      return jsonResponse(
+        { ok: false, error: 'ACCOUNT_BANNED', message: 'Tài khoản gắn với thiết bị này đã bị quản trị viên khóa.' },
+        403,
+        extraHeaders,
+      );
+    }
     if (existingByDevice.usernameKey === check.usernameKey) {
       const updated: ServerAccountRecord = { ...existingByDevice, lastSeenAt: nowIso };
       await storage.set(deviceKey, JSON.stringify(updated));

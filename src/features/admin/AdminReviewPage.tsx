@@ -9,10 +9,12 @@ import {
   PlusCircle,
   Search,
   ShieldCheck,
+  Users,
 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { RichText } from '@/components/RichText';
+import { AdminUsersPanel } from './AdminUsersPanel';
 import { FULL_CURRICULUM } from '@/content/curriculum';
 import { ALL_BUILTIN_QUESTIONS } from '@/content/question-bank';
 import {
@@ -43,7 +45,7 @@ function collectStrings(value: unknown, out: string[] = []): string[] {
 }
 
 export function AdminReviewPage() {
-  const [tab, setTab] = useState<'review' | 'author'>('review');
+  const [tab, setTab] = useState<'review' | 'author' | 'users'>('review');
   const [customQuestions, setCustomQuestions] = useState<Question[]>([]);
   const [overrides, setOverrides] = useState<ReviewOverridesMap>({});
   const [chapterFilter, setChapterFilter] = useState<'all' | ChapterId>('all');
@@ -370,38 +372,54 @@ export function AdminReviewPage() {
       )}
 
       {/* Tabs */}
-      <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Chọn mục quản trị">
+      <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Chọn mục quản trị">
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'review'}
           onClick={() => setTab('review')}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border px-3 text-base font-bold ${
+          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border px-2 text-sm font-bold ${
             tab === 'review'
               ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
               : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
           }`}
         >
-          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-          <span>Duyệt câu hỏi</span>
+          <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Duyệt câu</span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'author'}
           onClick={() => setTab('author')}
-          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border px-3 text-base font-bold ${
+          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border px-2 text-sm font-bold ${
             tab === 'author'
-              ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]'
+              ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
               : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
           }`}
         >
-          <PlusCircle className="h-4 w-4" aria-hidden="true" />
-          <span>Soạn câu hỏi mới</span>
+          <PlusCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Soạn câu</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'users'}
+          onClick={() => setTab('users')}
+          className={`inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl border px-2 text-sm font-bold ${
+            tab === 'users'
+              ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+              : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+          }`}
+        >
+          <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>Người dùng</span>
         </button>
       </div>
 
-      {tab === 'review' ? (
+      {tab === 'users' ? (
+        <AdminUsersPanel />
+      ) : tab === 'review' ? (
         <div className="space-y-3">
           {/* Filters */}
           <Card className="space-y-3 p-3.5">

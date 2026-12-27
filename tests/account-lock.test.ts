@@ -121,4 +121,86 @@ describe('Device-locked account binding (1 device <-> 1 username)', () => {
     expect(ACCOUNT_STORAGE_KEY).toBe('hoc11.account');
     await testDb.delete();
   });
+
+  it('protects admin user management with ADMIN_SECRET and supports list, ban, unban, and unbind', async () => {
+    const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
+    if (!env) throw new Error('process.env unavailable');
+    const prevSecret = env.ADMIN_SECRET;
+    try {
+      delete env.ADMIN_SECRET;
+      const disabledRes = await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account?admin=1', {
+          headers: { 'x-admin-secret': 'any' },
+        }),
+      );
+      expect(disabledRes.status).toBe(503);
+
+      env.ADMIN_SECRET = 'super-secret-admin';
+
+      // Create user first
+      await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'Hoa_11C1', deviceId: DEV_A }),
+        }),
+      );
+
+      // Wrong secret -> 401
+      const wrongRes = await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account?admin=1', {
+          headers: { 'x-admin-secret': 'wrong' },
+        }),
+      );
+      expect(wrongRes.status).toBe(401);
+
+      // Correct secret -> 200 list
+      const listRes = await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account?admin=1', {
+          headers: { 'x-admin-secret': 'super-secret-admin' },
+        }),
+      );
+      expect(listRes.status).toBe(200);
+      const listBody = (await listRes.json()) as { ok: boolean; users: { username: string }[] };
+      expect(listBody.users.map((u) => u.username)).toEqual(['Hoa_11C1']);
+
+      // Ban user -> blocks login (403)
+      const banRes = await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'x-admin-secret': 'super-secret-admin' },
+          body: JSON.stringify({ action: 'ban', usernameKey: 'hoa_11c1' }),
+        }),
+      );
+      expect(banRes.status).toBe(200);
+      const blockedLogin = await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'Hoa_11C1', deviceId: DEV_A }),
+        }),
+      );
+      expect(blockedLogin.status).toBe(403);
+
+      // Delete/unbind -> frees username so DEV_B can register it
+      const delRes = await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account?usernameKey=hoa_11c1', {
+          method: 'DELETE',
+          headers: { 'x-admin-secret': 'super-secret-admin' },
+        }),
+      );
+      expect(delRes.status).toBe(200);
+      const reReg = await handleAccountRequest(
+        new Request('https://hocli11.netlify.app/api/account', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'Hoa_11C1', deviceId: DEV_B }),
+        }),
+      );
+      expect(reReg.status).toBe(201);
+    } finally {
+      if (prevSecret === undefined) delete env.ADMIN_SECRET;
+      else env.ADMIN_SECRET = prevSecret;
+    }
+  });
 });
