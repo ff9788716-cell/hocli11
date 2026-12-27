@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { AccountGate } from '@/components/AccountGate';
 import { AppShell } from '@/components/AppShell';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { useTheme } from '@/hooks/useTheme';
@@ -56,12 +57,13 @@ export function App() {
   const { theme, resolvedTheme, setTheme, toggleQuick, fontScale, setFontScale } = useTheme();
 
   return (
-    <AppShell
-      resolvedTheme={resolvedTheme}
-      onToggleTheme={toggleQuick}
-      fontScale={fontScale}
-      onChangeFontScale={setFontScale}
-    >
+    <AccountGate>
+      <AppShell
+        resolvedTheme={resolvedTheme}
+        onToggleTheme={toggleQuick}
+        fontScale={fontScale}
+        onChangeFontScale={setFontScale}
+      >
       <Suspense fallback={<RouteLoadingFallback />}>
         <Routes>
           <Route path="/" element={<DashboardPage />} />
@@ -93,5 +95,6 @@ export function App() {
         </Routes>
       </Suspense>
     </AppShell>
+    </AccountGate>
   );
 }

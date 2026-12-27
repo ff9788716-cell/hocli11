@@ -14,6 +14,7 @@ import {
   EyeOff,
   FileUp,
   KeyRound,
+  Lock,
   Monitor,
   Moon,
   RefreshCw,
@@ -27,6 +28,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import type { TfScoringMode } from '@/content/schemas';
 import { FONT_SCALE_OPTIONS, stepFontScaleValue, type FontScale, type ThemeMode } from '@/hooks/useTheme';
+import { formatShortDeviceId, getStoredAccountSync } from '@/lib/account';
 import { exportBackup, importBackup, type RestoreMode } from '@/lib/backup';
 import {
   clearSyncMeta,
@@ -261,6 +263,8 @@ export function SettingsPage({
     setErrorMsg(null);
   };
 
+  const account = getStoredAccountSync();
+
   return (
     <div className="space-y-6">
       <div>
@@ -269,6 +273,30 @@ export function SettingsPage({
           Chế độ hiện tại: <strong>{resolvedTheme === 'dark' ? 'Tối' : 'Sáng'}</strong>
         </p>
       </div>
+
+      {account && (
+        <Card className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
+              aria-hidden="true"
+            >
+              <Lock className="h-5 w-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="truncate text-base font-bold text-[var(--text-primary)]">
+                {account.username}
+              </div>
+              <div className="text-xs text-[var(--text-secondary)]">
+                Khóa cố định thiết bị · Mã {formatShortDeviceId(account.deviceId)}
+              </div>
+            </div>
+          </div>
+          <span className="rounded-lg bg-[var(--color-success-soft)] px-2.5 py-1 text-xs font-bold text-[var(--color-success)]">
+            1 thiết bị · 1 tài khoản
+          </span>
+        </Card>
+      )}
 
       {statusMsg && (
         <div role="status" className="rounded-xl border border-[var(--color-success)] bg-[var(--color-success-soft)] p-3 text-sm font-semibold text-[var(--color-success)]">
