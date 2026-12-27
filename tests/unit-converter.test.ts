@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { UNIT_PAIRS, convertUnitValue } from '@/lib/unit-converter';
+import {
+  UNIT_CATEGORIES,
+  UNIT_PAIRS,
+  convertFlexibleUnit,
+  convertToAllInCategory,
+  convertUnitValue,
+} from '@/lib/unit-converter';
 
 describe('unit-converter (40 pairs across Mechanics, Waves, Energy & Electricity)', () => {
   it('converts Mechanics, Wave & Angle units accurately in both directions', () => {
@@ -41,5 +47,35 @@ describe('unit-converter (40 pairs across Mechanics, Waves, Energy & Electricity
   it('handles invalid input cleanly', () => {
     expect(convertUnitValue('', 'cm-m').ok).toBe(false);
     expect(convertUnitValue('abc', 'g-kg').ok).toBe(false);
+  });
+
+  it('supports flexible any-to-any conversion across all 17 categories', () => {
+    expect(UNIT_CATEGORIES.length).toBe(17);
+
+    // Cross-unit conversions in Mechanics, Waves, Electricity, Energy, Angle & Temperature
+    expect(convertFlexibleUnit('1', 'length', 'cm', 'nm').value).toBeCloseTo(1e7, 4);
+    expect(convertFlexibleUnit('36', 'speed', 'kmh', 'cms').value).toBeCloseTo(1000, 8);
+    expect(convertFlexibleUnit('2,5', 'frequency', 'mhz', 'khz').value).toBeCloseTo(2500, 8);
+    expect(convertFlexibleUnit('1', 'capacitance', 'uf', 'pf').value).toBeCloseTo(1e6, 4);
+    expect(convertFlexibleUnit('1.6e-19', 'energy', 'j', 'ev').value).toBeCloseTo(1, 10);
+    expect(convertFlexibleUnit('0,5', 'angle', 'pirad', 'deg').value).toBeCloseTo(90, 8);
+    expect(convertFlexibleUnit('1,5', 'power', 'kw', 'w').value).toBeCloseTo(1500, 8);
+    expect(convertFlexibleUnit('1.6e-19', 'charge', 'c', 'e_elem').value).toBeCloseTo(1, 10);
+
+    // Affine temperature conversions (°C ↔ K ↔ °F)
+    expect(convertFlexibleUnit('27', 'temperature', 'c', 'k').value).toBeCloseTo(300.15, 6);
+    expect(convertFlexibleUnit('100', 'temperature', 'c', 'f').value).toBeCloseTo(212, 6);
+    expect(convertFlexibleUnit('32', 'temperature', 'f', 'c').value).toBe(0);
+
+    // Identity conversion & invalid category
+    expect(convertFlexibleUnit('42', 'mass', 'kg', 'kg').value).toBe(42);
+    expect(convertFlexibleUnit('10', 'unknown-cat', 'm', 'cm').ok).toBe(false);
+
+    // Simultaneous convertToAllInCategory
+    const allLen = convertToAllInCategory('40', 'length', 'cm');
+    const lengthCat = UNIT_CATEGORIES.find((c) => c.id === 'length')!;
+    expect(allLen.length).toBe(lengthCat.units.length - 1);
+    expect(allLen.find((r) => r.unitId === 'm')?.formatted).toBe('0,4 m');
+    expect(allLen.find((r) => r.unitId === 'mm')?.formatted).toBe('400 mm');
   });
 });

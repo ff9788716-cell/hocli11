@@ -8,7 +8,7 @@ import { UnitConverterMini } from '@/components/UnitConverterMini';
 import { TOPIC_LABELS } from '@/content/curriculum';
 import { FORMULAS, normalizeViText } from '@/content/formulas';
 import type { ChapterId } from '@/content/schemas';
-import { UNIT_PAIRS } from '@/lib/unit-converter';
+import { UNIT_CATEGORIES } from '@/lib/unit-converter';
 
 const CHAPTER_FILTERS: { id: 'all' | ChapterId; label: string }[] = [
   { id: 'all', label: `Tất cả (${FORMULAS.length})` },
@@ -44,7 +44,7 @@ export function FormulasPage() {
           </h1>
           <p className="mt-1 text-base text-[var(--text-secondary)]">
             Đủ <strong>{FORMULAS.length} công thức</strong> sắp xếp đúng thứ tự SGK,{' '}
-            <strong>{UNIT_PAIRS.length} cặp đổi đơn vị</strong> và máy tính Casio fx-580VN X.
+            <strong>{UNIT_CATEGORIES.length} nhóm đổi đơn vị tự chọn</strong> và máy tính Casio fx-580VN X.
           </p>
         </div>
         <Link
@@ -82,7 +82,7 @@ export function FormulasPage() {
               : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
           }`}
         >
-          Đổi đơn vị ({UNIT_PAIRS.length})
+          Đổi đơn vị ({UNIT_CATEGORIES.length})
         </button>
         <button
           type="button"

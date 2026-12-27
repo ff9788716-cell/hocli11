@@ -1,64 +1,135 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeftRight, Search } from 'lucide-react';
+import { ArrowLeftRight, Copy, Search } from 'lucide-react';
 import { NumberInput } from './NumberInput';
 import { normalizeViText } from '@/content/formulas';
-import { UNIT_PAIRS, convertUnitValue, type UnitGroup } from '@/lib/unit-converter';
+import {
+  UNIT_CATEGORIES,
+  convertFlexibleUnit,
+  convertToAllInCategory,
+} from '@/lib/unit-converter';
 
-interface UnitConverterMiniProps {
-  defaultPairId?: string;
+interface QuickPreset {
+  label: string;
+  catId: string;
+  from: string;
+  to: string;
+  sample: string;
 }
 
-const GROUPS: { id: UnitGroup; label: string; activeClass: string }[] = [
-  {
-    id: 'co-do-dai',
-    label: 'Cơ & Độ dài',
-    activeClass: 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]',
-  },
-  {
-    id: 'song-nang-luong',
-    label: 'Sóng & NL',
-    activeClass: 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]',
-  },
-  {
-    id: 'dien-hoc',
-    label: 'Điện học',
-    activeClass: 'border-[var(--accent-ch3)] bg-[var(--accent-ch3-soft)] text-[var(--accent-ch3)]',
-  },
+const QUICK_PRESETS: QuickPreset[] = [
+  { label: 'cm → m', catId: 'length', from: 'cm', to: 'm', sample: '40' },
+  { label: 'nm → μm', catId: 'length', from: 'nm', to: 'um', sample: '600' },
+  { label: 'km/h → m/s', catId: 'speed', from: 'kmh', to: 'ms', sample: '36' },
+  { label: 'độ → rad', catId: 'angle', from: 'deg', to: 'rad', sample: '180' },
+  { label: 'μF → F', catId: 'capacitance', from: 'uf', to: 'f', sample: '47' },
+  { label: 'kWh → J', catId: 'energy', from: 'kwh', to: 'j', sample: '1' },
 ];
 
-export function UnitConverterMini({ defaultPairId = 'cm-m' }: UnitConverterMiniProps) {
-  const [group, setGroup] = useState<UnitGroup>('co-do-dai');
-  const [pairId, setPairId] = useState(defaultPairId);
-  const [reversed, setReversed] = useState(false);
+export function UnitConverterMini() {
+  const [categoryId, setCategoryId] = useState('length');
+  const [fromUnitId, setFromUnitId] = useState('cm');
+  const [toUnitId, setToUnitId] = useState('m');
   const [rawValue, setRawValue] = useState('40');
-  const [filterQuery, setFilterQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  const pairs = useMemo(() => {
-    const q = normalizeViText(filterQuery.trim());
-    if (q) {
-      return UNIT_PAIRS.filter((p) =>
-        normalizeViText(`${p.from} ${p.to} ${p.hint} ${p.id}`).includes(q),
-      );
+  const activeCategory = useMemo(
+    () => UNIT_CATEGORIES.find((c) => c.id === categoryId) ?? UNIT_CATEGORIES[0],
+    [categoryId],
+  );
+
+  const searchMatches = useMemo(() => {
+    const q = normalizeViText(searchQuery.trim());
+    if (!q) return [];
+    const hits: {
+      catId: string;
+      catName: string;
+      unitId: string;
+      symbol: string;
+      label: string;
+      score: number;
+    }[] = [];
+    for (const cat of UNIT_CATEGORIES) {
+      const catNameNorm = normalizeViText(cat.name);
+      const catHintNorm = normalizeViText(cat.hint);
+      const catNameHit = catNameNorm.includes(q);
+      const catHintHit = catHintNorm.includes(q);
+      for (const u of cat.units) {
+        const symNorm = normalizeViText(u.symbol);
+        const idNorm = normalizeViText(u.id);
+        const labelNorm = normalizeViText(u.label);
+        let score = 0;
+        if (symNorm === q || idNorm === q) score = 100;
+        else if (symNorm.includes(q) || idNorm.includes(q)) score = 80;
+        else if (labelNorm.includes(q)) score = 60;
+        else if (catNameHit) score = 20;
+        else if (catHintHit) score = 10;
+        if (score > 0) {
+          hits.push({ catId: cat.id, catName: cat.name, unitId: u.id, symbol: u.symbol, label: u.label, score });
+        }
+      }
     }
-    return UNIT_PAIRS.filter((p) => p.group === group);
-  }, [group, filterQuery]);
+    hits.sort((a, b) => b.score - a.score);
+    return hits.slice(0, 8);
+  }, [searchQuery]);
 
-  const activePair = UNIT_PAIRS.find((p) => p.id === pairId) ?? pairs[0] ?? UNIT_PAIRS[0];
-  const result = convertUnitValue(rawValue, activePair.id, reversed);
+  const result = convertFlexibleUnit(rawValue, activeCategory.id, fromUnitId, toUnitId);
+  const allOthers = useMemo(
+    () => convertToAllInCategory(rawValue, activeCategory.id, fromUnitId),
+    [rawValue, activeCategory.id, fromUnitId],
+  );
 
-  const switchGroup = (next: UnitGroup) => {
-    setGroup(next);
-    setFilterQuery('');
-    const first = UNIT_PAIRS.find((p) => p.group === next);
-    if (first) {
-      setPairId(first.id);
-      setReversed(false);
+  const selectCategory = (nextCatId: string, preferredFrom?: string, preferredTo?: string) => {
+    const cat = UNIT_CATEGORIES.find((c) => c.id === nextCatId);
+    if (!cat) return;
+    setCategoryId(cat.id);
+    const nextFrom = preferredFrom ?? cat.defaultFrom;
+    const nextTo =
+      preferredTo ??
+      (cat.defaultTo !== nextFrom
+        ? cat.defaultTo
+        : (cat.units.find((u) => u.id !== nextFrom)?.id ?? nextFrom));
+    setFromUnitId(nextFrom);
+    setToUnitId(nextTo);
+  };
+
+  const handleSwap = () => {
+    setFromUnitId(toUnitId);
+    setToUnitId(fromUnitId);
+  };
+
+  const handleCopy = async () => {
+    if (!result.ok) return;
+    try {
+      await navigator.clipboard.writeText(result.outputLine);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // ignore clipboard errors
     }
   };
 
   return (
     <div className="space-y-3">
-      {/* Quick search across all 40 pairs */}
+      {/* Quick 1-tap presets */}
+      <div className="flex flex-wrap gap-1.5" aria-label="Lối tắt đổi đơn vị hay gặp">
+        {QUICK_PRESETS.map((p) => (
+          <button
+            key={p.label}
+            type="button"
+            onClick={() => {
+              selectCategory(p.catId, p.from, p.to);
+              setRawValue(p.sample);
+              setSearchQuery('');
+            }}
+            className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent-ch1)]"
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Quick search across 17 categories & 90+ units */}
       <div className="relative">
         <Search
           className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]"
@@ -66,105 +137,154 @@ export function UnitConverterMini({ defaultPairId = 'cm-m' }: UnitConverterMiniP
         />
         <input
           type="search"
-          value={filterQuery}
-          onChange={(e) => setFilterQuery(e.target.value)}
-          placeholder={`Tìm nhanh trong ${UNIT_PAIRS.length} cặp (VD: km/h, rad, eV, Ω, μF...)`}
-          aria-label="Tìm cặp đơn vị"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Tìm nhanh đơn vị hoặc đại lượng (VD: km/h, eV, °F, Å, Ω, lít...)"
+          aria-label="Tìm nhanh đơn vị"
           className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] pl-9 pr-3 text-sm text-[var(--text-primary)]"
         />
       </div>
 
-      {/* 3 Group toggle tabs */}
-      {!filterQuery.trim() && (
-        <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="Nhóm đơn vị">
-          {GROUPS.map((g) => {
-            const active = group === g.id;
-            return (
-              <button
-                key={g.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => switchGroup(g.id)}
-                className={`min-h-[44px] rounded-xl border px-1.5 text-sm font-bold ${
-                  active
-                    ? g.activeClass
-                    : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-                }`}
-              >
-                {g.label}
-              </button>
-            );
-          })}
+      {searchMatches.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] p-2">
+          {searchMatches.map((m) => (
+            <button
+              key={`${m.catId}-${m.unitId}`}
+              type="button"
+              onClick={() => {
+                selectCategory(m.catId, m.unitId);
+                setSearchQuery('');
+              }}
+              className="min-h-[44px] rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 text-xs font-bold text-[var(--text-primary)]"
+            >
+              {m.symbol} · <span className="font-normal text-[var(--text-secondary)]">{m.catName}</span>
+            </button>
+          ))}
         </div>
       )}
 
-      {/* Pair selector grid */}
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3" role="group" aria-label="Chọn cặp đơn vị">
-        {pairs.length === 0 ? (
-          <p className="col-span-full py-2 text-center text-sm text-[var(--text-secondary)]">
-            Không tìm thấy cặp đơn vị khớp "{filterQuery}".
-          </p>
-        ) : (
-          pairs.map((p) => {
-            const active = p.id === activePair.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => {
-                  setPairId(p.id);
-                  setReversed(false);
-                }}
-                aria-pressed={active}
-                className={`min-h-[44px] rounded-xl border px-2 text-sm font-semibold ${
-                  active
-                    ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
-                    : 'border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
-                }`}
-              >
-                {p.from} ↔ {p.to}
-              </button>
-            );
-          })
-        )}
-      </div>
+      {/* Category dropdown (17 categories) */}
+      <label className="block text-sm font-bold text-[var(--text-secondary)]">
+        1. Chọn đại lượng ({UNIT_CATEGORIES.length} nhóm · tự chọn mọi đơn vị)
+        <select
+          aria-label="Chọn đại lượng cần đổi đơn vị"
+          value={activeCategory.id}
+          onChange={(e) => selectCategory(e.target.value)}
+          className="mt-1 min-h-[46px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-base font-semibold text-[var(--text-primary)]"
+        >
+          {UNIT_CATEGORIES.map((cat) => (
+            <option key={cat.id} value={cat.id}>
+              {cat.name} ({cat.units.length} đơn vị)
+            </option>
+          ))}
+        </select>
+      </label>
 
-      {/* Input + reverse */}
+      {/* Free-pick From <-> To unit selectors */}
       <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-sm font-bold text-[var(--text-secondary)]">
-            Đang đổi: <strong className="text-[var(--text-primary)]">{result.fromUnit} → {result.toUnit}</strong>
-          </span>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+          <label className="min-w-0 text-xs font-bold text-[var(--text-secondary)]">
+            Từ đơn vị
+            <select
+              aria-label="Từ đơn vị"
+              value={fromUnitId}
+              onChange={(e) => setFromUnitId(e.target.value)}
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-sm font-semibold text-[var(--text-primary)]"
+            >
+              {activeCategory.units.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <button
             type="button"
-            onClick={() => setReversed((r) => !r)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm font-semibold text-[var(--text-primary)]"
+            onClick={handleSwap}
+            aria-label="Đảo chiều đơn vị"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] px-3 text-sm font-bold text-[var(--accent-ch1)]"
           >
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-            <span>Đảo chiều</span>
+            <span className="sm:hidden">Đảo chiều</span>
           </button>
+
+          <label className="min-w-0 text-xs font-bold text-[var(--text-secondary)]">
+            Sang đơn vị
+            <select
+              aria-label="Sang đơn vị"
+              value={toUnitId}
+              onChange={(e) => setToUnitId(e.target.value)}
+              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-sm font-semibold text-[var(--text-primary)]"
+            >
+              {activeCategory.units.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
 
         <NumberInput
           id="unit-converter-input"
-          label="Nhập số cần đổi"
+          label="Nhập giá trị cần đổi"
           value={rawValue}
           onChange={setRawValue}
           unit={result.fromUnit}
           placeholder="VD: 40 hoặc 0,5"
         />
 
+        {/* Primary Result */}
         <div
           aria-live="polite"
           className="rounded-xl border border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] p-3"
         >
-          <div className="text-sm font-medium text-[var(--text-secondary)]">{result.formulaLine}</div>
-          <div className="mt-0.5 break-all text-2xl font-bold text-[var(--accent-ch2)]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-medium text-[var(--text-secondary)]">{result.formulaLine}</span>
+            <button
+              type="button"
+              onClick={() => void handleCopy()}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-xs font-bold text-[var(--text-primary)]"
+            >
+              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{copied ? 'Đã chép' : 'Chép'}</span>
+            </button>
+          </div>
+          <div
+            data-testid="unit-result"
+            className="mt-0.5 break-all text-2xl font-bold text-[var(--accent-ch2)]"
+          >
             {result.outputLine}
           </div>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">{activePair.hint}</p>
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">{activeCategory.hint}</p>
         </div>
+
+        {/* Convert to all other units in same category simultaneously */}
+        {allOthers.length > 0 && (
+          <div className="space-y-1.5 pt-1">
+            <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
+              Quy đổi cùng lúc sang các đơn vị khác (chạm để chọn):
+            </div>
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {allOthers.map((row) => (
+                <button
+                  key={row.unitId}
+                  type="button"
+                  onClick={() => setToUnitId(row.unitId)}
+                  className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-left text-xs ${
+                    row.unitId === toUnitId
+                      ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] font-bold text-[var(--accent-ch2)]'
+                      : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                  }`}
+                >
+                  <span className="truncate font-semibold">{row.symbol}</span>
+                  <span className="truncate font-mono font-bold">{row.formatted}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
