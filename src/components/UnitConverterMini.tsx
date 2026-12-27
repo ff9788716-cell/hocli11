@@ -112,7 +112,7 @@ export function UnitConverterMini() {
   return (
     <div className="space-y-3">
       {/* Quick 1-tap presets */}
-      <div className="flex flex-wrap gap-1.5" aria-label="Lối tắt đổi đơn vị hay gặp">
+      <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Lối tắt đổi đơn vị hay gặp">
         {QUICK_PRESETS.map((p) => (
           <button
             key={p.label}
@@ -122,7 +122,7 @@ export function UnitConverterMini() {
               setRawValue(p.sample);
               setSearchQuery('');
             }}
-            className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3 text-xs font-bold text-[var(--text-primary)] hover:border-[var(--accent-ch1)]"
+            className="min-h-[44px] shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ch1)]"
           >
             {p.label}
           </button>
@@ -238,14 +238,14 @@ export function UnitConverterMini() {
         {/* Primary Result */}
         <div
           aria-live="polite"
-          className="rounded-xl border border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] p-3"
+          className="rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] p-3"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm font-medium text-[var(--text-secondary)]">{result.formulaLine}</span>
             <button
               type="button"
               onClick={() => void handleCopy()}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-xs font-bold text-[var(--text-primary)]"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-primary)]"
             >
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{copied ? 'Đã chép' : 'Chép'}</span>
@@ -253,7 +253,7 @@ export function UnitConverterMini() {
           </div>
           <div
             data-testid="unit-result"
-            className="mt-0.5 break-all text-2xl font-bold text-[var(--accent-ch2)]"
+            className="mt-0.5 break-all text-2xl font-bold text-[var(--accent-ch1)]"
           >
             {result.outputLine}
           </div>
@@ -272,10 +272,10 @@ export function UnitConverterMini() {
                   key={row.unitId}
                   type="button"
                   onClick={() => setToUnitId(row.unitId)}
-                  className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-left text-xs ${
+                  className={`flex min-h-[44px] items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-left text-xs transition-colors ${
                     row.unitId === toUnitId
-                      ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] font-bold text-[var(--accent-ch2)]'
-                      : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                      ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] font-bold text-[var(--accent-ch1)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
                   }`}
                 >
                   <span className="truncate font-semibold">{row.symbol}</span>

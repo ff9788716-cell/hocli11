@@ -9,6 +9,7 @@ import {
   Flag,
   Lightbulb,
   RefreshCw,
+  SlidersHorizontal,
   Sparkles,
   StickyNote,
   XCircle,
@@ -93,6 +94,7 @@ export function PracticePage() {
   const [statusFilter, setStatusFilter] = useState<'all' | 'unseen' | 'wrong' | 'due' | 'bookmarked'>(
     (searchParams.get('status') as 'due') || 'all',
   );
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [clusterPage, setClusterPage] = useState(0);
   const [indexInCluster, setIndexInCluster] = useState(0);
 
@@ -338,95 +340,183 @@ export function PracticePage() {
   const graded = currentQ ? resultsMap[currentQ.id] : undefined;
   const hintsShown = currentQ ? hintsShownMap[currentQ.id] ?? 0 : 0;
 
+  const STATUS_CHIP_LABELS: Record<string, string> = {
+    unseen: 'Chưa làm',
+    wrong: 'Đã sai',
+    due: `Đến hạn ôn (${dueIds.length})`,
+    bookmarked: `Đã đánh dấu (${bookmarkedIds.size})`,
+  };
+  const DIFFICULTY_LABELS: Record<string, string> = {
+    biet: 'Biết',
+    hieu: 'Hiểu',
+    van_dung: 'Vận dụng',
+  };
+  const SOURCE_LABELS: Record<string, string> = {
+    builtin: 'Ngân hàng gốc',
+    custom: 'Đề cương',
+  };
+  const activeChips = [
+    sourceFilter !== 'all' ? SOURCE_LABELS[sourceFilter] : null,
+    difficultyFilter !== 'all' ? DIFFICULTY_LABELS[difficultyFilter] : null,
+    typeFilter !== 'all' ? TYPE_LABELS[typeFilter] : null,
+    statusFilter !== 'all' ? STATUS_CHIP_LABELS[statusFilter] : null,
+  ].filter((x): x is string => Boolean(x));
+  const activeAdvancedCount = activeChips.length;
+
+  const resetAllFilters = () => {
+    setSourceFilter('all');
+    setChapterFilter('all');
+    setDifficultyFilter('all');
+    setTypeFilter('all');
+    setStatusFilter('all');
+  };
+
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-            Luyện tập chống mất gốc
-          </h1>
-          <p className="mt-1 text-base text-[var(--text-secondary)]">
-            Mỗi lượt chia <strong>cụm {CLUSTER_SIZE} câu</strong> · Đủ cả 4 dạng bài · Gợi ý 3 nấc · Lời giải 4 bước.
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">Luyện tập</h1>
+          <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+            Cụm {CLUSTER_SIZE} câu đủ 4 dạng · Gợi ý 3 nấc · Lời giải 4 bước
           </p>
         </div>
-        <Link
-          to="/de-cuong"
-          className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3.5 text-sm font-bold text-[var(--accent-ch1)] hover:bg-[var(--bg-subtle)]"
-        >
-          + Nhập đề cương JSON
-        </Link>
+        {!onlyReviewedMode && (
+          <Button variant="secondary" onClick={handleGenerateCluster}>
+            <Sparkles className="h-4 w-4 text-[var(--accent-ch1)]" aria-hidden="true" />
+            <span>Sinh 5 câu mới</span>
+          </Button>
+        )}
       </div>
 
-      {/* Filters */}
-      <Card className="space-y-3 p-3.5">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-          <label className="text-sm font-semibold text-[var(--text-secondary)]">
-            Nguồn
-            <select
-              value={sourceFilter}
-              onChange={(e) => setSourceFilter(e.target.value as 'all' | 'builtin' | 'custom')}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-base font-medium text-[var(--text-primary)]"
-            >
-              <option value="all">Tất cả ({PRACTICE_QUESTIONS.length + customQuestions.length})</option>
-              <option value="builtin">Ngân hàng gốc ({PRACTICE_QUESTIONS.length})</option>
-              <option value="custom">Đề cương ({customQuestions.length})</option>
-            </select>
-          </label>
-          <label className="text-sm font-semibold text-[var(--text-secondary)]">
-            Chương
-            <select
-              value={chapterFilter}
-              onChange={(e) => setChapterFilter(e.target.value as 'all' | ChapterId)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-base font-medium text-[var(--text-primary)]"
-            >
-              {Object.entries(CHAPTER_LABELS).map(([k, lbl]) => (
-                <option key={k} value={k}>{lbl}</option>
-              ))}
-            </select>
-          </label>
-
-          <label className="text-sm font-semibold text-[var(--text-secondary)]">
-            Mức độ
-            <select
-              value={difficultyFilter}
-              onChange={(e) => setDifficultyFilter(e.target.value as 'all' | Difficulty)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-base font-medium text-[var(--text-primary)]"
-            >
-              <option value="all">Tất cả</option>
-              <option value="biet">Biết</option>
-              <option value="hieu">Hiểu</option>
-              <option value="van_dung">Vận dụng</option>
-            </select>
-          </label>
-
-          <label className="text-sm font-semibold text-[var(--text-secondary)]">
-            Dạng bài
-            <select
-              value={typeFilter}
-              onChange={(e) => setTypeFilter(e.target.value as 'all' | QuestionType)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-base font-medium text-[var(--text-primary)]"
-            >
-              {Object.entries(TYPE_LABELS).map(([k, lbl]) => (
-                <option key={k} value={k}>{lbl}</option>
-              ))}
-            </select>
-          </label>
-
-          <label className="text-sm font-semibold text-[var(--text-secondary)]">
-            Trạng thái
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
-              className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-base font-medium text-[var(--text-primary)]"
-            >
-              <option value="all">Tất cả ({poolQuestions.length})</option>
-              <option value="unseen">Chưa làm</option>
-              <option value="wrong">Đã sai</option>
-              <option value="due">Đến hạn ôn ({dueIds.length})</option>
-              <option value="bookmarked">Đã đánh dấu ({bookmarkedIds.size})</option>
-            </select>
-          </label>
+      {/* Streamlined collapsible filter bar */}
+      <Card className="space-y-3 p-3.5 sm:p-4">
+        <div className="flex items-center gap-2">
+          <select
+            aria-label="Chọn chương luyện tập"
+            value={chapterFilter}
+            onChange={(e) => setChapterFilter(e.target.value as 'all' | ChapterId)}
+            className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-base font-medium text-[var(--text-primary)]"
+          >
+            {Object.entries(CHAPTER_LABELS).map(([k, lbl]) => (
+              <option key={k} value={k}>{lbl}</option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => setFiltersOpen((v) => !v)}
+            aria-expanded={filtersOpen}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border px-3.5 text-sm font-semibold transition-colors ${
+              filtersOpen || activeAdvancedCount > 0
+                ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+                : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+            }`}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            <span>Bộ lọc</span>
+            {activeAdvancedCount > 0 && (
+              <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[var(--accent-ch1)] px-1 text-xs font-bold text-[var(--accent-ch1-ink)]">
+                {activeAdvancedCount}
+              </span>
+            )}
+          </button>
         </div>
+
+        {activeAdvancedCount > 0 && !filtersOpen && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {activeChips.map((lbl) => (
+              <span
+                key={lbl}
+                className="rounded-lg bg-[var(--accent-ch1-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-ch1)]"
+              >
+                {lbl}
+              </span>
+            ))}
+            <button
+              type="button"
+              onClick={resetAllFilters}
+              className="min-h-[44px] px-2 text-xs font-semibold text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]"
+            >
+              Đặt lại
+            </button>
+          </div>
+        )}
+
+        {filtersOpen && (
+          <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3">
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="text-xs font-semibold text-[var(--text-secondary)]">
+                Dạng bài
+                <select
+                  value={typeFilter}
+                  onChange={(e) => setTypeFilter(e.target.value as 'all' | QuestionType)}
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
+                >
+                  {Object.entries(TYPE_LABELS).map(([k, lbl]) => (
+                    <option key={k} value={k}>{lbl}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="text-xs font-semibold text-[var(--text-secondary)]">
+                Mức độ
+                <select
+                  value={difficultyFilter}
+                  onChange={(e) => setDifficultyFilter(e.target.value as 'all' | Difficulty)}
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
+                >
+                  <option value="all">Tất cả</option>
+                  <option value="biet">Biết</option>
+                  <option value="hieu">Hiểu</option>
+                  <option value="van_dung">Vận dụng</option>
+                </select>
+              </label>
+
+              <label className="text-xs font-semibold text-[var(--text-secondary)]">
+                Trạng thái
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
+                >
+                  <option value="all">Tất cả ({poolQuestions.length})</option>
+                  <option value="unseen">Chưa làm</option>
+                  <option value="wrong">Đã sai</option>
+                  <option value="due">Đến hạn ôn ({dueIds.length})</option>
+                  <option value="bookmarked">Đã đánh dấu ({bookmarkedIds.size})</option>
+                </select>
+              </label>
+
+              <label className="text-xs font-semibold text-[var(--text-secondary)]">
+                Nguồn
+                <select
+                  value={sourceFilter}
+                  onChange={(e) => setSourceFilter(e.target.value as 'all' | 'builtin' | 'custom')}
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-2.5 text-sm font-medium text-[var(--text-primary)]"
+                >
+                  <option value="all">Tất cả ({PRACTICE_QUESTIONS.length + customQuestions.length})</option>
+                  <option value="builtin">Ngân hàng gốc ({PRACTICE_QUESTIONS.length})</option>
+                  <option value="custom">Đề cương ({customQuestions.length})</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="min-h-[44px] px-2 text-sm font-semibold text-[var(--text-secondary)] underline hover:text-[var(--text-primary)]"
+              >
+                Đặt lại bộ lọc
+              </button>
+              <Link
+                to="/de-cuong"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 text-sm font-semibold text-[var(--accent-ch1)] hover:opacity-90"
+              >
+                + Nhập đề cương JSON
+              </Link>
+            </div>
+          </div>
+        )}
       </Card>
 
       {toast && (
@@ -492,21 +582,9 @@ export function PracticePage() {
         <>
           {/* Cluster indicator */}
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-[var(--text-secondary)]">
-            <div className="flex flex-wrap items-center gap-2">
-              <span>
-                Cụm {safeCluster + 1}/{totalClusters} · Câu {indexInCluster + 1}/{cluster.length} (tổng {filtered.length} câu khớp)
-              </span>
-              {!onlyReviewedMode && (
-                <button
-                  type="button"
-                  onClick={handleGenerateCluster}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] px-3 text-sm font-bold text-[var(--accent-ch1)] hover:opacity-90"
-                >
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  <span>Sinh cụm 5 câu mới</span>
-                </button>
-              )}
-            </div>
+            <span>
+              Cụm {safeCluster + 1}/{totalClusters} · Câu {indexInCluster + 1}/{cluster.length} ({filtered.length} câu)
+            </span>
             <div className="flex gap-1.5">
               {cluster.map((cq, i) => {
                 const r = resultsMap[cq.id];
@@ -516,14 +594,14 @@ export function PracticePage() {
                     key={cq.id}
                     type="button"
                     onClick={() => setIndexInCluster(i)}
-                    className={`min-h-[36px] min-w-[36px] rounded-lg border text-sm font-bold ${
+                    className={`min-h-[44px] min-w-[44px] rounded-xl border text-sm font-bold transition-colors ${
                       isActive
                         ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
                         : r?.isCorrect
                           ? 'border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)]'
                           : r
                             ? 'border-[var(--color-error)] bg-[var(--color-error-soft)] text-[var(--color-error)]'
-                            : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]'
                     }`}
                   >
                     {i + 1}
@@ -537,19 +615,19 @@ export function PracticePage() {
             {/* Header badges & action tools */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded-lg bg-[var(--bg-subtle)] px-2.5 py-0.5 text-sm font-bold text-[var(--text-primary)]">
+                <span className="rounded-lg bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-bold text-[var(--text-secondary)]">
                   {currentQ.chapter.toUpperCase()}
                 </span>
-                <span className="rounded-lg border border-[var(--border)] px-2 py-0.5 text-sm font-semibold text-[var(--text-secondary)]">
+                <span className="rounded-lg border border-[var(--border-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
                   {currentQ.topic}
                 </span>
                 {currentQ.source === 'parametric' && (
-                  <span className="rounded-lg border border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] px-2 py-0.5 text-sm font-semibold text-[var(--accent-ch2)]">
+                  <span className="rounded-lg bg-[var(--accent-ch1-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-ch1)]">
                     Tự sinh
                   </span>
                 )}
                 {!currentQ.reviewed && (
-                  <span className="rounded-lg border border-[var(--color-warn)] bg-[var(--color-warn-soft)] px-2 py-0.5 text-sm font-semibold text-[var(--color-warn)]">
+                  <span className="rounded-lg bg-[var(--color-warn-soft)] px-2 py-0.5 text-xs font-semibold text-[var(--color-warn)]">
                     Chưa duyệt
                   </span>
                 )}
@@ -561,10 +639,10 @@ export function PracticePage() {
                   onClick={() => void handleToggleBookmark(currentQ.id)}
                   aria-pressed={bookmarkedIds.has(currentQ.id)}
                   aria-label="Đánh dấu sao câu hỏi"
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition-colors ${
                     bookmarkedIds.has(currentQ.id)
                       ? 'border-[var(--color-warn)] bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
-                      : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                   }`}
                 >
                   <Bookmark className="h-5 w-5" aria-hidden="true" />
@@ -580,10 +658,10 @@ export function PracticePage() {
                     }
                   }}
                   aria-label="Ghi chú cá nhân"
-                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border ${
+                  className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border transition-colors ${
                     notesMap[currentQ.id]
-                      ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]'
-                      : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                      ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                   }`}
                 >
                   <StickyNote className="h-5 w-5" aria-hidden="true" />
@@ -592,7 +670,7 @@ export function PracticePage() {
                   type="button"
                   onClick={() => setBugOpen((v) => !v)}
                   aria-label="Báo lỗi câu hỏi"
-                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] transition-colors"
                 >
                   <Flag className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -601,7 +679,7 @@ export function PracticePage() {
 
             {/* Sticky Note box */}
             {noteOpenId === currentQ.id && (
-              <div className="space-y-2 rounded-xl border border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] p-3">
+              <div className="space-y-2 rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] p-3">
                 <label htmlFor={`note-${currentQ.id}`} className="block text-sm font-bold text-[var(--text-primary)]">
                   Ghi chú cá nhân (gõ chữ không kích hoạt phím tắt A/B/C/D)
                 </label>

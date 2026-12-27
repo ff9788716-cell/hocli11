@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Lightbulb, Pause, Play, RefreshCw, RotateCw, Shuffle } from 'lucide-react';
+import { ArrowLeft, Lightbulb, Pause, Play, RefreshCw, RotateCw, Shuffle, SlidersHorizontal } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Formula } from '@/components/Formula';
@@ -37,6 +37,7 @@ export function FlashcardPage() {
   const [flipped, setFlipped] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [sessionDone, setSessionDone] = useState(0);
+  const [optionsOpen, setOptionsOpen] = useState(false);
 
   // Auto-flip & auto-advance state
   const [autoPlay, setAutoPlay] = useState(false);
@@ -169,32 +170,31 @@ export function FlashcardPage() {
   const totalStatic = STATIC_FLASHCARD_DECK.length;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           to="/cong-thuc"
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-base font-semibold text-[var(--text-primary)]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-sm font-semibold text-[var(--text-primary)]"
         >
-          <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Sổ công thức</span>
         </Link>
-        <span className="text-sm font-semibold text-[var(--text-secondary)]">
-          Đã đánh giá: {Object.keys(srsMap).length}/{totalStatic} thẻ tĩnh
+        <span className="text-xs font-semibold text-[var(--text-secondary)]">
+          Đã ôn: {Object.keys(srsMap).length}/{totalStatic} thẻ tĩnh
         </span>
       </div>
 
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-          Flashcard 3D ({totalStatic}+ thẻ &amp; tự đổi số)
+          Flashcard 3D ({totalStatic}+ thẻ)
         </h1>
-        <p className="mt-1 text-base text-[var(--text-secondary)]">
-          Chạm vào thẻ để lật, bật <strong>Tự động đổi</strong> để lướt học tự động, hoặc chọn nhóm{' '}
-          <strong>Tính nhanh đổi số</strong> để ôn vô hạn.
+        <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+          Chạm thẻ để lật · Có bộ thẻ <strong>Tính nhanh đổi số</strong> vô hạn.
         </p>
       </div>
 
-      {/* Category chips */}
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Nhóm thẻ Flashcard">
+      {/* Category chips (tidy horizontal strip) */}
+      <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Nhóm thẻ Flashcard">
         {FLASHCARD_CATEGORIES.map((cat) => {
           const active = category === cat.id;
           return (
@@ -206,10 +206,10 @@ export function FlashcardPage() {
                 setCategory(cat.id);
               }}
               aria-pressed={active}
-              className={`min-h-[44px] rounded-xl border px-3 text-sm font-bold ${
+              className={`min-h-[44px] shrink-0 rounded-xl border px-3 text-sm font-semibold transition-colors ${
                 active
                   ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
-                  : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]'
               }`}
             >
               {cat.label}
@@ -218,86 +218,106 @@ export function FlashcardPage() {
         })}
       </div>
 
-      {/* Filters & Auto-play controls */}
-      <Card className="space-y-2.5 p-3">
+      {/* Compact 1-row toolbar + collapsible options */}
+      <Card className="space-y-3 p-3 sm:p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            aria-label="Lọc thẻ theo chương"
-            value={chapter}
-            onChange={(e) => {
-              setAutoPlay(false);
-              setChapter(e.target.value as 'all' | ChapterId);
-            }}
-            className="min-h-[44px] min-w-[150px] flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-base font-medium text-[var(--text-primary)]"
-          >
-            <option value="all">Tất cả chương ({fullDeck.length})</option>
-            <option value="ch0">Chặng 0 Bù gốc</option>
-            <option value="ch1">Ch.1 Dao động</option>
-            <option value="ch2">Ch.2 Sóng</option>
-            <option value="ch3">Ch.3 Điện trường</option>
-            <option value="ch4">Ch.4 Dòng điện</option>
-          </select>
-
-          <button
-            type="button"
-            onClick={() => setOnlyDue((v) => !v)}
-            aria-pressed={onlyDue}
-            className={`min-h-[44px] rounded-xl border px-3 text-sm font-semibold ${
-              onlyDue
-                ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]'
-                : 'border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-primary)]'
-            }`}
-          >
-            Đến hạn
-          </button>
-
           <button
             type="button"
             onClick={handleShuffleFresh}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] px-3 text-sm font-bold text-[var(--accent-ch1)]"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 text-sm font-semibold text-[var(--text-primary)]"
           >
-            <Shuffle className="h-4 w-4" aria-hidden="true" />
-            <span>Trộn &amp; đổi mới</span>
+            <Shuffle className="h-4 w-4 text-[var(--accent-ch1)]" aria-hidden="true" />
+            <span>Trộn mới</span>
           </button>
-        </div>
 
-        {/* Auto-play bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
           <button
             type="button"
             onClick={() => setAutoPlay((v) => !v)}
             aria-pressed={autoPlay}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-sm font-bold ${
+            className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition-colors ${
               autoPlay
-                ? 'border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)]'
-                : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
             }`}
           >
             {autoPlay ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
-            <span>{autoPlay ? `Đang tự đổi (${countdown}s)` : 'Tự động đổi thẻ'}</span>
+            <span>{autoPlay ? `${countdown}s` : 'Tự động đổi'}</span>
           </button>
 
-          <div className="flex items-center gap-1" role="group" aria-label="Tốc độ tự đổi thẻ">
-            {AUTO_INTERVALS.map((sec) => (
-              <button
-                key={sec}
-                type="button"
-                onClick={() => {
-                  setAutoSeconds(sec);
-                  setCountdown(sec);
+          <button
+            type="button"
+            onClick={() => setOptionsOpen((v) => !v)}
+            aria-expanded={optionsOpen}
+            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition-colors ${
+              optionsOpen || chapter !== 'all' || onlyDue
+                ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+            }`}
+          >
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+            <span>Tùy chọn</span>
+          </button>
+        </div>
+
+        {optionsOpen && (
+          <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Lọc thẻ theo chương"
+                value={chapter}
+                onChange={(e) => {
+                  setAutoPlay(false);
+                  setChapter(e.target.value as 'all' | ChapterId);
                 }}
-                aria-pressed={autoSeconds === sec}
-                className={`min-h-[44px] min-w-[44px] rounded-xl border px-2 text-xs font-bold ${
-                  autoSeconds === sec
-                    ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
+                className="min-h-[44px] min-w-[150px] flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-sm font-medium text-[var(--text-primary)]"
+              >
+                <option value="all">Tất cả chương ({fullDeck.length})</option>
+                <option value="ch0">Chặng 0 Bù gốc</option>
+                <option value="ch1">Ch.1 Dao động</option>
+                <option value="ch2">Ch.2 Sóng</option>
+                <option value="ch3">Ch.3 Điện trường</option>
+                <option value="ch4">Ch.4 Dòng điện</option>
+              </select>
+
+              <button
+                type="button"
+                onClick={() => setOnlyDue((v) => !v)}
+                aria-pressed={onlyDue}
+                className={`min-h-[44px] rounded-xl border px-3 text-sm font-semibold ${
+                  onlyDue
+                    ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
                     : 'border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-primary)]'
                 }`}
               >
-                {sec}s
+                Chỉ thẻ đến hạn
               </button>
-            ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-[var(--text-secondary)]">Tốc độ tự động đổi</span>
+              <div className="flex items-center gap-1" role="group" aria-label="Tốc độ tự đổi thẻ">
+                {AUTO_INTERVALS.map((sec) => (
+                  <button
+                    key={sec}
+                    type="button"
+                    onClick={() => {
+                      setAutoSeconds(sec);
+                      setCountdown(sec);
+                    }}
+                    aria-pressed={autoSeconds === sec}
+                    className={`min-h-[44px] min-w-[48px] rounded-xl border px-2 text-xs font-bold ${
+                      autoSeconds === sec
+                        ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {sec}s
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        )}
       </Card>
 
       {!currentCard ? (

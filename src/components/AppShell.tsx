@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { BookOpen, Calculator, Moon, Search, Sun } from 'lucide-react';
 import { BottomNav } from './BottomNav';
-import { Casio580Calculator } from './Casio580Calculator';
 import { Drawer } from './Drawer';
 import { Formula } from './Formula';
 import { OfflineBanner } from './OfflineBanner';
@@ -11,6 +10,10 @@ import { UnitConverterMini } from './UnitConverterMini';
 import { TOPIC_LABELS } from '@/content/curriculum';
 import { FORMULAS, normalizeViText } from '@/content/formulas';
 import { FONT_SCALE_OPTIONS, stepFontScaleValue, type FontScale } from '@/hooks/useTheme';
+
+const Casio580Calculator = lazy(() =>
+  import('./Casio580Calculator').then((m) => ({ default: m.Casio580Calculator })),
+);
 
 interface AppShellProps {
   resolvedTheme: 'light' | 'dark';
@@ -75,8 +78,8 @@ export function AppShell({
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
       <OfflineBanner />
 
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg-card)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-1.5 px-2.5 py-2 sm:px-4">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
           <Link
             to="/"
             className="inline-flex min-h-[44px] min-w-0 items-center gap-2 rounded-xl px-1 font-bold text-[var(--text-primary)]"
@@ -119,7 +122,7 @@ export function AppShell({
                   setFontOpen(false);
                   setDrawerOpen(true);
                 }}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2 text-base font-semibold text-[var(--text-primary)] hover:opacity-90"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-base font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--border)]"
                 aria-label="Mở sổ tay công thức, đổi đơn vị và máy tính Casio 580"
                 title="Sổ CT · Đổi đơn vị · Casio 580"
               >
@@ -134,10 +137,10 @@ export function AppShell({
               aria-expanded={fontOpen}
               aria-label={`Chỉnh cỡ chữ (hiện tại ${currentPx}px)`}
               title={`Cỡ chữ: ${currentPx}px`}
-              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border px-1.5 text-sm font-bold ${
+              className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border px-1.5 text-sm font-bold transition-colors ${
                 fontOpen
                   ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
-                  : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--border)]'
               }`}
             >
               Aa
@@ -146,7 +149,7 @@ export function AppShell({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:opacity-90"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors hover:border-[var(--border)]"
               aria-label={resolvedTheme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
               title={resolvedTheme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}
             >
@@ -173,7 +176,7 @@ export function AppShell({
                       onClick={() => onChangeFontScale(stepFontScaleValue(fontScale, -1))}
                       disabled={fontScale === FONT_SCALE_OPTIONS[0].value}
                       aria-label="Giảm cỡ chữ"
-                      className="min-h-[40px] min-w-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
+                      className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
                     >
                       A−
                     </button>
@@ -182,7 +185,7 @@ export function AppShell({
                       onClick={() => onChangeFontScale(stepFontScaleValue(fontScale, 1))}
                       disabled={fontScale === FONT_SCALE_OPTIONS[FONT_SCALE_OPTIONS.length - 1].value}
                       aria-label="Tăng cỡ chữ"
-                      className="min-h-[40px] min-w-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
+                      className="min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-sm font-bold text-[var(--text-primary)] disabled:opacity-40"
                     >
                       A+
                     </button>
@@ -215,8 +218,8 @@ export function AppShell({
       </header>
 
       <main
-        className={`mx-auto max-w-4xl px-3 pt-4 sm:px-4 sm:pt-6 ${
-          showBottomNav ? 'pb-28 md:pb-10' : 'pb-10'
+        className={`mx-auto max-w-4xl px-4 pt-5 sm:px-6 sm:pt-7 ${
+          showBottomNav ? 'pb-28 md:pb-12' : 'pb-12'
         }`}
       >
         {children}
@@ -232,15 +235,15 @@ export function AppShell({
           title="Sổ tay · Đổi đơn vị · Casio 580"
         >
           <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-subtle)] p-1">
               <button
                 type="button"
                 onClick={() => setDrawerTab('formulas')}
                 aria-pressed={drawerTab === 'formulas'}
-                className={`min-h-[44px] rounded-xl border px-1.5 text-xs font-bold ${
+                className={`min-h-[44px] rounded-lg px-1.5 text-xs font-semibold transition-colors ${
                   drawerTab === 'formulas'
-                    ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
-                    : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                    ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 Công thức
@@ -249,10 +252,10 @@ export function AppShell({
                 type="button"
                 onClick={() => setDrawerTab('unit')}
                 aria-pressed={drawerTab === 'unit'}
-                className={`min-h-[44px] rounded-xl border px-1.5 text-xs font-bold ${
+                className={`min-h-[44px] rounded-lg px-1.5 text-xs font-semibold transition-colors ${
                   drawerTab === 'unit'
-                    ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]'
-                    : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                    ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 Đổi đơn vị
@@ -261,10 +264,10 @@ export function AppShell({
                 type="button"
                 onClick={() => setDrawerTab('casio')}
                 aria-pressed={drawerTab === 'casio'}
-                className={`min-h-[44px] rounded-xl border px-1.5 text-xs font-bold ${
+                className={`min-h-[44px] rounded-lg px-1.5 text-xs font-semibold transition-colors ${
                   drawerTab === 'casio'
-                    ? 'border-[var(--color-warn)] bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
-                    : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+                    ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 Casio 580
@@ -274,7 +277,15 @@ export function AppShell({
             {drawerTab === 'unit' ? (
               <UnitConverterMini />
             ) : drawerTab === 'casio' ? (
-              <Casio580Calculator />
+              <Suspense
+                fallback={
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 text-center text-sm text-[var(--text-secondary)]">
+                    Đang tải Casio fx-580VN X...
+                  </div>
+                }
+              >
+                <Casio580Calculator />
+              </Suspense>
             ) : (
               <>
                 <div className="relative">

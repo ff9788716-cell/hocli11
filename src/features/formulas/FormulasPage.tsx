@@ -36,37 +36,40 @@ export function FormulasPage() {
   }, [chapter, query]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-            Sổ công thức · Đổi đơn vị · Casio 580
+            Sổ công thức &amp; Công cụ
           </h1>
-          <p className="mt-1 text-base text-[var(--text-secondary)]">
-            Đủ <strong>{FORMULAS.length} công thức</strong> sắp xếp đúng thứ tự SGK,{' '}
-            <strong>{UNIT_CATEGORIES.length} nhóm đổi đơn vị tự chọn</strong> và máy tính Casio fx-580VN X.
+          <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+            {FORMULAS.length} công thức SGK · {UNIT_CATEGORIES.length} nhóm đổi đơn vị · Casio 580
           </p>
         </div>
         <Link
           to="/flashcard"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent-ch1)] px-4 text-base font-semibold text-[var(--accent-ch1-ink)]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
         >
-          <Layers className="h-5 w-5" aria-hidden="true" />
-          <span>Học Flashcard 3D</span>
+          <Layers className="h-4 w-4 text-[var(--accent-ch1)]" aria-hidden="true" />
+          <span>Flashcard 3D</span>
         </Link>
       </div>
 
-      {/* 3 Mode tabs */}
-      <div className="grid grid-cols-3 gap-1.5" role="tablist" aria-label="Chọn công cụ">
+      {/* Unified Segmented Control */}
+      <div
+        className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-subtle)] p-1"
+        role="tablist"
+        aria-label="Chọn công cụ"
+      >
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'formulas'}
           onClick={() => setTab('formulas')}
-          className={`min-h-[48px] rounded-xl border px-1.5 text-sm font-bold ${
+          className={`min-h-[44px] rounded-lg px-1.5 text-sm font-semibold transition-colors ${
             tab === 'formulas'
-              ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
-              : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+              ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
           Công thức ({FORMULAS.length})
@@ -76,10 +79,10 @@ export function FormulasPage() {
           role="tab"
           aria-selected={tab === 'converter'}
           onClick={() => setTab('converter')}
-          className={`min-h-[48px] rounded-xl border px-1.5 text-sm font-bold ${
+          className={`min-h-[44px] rounded-lg px-1.5 text-sm font-semibold transition-colors ${
             tab === 'converter'
-              ? 'border-[var(--accent-ch2)] bg-[var(--accent-ch2-soft)] text-[var(--accent-ch2)]'
-              : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+              ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
           Đổi đơn vị ({UNIT_CATEGORIES.length})
@@ -89,10 +92,10 @@ export function FormulasPage() {
           role="tab"
           aria-selected={tab === 'casio'}
           onClick={() => setTab('casio')}
-          className={`min-h-[48px] rounded-xl border px-1.5 text-sm font-bold ${
+          className={`min-h-[44px] rounded-lg px-1.5 text-sm font-semibold transition-colors ${
             tab === 'casio'
-              ? 'border-[var(--color-warn)] bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
-              : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
+              ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
           Casio 580
@@ -104,9 +107,7 @@ export function FormulasPage() {
           <UnitConverterMini />
         </Card>
       ) : tab === 'casio' ? (
-        <Card className="p-2.5 sm:p-4">
-          <Casio580Calculator />
-        </Card>
+        <Casio580Calculator />
       ) : (
         <>
           <Card className="space-y-3 p-3.5">
@@ -171,7 +172,7 @@ export function FormulasPage() {
                   <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3">
                     <Formula latex={item.latex} block />
                     {item.derived && item.derived.length > 0 && (
-                      <div className="mt-2.5 space-y-1.5 border-t border-[var(--border)] pt-2.5">
+                      <div className="mt-2.5 space-y-1.5 border-t border-[var(--border-subtle)] pt-2.5">
                         <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
                           Công thức biến đổi / rút nhanh:
                         </div>
@@ -179,7 +180,7 @@ export function FormulasPage() {
                           {item.derived.map((d, idx) => (
                             <span
                               key={idx}
-                              className="max-w-full overflow-x-auto rounded-lg border border-[var(--border)]/60 bg-[var(--bg-subtle)] px-2.5 py-1 text-sm"
+                              className="max-w-full overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-sm"
                             >
                               <Formula latex={d} />
                             </span>
@@ -193,7 +194,7 @@ export function FormulasPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
                       <thead>
-                        <tr className="border-b border-[var(--border)] text-[var(--text-secondary)]">
+                        <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
                           <th className="py-1.5 pr-2 font-semibold">Ký hiệu</th>
                           <th className="py-1.5 pr-2 font-semibold">Ý nghĩa</th>
                           <th className="py-1.5 font-semibold">Đơn vị SI</th>
@@ -201,7 +202,7 @@ export function FormulasPage() {
                       </thead>
                       <tbody>
                         {item.symbols.map((s, idx) => (
-                          <tr key={idx} className="border-b border-[var(--border)]/60">
+                          <tr key={idx} className="border-b border-[var(--border-subtle)]/70">
                             <td className="py-1.5 pr-2 font-semibold"><Formula latex={s.symbol} /></td>
                             <td className="py-1.5 pr-2 text-[var(--text-primary)]">{s.meaning}</td>
                             <td className="py-1.5 text-[var(--text-secondary)]">{s.unitSI}</td>
