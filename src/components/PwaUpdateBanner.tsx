@@ -1,17 +1,59 @@
+import { useEffect, useRef } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useLocation } from 'react-router-dom';
 import { RefreshCw, X } from 'lucide-react';
 
+const CHECK_THROTTLE_MS = 30_000;
+
 export function PwaUpdateBanner() {
   const { pathname } = useLocation();
+  const regRef = useRef<ServiceWorkerRegistration | null>(null);
+  const lastCheckRef = useRef(0);
+
+  const checkForUpdate = () => {
+    const reg = regRef.current;
+    if (!reg) return;
+    const now = Date.now();
+    if (now - lastCheckRef.current < CHECK_THROTTLE_MS) return;
+    lastCheckRef.current = now;
+    void reg.update().catch(() => {
+      // ignore offline check failures
+    });
+  };
+
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
   } = useRegisterSW({
+    onRegisteredSW(_swUrl, reg) {
+      if (!reg) return;
+      regRef.current = reg;
+      lastCheckRef.current = Date.now();
+      void reg.update().catch(() => {
+        // ignore offline check failures
+      });
+    },
     onRegisterError(err: unknown) {
       console.warn('PWA register error:', err);
     },
   });
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') checkForUpdate();
+    };
+    const onFocus = () => checkForUpdate();
+    const onOnline = () => checkForUpdate();
+
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('online', onOnline);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('online', onOnline);
+    };
+  }, []);
 
   // Never show update prompt or interrupt during mock exam session, custom JSON import, or admin authoring
   const isBlockedRoute =

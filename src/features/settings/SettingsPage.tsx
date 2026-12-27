@@ -13,6 +13,7 @@ import {
   KeyRound,
   Monitor,
   Moon,
+  RefreshCw,
   ShieldCheck,
   Sun,
   Trash2,
@@ -206,6 +207,24 @@ export function SettingsPage({
     await setSetting(db, 'tfScoring', mode);
     setStatusMsg(`Đã lưu kiểu chấm Đúng/Sai: ${mode === 'bac_thang' ? 'Bậc thang (0,1 / 0,25 / 0,5 / 1,0)' : 'Chấm đều (0,25đ/ý)'}.`);
     setErrorMsg(null);
+  };
+
+  const handleForceRefreshApp = async () => {
+    setStatusMsg('Đang làm mới cache và kiểm tra bản mới nhất...');
+    setErrorMsg(null);
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+      window.location.reload();
+    } catch {
+      setErrorMsg('Không thể làm mới cache tự động. Hãy tải lại trang bằng Ctrl+Shift+R.');
+    }
   };
 
   const handleExport = async () => {
@@ -519,6 +538,17 @@ export function SettingsPage({
             </button>
           </div>
         )}
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="text-lg font-bold text-[var(--text-primary)]">Cập nhật phiên bản mới (PWA)</h2>
+        <p className="text-sm text-[var(--text-secondary)]">
+          Nếu điện thoại vẫn hiển thị giao diện cũ do bộ nhớ đệm ngoại tuyến, bấm nút dưới để tải bản mới nhất (<strong>giữ nguyên 100%</strong> tiến độ học trong IndexedDB).
+        </p>
+        <Button variant="secondary" onClick={() => void handleForceRefreshApp()}>
+          <RefreshCw className="h-5 w-5" aria-hidden="true" />
+          <span>Cập nhật bản mới nhất (Làm mới cache)</span>
+        </Button>
       </Card>
 
       <Card className="space-y-3">
