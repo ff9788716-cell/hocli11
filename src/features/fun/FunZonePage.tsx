@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Award, Clock, Flame, RefreshCw, Trophy, Zap } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
@@ -40,7 +40,12 @@ function pickBattleQuestions(subject: 'vatli11' | 'anh11'): BattleQ[] {
       .slice(0, 10)
       .map((q) => ({ id: q.id, subject: 'anh11', prompt: q.q, opts: q.opts, ans: q.ans }));
   }
-  const mcqs = PRACTICE_QUESTIONS.filter((q) => q.type === 'multiple_choice' && q.options?.length === 4);
+  const mcqs = PRACTICE_QUESTIONS.filter(
+    (q) =>
+      q.type === 'multiple_choice' &&
+      q.options?.length === 4 &&
+      q.options.some((o) => o.key === q.correctAnswer),
+  );
   return [...mcqs]
     .sort(() => Math.random() - 0.5)
     .slice(0, 10)
@@ -49,7 +54,7 @@ function pickBattleQuestions(subject: 'vatli11' | 'anh11'): BattleQ[] {
       subject: 'vatli11',
       prompt: q.prompt,
       opts: q.options!.map((o) => o.text),
-      ans: Math.max(0, q.options!.findIndex((o) => o.key === q.correctAnswer)),
+      ans: q.options!.findIndex((o) => o.key === q.correctAnswer),
     }));
 }
 
@@ -69,6 +74,21 @@ export function FunZonePage() {
   const [done, setDone] = useState(false);
   const [startedAt, setStartedAt] = useState(0);
   const [comboToast, setComboToast] = useState<string | null>(null);
+  const nextTimerRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const clearTimers = () => {
+    if (nextTimerRef.current !== null) {
+      window.clearTimeout(nextTimerRef.current);
+      nextTimerRef.current = null;
+    }
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => () => clearTimers(), []);
 
   // Leaderboard state
   const [lb, setLb] = useState<LbEntry[]>([]);
@@ -127,6 +147,7 @@ export function FunZonePage() {
   }, [qs.length, done, secsLeft]);
 
   const startBattle = (subj: 'vatli11' | 'anh11') => {
+    clearTimers();
     setSubject(subj);
     setQs(pickBattleQuestions(subj));
     setIdx(0);
@@ -160,10 +181,13 @@ export function FunZonePage() {
     if (ok && (res.state.combo >= 3 || res.leveledUp)) {
       triggerConfettiBurst();
       setComboToast(res.leveledUp ? `🎉 Lên cấp ${getLevelInfo(res.state.xp).title}!` : `🔥 Combo x${res.state.combo} (+${res.xpGained} XP)`);
-      window.setTimeout(() => setComboToast(null), 1600);
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = window.setTimeout(() => setComboToast(null), 1600);
     }
 
-    window.setTimeout(() => {
+    if (nextTimerRef.current !== null) window.clearTimeout(nextTimerRef.current);
+    nextTimerRef.current = window.setTimeout(() => {
+      nextTimerRef.current = null;
       if (idx + 1 >= qs.length) finishBattle(nextCorrect);
       else {
         setIdx((i) => i + 1);

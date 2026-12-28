@@ -249,6 +249,22 @@ export function DashboardPage() {
           })}
         </div>
       </section>
+
+      <Link
+        to="/vui"
+        className="flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 shadow-xs transition-colors hover:bg-[var(--bg-subtle)]"
+      >
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-warn-soft)] text-lg" aria-hidden="true">
+            🏆
+          </span>
+          <span className="min-w-0">
+            <span className="block text-sm font-bold text-[var(--text-primary)]">Đấu nhanh 5p &amp; Bảng xếp hạng</span>
+            <span className="block text-xs text-[var(--text-secondary)]">Tích XP lên cấp, Combo x5 và đua top cùng bạn bè</span>
+          </span>
+        </span>
+        <span className="text-sm font-bold text-[var(--accent-ch1)]" aria-hidden="true">→</span>
+      </Link>
     </div>
   );
 }

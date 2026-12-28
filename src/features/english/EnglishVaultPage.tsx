@@ -889,17 +889,26 @@ export function EnglishVaultPage() {
                         🔊 {w}
                       </button>
                     ))}
-                    {sr.exceptions.map((w) => (
-                      <button
-                        key={w}
-                        type="button"
-                        onClick={() => speakEnglish(w, false)}
-                        className="min-h-[44px] rounded-lg border border-[var(--color-error)] bg-[var(--color-error-soft)] px-2 font-semibold text-[var(--color-error)]"
-                      >
-                        ⚠ {w}
-                      </button>
-                    ))}
                   </div>
+                  {sr.exceptions.length > 0 && (
+                    <div className="space-y-1 pt-1">
+                      <span className="text-[11px] font-bold text-[var(--color-error)]">
+                        Ngoại lệ hay thi (bấm để nghe):
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {sr.exceptions.map((w) => (
+                          <button
+                            key={w}
+                            type="button"
+                            onClick={() => speakEnglish(w, false)}
+                            className="min-h-[44px] rounded-lg border border-[var(--color-error)] bg-[var(--color-error-soft)] px-2 font-semibold text-[var(--color-error)]"
+                          >
+                            ⚠ {w}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -225,8 +225,8 @@ export const PHONETICS_VOWELS: VowelRuleGroup[] = [
 ];
 
 export const PHONETICS_ENDINGS = [
-  { title: 'Đuôi -s / -es', rule: '/ɪz/ sau s, ss, sh, ch, x, z, ge, ce · /s/ sau p, t, k, f, θ · /z/ các âm còn lại.' },
-  { title: 'Đuôi -ed', rule: '/ɪd/ sau t, d · /t/ sau p, k, f, s, ʃ, tʃ (Sáng Sớm Chạy Khắp Phố Phường) · /d/ các âm còn lại.' },
+  { title: 'Đuôi -s / -es', rule: '/ɪz/ sau s, ss, sh, ch, x, z, ge, ce · /s/ sau p, t, k, f, θ (Thời Phong Kiến Phương Tây) · /z/ các âm còn lại.' },
+  { title: 'Đuôi -ed', rule: '/ɪd/ sau t, d · /t/ sau p, k, f, s, ʃ, tʃ, θ (Khi Sang Sông Phải Chờ Thu Phí) · /d/ các âm còn lại.' },
   { title: 'Chữ "c" & "ch"', rule: '"c" đọc /s/ trước e, i, y (center, city); đọc /k/ còn lại (carbon, culture).' },
 ];
 

@@ -24,13 +24,23 @@ interface LeaderboardEntry {
   updatedAt: string;
 }
 
+const USERNAME_RE = /^[\p{L}\p{N}._\- ]{3,30}$/u;
+
 // shortcut: in-memory fallback when KV unbound in local tests
 const memoryBoard = new Map<string, string>();
 
-function jsonResponse(body: unknown, status = 200): Response {
+export function resetLeaderboardMemoryStore(): void {
+  memoryBoard.clear();
+}
+
+function jsonResponse(body: unknown, status = 200, extraHeaders: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...extraHeaders,
+    },
   });
 }
 
@@ -38,6 +48,7 @@ export async function onRequest(context: CfContext): Promise<Response> {
   const req = context.request;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204 });
   const kv = context.env.ACCOUNTS_KV;
+  const extraHeaders = { 'X-Leaderboard-Storage': kv ? 'kv' : 'memory' };
 
   if (req.method === 'GET') {
     const entries: LeaderboardEntry[] = [];
@@ -69,7 +80,7 @@ export async function onRequest(context: CfContext): Promise<Response> {
       }
     }
     entries.sort((a, b) => b.xp - a.xp || b.correctCount - a.correctCount);
-    return jsonResponse({ ok: true, entries: entries.slice(0, 30) });
+    return jsonResponse({ ok: true, entries: entries.slice(0, 30) }, 200, extraHeaders);
   }
 
   if (req.method === 'POST') {
@@ -85,9 +96,9 @@ export async function onRequest(context: CfContext): Promise<Response> {
     } catch {
       return jsonResponse({ ok: false, error: 'INVALID_JSON' }, 400);
     }
-    const username = typeof body.username === 'string' ? body.username.trim().slice(0, 30) : '';
-    if (username.length < 2) {
-      return jsonResponse({ ok: false, error: 'INVALID_USERNAME' }, 400);
+    const username = typeof body.username === 'string' ? body.username.trim().replace(/\s+/g, ' ') : '';
+    if (!USERNAME_RE.test(username)) {
+      return jsonResponse({ ok: false, error: 'INVALID_USERNAME' }, 400, extraHeaders);
     }
     const entry: LeaderboardEntry = {
       username,
@@ -101,7 +112,7 @@ export async function onRequest(context: CfContext): Promise<Response> {
     const raw = JSON.stringify(entry);
     if (kv) await kv.put(key, raw);
     else memoryBoard.set(key, raw);
-    return jsonResponse({ ok: true, entry });
+    return jsonResponse({ ok: true, entry }, 200, extraHeaders);
   }
 
   return jsonResponse({ ok: false, error: 'METHOD_NOT_ALLOWED' }, 405);
