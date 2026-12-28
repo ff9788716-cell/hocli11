@@ -85,7 +85,7 @@ function tplPhStrong(): GeneratedChemMcq {
   const exp = randInt(1, 4);
   const isBase = Math.random() < 0.5;
   const conc = Number((10 ** -exp).toFixed(exp));
-  const concStr = conc.toString();
+  const concStr = conc.toString().replace('.', ',');
   const pH = isBase ? 14 - exp : exp;
   const substance = isBase ? pick(['NaOH', 'KOH']) : pick(['HCl', 'HNO<sub>3</sub>']);
   const correct = `${pH}.`;

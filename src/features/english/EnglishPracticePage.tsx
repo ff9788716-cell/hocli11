@@ -86,13 +86,15 @@ export function EnglishPracticePage() {
   const handleMcqPick = async (q: EnglishMcqQuestion, oi: number) => {
     if (mcqAnswers[q.id] !== undefined) return;
     setMcqAnswers((prev) => ({ ...prev, [q.id]: oi }));
-    await recordEnglishAttempt({
-      questionId: q.id,
-      unitId: q.unitId,
-      category: q.category,
-      isCorrect: oi === q.ans,
-    });
-    await progress.refresh();
+    if (!q.id.startsWith('en-gen-')) {
+      await recordEnglishAttempt({
+        questionId: q.id,
+        unitId: q.unitId,
+        category: q.category,
+        isCorrect: oi === q.ans,
+      });
+      await progress.refresh();
+    }
   };
 
   const handleWrittenCheck = async (w: EnglishRewriteQuestion) => {
@@ -181,6 +183,7 @@ export function EnglishPracticePage() {
               key={id}
               type="button"
               onClick={() => {
+                setAutoBatch(null);
                 setStatusFilter(id);
                 setChunkIdx(0);
               }}

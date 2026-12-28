@@ -150,12 +150,14 @@ export function EnglishExamPage() {
     for (const q of mixedQs) {
       const ok = mixedAns[q.id] === q.shuffledAns;
       if (ok) correct++;
-      await recordEnglishAttempt({
-        questionId: q.id,
-        unitId: q.unitId,
-        category: q.category,
-        isCorrect: ok,
-      });
+      if (!q.id.startsWith('en-gen-')) {
+        await recordEnglishAttempt({
+          questionId: q.id,
+          unitId: q.unitId,
+          category: q.category,
+          isCorrect: ok,
+        });
+      }
     }
     const score10 = Math.round((correct / mixedQs.length) * 100) / 10;
     await saveEnglishExamResult({
