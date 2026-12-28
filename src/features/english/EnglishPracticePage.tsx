@@ -308,11 +308,19 @@ export function EnglishPracticePage() {
 
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {q.opts.map((opt, oi) => {
-                      let cls = 'border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[var(--accent-ch1)]';
+                      const letter = String.fromCharCode(65 + oi);
+                      let cls = 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-ch1)]';
+                      let keyCls = 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
                       if (answered) {
-                        if (oi === q.ans) cls = 'border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-bold';
-                        else if (oi === chosen) cls = 'border-[var(--color-error)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-semibold';
-                        else cls = 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] opacity-60';
+                        if (oi === q.ans) {
+                          cls = 'border-[var(--color-success-border)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-medium';
+                          keyCls = 'border-[var(--color-success)] bg-[var(--color-success)] text-white';
+                        } else if (oi === chosen) {
+                          cls = 'border-[var(--color-error-border)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-medium';
+                          keyCls = 'border-[var(--color-error)] bg-[var(--color-error)] text-white';
+                        } else {
+                          cls = 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] opacity-60';
+                        }
                       }
                       return (
                         <button
@@ -320,15 +328,19 @@ export function EnglishPracticePage() {
                           type="button"
                           disabled={answered}
                           onClick={() => void handleMcqPick(q, oi)}
-                          className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-sm transition-colors ${cls}`}
+                          className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-left text-[15px] transition-all duration-150 active:scale-[0.99] ${cls}`}
                         >
-                          <strong>{String.fromCharCode(65 + oi)}.</strong>{' '}
-                          <UnderlinedPrompt text={opt} />
-                          {showPosHints && q.posHints && (
-                            <span className="ml-1.5 text-xs font-bold text-[var(--color-warn)]">
-                              ({q.posHints[oi]})
-                            </span>
-                          )}
+                          <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${keyCls}`}>
+                            {letter}
+                          </span>
+                          <span className="min-w-0 leading-snug">
+                            <UnderlinedPrompt text={opt} />
+                            {showPosHints && q.posHints && (
+                              <span className="ml-1.5 text-xs font-medium text-[var(--color-warn)]">
+                                ({q.posHints[oi]})
+                              </span>
+                            )}
+                          </span>
                         </button>
                       );
                     })}

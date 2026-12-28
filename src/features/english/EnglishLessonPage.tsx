@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookMarked,
   CheckCircle2,
+  Gauge,
+  Lightbulb,
   Volume2,
 } from 'lucide-react';
 import { Button } from '@/components/Button';
@@ -361,7 +364,7 @@ export function EnglishLessonPage() {
                     aria-label={`Nghe chậm ${v.word}`}
                     className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
                   >
-                    🐢
+                    <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -402,10 +405,10 @@ export function EnglishLessonPage() {
               ))}
             </div>
             <p className="rounded-lg bg-[var(--accent-ch1-soft)] px-3 py-2 text-xs font-medium text-[var(--text-primary)]">
-              <strong className="text-[var(--accent-ch1)]">⚡ Mẹo 3 giây:</strong> {g.tip}
+              <strong className="inline-flex items-center gap-1 text-[var(--accent-ch1)]"><Lightbulb className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />Mẹo nhanh:</strong> {g.tip}
             </p>
             <p className="rounded-lg bg-[var(--color-warn-soft)] px-3 py-2 text-xs font-medium text-[var(--text-primary)]">
-              <strong className="text-[var(--color-warn)]">⚠️ Bẫy hay sai:</strong> {g.trap}
+              <strong className="inline-flex items-center gap-1 text-[var(--color-warn)]"><AlertTriangle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />Lưu ý bẫy hay sai:</strong> {g.trap}
             </p>
             <div className="space-y-1.5">
               {g.examples.map((ex) => (
@@ -428,7 +431,7 @@ export function EnglishLessonPage() {
                       aria-label="Nghe chậm"
                       className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-xs"
                     >
-                      🐢
+                      <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -462,16 +465,18 @@ export function EnglishLessonPage() {
                 <button
                   type="button"
                   onClick={() => speakEnglish(unitReading.text, false)}
-                  className="min-h-[44px] rounded-lg bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--accent-ch1)] px-3 text-xs font-semibold text-[var(--accent-ch1-ink)]"
                 >
-                  🔊 Nghe
+                  <Volume2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Nghe</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => speakEnglish(unitReading.text, true)}
-                  className="min-h-[44px] rounded-lg bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--color-success-soft)] px-3 text-xs font-semibold text-[var(--color-success)]"
                 >
-                  🐢 Chậm
+                  <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Đọc chậm</span>
                 </button>
               </div>
             </div>

@@ -1,9 +1,13 @@
 import { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   CheckCircle2,
   Copy,
+  Gauge,
+  Lightbulb,
   Search,
   Shuffle,
+  ThumbsUp,
   Volume2,
 } from 'lucide-react';
 import { Button } from '@/components/Button';
@@ -520,7 +524,7 @@ export function EnglishVaultPage() {
                           aria-label={`Nghe chậm ${item.word}`}
                           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
                         >
-                          🐢
+                          <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -561,7 +565,7 @@ export function EnglishVaultPage() {
               {!currentCard ? (
                 <Card className="space-y-3 text-center">
                   <p className="text-base font-bold text-[var(--color-success)]">
-                    🎉 Em đã thuộc hết toàn bộ từ trong nhóm này!
+                    Hoàn thành tất cả từ vựng trong nhóm này.
                   </p>
                   <Button variant="secondary" onClick={() => setFcOnlyNew(false)}>
                     Xem lại tất cả
@@ -583,7 +587,7 @@ export function EnglishVaultPage() {
                     aria-label="Lật thẻ flashcard"
                   >
                     <div className={`flashcard-inner h-full w-full ${fcFlipped ? 'is-flipped' : ''}`}>
-                      <div className="flashcard-face absolute inset-0 flex flex-col items-center justify-center rounded-3xl border-2 border-[var(--accent-ch1)] bg-[var(--bg-card)] p-5 text-center shadow-sm">
+                      <div className="flashcard-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 border-[var(--accent-ch1)] bg-[var(--bg-card)] p-5 text-center shadow-xs">
                         <span className="mb-2 rounded-lg bg-[var(--accent-ch1-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-ch1)]">
                           {currentCard.badge}
                         </span>
@@ -600,9 +604,10 @@ export function EnglishVaultPage() {
                               e.stopPropagation();
                               speakEnglish(currentCard.word, false);
                             }}
-                            className="min-h-[44px] rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-semibold text-[var(--accent-ch1)]"
                           >
-                            🔊 Bản xứ
+                            <Volume2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            <span>Nghe chuẩn</span>
                           </button>
                           <button
                             type="button"
@@ -610,15 +615,16 @@ export function EnglishVaultPage() {
                               e.stopPropagation();
                               speakEnglish(currentCard.word, true);
                             }}
-                            className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-bold text-[var(--color-success)]"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-semibold text-[var(--color-success)]"
                           >
-                            🐢 Giáo viên
+                            <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            <span>Đọc chậm</span>
                           </button>
                         </div>
                         <span className="mt-3 text-xs text-[var(--text-secondary)]">Chạm vào thẻ để lật nghĩa</span>
                       </div>
 
-                      <div className="flashcard-face flashcard-back absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-[var(--accent-ch1)] p-5 text-center text-[var(--accent-ch1-ink)] shadow-sm">
+                      <div className="flashcard-face flashcard-back absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-[var(--accent-ch1)] p-5 text-center text-[var(--accent-ch1-ink)] shadow-xs">
                         <span className="mb-1 text-xs font-bold uppercase opacity-80">Nghĩa tiếng Việt</span>
                         <div className="text-xl font-bold">{currentCard.mean}</div>
                         <p className="mt-3 rounded-xl bg-black/15 px-3 py-2 text-xs">{currentCard.tip}</p>
@@ -788,10 +794,10 @@ export function EnglishVaultPage() {
               ))}
             </div>
             <div className="rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] p-3 text-sm text-[var(--text-primary)]">
-              <strong className="text-[var(--accent-ch1)]">⚡ Mẹo chọn nhanh 3 giây:</strong> {activeGrammar.tip}
+              <strong className="inline-flex items-center gap-1 text-[var(--accent-ch1)]"><Lightbulb className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />Mẹo chọn nhanh:</strong> {activeGrammar.tip}
             </div>
             <div className="rounded-xl border border-[var(--color-warn)] bg-[var(--color-warn-soft)] p-3 text-sm text-[var(--text-primary)]">
-              <strong className="text-[var(--color-warn)]">⚠️ Bẫy thường gặp:</strong> {activeGrammar.trap}
+              <strong className="inline-flex items-center gap-1 text-[var(--color-warn)]"><AlertTriangle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />Lưu ý bẫy hay sai:</strong> {activeGrammar.trap}
             </div>
             <div className="space-y-2">
               <div className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
@@ -818,7 +824,7 @@ export function EnglishVaultPage() {
                       onClick={() => speakEnglish(ex, true)}
                       className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
                     >
-                      🐢
+                      <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -884,9 +890,10 @@ export function EnglishVaultPage() {
                         key={w}
                         type="button"
                         onClick={() => speakEnglish(w, false)}
-                        className="min-h-[44px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 font-semibold text-[var(--text-primary)]"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 font-medium text-[var(--text-primary)]"
                       >
-                        🔊 {w}
+                        <Volume2 className="h-3.5 w-3.5 text-[var(--accent-ch1)]" strokeWidth={1.75} aria-hidden="true" />
+                        <span>{w}</span>
                       </button>
                     ))}
                   </div>
@@ -901,9 +908,10 @@ export function EnglishVaultPage() {
                             key={w}
                             type="button"
                             onClick={() => speakEnglish(w, false)}
-                            className="min-h-[44px] rounded-lg border border-[var(--color-error)] bg-[var(--color-error-soft)] px-2 font-semibold text-[var(--color-error)]"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--color-error-border)] bg-[var(--color-error-soft)] px-2.5 font-medium text-[var(--color-error)]"
                           >
-                            ⚠ {w}
+                            <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                            <span>{w}</span>
                           </button>
                         ))}
                       </div>
@@ -937,16 +945,18 @@ export function EnglishVaultPage() {
                   <button
                     type="button"
                     onClick={() => speakEnglish(c.ask, false)}
-                    className="block min-h-[44px] w-full rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
+                    className="flex min-h-[44px] w-full items-center gap-2 rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
                   >
-                    <strong>Nói:</strong> 🔊 {c.ask}
+                    <Volume2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent-ch1)]" strokeWidth={1.75} aria-hidden="true" />
+                    <span><strong>Nói:</strong> {c.ask}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => speakEnglish(c.reply, false)}
-                    className="block min-h-[44px] w-full rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
+                    className="flex min-h-[44px] w-full items-center gap-2 rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
                   >
-                    <strong>Đáp:</strong> 🔊 {c.reply}
+                    <Volume2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent-ch1)]" strokeWidth={1.75} aria-hidden="true" />
+                    <span><strong>Đáp:</strong> {c.reply}</span>
                   </button>
                 </div>
               ))}
@@ -1023,29 +1033,29 @@ export function EnglishVaultPage() {
                 <h2 className="text-base font-bold text-[var(--text-primary)]">2. Từ vựng Ý tưởng Việt Nam – ASEAN</h2>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="space-y-2 rounded-xl bg-[var(--color-success-soft)]/50 p-3">
-                    <h3 className="text-xs font-bold text-[var(--color-success)]">👍 Lợi ích (Advantages)</h3>
+                    <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-success)]"><ThumbsUp className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />Lợi ích (Advantages)</h3>
                     {ASEAN_ESSAY_VOCAB.adv.map((v) => (
                       <div key={v.en} className="flex items-center justify-between gap-2 rounded-lg bg-[var(--bg-card)] px-2.5 py-1.5 text-xs">
                         <div>
                           <div lang="en" className="font-bold text-[var(--text-primary)]">{v.en}</div>
                           <div className="text-[var(--text-secondary)]">{v.vi}</div>
                         </div>
-                        <button type="button" onClick={() => speakEnglish(v.en, false)} className="min-h-[44px] min-w-[44px] rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
-                          🔊
+                        <button type="button" onClick={() => speakEnglish(v.en, false)} aria-label={`Nghe ${v.en}`} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
+                          <Volume2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                         </button>
                       </div>
                     ))}
                   </div>
                   <div className="space-y-2 rounded-xl bg-[var(--color-error-soft)]/50 p-3">
-                    <h3 className="text-xs font-bold text-[var(--color-error)]">⚠️ Bất lợi (Disadvantages)</h3>
+                    <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-error)]"><AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />Bất lợi (Disadvantages)</h3>
                     {ASEAN_ESSAY_VOCAB.dis.map((v) => (
                       <div key={v.en} className="flex items-center justify-between gap-2 rounded-lg bg-[var(--bg-card)] px-2.5 py-1.5 text-xs">
                         <div>
                           <div lang="en" className="font-bold text-[var(--text-primary)]">{v.en}</div>
                           <div className="text-[var(--text-secondary)]">{v.vi}</div>
                         </div>
-                        <button type="button" onClick={() => speakEnglish(v.en, false)} className="min-h-[44px] min-w-[44px] rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
-                          🔊
+                        <button type="button" onClick={() => speakEnglish(v.en, false)} aria-label={`Nghe ${v.en}`} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
+                          <Volume2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                         </button>
                       </div>
                     ))}
@@ -1060,11 +1070,13 @@ export function EnglishVaultPage() {
                     <h2 className="text-base font-bold text-[var(--text-primary)]">3. Viet Nam &amp; ASEAN</h2>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    <button type="button" onClick={() => speakEnglish(fullSampleText, false)} className="min-h-[44px] rounded-xl bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]">
-                      🔊 Nghe
+                    <button type="button" onClick={() => speakEnglish(fullSampleText, false)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-semibold text-[var(--accent-ch1-ink)]">
+                      <Volume2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Nghe</span>
                     </button>
-                    <button type="button" onClick={() => speakEnglish(fullSampleText, true)} className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]">
-                      🐢 Chậm
+                    <button type="button" onClick={() => speakEnglish(fullSampleText, true)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-semibold text-[var(--color-success)]">
+                      <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Đọc chậm</span>
                     </button>
                     <button type="button" onClick={() => setHlOn((v) => !v)} className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 text-xs font-bold text-[var(--text-primary)]">
                       Từ nối: {hlOn ? 'BẬT' : 'TẮT'}
@@ -1241,16 +1253,18 @@ function ReadingCard({ reading }: { reading: (typeof MINI_READINGS)[number] }) {
           <button
             type="button"
             onClick={() => speakEnglish(reading.text, false)}
-            className="min-h-[44px] rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-bold text-[var(--accent-ch1-ink)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-semibold text-[var(--accent-ch1-ink)]"
           >
-            🔊 Nghe bài
+            <Volume2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Nghe bài</span>
           </button>
           <button
             type="button"
             onClick={() => speakEnglish(reading.text, true)}
-            className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-bold text-[var(--color-success)]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-semibold text-[var(--color-success)]"
           >
-            🐢 Đọc chậm
+            <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>Đọc chậm</span>
           </button>
         </div>
       </div>

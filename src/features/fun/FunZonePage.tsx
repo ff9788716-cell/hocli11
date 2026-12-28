@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Award, Clock, Flame, RefreshCw, Trophy, Zap } from 'lucide-react';
+import {
+  Award,
+  Check,
+  Clock,
+  Flame,
+  Lock,
+  RefreshCw,
+  Timer,
+  Trophy,
+  Zap,
+} from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { RichText } from '@/components/RichText';
@@ -180,7 +190,11 @@ export function FunZonePage() {
     setStats(res.state);
     if (ok && (res.state.combo >= 3 || res.leveledUp)) {
       triggerConfettiBurst();
-      setComboToast(res.leveledUp ? `🎉 Lên cấp ${getLevelInfo(res.state.xp).title}!` : `🔥 Combo x${res.state.combo} (+${res.xpGained} XP)`);
+      setComboToast(
+        res.leveledUp
+          ? `Lên cấp ${getLevelInfo(res.state.xp).title}`
+          : `Chuỗi ${res.state.combo} câu đúng (+${res.xpGained} XP)`,
+      );
       if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
       toastTimerRef.current = window.setTimeout(() => setComboToast(null), 1600);
     }
@@ -202,28 +216,30 @@ export function FunZonePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-[var(--text-primary)]">Góc Giải Trí &amp; Đua Top</h1>
-        <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-          Đấu nhanh 5 phút, tích XP lên cấp, săn huy hiệu và so tài cùng bạn bè!
+        <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+          Luyện nhanh &amp; Bảng xếp hạng
+        </h1>
+        <p className="mt-1 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+          Trả lời 10 câu ngẫu nhiên trong 5 phút, tích lũy điểm ôn tập và theo dõi tiến bộ cùng nhóm học.
         </p>
       </div>
 
       {/* Level Banner */}
-      <Card className="space-y-2">
+      <Card className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="rounded-lg bg-[var(--accent-ch1-soft)] px-2.5 py-1 text-xs font-bold text-[var(--accent-ch1)]">
+            <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-ch1)]">
               Cấp {level.level} · {level.title}
             </span>
-            <span className="text-sm font-bold text-[var(--text-primary)]">{stats.xp} XP</span>
+            <span className="text-sm font-medium tabular-nums text-[var(--text-primary)]">{stats.xp} XP</span>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-warn)]">
-            <Flame className="h-4 w-4" aria-hidden="true" />
-            Combo tốt nhất: x{stats.bestCombo}
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-[var(--color-warn)]">
+            <Flame className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            Chuỗi đúng dài nhất: {stats.bestCombo}
           </span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
-          <div className="h-full rounded-full bg-[var(--accent-ch1)] transition-all" style={{ width: `${progressPct}%` }} />
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+          <div className="h-full rounded-full bg-[var(--accent-ch1)] transition-all duration-200" style={{ width: `${progressPct}%` }} />
         </div>
       </Card>
 
@@ -231,27 +247,27 @@ export function FunZonePage() {
       <div className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-subtle)] p-1">
         {(
           [
-            ['battle', 'Đấu nhanh 5p', Zap],
+            ['battle', 'Luyện nhanh 5p', Timer],
             ['lb', 'Xếp hạng', Trophy],
-            ['badges', 'Huy hiệu', Award],
+            ['badges', 'Thành tích', Award],
           ] as const
         ).map(([id, lbl, Icon]) => (
           <button
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-bold sm:text-sm ${
-              tab === id ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)]'
+            className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors sm:text-sm ${
+              tab === id ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            <Icon className="h-4 w-4" aria-hidden="true" />
+            <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>{lbl}</span>
           </button>
         ))}
       </div>
 
       {comboToast && (
-        <div className="rounded-xl border border-[var(--color-warn)] bg-[var(--color-warn-soft)] px-4 py-2 text-center text-sm font-bold text-[var(--color-warn)]">
+        <div className="rounded-xl border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-4 py-2.5 text-center text-sm font-medium text-[var(--color-warn)]">
           {comboToast}
         </div>
       )}
@@ -261,44 +277,62 @@ export function FunZonePage() {
         <div className="space-y-4">
           {qs.length === 0 ? (
             <Card className="space-y-3">
-              <h2 className="text-base font-bold text-[var(--text-primary)]">Chọn môn Đấu nhanh (10 câu · 5 phút)</h2>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <Button onClick={() => startBattle('anh11')}>🇬🇧 Đấu Tiếng Anh 11 (10 câu)</Button>
-                <Button variant="secondary" onClick={() => startBattle('vatli11')}>⚡ Đấu Vật lí 11 (10 câu)</Button>
+              <h2 className="text-base font-semibold text-[var(--text-primary)]">
+                Chọn môn ôn tập nhanh (10 câu · 5 phút)
+              </h2>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <Button onClick={() => startBattle('anh11')}>Bắt đầu: Tiếng Anh 11 (10 câu)</Button>
+                <Button variant="secondary" onClick={() => startBattle('vatli11')}>Bắt đầu: Vật lí 11 (10 câu)</Button>
               </div>
             </Card>
           ) : done ? (
             <Card className="space-y-3 border-[var(--accent-ch1)] text-center">
-              <div className="text-3xl font-bold text-[var(--text-primary)]">{correct}/{qs.length} câu đúng</div>
-              <p className="text-sm text-[var(--text-secondary)]">
-                Thời gian: {formatTime(Math.max(0, 300 - secsLeft))} · Đã cộng XP &amp; tự cập nhật bảng xếp hạng!
+              <div className="text-3xl font-semibold tabular-nums text-[var(--text-primary)]">{correct}/{qs.length} câu đúng</div>
+              <p className="text-[15px] tabular-nums text-[var(--text-secondary)]">
+                Thời gian: {formatTime(Math.max(0, 300 - secsLeft))} · Điểm ôn tập đã được cộng và đồng bộ.
               </p>
               <div className="flex flex-wrap justify-center gap-2">
-                <Button onClick={() => startBattle(subject)}>Chơi trận mới</Button>
+                <Button onClick={() => startBattle(subject)}>Làm lượt mới</Button>
                 <Button variant="secondary" onClick={() => setTab('lb')}>Xem bảng xếp hạng</Button>
               </div>
             </Card>
           ) : (
-            <Card className="space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span className="rounded-lg bg-[var(--accent-ch1-soft)] px-2.5 py-1 text-[var(--accent-ch1)]">
-                  Câu {idx + 1}/{qs.length}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-lg bg-[var(--color-error-soft)] px-2.5 py-1 text-[var(--color-error)]">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  {formatTime(secsLeft)}
-                </span>
+            <Card className="space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-1 tabular-nums text-[var(--accent-ch1)]">
+                    Câu {idx + 1}/{qs.length}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[var(--color-error-border)] bg-[var(--color-error-soft)] px-2.5 py-1 tabular-nums text-[var(--color-error)]">
+                    <Clock className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    {formatTime(secsLeft)}
+                  </span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent-ch1)] transition-all duration-200"
+                    style={{ width: `${Math.round(((idx + 1) / qs.length) * 100)}%` }}
+                  />
+                </div>
               </div>
-              <div className="text-sm font-bold text-[var(--text-primary)] sm:text-base">
+              <div className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
                 {curQ.subject === 'anh11' ? <UnderlinedPrompt text={curQ.prompt} /> : <RichText text={curQ.prompt} />}
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {curQ.opts.map((opt, oi) => {
-                  let cls = 'border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-primary)]';
+                  const letter = String.fromCharCode(65 + oi);
+                  let cls = 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-ch1)]';
+                  let keyCls = 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
                   if (chosen !== null) {
-                    if (oi === curQ.ans) cls = 'border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-bold';
-                    else if (oi === chosen) cls = 'border-[var(--color-error)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-bold';
-                    else cls = 'border-[var(--border-subtle)] bg-[var(--bg-page)] opacity-60';
+                    if (oi === curQ.ans) {
+                      cls = 'border-[var(--color-success-border)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-medium';
+                      keyCls = 'border-[var(--color-success)] bg-[var(--color-success)] text-white';
+                    } else if (oi === chosen) {
+                      cls = 'border-[var(--color-error-border)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-medium';
+                      keyCls = 'border-[var(--color-error)] bg-[var(--color-error)] text-white';
+                    } else {
+                      cls = 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] opacity-60';
+                    }
                   }
                   return (
                     <button
@@ -306,10 +340,14 @@ export function FunZonePage() {
                       type="button"
                       disabled={chosen !== null}
                       onClick={() => pickAnswer(oi)}
-                      className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-sm ${cls}`}
+                      className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-[15px] transition-all duration-150 active:scale-[0.99] ${cls}`}
                     >
-                      <strong>{String.fromCharCode(65 + oi)}.</strong>{' '}
-                      {curQ.subject === 'anh11' ? <UnderlinedPrompt text={opt} /> : <RichText text={opt} />}
+                      <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${keyCls}`}>
+                        {letter}
+                      </span>
+                      <span className="min-w-0 leading-snug">
+                        {curQ.subject === 'anh11' ? <UnderlinedPrompt text={opt} /> : <RichText text={opt} />}
+                      </span>
                     </button>
                   );
                 })}
@@ -323,38 +361,40 @@ export function FunZonePage() {
       {tab === 'lb' && (
         <Card className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-[var(--text-primary)]">Bảng xếp hạng nhóm bạn</h2>
+            <h2 className="text-base font-semibold text-[var(--text-primary)]">Bảng xếp hạng nhóm học</h2>
             <div className="flex gap-1.5">
-              <Button variant="secondary" onClick={() => void fetchLeaderboard()} disabled={lbBusy}>
-                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              <Button variant="secondary" onClick={() => void fetchLeaderboard()} disabled={lbBusy} aria-label="Làm mới bảng xếp hạng">
+                <RefreshCw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               </Button>
               <Button onClick={() => void syncMyScore(stats)} disabled={!account?.username}>
-                Cập nhật điểm tôi
+                Cập nhật điểm
               </Button>
             </div>
           </div>
-          {lbMsg && <p className="text-xs font-semibold text-[var(--color-success)]">{lbMsg}</p>}
+          {lbMsg && <p className="text-xs font-medium text-[var(--color-success)]">{lbMsg}</p>}
           {lb.length === 0 ? (
-            <p className="text-sm text-[var(--text-secondary)]">Chưa có ai lên bảng xếp hạng. Bấm <strong>Cập nhật điểm tôi</strong> để mở hàng nhé!</p>
+            <p className="text-[15px] text-[var(--text-secondary)]">
+              Chưa có dữ liệu xếp hạng. Chọn <strong>Cập nhật điểm</strong> để ghi nhận kết quả đầu tiên.
+            </p>
           ) : (
             <div className="space-y-2">
               {lb.map((row, i) => (
                 <div
                   key={row.username}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2.5 text-sm"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm"
                 >
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <span className="w-7 text-center font-bold text-[var(--accent-ch1)]">
-                      {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`}
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-semibold tabular-nums ${i < 3 ? 'bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]' : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'}`}>
+                      {i + 1}
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate font-bold text-[var(--text-primary)]">{row.username}</div>
-                      <div className="text-xs text-[var(--text-secondary)]">
-                        {getLevelInfo(row.xp).title} · Đúng {row.correctCount} câu · Combo x{row.bestCombo}
+                      <div className="truncate font-semibold text-[var(--text-primary)]">{row.username}</div>
+                      <div className="text-xs tabular-nums text-[var(--text-secondary)]">
+                        {getLevelInfo(row.xp).title} · Đúng {row.correctCount} câu · Chuỗi {row.bestCombo}
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 font-bold text-[var(--accent-ch1)]">{row.xp} XP</span>
+                  <span className="shrink-0 font-semibold tabular-nums text-[var(--accent-ch1)]">{row.xp} XP</span>
                 </div>
               ))}
             </div>
@@ -367,17 +407,21 @@ export function FunZonePage() {
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {BADGE_DEFS.map((b) => {
             const unlocked = stats.badges.includes(b.id);
+            const Icon = b.id === 'lightning' ? Zap : b.id === 'perfect_10' ? Trophy : b.id === 'combo_5' ? Flame : Award;
             return (
               <Card
                 key={b.id}
-                className={`flex items-start gap-3 p-3.5 ${unlocked ? 'border-[var(--color-success)] bg-[var(--color-success-soft)]/30' : 'opacity-60'}`}
+                className={`flex items-start gap-3 p-4 ${unlocked ? 'border-[var(--color-success-border)] bg-[var(--color-success-soft)]/50' : 'opacity-70'}`}
               >
-                <span className="text-2xl" aria-hidden="true">{b.emoji}</span>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${unlocked ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]' : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'}`}>
+                  {unlocked ? <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" /> : <Lock className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />}
+                </span>
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-[var(--text-primary)]">
-                    {b.title} {unlocked ? '✓' : '🔒'}
+                  <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]">
+                    <span>{b.title}</span>
+                    {unlocked && <Check className="h-4 w-4 text-[var(--color-success)]" strokeWidth={2} aria-label="Đã đạt" />}
                   </div>
-                  <p className="text-xs text-[var(--text-secondary)]">{b.desc}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">{b.desc}</p>
                 </div>
               </Card>
             );

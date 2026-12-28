@@ -323,7 +323,7 @@ export function FlashcardPage() {
       {!currentCard ? (
         <Card className="space-y-3 text-center">
           <p className="text-xl font-bold text-[var(--color-success)]">
-            🎉 Hoàn thành lượt ôn thẻ!
+            Hoàn thành lượt ôn thẻ
           </p>
           <p className="text-base text-[var(--text-secondary)]">
             Phiên này em đã chốt nhớ <strong>{sessionDone} thẻ</strong>.

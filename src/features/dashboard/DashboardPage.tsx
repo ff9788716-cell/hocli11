@@ -10,6 +10,7 @@ import {
   ImagePlus,
   Layers,
   RefreshCw,
+  Trophy,
 } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { EnvWarningBanner } from '@/components/EnvWarningBanner';
@@ -28,10 +29,10 @@ const ERROR_REASON_LABELS: Record<string, string> = {
 };
 
 const QUICK_LINKS = [
-  { to: '/thi', label: 'Thi thử 45p', sub: '8 đề chuẩn & tự tạo đề', Icon: Clock },
-  { to: '/cap-toc-7-ngay', label: 'Cấp tốc 7 ngày', sub: 'Lập lịch ôn theo ngày thi', Icon: CalendarCheck },
-  { to: '/flashcard', label: 'Flashcard 3D', sub: 'Lật thẻ & tự đổi số', Icon: Layers },
-  { to: '/chan-doan', label: 'Chẩn đoán gốc', sub: 'Kiểm tra nhanh 18 câu', Icon: Compass },
+  { to: '/thi', label: 'Đề ôn tập 45p', sub: 'Đề chuẩn GDPT 2018 & tự tạo đề', Icon: Clock },
+  { to: '/cap-toc-7-ngay', label: 'Lộ trình 7 ngày', sub: 'Phân bổ bài theo ngày thi', Icon: CalendarCheck },
+  { to: '/flashcard', label: 'Thẻ ghi nhớ', sub: 'Công thức & bài tập tự đổi số', Icon: Layers },
+  { to: '/chan-doan', label: 'Kiểm tra nền tảng', sub: 'Rà soát nhanh 18 câu cơ bản', Icon: Compass },
 ] as const;
 
 function readExamDate(): string {
@@ -70,21 +71,21 @@ export function DashboardPage() {
       <Card className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
-            <h1 className="text-2xl font-bold leading-tight text-[var(--text-primary)]">
-              Hôm nay học gì?
+            <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
+              Vật lí 11 · Kết nối tri thức
             </h1>
-            <p className="text-base text-[var(--text-secondary)]">
+            <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">
               {firstAttemptTotal > 0
                 ? `Đã làm ${firstAttemptTotal} câu lần đầu · ${overallMastery.percent === null ? overallMastery.label : `${overallMastery.percent}% chính xác (${overallMastery.label})`}.`
-                : 'Chọn một cụm 5 câu ngắn để bắt đầu ôn tập hôm nay.'}
+                : 'Chọn một chuyên đề hoặc cụm 5 câu bài tập tự luyện để bắt đầu.'}
             </p>
           </div>
 
           <div
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[var(--bg-subtle)] px-3 py-1.5 text-sm font-bold text-[var(--text-primary)]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[var(--bg-subtle)] px-2.5 py-1.5 text-sm font-medium tabular-nums text-[var(--text-primary)]"
             aria-label={`Chuỗi ${streakDays} ngày học liên tiếp`}
           >
-            <Flame className="h-4 w-4 shrink-0 text-[var(--accent-ch1)]" aria-hidden="true" />
+            <Flame className="h-4 w-4 shrink-0 text-[var(--accent-ch1)]" strokeWidth={1.75} aria-hidden="true" />
             <span>{streakDays} ngày</span>
           </div>
         </div>
@@ -255,12 +256,12 @@ export function DashboardPage() {
         className="flex min-h-[60px] items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 shadow-xs transition-colors hover:bg-[var(--bg-subtle)]"
       >
         <span className="flex min-w-0 items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-warn-soft)] text-lg" aria-hidden="true">
-            🏆
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-warn-soft)] text-[var(--color-warn)]" aria-hidden="true">
+            <Trophy className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </span>
           <span className="min-w-0">
-            <span className="block text-sm font-bold text-[var(--text-primary)]">Đấu nhanh 5p &amp; Bảng xếp hạng</span>
-            <span className="block text-xs text-[var(--text-secondary)]">Tích XP lên cấp, Combo x5 và đua top cùng bạn bè</span>
+            <span className="block text-sm font-semibold text-[var(--text-primary)]">Luyện nhanh 5p &amp; Bảng xếp hạng</span>
+            <span className="block text-xs text-[var(--text-secondary)]">Ôn 10 câu ngẫu nhiên và theo dõi tiến độ nhóm học</span>
           </span>
         </span>
         <span className="text-sm font-bold text-[var(--accent-ch1)]" aria-hidden="true">→</span>

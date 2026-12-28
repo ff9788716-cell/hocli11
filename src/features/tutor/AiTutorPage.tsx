@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, Bot, Send, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
+import { AlertTriangle, BookOpen, Bot, MessageCircle, Send, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Formula } from '@/components/Formula';
@@ -165,16 +165,18 @@ export function AiTutorPage() {
             <button
               type="button"
               onClick={() => setTutorStyle('standard')}
-              className={`min-h-[44px] rounded-lg px-3 text-xs font-bold ${tutorStyle === 'standard' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)]'}`}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors ${tutorStyle === 'standard' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)]'}`}
             >
-              📘 Chuẩn SGK
+              <BookOpen className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Chuẩn SGK</span>
             </button>
             <button
               type="button"
               onClick={() => setTutorStyle('friendly')}
-              className={`min-h-[44px] rounded-lg px-3 text-xs font-bold ${tutorStyle === 'friendly' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)]'}`}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors ${tutorStyle === 'friendly' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)]'}`}
             >
-              😄 Bạn thân Gen Z
+              <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Gần gũi, dễ nhớ</span>
             </button>
           </div>
         </div>

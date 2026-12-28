@@ -97,8 +97,8 @@ export function AppShell({
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
       <OfflineBanner />
 
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
+      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
           <SubjectSwitcher disabled={isMockExamSession} />
 
           {!isMockExamSession && (
@@ -190,7 +190,7 @@ export function AppShell({
               <div
                 role="dialog"
                 aria-label="Chọn cỡ chữ hiển thị"
-                className="fixed right-2 top-[64px] z-40 w-[calc(100vw-16px)] max-w-[320px] space-y-2.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-3 shadow-lg sm:absolute sm:right-0 sm:top-[52px]"
+                className="fixed right-2 top-[64px] z-40 w-[calc(100vw-16px)] max-w-[320px] space-y-2.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-3 shadow-sm sm:absolute sm:right-0 sm:top-[52px]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-[var(--text-primary)]">
@@ -244,7 +244,7 @@ export function AppShell({
       </header>
 
       <main
-        className={`mx-auto max-w-4xl px-4 pt-5 sm:px-6 sm:pt-7 ${
+        className={`mx-auto max-w-5xl px-4 pt-5 sm:px-6 sm:pt-7 ${
           showBottomNav ? 'pb-28 md:pb-12' : 'pb-12'
         }`}
       >

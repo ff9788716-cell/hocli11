@@ -17,8 +17,8 @@ export default defineConfig({
         description:
           'Ứng dụng ôn thi Lớp 11 GDPT 2018 (Kết nối tri thức: Vật Lí 11 & Tiếng Anh 11 Global Success) chống mất gốc, học và thi thử offline.',
         lang: 'vi',
-        theme_color: '#1e3a8a',
-        background_color: '#0f172a',
+        theme_color: '#2563eb',
+        background_color: '#f8fafc',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',

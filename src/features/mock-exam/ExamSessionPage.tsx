@@ -554,7 +554,7 @@ export function ExamSessionPage() {
   return (
     <div className="space-y-4">
       {/* Top sticky exam bar */}
-      <div className="sticky top-[61px] z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]/95 p-3 backdrop-blur-sm">
+      <div className="sticky top-[61px] z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-3 shadow-xs">
         <div
           className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-lg font-bold tabular-nums ${
             isLowTime

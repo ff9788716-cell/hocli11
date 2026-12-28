@@ -33,7 +33,7 @@ export function Drawer({ open, onClose, title, children }: DrawerProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--bg-card)] shadow-xl">
+      <div className="flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--bg-card)] shadow-sm">
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3">
           <h2 className="text-lg font-bold text-[var(--text-primary)]">{title}</h2>
           <button

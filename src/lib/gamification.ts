@@ -8,26 +8,25 @@ export interface LevelInfo {
 }
 
 export const LEVELS: LevelInfo[] = [
-  { level: 1, title: 'Mất gốc', minXp: 0, nextXp: 100 },
+  { level: 1, title: 'Khởi đầu', minXp: 0, nextXp: 100 },
   { level: 2, title: 'Vững nền', minXp: 100, nextXp: 300 },
-  { level: 3, title: 'Chắc tay', minXp: 300, nextXp: 600 },
-  { level: 4, title: 'Chiến thần', minXp: 600, nextXp: 1000 },
-  { level: 5, title: 'Cao thủ Lớp 11', minXp: 1000, nextXp: 2000 },
+  { level: 3, title: 'Thành thạo', minXp: 300, nextXp: 600 },
+  { level: 4, title: 'Chắc kiến thức', minXp: 600, nextXp: 1000 },
+  { level: 5, title: 'Hoàn thiện Lớp 11', minXp: 1000, nextXp: 2000 },
 ];
 
 export interface BadgeDef {
   id: string;
-  emoji: string;
   title: string;
   desc: string;
 }
 
 export const BADGE_DEFS: BadgeDef[] = [
-  { id: 'first_battle', emoji: '⚔️', title: 'Trận đầu tiên', desc: 'Hoàn thành 1 trận Đấu nhanh 5 phút.' },
-  { id: 'lightning', emoji: '⚡', title: 'Tia chớp', desc: 'Hoàn thành Đấu nhanh dưới 2 phút.' },
-  { id: 'perfect_10', emoji: '🏆', title: 'Không sai câu nào', desc: 'Đạt 10/10 trong một trận Đấu nhanh.' },
-  { id: 'combo_5', emoji: '🔥', title: 'Combo x5', desc: 'Trả lời đúng 5 câu liên tiếp.' },
-  { id: 'xp_300', emoji: '🌟', title: 'Chắc tay 300 XP', desc: 'Tích lũy đạt 300 XP.' },
+  { id: 'first_battle', title: 'Hoàn thành vòng đầu', desc: 'Hoàn thành 1 lượt luyện nhanh 5 phút.' },
+  { id: 'lightning', title: 'Hoàn thành sớm', desc: 'Hoàn thành lượt luyện nhanh dưới 2 phút.' },
+  { id: 'perfect_10', title: 'Đạt điểm tuyệt đối', desc: 'Trả lời đúng 10/10 câu trong một lượt.' },
+  { id: 'combo_5', title: 'Chuỗi 5 câu đúng', desc: 'Trả lời đúng 5 câu liên tiếp.' },
+  { id: 'xp_300', title: 'Mốc 300 điểm', desc: 'Tích lũy đạt 300 XP ôn tập.' },
 ];
 
 export interface GamificationState {

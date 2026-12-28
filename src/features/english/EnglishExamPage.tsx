@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Clock } from 'lucide-react';
+import { Clock, Gauge, Volume2 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { UnderlinedPrompt } from './EnglishLessonPage';
@@ -272,9 +272,10 @@ export function EnglishExamPage() {
                     setListenPlays((c) => c + 1);
                     speakEnglish(activeExam.script, false);
                   }}
-                  className="min-h-[44px] rounded-xl bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-semibold text-[var(--accent-ch1-ink)]"
                 >
-                  🔊 Bản xứ
+                  <Volume2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Nghe chuẩn</span>
                 </button>
                 <button
                   type="button"
@@ -282,9 +283,10 @@ export function EnglishExamPage() {
                     setListenPlays((c) => c + 1);
                     speakEnglish(activeExam.script, true);
                   }}
-                  className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--color-success-border)] bg-[var(--color-success-soft)] px-3 text-xs font-semibold text-[var(--color-success)]"
                 >
-                  🐢 Chậm
+                  <Gauge className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Đọc chậm</span>
                 </button>
               </div>
             </div>
@@ -521,8 +523,8 @@ export function EnglishExamPage() {
 
           {mixedQs.length > 0 && (
             <>
-              <div className="sticky top-[64px] z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]/95 px-4 py-2.5 backdrop-blur-sm">
-                <div className="flex items-center gap-3 text-sm font-bold text-[var(--text-primary)]">
+              <div className="sticky top-[64px] z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 shadow-xs">
+                <div className="flex items-center gap-3 text-sm font-semibold tabular-nums text-[var(--text-primary)]">
                   <span>
                     Đã làm: {Object.keys(mixedAns).length}/{mixedQs.length}
                   </span>
@@ -605,13 +607,22 @@ export function EnglishExamPage() {
                       </p>
                       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                         {q.shuffledOpts.map((opt, oi) => {
-                          let cls = 'border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-primary)]';
+                          const letter = String.fromCharCode(65 + oi);
+                          let cls = 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-ch1)]';
+                          let keyCls = 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
                           if (showRes) {
-                            if (oi === q.shuffledAns) cls = 'border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-bold';
-                            else if (oi === chosen) cls = 'border-[var(--color-error)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-semibold';
-                            else cls = 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] opacity-60';
+                            if (oi === q.shuffledAns) {
+                              cls = 'border-[var(--color-success-border)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-medium';
+                              keyCls = 'border-[var(--color-success)] bg-[var(--color-success)] text-white';
+                            } else if (oi === chosen) {
+                              cls = 'border-[var(--color-error-border)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-medium';
+                              keyCls = 'border-[var(--color-error)] bg-[var(--color-error)] text-white';
+                            } else {
+                              cls = 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] opacity-60';
+                            }
                           } else if (oi === chosen) {
-                            cls = 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)] font-bold';
+                            cls = 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)] font-medium';
+                            keyCls = 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]';
                           }
                           return (
                             <button
@@ -619,10 +630,14 @@ export function EnglishExamPage() {
                               type="button"
                               disabled={showRes}
                               onClick={() => setMixedAns((p) => ({ ...p, [q.id]: oi }))}
-                              className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-sm ${cls}`}
+                              className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-left text-[15px] transition-all duration-150 active:scale-[0.99] ${cls}`}
                             >
-                              <strong>{String.fromCharCode(65 + oi)}.</strong>{' '}
-                              <UnderlinedPrompt text={opt} />
+                              <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${keyCls}`}>
+                                {letter}
+                              </span>
+                              <span className="min-w-0 leading-snug">
+                                <UnderlinedPrompt text={opt} />
+                              </span>
                             </button>
                           );
                         })}

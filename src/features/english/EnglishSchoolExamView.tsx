@@ -142,17 +142,22 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
             <p className="font-bold text-[var(--text-primary)]">{q.q}</p>
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {q.opts.map((opt, oi) => {
-                let cls = 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]';
+                const letter = String.fromCharCode(65 + oi);
+                let cls = 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-ch1)]';
+                let keyCls = 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
                 if (graded) {
                   if (oi === q.ans) {
-                    cls = 'border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-bold';
+                    cls = 'border-[var(--color-success-border)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-medium';
+                    keyCls = 'border-[var(--color-success)] bg-[var(--color-success)] text-white';
                   } else if (oi === chosen) {
-                    cls = 'border-[var(--color-error)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-semibold';
+                    cls = 'border-[var(--color-error-border)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-medium';
+                    keyCls = 'border-[var(--color-error)] bg-[var(--color-error)] text-white';
                   } else {
                     cls = 'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] opacity-60';
                   }
                 } else if (chosen === oi) {
-                  cls = 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)] font-bold';
+                  cls = 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)] font-medium';
+                  keyCls = 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]';
                 }
                 return (
                   <button
@@ -160,10 +165,14 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
                     type="button"
                     disabled={graded}
                     onClick={() => setAns((prev) => ({ ...prev, [i]: oi }))}
-                    className={`min-h-[44px] rounded-xl border px-3 py-2 text-left text-xs sm:text-sm ${cls}`}
+                    className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-left text-[15px] transition-all duration-150 active:scale-[0.99] ${cls}`}
                   >
-                    <strong>{String.fromCharCode(65 + oi)}.</strong>{' '}
-                    <UnderlinedPrompt text={opt} />
+                    <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${keyCls}`}>
+                      {letter}
+                    </span>
+                    <span className="min-w-0 leading-snug">
+                      <UnderlinedPrompt text={opt} />
+                    </span>
                   </button>
                 );
               })}

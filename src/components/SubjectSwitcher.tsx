@@ -14,7 +14,7 @@ interface SubjectSwitcherProps {
 }
 
 const BADGE_COLORS: Record<SubjectId, string> = {
-  vatli11: 'bg-[#4f46e5] text-white',
+  vatli11: 'bg-[#2563eb] text-white',
   anh11: 'bg-[#c2410c] text-white',
 };
 
@@ -102,7 +102,7 @@ export function SubjectSwitcher({ disabled = false }: SubjectSwitcherProps) {
         <div
           role="dialog"
           aria-label="Chọn môn học Lớp 11"
-          className="fixed left-2 top-[64px] z-40 w-[calc(100vw-16px)] max-w-[320px] space-y-1.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-2 shadow-lg sm:absolute sm:left-0 sm:top-[52px]"
+          className="fixed left-2 top-[64px] z-40 w-[calc(100vw-16px)] max-w-[320px] space-y-1.5 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] p-2 shadow-sm sm:absolute sm:left-0 sm:top-[52px]"
         >
           <div className="px-2.5 pt-1 text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">
             Lớp 11 · Chọn môn

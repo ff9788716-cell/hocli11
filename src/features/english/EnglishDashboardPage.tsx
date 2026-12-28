@@ -10,6 +10,7 @@ import {
   ImagePlus,
   PenTool,
   RefreshCw,
+  Trophy,
 } from 'lucide-react';
 import { Card } from '@/components/Card';
 import { computeDaysUntilExam } from '@/lib/env-detect';
@@ -66,11 +67,11 @@ export function EnglishDashboardPage() {
       <Card className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
-            <h1 className="text-2xl font-bold leading-tight text-[var(--text-primary)]">
+            <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
               Tiếng Anh 11 · Global Success
             </h1>
-            <p className="text-sm text-[var(--text-secondary)]">
-              Từ mất gốc đến vững gốc · Đủ 5 bài bù gốc, 10 Units cả năm, Audio Studio bản xứ &amp; đọc chậm.
+            <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">
+              Hệ thống 5 bài nền tảng, 10 chuyên đề HK I &amp; HK II, luyện nghe và bộ đề ôn tập trường.
             </p>
           </div>
           <div
@@ -290,13 +291,13 @@ export function EnglishDashboardPage() {
       <Card>
         <Link to="/vui" className="flex min-h-[52px] items-center justify-between gap-3">
           <span className="flex min-w-0 items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-warn-soft)] text-lg">
-              🏆
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-warn-soft)] text-[var(--color-warn)]">
+              <Trophy className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <span className="block text-sm font-bold text-[var(--text-primary)]">Đấu nhanh 5p &amp; Bảng xếp hạng</span>
+              <span className="block text-sm font-semibold text-[var(--text-primary)]">Luyện nhanh 5p &amp; Bảng xếp hạng</span>
               <span className="block text-xs text-[var(--text-secondary)]">
-                Tích XP lên cấp, săn Combo x5, huy hiệu và đua top cùng bạn bè
+                Ôn 10 câu ngẫu nhiên và theo dõi tiến độ nhóm học
               </span>
             </span>
           </span>

@@ -30,7 +30,7 @@ export function BottomNav({ subjectId }: BottomNavProps) {
   return (
     <nav
       aria-label="Điều hướng chính"
-      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-sm md:hidden"
+      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] md:hidden"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-6 gap-0.5 px-0.5 pt-1">
         {items.map(({ to, label, Icon, end }) => (

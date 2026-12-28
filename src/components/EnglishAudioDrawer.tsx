@@ -1,4 +1,4 @@
-import { Square, Volume2 } from 'lucide-react';
+import { Gauge, Square, Volume2 } from 'lucide-react';
 import { Drawer } from '@/components/Drawer';
 import { isStarredVoice, useEnglishAudio } from '@/subjects/anh11/audio';
 
@@ -16,7 +16,7 @@ export function EnglishAudioDrawer({ open, onClose }: EnglishAudioDrawerProps) {
       <div className="space-y-5">
         <p className="text-sm text-[var(--text-secondary)]">
           Chọn giọng đọc <strong>Bản xứ</strong> (tốc độ tự nhiên) hoặc bấm{' '}
-          <strong>🐢 Giáo viên</strong> để nghe đọc chậm 0.72x rõ từng âm tiết. Hoạt động offline bằng bộ giọng trên máy.
+          <strong>Đọc chậm</strong> (0.72x rõ từng âm tiết). Hoạt động offline bằng bộ giọng trên máy.
         </p>
 
         {!supported && (
@@ -40,7 +40,7 @@ export function EnglishAudioDrawer({ open, onClose }: EnglishAudioDrawerProps) {
                   : 'text-[var(--text-secondary)]'
               }`}
             >
-              🇺🇸 Anh-Mỹ (US)
+              Anh-Mỹ (US)
             </button>
             <button
               type="button"
@@ -52,7 +52,7 @@ export function EnglishAudioDrawer({ open, onClose }: EnglishAudioDrawerProps) {
                   : 'text-[var(--text-secondary)]'
               }`}
             >
-              🇬🇧 Anh-Anh (UK)
+              Anh-Anh (UK)
             </button>
           </div>
         </div>
@@ -75,7 +75,7 @@ export function EnglishAudioDrawer({ open, onClose }: EnglishAudioDrawerProps) {
             ) : (
               voices.map((v) => (
                 <option key={`${v.name}-${v.lang}`} value={v.name}>
-                  {v.name} ({v.lang}){isStarredVoice(v.name) ? ' ⭐' : ''}
+                  {v.name} ({v.lang}){isStarredVoice(v.name) ? ' · Đề xuất' : ''}
                 </option>
               ))
             )}
@@ -122,7 +122,8 @@ export function EnglishAudioDrawer({ open, onClose }: EnglishAudioDrawerProps) {
             }
             className="inline-flex min-h-[48px] items-center justify-center gap-1 rounded-xl border border-[var(--color-success)] bg-[var(--color-success-soft)] px-2 text-xs font-bold text-[var(--color-success)]"
           >
-            <span>🐢 Chậm</span>
+            <Gauge className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span>Đọc chậm</span>
           </button>
           <button
             type="button"
