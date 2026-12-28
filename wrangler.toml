@@ -9,3 +9,6 @@ id = "adca421ac3944689a5cd451f6eae5e9d"
 [[kv_namespaces]]
 binding = "SYNC_KV"
 id = "206b2745979d40c6a440fb60527bf287"
+
+[ai]
+binding = "AI"
