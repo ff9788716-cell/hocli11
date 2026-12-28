@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, RotateCcw, X } from 'lucide-react';
+import { Check, Lightbulb, PenLine, RotateCcw, X } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { ChemEssayPad } from '@/subjects/hoa11/components/ChemEssayPad';
 import { ChemText } from '@/subjects/hoa11/components/ChemText';
 import {
   HOA11_MCQS,
@@ -17,7 +18,13 @@ import {
   generateChemMcqBatch,
   type GeneratedChemMcq,
 } from '@/subjects/hoa11/data/generator';
-import { useChemistryProgress } from '@/subjects/hoa11/store';
+import {
+  getChemMcqHint,
+  getChemShortHint,
+  getChemTfHint,
+  getGeneratedChemHint,
+} from '@/subjects/hoa11/data/hints';
+import { useChemDrafts, useChemistryProgress } from '@/subjects/hoa11/store';
 
 type PracticeTab = 'mcq' | 'tf' | 'short';
 
@@ -31,6 +38,14 @@ export function ChemistryPracticePage() {
   const [wrongOnly, setWrongOnly] = useState(searchParams.get('wrong') === '1');
 
   const { progress, recordMcq, recordShort } = useChemistryProgress();
+  const { drafts, setDraft } = useChemDrafts();
+  const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
+  const [openScratch, setOpenScratch] = useState<Record<string, boolean>>({});
+
+  const toggleHint = (key: string) =>
+    setOpenHints((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggleScratch = (key: string) =>
+    setOpenScratch((prev) => ({ ...prev, [key]: !prev[key] }));
 
   // Session answers (resettable without wiping saved history)
   const [mcqAnswers, setMcqAnswers] = useState<Record<number, number>>({});
@@ -212,10 +227,27 @@ export function ChemistryPracticePage() {
                       <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--accent-ch1)]">
                         Câu {idx + 1} {q.isGenerated ? '· Tính toán tự sinh' : ''}
                       </span>
-                      <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
-                        {q.chapterLabel}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
+                          {q.chapterLabel}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => toggleHint(`gen-${q.id}`)}
+                          aria-expanded={!!openHints[`gen-${q.id}`]}
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-2.5 text-xs font-semibold text-[var(--color-warn)]"
+                        >
+                          <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <span>Gợi ý</span>
+                        </button>
+                      </div>
                     </div>
+                    {openHints[`gen-${q.id}`] && (
+                      <div className="rounded-xl border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-3 py-2 text-xs leading-relaxed text-[var(--color-warn)]">
+                        <strong>Gợi ý: </strong>
+                        {getGeneratedChemHint(q.chapterLabel)}
+                      </div>
+                    )}
                     <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
                       <ChemText text={q.q} />
                     </p>
@@ -292,10 +324,27 @@ export function ChemistryPracticePage() {
                       <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--accent-ch1)]">
                         Câu {q.id}
                       </span>
-                      <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
-                        {q.topic}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
+                          {q.topic}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => toggleHint(`mcq-${q.id}`)}
+                          aria-expanded={!!openHints[`mcq-${q.id}`]}
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-2.5 text-xs font-semibold text-[var(--color-warn)]"
+                        >
+                          <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <span>Gợi ý</span>
+                        </button>
+                      </div>
                     </div>
+                    {openHints[`mcq-${q.id}`] && (
+                      <div className="rounded-xl border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-3 py-2 text-xs leading-relaxed text-[var(--color-warn)]">
+                        <strong>Gợi ý: </strong>
+                        {getChemMcqHint(q)}
+                      </div>
+                    )}
                     <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
                       <ChemText text={q.q} />
                     </p>
@@ -403,10 +452,27 @@ export function ChemistryPracticePage() {
                   <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--accent-ch1)]">
                     Câu {q.id}
                   </span>
-                  <span className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
-                    {tfGraded ? `Đúng ${correctCount}/4 ý · +${pts.toFixed(2)}đ` : 'Chưa chấm'}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleHint(`tf-${q.id}`)}
+                      aria-expanded={!!openHints[`tf-${q.id}`]}
+                      className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-2.5 text-xs font-semibold text-[var(--color-warn)]"
+                    >
+                      <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Gợi ý</span>
+                    </button>
+                    <span className="text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+                      {tfGraded ? `Đúng ${correctCount}/4 ý · +${pts.toFixed(2)}đ` : 'Chưa chấm'}
+                    </span>
+                  </div>
                 </div>
+                {openHints[`tf-${q.id}`] && (
+                  <div className="rounded-xl border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-3 py-2 text-xs leading-relaxed text-[var(--color-warn)]">
+                    <strong>Gợi ý: </strong>
+                    {getChemTfHint(q.id)}
+                  </div>
+                )}
                 <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
                   <ChemText text={q.stem} />
                 </p>
@@ -497,12 +563,51 @@ export function ChemistryPracticePage() {
               return (
                 <Card key={q.id} className="flex flex-col justify-between gap-3">
                   <div className="space-y-2">
-                    <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--accent-ch1)]">
-                      Câu {q.id}
-                    </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[var(--accent-ch1)]">
+                        Câu {q.id}
+                      </span>
+                      <div className="flex gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleHint(`sh-${q.id}`)}
+                          aria-expanded={!!openHints[`sh-${q.id}`]}
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-2.5 text-xs font-semibold text-[var(--color-warn)]"
+                        >
+                          <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <span>Gợi ý</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleScratch(`sh-${q.id}`)}
+                          aria-expanded={!!openScratch[`sh-${q.id}`]}
+                          className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 text-xs font-semibold text-[var(--text-primary)]"
+                        >
+                          <PenLine className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <span>Nháp</span>
+                        </button>
+                      </div>
+                    </div>
                     <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
                       <ChemText text={q.q} />
                     </p>
+                    {openHints[`sh-${q.id}`] && (
+                      <div className="rounded-xl border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-3 py-2 text-xs leading-relaxed text-[var(--color-warn)]">
+                        <strong>Gợi ý: </strong>
+                        {getChemShortHint(q.id)}
+                      </div>
+                    )}
+                    {openScratch[`sh-${q.id}`] && (
+                      <ChemEssayPad
+                        id={`sh-scratch-${q.id}`}
+                        label="Nháp tính toán & phương trình"
+                        placeholder="Ghi công thức, số mol, đơn vị..."
+                        rows={2}
+                        value={drafts[`sh-${q.id}`] ?? ''}
+                        onChange={(val) => setDraft(`sh-${q.id}`, val)}
+                        defaultOpenToolbar={false}
+                      />
+                    )}
                   </div>
                   <div className="space-y-2">
                     <div className="flex gap-2">

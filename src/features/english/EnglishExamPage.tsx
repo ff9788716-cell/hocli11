@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Clock, Gauge, Volume2 } from 'lucide-react';
+import { Clock, Gauge, Lightbulb, Volume2 } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { UnderlinedPrompt } from './EnglishLessonPage';
@@ -61,6 +61,7 @@ export function EnglishExamPage() {
   const [mixedQs, setMixedQs] = useState<ShuffledMcq[]>([]);
   const [mixedAns, setMixedAns] = useState<Record<string, number>>({});
   const [mixedSubmitted, setMixedSubmitted] = useState(false);
+  const [mixedOpenHints, setMixedOpenHints] = useState<Record<string, boolean>>({});
   const [secsLeft, setSecsLeft] = useState(0);
 
   const activeExam = PERIODIC_EXAMS.find((e) => e.id === periodicId) ?? PERIODIC_EXAMS[0];
@@ -606,8 +607,29 @@ export function EnglishExamPage() {
                         <span className="rounded-lg bg-[var(--accent-ch1-soft)] px-2 py-0.5 text-[var(--accent-ch1)]">
                           Câu {idx + 1}
                         </span>
-                        <span className="text-[var(--text-secondary)]">{q.category}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[var(--text-secondary)]">{q.category}</span>
+                          {examKind === 'practice' && !mixedSubmitted && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setMixedOpenHints((p) => ({ ...p, [q.id]: !p[q.id] }))
+                              }
+                              aria-expanded={!!mixedOpenHints[q.id]}
+                              className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-2 text-xs font-semibold text-[var(--color-warn)]"
+                            >
+                              <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                              <span>Gợi ý</span>
+                            </button>
+                          )}
+                        </div>
                       </div>
+                      {examKind === 'practice' && !mixedSubmitted && mixedOpenHints[q.id] && (
+                        <div className="rounded-xl border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-3 py-2 text-xs text-[var(--color-warn)]">
+                          <strong>Gợi ý: </strong>
+                          {q.hint}
+                        </div>
+                      )}
                       <p className="text-sm font-bold text-[var(--text-primary)]">
                         <UnderlinedPrompt text={q.q} />
                       </p>

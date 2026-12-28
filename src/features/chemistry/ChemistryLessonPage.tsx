@@ -20,17 +20,45 @@ import {
 } from '@/subjects/hoa11/data/syllabus-hk2';
 import { useChemistryProgress } from '@/subjects/hoa11/store';
 
-function LessonMcqBlock({ item, label }: { item: ChemLessonMcq; label: string }) {
+function LessonMcqBlock({
+  item,
+  label,
+  hintText,
+}: {
+  item: ChemLessonMcq;
+  label: string;
+  hintText?: string;
+}) {
   const [chosen, setChosen] = useState<number | null>(null);
+  const [showHint, setShowHint] = useState(false);
   const answered = chosen !== null;
   const ok = chosen === item.ans;
 
   return (
     <div className="space-y-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5">
-      <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
-        <strong className="text-[var(--accent-ch1)]">{label}.</strong>{' '}
-        <ChemText text={item.q} />
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
+          <strong className="text-[var(--accent-ch1)]">{label}.</strong>{' '}
+          <ChemText text={item.q} />
+        </p>
+        {hintText && (
+          <button
+            type="button"
+            onClick={() => setShowHint((v) => !v)}
+            aria-expanded={showHint}
+            className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-2.5 text-xs font-semibold text-[var(--color-warn)]"
+          >
+            <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            <span>Gợi ý</span>
+          </button>
+        )}
+      </div>
+      {showHint && hintText && (
+        <div className="rounded-xl border border-[var(--color-warn-border)] bg-[var(--color-warn-soft)] px-3 py-2 text-xs leading-relaxed text-[var(--color-warn)]">
+          <strong>Gợi ý: </strong>
+          <ChemText text={hintText} />
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {item.opts.map((opt, oi) => {
           const letter = String.fromCharCode(65 + oi);
@@ -160,7 +188,11 @@ export function ChemistryLessonPage() {
         <h2 className="text-base font-semibold text-[var(--text-primary)]">
           1. Khởi động (1 câu kiểm tra nhanh)
         </h2>
-        <LessonMcqBlock item={lesson.warmup} label="Khởi động" />
+        <LessonMcqBlock
+          item={lesson.warmup}
+          label="Khởi động"
+          hintText={lesson.sections[0]?.keyRule ?? lesson.objectives[0]}
+        />
       </Card>
 
       {/* Core Sections */}
@@ -226,7 +258,12 @@ export function ChemistryLessonPage() {
         </h2>
         <div className="space-y-3">
           {lesson.quickChecks.map((qc, i) => (
-            <LessonMcqBlock key={qc.id} item={qc} label={`Câu ${i + 1}`} />
+            <LessonMcqBlock
+              key={qc.id}
+              item={qc}
+              label={`Câu ${i + 1}`}
+              hintText={lesson.sections[i % lesson.sections.length]?.keyRule ?? lesson.summaryTip}
+            />
           ))}
         </div>
       </Card>

@@ -20,6 +20,14 @@ import {
   getChemLessonById,
   getChemLessonsByChapter,
 } from '@/subjects/hoa11/data/syllabus-hk2';
+import {
+  getChemChainHint,
+  getChemEssayHint,
+  getChemMcqHint,
+  getChemShortHint,
+  getChemTfHint,
+  getGeneratedChemHint,
+} from '@/subjects/hoa11/data/hints';
 import { getSubjectFromPath, resolveActiveSubject } from '@/subjects/registry';
 
 describe('Chemistry 11 (hoa11) full dataset and helpers', () => {
@@ -137,5 +145,26 @@ describe('Chemistry 11 (hoa11) full dataset and helpers', () => {
         expect(mcq.exp.length).toBeGreaterThan(5);
       }
     }
+  });
+
+  it('provides non-empty pedagogical hints for all Chemistry MCQs, TF, Short, Essay, Chain, and generated questions', () => {
+    for (const q of HOA11_MCQS) {
+      expect(getChemMcqHint(q).length).toBeGreaterThan(10);
+    }
+    for (const tf of HOA11_TF_QUESTIONS) {
+      expect(getChemTfHint(tf.id).length).toBeGreaterThan(10);
+    }
+    for (const sh of HOA11_SHORT_QUESTIONS) {
+      expect(getChemShortHint(sh.id).length).toBeGreaterThan(10);
+    }
+    for (const es of HOA11_ESSAY_SOLUTIONS) {
+      expect(getChemEssayHint(es.id).length).toBeGreaterThan(10);
+    }
+    for (const ch of HOA11_CHAINS) {
+      for (let i = 0; i < ch.eqs.length; i++) {
+        expect(getChemChainHint(ch.id, i).length).toBeGreaterThan(10);
+      }
+    }
+    expect(getGeneratedChemHint('Chương 4 · Hydrocarbon').length).toBeGreaterThan(10);
   });
 });

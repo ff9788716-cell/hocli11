@@ -139,3 +139,34 @@ export function useChemistryProgress() {
     resetAll,
   };
 }
+
+export const HOA11_DRAFTS_KEY = 'hoa11_essay_drafts_v1';
+
+function readDrafts(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(HOA11_DRAFTS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function useChemDrafts() {
+  const [drafts, setDrafts] = useState<Record<string, string>>(() => readDrafts());
+
+  const setDraft = useCallback((key: string, value: string) => {
+    setDrafts((prev) => {
+      const next = { ...prev, [key]: value };
+      try {
+        localStorage.setItem(HOA11_DRAFTS_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota / private mode errors
+      }
+      return next;
+    });
+  }, []);
+
+  return { drafts, setDraft };
+}
