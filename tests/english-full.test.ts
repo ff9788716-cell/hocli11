@@ -57,7 +57,7 @@ describe('English 11 Global Success full integration', () => {
     expect(resolveActiveSubject('/luyen', 'anh11')).toBe('vatli11');
   });
 
-  it('includes complete 242 vocab, 11 grammar, 10 readings, 5 base + 10 unit lessons, 120 questions, and 4 exams', () => {
+  it('includes complete 242 vocab, 11 grammar, 10 readings, 5 base + 10 unit lessons, 125 questions, and 4 exams', () => {
     expect(PHRASAL_VERBS).toHaveLength(22);
     expect(UNIT10_VOCAB).toHaveLength(100);
     expect(TEN_TABLES_VOCAB).toHaveLength(120);
@@ -80,13 +80,13 @@ describe('English 11 Global Success full integration', () => {
       for (const uid of sc.unitIds) expect(unitIds.has(uid)).toBe(true);
     }
 
-    expect(ENGLISH_MCQ_QUESTIONS).toHaveLength(88);
-    expect(ENGLISH_REWRITE_QUESTIONS).toHaveLength(32);
+    expect(ENGLISH_MCQ_QUESTIONS).toHaveLength(90);
+    expect(ENGLISH_REWRITE_QUESTIONS).toHaveLength(35);
     const allIds = new Set([
       ...ENGLISH_MCQ_QUESTIONS.map((q) => q.id),
       ...ENGLISH_REWRITE_QUESTIONS.map((w) => w.id),
     ]);
-    expect(allIds.size).toBe(120);
+    expect(allIds.size).toBe(125);
 
     for (const q of ENGLISH_MCQ_QUESTIONS) {
       expect(q.opts).toHaveLength(4);

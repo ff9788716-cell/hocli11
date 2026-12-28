@@ -623,6 +623,20 @@ export const ENGLISH_MCQ_QUESTIONS: EnglishMcqQuestion[] = [
     hint: 'Nhìn động từ quá khứ "taught".',
     solution: mkSol('Động từ chính "taught" ở thì quá khứ đơn.', 'Câu chẻ quá khứ: It was + [người] + who + V2/ed.', 'It was my grandmother who taught...', 'Rất hay nhầm dùng It is thay vì It was.'),
   },
+  {
+    id: 'hk2_u8_1', partId: 'p_hk2a', unitId: 'u8', category: 'HK II · Unit 6–8',
+    q: 'Making a daily to-do list helps students meet every ________ on time.',
+    opts: ['deadline', 'curfew', 'emission', 'habitat'], ans: 0,
+    hint: 'Cụm cố định Unit 8: hoàn thành đúng hạn.',
+    solution: mkSol('Cụm "meet every ___ on time".', 'meet a deadline = kịp hạn chót.', 'Đáp án A chuẩn từ vựng Unit 8.', 'Nhớ collocation meet / miss a deadline.'),
+  },
+  {
+    id: 'hk2_u8_2', partId: 'p_hk2a', unitId: 'u8', category: 'HK II · Unit 6–8',
+    q: 'You should set a monthly ________ so you do not spend too much pocket money.',
+    opts: ['budget', 'species', 'heritage', 'sensor'], ans: 0,
+    hint: 'Từ vựng Unit 8 liên quan đến quản lý tiền bạc.',
+    solution: mkSol('Cụm "spend too much pocket money".', 'budget = ngân sách chi tiêu.', 'set a budget = lập kế hoạch chi tiêu.', 'Đừng nhầm với scholarship (học bổng).'),
+  },
 
   // === P_HK2_U9_10: HK2 · Units 9–10 (12 câu mới) ===
   {
@@ -986,21 +1000,45 @@ export const ENGLISH_REWRITE_QUESTIONS: EnglishRewriteQuestion[] = [
     hint: 'Chuyển sang bị động sau "needs": needs to be + V3/ed.',
     solution: mkSol('Tân ngữ "wildlife" đưa lên làm chủ ngữ.', 'need to be + V3/ed (hoặc need + V-ing).', 'Wildlife needs to be protected.', 'Nhớ chia "needs" số ít với danh từ không đếm được wildlife.'),
   },
+  {
+    id: 'w3_13', partId: 'p8', unitId: 'u3', category: 'Tự luận HK I & HK II',
+    q: 'The new electric buses have a modern look.',
+    promptHint: 'The new electric buses look...',
+    acceptedAnswers: ['The new electric buses look modern'],
+    hint: 'Linking verb "look" + Tính từ (không dùng modernly).',
+    solution: mkSol('Cụm "have a modern look".', 'Linking Verb (look) + Adj.', 'The new electric buses look modern.', 'Không thêm đuôi -ly sau động từ nối look.'),
+  },
+  {
+    id: 'w3_14', partId: 'p8', unitId: 'u3', category: 'Tự luận HK I & HK II',
+    q: 'The smart city plan has an interesting sound.',
+    promptHint: 'The smart city plan sounds...',
+    acceptedAnswers: ['The smart city plan sounds interesting'],
+    hint: 'Linking verb "sounds" + Tính từ (interesting).',
+    solution: mkSol('Cụm "has an interesting sound".', 'Linking Verb (sound) + Adj.', 'The smart city plan sounds interesting.', 'Không dùng interestingly hoặc interested.'),
+  },
+  {
+    id: 'w3_15', partId: 'p8', unitId: 'u8', category: 'Tự luận HK I & HK II',
+    q: 'She learned time management last year. (Dùng câu chẻ nhấn mạnh thời gian)',
+    promptHint: 'It was last year...',
+    acceptedAnswers: ['It was last year that she learned time management', 'It was last year that she learnt time management'],
+    hint: 'Câu chẻ nhấn mạnh thời gian: It was + mốc thời gian + that + phần còn lại.',
+    solution: mkSol('Mốc thời gian quá khứ "last year".', 'It was + [thời gian] + that + S + V.', 'It was last year that she learned time management.', 'Chỉ dùng "that", không dùng "when" trong câu chẻ chuẩn.'),
+  },
 ];
 
 export const ENGLISH_PRACTICE_PARTS = [
-  { id: 'all', label: 'Tất cả (120)', type: 'mixed' as const },
+  { id: 'all', label: 'Tất cả (125)', type: 'mixed' as const },
   { id: 'p1', label: 'P1. Ngữ âm (13)', type: 'mcq' as const },
   { id: 'p2', label: 'P2. Linking Verbs (10)', type: 'mcq' as const },
   { id: 'p3', label: 'P3. Ngữ pháp & GT (10)', type: 'mcq' as const },
   { id: 'p4', label: 'P4. Viết lại câu TN (10)', type: 'mcq' as const },
   { id: 'p5', label: 'P5. MĐQH & So/Such (10)', type: 'mcq' as const },
   { id: 'p_hk1', label: 'HK I · U1–U2 (10)', type: 'mcq' as const },
-  { id: 'p_hk2a', label: 'HK II · U6–U8 (13)', type: 'mcq' as const },
+  { id: 'p_hk2a', label: 'HK II · U6–U8 (15)', type: 'mcq' as const },
   { id: 'p_hk2b', label: 'HK II · U9–U10 (12)', type: 'mcq' as const },
   { id: 'p6', label: 'Tự luận Gerunds (10)', type: 'written' as const },
   { id: 'p7', label: 'Tự luận Phân từ/ĐK (10)', type: 'written' as const },
-  { id: 'p8', label: 'Tự luận HK I–II (12)', type: 'written' as const },
+  { id: 'p8', label: 'Tự luận HK I–II (15)', type: 'written' as const },
 ];
 
 export const TOTAL_ENGLISH_QUESTIONS_COUNT =

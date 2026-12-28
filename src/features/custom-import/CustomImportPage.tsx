@@ -19,6 +19,7 @@ import {
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { RichText } from '@/components/RichText';
+import { useActiveSubject } from '@/hooks/useActiveSubject';
 import { PRACTICE_QUESTIONS } from '@/content/question-bank';
 import {
   QuestionSchema,
@@ -44,18 +45,23 @@ import {
   type LatexWarning,
 } from '@/lib/latex-guard';
 
-const PROMPT_TEMPLATE = `Hãy chuyển bộ câu hỏi Vật lí 11 dưới đây thành một mảng JSON hợp lệ theo ĐÚNG schema sau.
+function getPromptTemplate(isEnglish: boolean): string {
+  const subjectName = isEnglish ? 'Tiếng Anh 11 (Global Success)' : 'Vật lí 11';
+  const latexRule = isEnglish
+    ? '2. Giữ nguyên câu tiếng Anh, ký hiệu phiên âm và dấu [gạch chân] nếu có.\n3. TUYỆT ĐỐI KHÔNG chèn HTML thô (<br>, <b>, <div>...).'
+    : '2. Mọi lệnh LaTeX trong JSON phải ESCAPE 2 DẤU GẠCH CHÉO: viết "\\\\lambda", "\\\\frac", "\\\\text", "\\\\mu", "\\\\pi", "\\\\omega", "\\\\Delta".\n3. TUYỆT ĐỐI KHÔNG chèn HTML thô (<br>, <b>, <div>...).';
+  return `Hãy chuyển bộ câu hỏi ${subjectName} dưới đây thành một mảng JSON hợp lệ theo ĐÚNG schema sau.
 Quy tắc bắt buộc:
 1. Chỉ xuất JSON thuần (không bọc lời giải thích ngoài code block).
-2. Mọi lệnh LaTeX trong JSON phải ESCAPE 2 DẤU GẠCH CHÉO: viết "\\\\lambda", "\\\\frac", "\\\\text", "\\\\mu", "\\\\pi", "\\\\omega", "\\\\Delta".
-3. TUYỆT ĐỐI KHÔNG chèn HTML thô (<br>, <b>, <div>...).
+${latexRule}
 4. Trường "type" chỉ dùng: "multiple_choice" | "true_false" | "short_answer" | "essay".
 5. Trường "difficulty" chỉ dùng: "biet" | "hieu" | "van_dung".
 6. Mọi câu đều đặt "reviewed": false, "version": 1, "source": "custom_import".
 7. Đủ 3 nấc "hints" và "solution" gồm "formulaAndUnits" & "finalAnswerAndTrap" (câu tính toán thêm "summaryAndConversion" & "calculation").
-8. Kiểm tra lại từng phép tính và đơn vị trước khi xuất. Nếu chỗ nào trong ảnh đề cương mờ/thiếu số liệu, hãy ghi chú rõ để tôi kiểm tra.
+8. Kiểm tra lại đáp án trước khi xuất. Nếu chỗ nào trong ảnh đề cương mờ/thiếu dữ kiện, hãy ghi chú rõ để tôi kiểm tra.
 
 [Dán nội dung hoặc đính kèm ảnh đề cương của bạn tại đây]`;
+}
 
 const SAMPLE_CUSTOM_JSON = JSON.stringify(
   [
@@ -112,11 +118,14 @@ function collectStrings(value: unknown, out: string[] = []): string[] {
   return out;
 }
 
-function defaultDeckTitle(): string {
-  return `Đề cương Vật lí 11 (${new Date().toLocaleDateString('vi-VN')})`;
+function defaultDeckTitle(isEnglish = false): string {
+  const subject = isEnglish ? 'Tiếng Anh 11' : 'Vật lí 11';
+  return `Đề cương ${subject} (${new Date().toLocaleDateString('vi-VN')})`;
 }
 
 export function CustomImportPage() {
+  const activeSubject = useActiveSubject();
+  const isEnglish = activeSubject.id === 'anh11';
   const [mainTab, setMainTab] = useState<'image' | 'json'>('image');
   const [toast, setToast] = useState<string | null>(null);
 
@@ -134,7 +143,7 @@ export function CustomImportPage() {
   const [quickKeyInput, setQuickKeyInput] = useState('');
 
   // Staging area for creating a new deck
-  const [draftTitle, setDraftTitle] = useState<string>(defaultDeckTitle);
+  const [draftTitle, setDraftTitle] = useState<string>(() => defaultDeckTitle(isEnglish));
   const [draftChapter, setDraftChapter] = useState<ChapterId>('ch2');
   const [stagedImages, setStagedImages] = useState<string[]>([]);
   const [busyImg, setBusyImg] = useState(false);
@@ -335,7 +344,7 @@ export function CustomImportPage() {
     const now = Date.now();
     const deck: StudyGuideDeck = {
       id: `sg-${now.toString(36)}`,
-      title: draftTitle.trim() || defaultDeckTitle(),
+      title: draftTitle.trim() || defaultDeckTitle(isEnglish),
       chapter: draftChapter,
       createdAt: now,
       updatedAt: now,
@@ -348,7 +357,7 @@ export function CustomImportPage() {
     };
     await persistDeck(deck);
     setStagedImages([]);
-    setDraftTitle(defaultDeckTitle());
+    setDraftTitle(defaultDeckTitle(isEnglish));
     setActiveDeckId(deck.id);
     setActivePageIdx(0);
     setStudySubTab('sheet');
@@ -459,11 +468,12 @@ export function CustomImportPage() {
 
   // JSON Tab handlers (unchanged logic)
   const handleCopyPrompt = async () => {
+    const promptText = getPromptTemplate(isEnglish);
     try {
-      await navigator.clipboard.writeText(PROMPT_TEMPLATE);
+      await navigator.clipboard.writeText(promptText);
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = PROMPT_TEMPLATE;
+      ta.value = promptText;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');

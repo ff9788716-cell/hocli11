@@ -14,6 +14,7 @@ import {
   ENGLISH_MCQ_QUESTIONS,
   ENGLISH_PRACTICE_PARTS,
   ENGLISH_REWRITE_QUESTIONS,
+  TOTAL_ENGLISH_QUESTIONS_COUNT,
   type EnglishMcqQuestion,
   type EnglishRewriteQuestion,
 } from '@/subjects/anh11/data/questions';
@@ -124,10 +125,10 @@ export function EnglishPracticePage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-          Luyện tập chống mất gốc (120 câu)
+          Luyện tập chống mất gốc ({TOTAL_ENGLISH_QUESTIONS_COUNT} câu)
         </h1>
         <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-          88 trắc nghiệm + 32 viết lại câu (chấm linh hoạt don&apos;t ↔ do not). Chia cụm 5 câu cho nhẹ nhàng.
+          {ENGLISH_MCQ_QUESTIONS.length} trắc nghiệm + {ENGLISH_REWRITE_QUESTIONS.length} viết lại câu (chấm linh hoạt don&apos;t ↔ do not). Chia cụm 5 câu cho nhẹ nhàng.
         </p>
       </div>
 
@@ -149,7 +150,7 @@ export function EnglishPracticePage() {
                 setStatusFilter(id);
                 setChunkIdx(0);
               }}
-              className={`min-h-[40px] rounded-lg px-1 text-xs font-bold transition-colors ${
+              className={`min-h-[44px] rounded-lg px-1 text-xs font-bold transition-colors ${
                 statusFilter === id
                   ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
                   : 'text-[var(--text-secondary)]'
@@ -169,7 +170,7 @@ export function EnglishPracticePage() {
                 setPartId(p.id);
                 setChunkIdx(0);
               }}
-              className={`min-h-[40px] shrink-0 rounded-xl px-3 text-xs font-bold ${
+              className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-bold ${
                 partId === p.id
                   ? 'bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
                   : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
@@ -181,7 +182,7 @@ export function EnglishPracticePage() {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)]">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)]">
             <input
               type="checkbox"
               checked={showPosHints}
@@ -190,7 +191,7 @@ export function EnglishPracticePage() {
             />
             <span>Gợi ý từ loại (P2)</span>
           </label>
-          <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)]">
+          <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 text-xs font-semibold text-[var(--text-primary)]">
             <input
               type="checkbox"
               checked={showCommVi}
@@ -212,7 +213,7 @@ export function EnglishPracticePage() {
             type="button"
             disabled={safeChunk === 0}
             onClick={() => setChunkIdx((c) => Math.max(0, c - 1))}
-            className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 disabled:opacity-40"
+            className="min-h-[44px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 disabled:opacity-40"
           >
             ← Trước
           </button>
@@ -220,7 +221,7 @@ export function EnglishPracticePage() {
             type="button"
             disabled={safeChunk >= totalChunks - 1}
             onClick={() => setChunkIdx((c) => Math.min(totalChunks - 1, c + 1))}
-            className="min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 disabled:opacity-40"
+            className="min-h-[44px] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 disabled:opacity-40"
           >
             Sau →
           </button>
@@ -264,7 +265,7 @@ export function EnglishPracticePage() {
                         type="button"
                         onClick={() => setOpenHints((p) => ({ ...p, [id]: !p[id] }))}
                         aria-label="Xem gợi ý"
-                        className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--color-warn)]"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--color-warn)]"
                       >
                         <Lightbulb className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -272,7 +273,7 @@ export function EnglishPracticePage() {
                         type="button"
                         onClick={() => setOpenNotes((p) => ({ ...p, [id]: !p[id] }))}
                         aria-label="Mở ghi chú cá nhân"
-                        className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--accent-ch1)]"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--accent-ch1)]"
                       >
                         <StickyNote className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -281,7 +282,7 @@ export function EnglishPracticePage() {
                         onClick={() => void handleBookmark(id)}
                         aria-label="Đánh dấu sao"
                         aria-pressed={isBookmarked}
-                        className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border ${
+                        className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border ${
                           isBookmarked
                             ? 'border-[var(--color-warn)] bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
                             : 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]'
@@ -383,7 +384,7 @@ export function EnglishPracticePage() {
                       type="button"
                       onClick={() => setOpenHints((p) => ({ ...p, [id]: !p[id] }))}
                       aria-label="Xem gợi ý"
-                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--color-warn)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--color-warn)]"
                     >
                       <Lightbulb className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -391,7 +392,7 @@ export function EnglishPracticePage() {
                       type="button"
                       onClick={() => setOpenNotes((p) => ({ ...p, [id]: !p[id] }))}
                       aria-label="Mở ghi chú cá nhân"
-                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--accent-ch1)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--accent-ch1)]"
                     >
                       <StickyNote className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -400,7 +401,7 @@ export function EnglishPracticePage() {
                       onClick={() => void handleBookmark(id)}
                       aria-label="Đánh dấu sao"
                       aria-pressed={isBookmarked}
-                      className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border ${
+                      className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border ${
                         isBookmarked
                           ? 'border-[var(--color-warn)] bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
                           : 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]'
@@ -453,7 +454,7 @@ export function EnglishPracticePage() {
                         type="button"
                         onClick={() => speakEnglish(w.acceptedAnswers[0], false)}
                         aria-label="Nghe đáp án"
-                        className="inline-flex min-h-[32px] min-w-[32px] shrink-0 items-center justify-center rounded-lg bg-[var(--bg-card)] text-[var(--accent-ch1)]"
+                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg bg-[var(--bg-card)] text-[var(--accent-ch1)]"
                       >
                         <Volume2 className="h-4 w-4" aria-hidden="true" />
                       </button>

@@ -32,7 +32,7 @@ export const PERIODIC_EXAMS: PeriodicExam[] = [
       { q: '4. The city looks ___.', opts: ['cleanly', 'clean', 'cleaning'], ans: 1 },
       { q: '5. A rule about when to be home is a ___.', opts: ['curfew', 'conflict', 'value'], ans: 0 },
       { q: '6. Buses reduce traffic ___.', opts: ['sensors', 'jams', 'nutrients'], ans: 1 },
-      { q: '7. She ___ about a new job.', opts: ['is thinking', 'thinks', 'thought of being'], ans: 0 },
+      { q: '7. She ___ about a new job right now.', opts: ['is thinking', 'thinks', 'thought of being'], ans: 0 },
       { q: "8. It's a holiday, so we ___ go to school.", opts: ["mustn't", "don't have to", 'must'], ans: 1 },
     ],
     readText:
@@ -109,7 +109,12 @@ export const PERIODIC_EXAMS: PeriodicExam[] = [
       },
       {
         q: "4. 'Let's plant trees,' he said. → He suggested ___",
-        ans: ['He suggested planting trees', 'planting trees'],
+        ans: [
+          'He suggested planting trees',
+          'planting trees',
+          'He suggested that we plant trees',
+          'that we plant trees',
+        ],
       },
     ],
     writingPrompt: 'Write a paragraph (120–150 words) about ways your school can reduce its carbon footprint.',
@@ -210,7 +215,7 @@ export const PERIODIC_EXAMS: PeriodicExam[] = [
         ans: ['Wildlife needs to be protected', 'needs to be protected'],
       },
       {
-        q: "4. It is Lan's idea, I believe. (Câu hỏi đuôi) → It is Lan's idea, ___?",
+        q: "4. It is Lan's idea. (Câu hỏi đuôi) → It is Lan's idea, ___?",
         ans: ["It is Lan's idea, isn't it", "isn't it"],
       },
     ],

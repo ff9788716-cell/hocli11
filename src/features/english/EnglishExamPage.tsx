@@ -84,16 +84,28 @@ export function EnglishExamPage() {
 
   const handleGradePeriodic = async () => {
     let pts = 0;
+    let correctCount = 0;
     activeExam.listenQs.forEach((q, i) => {
       const val = (listenAns[i] ?? '').trim().toLowerCase();
-      if (val === q.ans.toLowerCase()) pts += 0.5;
+      if (val === q.ans.toLowerCase()) {
+        pts += 0.5;
+        correctCount++;
+      }
     });
     activeExam.langQs.forEach((q, i) => {
-      if (langAns[i] === q.ans) pts += 0.25;
+      if (langAns[i] === q.ans) {
+        pts += 0.25;
+        correctCount++;
+      }
     });
     activeExam.rewriteQs.forEach((q, i) => {
-      if (checkEnglishRewrite(rewAns[i] ?? '', q.ans).ok) pts += 0.5;
+      if (checkEnglishRewrite(rewAns[i] ?? '', q.ans).ok) {
+        pts += 0.5;
+        correctCount++;
+      }
     });
+    const totalAutoItems =
+      activeExam.listenQs.length + activeExam.langQs.length + activeExam.rewriteQs.length;
     const rounded = Math.round(pts * 100) / 100;
     setPeriodicAutoScore(rounded);
     setPeriodicGraded(true);
@@ -103,8 +115,8 @@ export function EnglishExamPage() {
       mode: 'periodic',
       score: Math.round((rounded + readSelfScore + writeSelfScore) * 100) / 100,
       maxScore: 10,
-      correct: Math.round((rounded / 6) * 16),
-      total: 16,
+      correct: correctCount,
+      total: totalAutoItems,
     });
     await progress.refresh();
   };
@@ -240,7 +252,7 @@ export function EnglishExamPage() {
                     setListenPlays((c) => c + 1);
                     speakEnglish(activeExam.script, false);
                   }}
-                  className="min-h-[38px] rounded-xl bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]"
+                  className="min-h-[44px] rounded-xl bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]"
                 >
                   🔊 Bản xứ
                 </button>
@@ -250,7 +262,7 @@ export function EnglishExamPage() {
                     setListenPlays((c) => c + 1);
                     speakEnglish(activeExam.script, true);
                   }}
-                  className="min-h-[38px] rounded-xl bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]"
+                  className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]"
                 >
                   🐢 Chậm
                 </button>
@@ -271,7 +283,7 @@ export function EnglishExamPage() {
                             key={opt}
                             type="button"
                             onClick={() => setListenAns((p) => ({ ...p, [i]: opt }))}
-                            className={`min-h-[38px] flex-1 rounded-lg border font-bold ${
+                            className={`min-h-[44px] flex-1 rounded-lg border font-bold ${
                               listenAns[i] === opt
                                 ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
                                 : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
@@ -287,7 +299,7 @@ export function EnglishExamPage() {
                         value={listenAns[i] ?? ''}
                         onChange={(e) => setListenAns((p) => ({ ...p, [i]: e.target.value }))}
                         placeholder="Nhập 1 từ..."
-                        className="min-h-[40px] w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-sm text-[var(--text-primary)]"
+                        className="min-h-[44px] w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-sm text-[var(--text-primary)]"
                       />
                     )}
                     {periodicGraded && (
@@ -323,7 +335,7 @@ export function EnglishExamPage() {
                           key={opt}
                           type="button"
                           onClick={() => setLangAns((p) => ({ ...p, [i]: oi }))}
-                          className={`min-h-[36px] rounded-lg border px-2.5 font-semibold ${
+                          className={`min-h-[44px] rounded-lg border px-2.5 font-semibold ${
                             chosen === oi
                               ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
                               : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]'
@@ -357,7 +369,7 @@ export function EnglishExamPage() {
                   <input
                     type="text"
                     placeholder="Ghi câu trả lời..."
-                    className="min-h-[38px] w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-sm text-[var(--text-primary)]"
+                    className="min-h-[44px] w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-sm text-[var(--text-primary)]"
                   />
                   {periodicGraded && (
                     <p className="font-bold text-[var(--color-success)]">Đáp án: {q.ans}</p>
@@ -374,7 +386,7 @@ export function EnglishExamPage() {
                 step={0.5}
                 value={readSelfScore}
                 onChange={(e) => setReadSelfScore(Math.max(0, Math.min(2, Number(e.target.value) || 0)))}
-                className="min-h-[38px] w-20 rounded-lg border border-[var(--border)] bg-[var(--bg-page)] px-2 text-sm text-[var(--text-primary)]"
+                className="min-h-[44px] w-20 rounded-lg border border-[var(--border)] bg-[var(--bg-page)] px-2 text-sm text-[var(--text-primary)]"
               />
             </label>
           </Card>
@@ -395,7 +407,7 @@ export function EnglishExamPage() {
                       value={rewAns[i] ?? ''}
                       onChange={(e) => setRewAns((p) => ({ ...p, [i]: e.target.value }))}
                       placeholder="Nhập câu hoàn chỉnh..."
-                      className="min-h-[42px] w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)]"
+                      className="min-h-[44px] w-full rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)]"
                     />
                     {periodicGraded && (
                       <p className={`font-bold ${ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'}`}>
@@ -433,7 +445,7 @@ export function EnglishExamPage() {
                 step={0.5}
                 value={writeSelfScore}
                 onChange={(e) => setWriteSelfScore(Math.max(0, Math.min(2, Number(e.target.value) || 0)))}
-                className="min-h-[38px] w-20 rounded-lg border border-[var(--border)] bg-[var(--bg-page)] px-2 text-sm text-[var(--text-primary)]"
+                className="min-h-[44px] w-20 rounded-lg border border-[var(--border)] bg-[var(--bg-page)] px-2 text-sm text-[var(--text-primary)]"
               />
             </label>
           </Card>

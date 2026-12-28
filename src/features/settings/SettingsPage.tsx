@@ -324,7 +324,7 @@ export function SettingsPage({
           >
             <span className="inline-flex items-center gap-3">
               <Bot className="h-5 w-5 shrink-0 text-[var(--accent-ch1)]" aria-hidden="true" />
-              <span>Gia sư AI Vật lí 11</span>
+              <span>{isEnglish ? 'Gia sư AI (Vật lí 11)' : 'Gia sư AI Vật lí 11'}</span>
             </span>
             <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
           </Link>
@@ -334,7 +334,7 @@ export function SettingsPage({
           >
             <span className="inline-flex items-center gap-3">
               <CalendarCheck className="h-5 w-5 shrink-0 text-[var(--accent-ch1)]" aria-hidden="true" />
-              <span>Cấp tốc 7 ngày</span>
+              <span>{isEnglish ? 'Cấp tốc 7 ngày (Vật lí 11)' : 'Cấp tốc 7 ngày'}</span>
             </span>
             <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
           </Link>

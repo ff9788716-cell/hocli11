@@ -18,14 +18,23 @@ import {
   ENGLISH_UNITS,
   TOTAL_ENGLISH_LESSONS_COUNT,
 } from '@/subjects/anh11/data/lessons';
-import { TOTAL_ENGLISH_QUESTIONS_COUNT } from '@/subjects/anh11/data/questions';
+import {
+  ENGLISH_MCQ_QUESTIONS,
+  ENGLISH_REWRITE_QUESTIONS,
+  TOTAL_ENGLISH_QUESTIONS_COUNT,
+} from '@/subjects/anh11/data/questions';
 import { TOTAL_ENGLISH_VOCAB_COUNT } from '@/subjects/anh11/data/vocab';
 import { setEnglishExamDate, useEnglishProgress } from '@/subjects/anh11/db';
 
 const QUICK_LINKS = [
   { to: '/anh/hoc', label: 'Bù gốc & 10 Units', sub: 'Chặng 0 + HK I & HK II', Icon: Compass },
-  { to: '/anh/tu-vung', label: 'Từ vựng & Essay', sub: '242 từ, Flashcard 3D, Game', Icon: BookText },
-  { to: '/anh/luyen', label: 'Luyện 120 câu', sub: '88 TN + 32 viết lại câu', Icon: PenTool },
+  { to: '/anh/tu-vung', label: 'Từ vựng & Essay', sub: `${TOTAL_ENGLISH_VOCAB_COUNT} từ, Flashcard 3D, Game`, Icon: BookText },
+  {
+    to: '/anh/luyen',
+    label: `Luyện ${TOTAL_ENGLISH_QUESTIONS_COUNT} câu`,
+    sub: `${ENGLISH_MCQ_QUESTIONS.length} TN + ${ENGLISH_REWRITE_QUESTIONS.length} viết lại câu`,
+    Icon: PenTool,
+  },
   { to: '/anh/thi', label: 'Thi thử có nghe', sub: '4 đề định kỳ & trộn đề', Icon: Clock },
 ] as const;
 
@@ -265,7 +274,7 @@ export function EnglishDashboardPage() {
                     <Link
                       key={uid}
                       to={`/anh/hoc/${u.id}`}
-                      className="inline-flex min-h-[40px] items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-ch1)]"
+                      className="inline-flex min-h-[44px] items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-ch1)]"
                     >
                       Unit {u.order}
                     </Link>

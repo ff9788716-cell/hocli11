@@ -248,7 +248,7 @@ export function EnglishVaultPage() {
     if (builderMode === 'adv') {
       return `Nowadays, ${v('topic')} is very important for our country. This essay will discuss its advantages and disadvantages.\n\nOn the one hand, ${v('topic')} brings many benefits. Firstly, it ${v('a1')}. This helps because ${v('a1e')}. Secondly, it ${v('a2')}. For example, ${v('a2ex')}.\n\nOn the other hand, there are also some drawbacks. First, ${v('d1')}. As a result, ${v('d1r')}. Second, ${v('d2')}. Therefore, ${v('d2r')}.\n\nIn conclusion, ${v('topic')} has both good sides and challenges. We should ${v('adv')}.`;
     }
-    return `It is often argued that ${v('topic')}. From my perspective, I completely ${v('stance')} with this view for two main reasons.\n\nFirstly, ${v('r1')}. This helps them ${v('r1e')}. For example, ${v('r1ex')}.\n\nSecondly, ${v('r2')}. As a result, ${v('r2r')}.\n\nIn conclusion, for the reasons mentioned above, I firmly believe that ${v('topic')}. We should ${v('adv')}.`;
+    return `It is often argued that ${v('topic')}. From my perspective, I completely ${v('stance')} with this view for two main reasons.\n\nFirstly, ${v('r1')}. This helps them ${v('r1e')}. For example, ${v('r1ex')}.\n\nSecondly, ${v('r2')}. This is because ${v('r2e')}. For example, ${v('r2ex')}. As a result, ${v('r2r')}.\n\nIn conclusion, for the reasons mentioned above, I firmly believe that ${v('topic')}. We should ${v('adv')}.`;
   }, [builderMode, builderValues]);
   const essayWc = countEnglishWords(essayText);
 
@@ -368,7 +368,7 @@ export function EnglishVaultPage() {
                     setFcIdx(0);
                     setFcFlipped(false);
                   }}
-                  className={`min-h-[40px] rounded-lg px-1 text-xs font-semibold ${
+                  className={`min-h-[44px] rounded-lg px-1 text-xs font-semibold ${
                     vMode === m
                       ? 'bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
                       : 'text-[var(--text-secondary)]'
@@ -401,7 +401,7 @@ export function EnglishVaultPage() {
                     key={r}
                     type="button"
                     onClick={() => setPvRoot(r)}
-                    className={`min-h-[36px] shrink-0 rounded-lg px-2.5 text-xs font-bold ${
+                    className={`min-h-[44px] shrink-0 rounded-lg px-2.5 text-xs font-bold ${
                       pvRoot === r
                         ? 'bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
                         : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
@@ -420,7 +420,7 @@ export function EnglishVaultPage() {
                     key={u}
                     type="button"
                     onClick={() => setU10Filter(u)}
-                    className={`min-h-[36px] shrink-0 rounded-lg px-2.5 text-xs font-bold ${
+                    className={`min-h-[44px] shrink-0 rounded-lg px-2.5 text-xs font-bold ${
                       u10Filter === u
                         ? 'bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
                         : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
@@ -438,7 +438,7 @@ export function EnglishVaultPage() {
                   value={t10Pos}
                   onChange={(e) => setT10Pos(e.target.value)}
                   aria-label="Lọc loại từ"
-                  className="min-h-[40px] rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-xs font-bold text-[var(--text-primary)]"
+                  className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-xs font-bold text-[var(--text-primary)]"
                 >
                   <option value="ALL">Mọi loại từ</option>
                   <option value="NP">NP (Cụm danh từ)</option>
@@ -453,7 +453,7 @@ export function EnglishVaultPage() {
                       key={t}
                       type="button"
                       onClick={() => setT10Filter(t)}
-                      className={`min-h-[36px] shrink-0 rounded-lg px-2.5 text-xs font-bold ${
+                      className={`min-h-[44px] shrink-0 rounded-lg px-2.5 text-xs font-bold ${
                         t10Filter === t
                           ? 'bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
                           : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
@@ -488,7 +488,7 @@ export function EnglishVaultPage() {
                       <button
                         type="button"
                         onClick={() => void handleToggleMaster(item)}
-                        className={`min-h-[32px] rounded-lg px-2 text-xs font-bold ${
+                        className={`min-h-[44px] rounded-lg px-2 text-xs font-bold ${
                           item.mastered
                             ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
                             : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
@@ -510,7 +510,7 @@ export function EnglishVaultPage() {
                           type="button"
                           onClick={() => speakEnglish(item.word, false)}
                           aria-label={`Nghe bản xứ ${item.word}`}
-                          className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
                         >
                           <Volume2 className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -518,7 +518,7 @@ export function EnglishVaultPage() {
                           type="button"
                           onClick={() => speakEnglish(item.word, true)}
                           aria-label={`Nghe chậm ${item.word}`}
-                          className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
                         >
                           🐢
                         </button>
@@ -543,7 +543,7 @@ export function EnglishVaultPage() {
                 <span className="text-sm font-bold text-[var(--text-primary)]">
                   {fcDeck.length > 0 ? `${(fcIdx % fcDeck.length) + 1} / ${fcDeck.length}` : '0 / 0'}
                 </span>
-                <label className="flex min-h-[36px] cursor-pointer items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
+                <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs font-semibold text-[var(--text-secondary)]">
                   <input
                     type="checkbox"
                     checked={fcOnlyNew}
@@ -600,7 +600,7 @@ export function EnglishVaultPage() {
                               e.stopPropagation();
                               speakEnglish(currentCard.word, false);
                             }}
-                            className="min-h-[40px] rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]"
+                            className="min-h-[44px] rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]"
                           >
                             🔊 Bản xứ
                           </button>
@@ -610,7 +610,7 @@ export function EnglishVaultPage() {
                               e.stopPropagation();
                               speakEnglish(currentCard.word, true);
                             }}
-                            className="min-h-[40px] rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-bold text-[var(--color-success)]"
+                            className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-bold text-[var(--color-success)]"
                           >
                             🐢 Giáo viên
                           </button>
@@ -691,7 +691,7 @@ export function EnglishVaultPage() {
                   <button
                     type="button"
                     onClick={restartGame}
-                    className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-bold text-[var(--accent-ch1-ink)]"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-bold text-[var(--accent-ch1-ink)]"
                   >
                     <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Vòng mới</span>
@@ -809,14 +809,14 @@ export function EnglishVaultPage() {
                     <button
                       type="button"
                       onClick={() => speakEnglish(ex, false)}
-                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
                     >
                       <Volume2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => speakEnglish(ex, true)}
-                      className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
                     >
                       🐢
                     </button>
@@ -848,7 +848,7 @@ export function EnglishVaultPage() {
                             key={w}
                             type="button"
                             onClick={() => speakEnglish(w, false)}
-                            className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 text-xs font-semibold text-[var(--text-primary)]"
+                            className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 text-xs font-semibold text-[var(--text-primary)]"
                           >
                             <Volume2 className="h-3 w-3 text-[var(--accent-ch1)]" aria-hidden="true" />
                             <span>{w}</span>
@@ -884,7 +884,7 @@ export function EnglishVaultPage() {
                         key={w}
                         type="button"
                         onClick={() => speakEnglish(w, false)}
-                        className="min-h-[32px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 font-semibold text-[var(--text-primary)]"
+                        className="min-h-[44px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 font-semibold text-[var(--text-primary)]"
                       >
                         🔊 {w}
                       </button>
@@ -894,7 +894,7 @@ export function EnglishVaultPage() {
                         key={w}
                         type="button"
                         onClick={() => speakEnglish(w, false)}
-                        className="min-h-[32px] rounded-lg border border-[var(--color-error)] bg-[var(--color-error-soft)] px-2 font-semibold text-[var(--color-error)]"
+                        className="min-h-[44px] rounded-lg border border-[var(--color-error)] bg-[var(--color-error-soft)] px-2 font-semibold text-[var(--color-error)]"
                       >
                         ⚠ {w}
                       </button>
@@ -928,14 +928,14 @@ export function EnglishVaultPage() {
                   <button
                     type="button"
                     onClick={() => speakEnglish(c.ask, false)}
-                    className="block w-full rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
+                    className="block min-h-[44px] w-full rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
                   >
                     <strong>Nói:</strong> 🔊 {c.ask}
                   </button>
                   <button
                     type="button"
                     onClick={() => speakEnglish(c.reply, false)}
-                    className="block w-full rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
+                    className="block min-h-[44px] w-full rounded-lg bg-[var(--bg-card)] px-2.5 py-2 text-left text-[var(--text-primary)]"
                   >
                     <strong>Đáp:</strong> 🔊 {c.reply}
                   </button>
@@ -982,7 +982,7 @@ export function EnglishVaultPage() {
                     key={r.u}
                     type="button"
                     onClick={() => setReadUnit(r.u)}
-                    className={`min-h-[40px] shrink-0 rounded-xl px-3 text-xs font-bold ${
+                    className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-bold ${
                       readUnit === r.u
                         ? 'bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
                         : 'border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)]'
@@ -998,7 +998,7 @@ export function EnglishVaultPage() {
             <div className="space-y-4">
               <Card className="space-y-3">
                 <h2 className="text-base font-bold text-[var(--text-primary)]">1. Bộ Từ Nối 5 Nhóm</h2>
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
                   {ESSAY_LINKING_GROUPS.map((g) => (
                     <div key={g.title} className="space-y-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 text-xs text-[var(--text-primary)]">
                       <strong className="block text-[var(--accent-ch1)]">{g.title}</strong>
@@ -1021,7 +1021,7 @@ export function EnglishVaultPage() {
                           <div lang="en" className="font-bold text-[var(--text-primary)]">{v.en}</div>
                           <div className="text-[var(--text-secondary)]">{v.vi}</div>
                         </div>
-                        <button type="button" onClick={() => speakEnglish(v.en, false)} className="min-h-[34px] min-w-[34px] rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
+                        <button type="button" onClick={() => speakEnglish(v.en, false)} className="min-h-[44px] min-w-[44px] rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
                           🔊
                         </button>
                       </div>
@@ -1035,7 +1035,7 @@ export function EnglishVaultPage() {
                           <div lang="en" className="font-bold text-[var(--text-primary)]">{v.en}</div>
                           <div className="text-[var(--text-secondary)]">{v.vi}</div>
                         </div>
-                        <button type="button" onClick={() => speakEnglish(v.en, false)} className="min-h-[34px] min-w-[34px] rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
+                        <button type="button" onClick={() => speakEnglish(v.en, false)} className="min-h-[44px] min-w-[44px] rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]">
                           🔊
                         </button>
                       </div>
@@ -1048,19 +1048,19 @@ export function EnglishVaultPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <span className="text-xs font-bold uppercase text-[var(--accent-ch1)]">Bài mẫu chuẩn 188 từ</span>
-                    <h2 className="text-base font-bold text-[var(--text-primary)]">Viet Nam &amp; ASEAN</h2>
+                    <h2 className="text-base font-bold text-[var(--text-primary)]">3. Viet Nam &amp; ASEAN</h2>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
-                    <button type="button" onClick={() => speakEnglish(fullSampleText, false)} className="min-h-[38px] rounded-xl bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]">
+                    <button type="button" onClick={() => speakEnglish(fullSampleText, false)} className="min-h-[44px] rounded-xl bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]">
                       🔊 Nghe
                     </button>
-                    <button type="button" onClick={() => speakEnglish(fullSampleText, true)} className="min-h-[38px] rounded-xl bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]">
+                    <button type="button" onClick={() => speakEnglish(fullSampleText, true)} className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]">
                       🐢 Chậm
                     </button>
-                    <button type="button" onClick={() => setHlOn((v) => !v)} className="min-h-[38px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 text-xs font-bold text-[var(--text-primary)]">
+                    <button type="button" onClick={() => setHlOn((v) => !v)} className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 text-xs font-bold text-[var(--text-primary)]">
                       Từ nối: {hlOn ? 'BẬT' : 'TẮT'}
                     </button>
-                    <button type="button" onClick={() => setTrOn((v) => !v)} className="min-h-[38px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 text-xs font-bold text-[var(--text-primary)]">
+                    <button type="button" onClick={() => setTrOn((v) => !v)} className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 text-xs font-bold text-[var(--text-primary)]">
                       Dịch: {trOn ? 'BẬT' : 'TẮT'}
                     </button>
                   </div>
@@ -1104,7 +1104,7 @@ export function EnglishVaultPage() {
                     <button
                       type="button"
                       onClick={() => setBuilderMode('adv')}
-                      className={`min-h-[38px] rounded-lg px-2.5 text-xs font-bold ${
+                      className={`min-h-[44px] rounded-lg px-2.5 text-xs font-bold ${
                         builderMode === 'adv' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)]' : 'text-[var(--text-secondary)]'
                       }`}
                     >
@@ -1113,7 +1113,7 @@ export function EnglishVaultPage() {
                     <button
                       type="button"
                       onClick={() => setBuilderMode('agree')}
-                      className={`min-h-[38px] rounded-lg px-2.5 text-xs font-bold ${
+                      className={`min-h-[44px] rounded-lg px-2.5 text-xs font-bold ${
                         builderMode === 'agree' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)]' : 'text-[var(--text-secondary)]'
                       }`}
                     >
@@ -1135,7 +1135,7 @@ export function EnglishVaultPage() {
                             [`${builderMode}:${f.id}`]: e.target.value,
                           }))
                         }
-                        className="mt-1 min-h-[42px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-sm font-normal text-[var(--text-primary)]"
+                        className="mt-1 min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] px-3 text-sm font-normal text-[var(--text-primary)]"
                       />
                     </label>
                   ))}
@@ -1157,7 +1157,7 @@ export function EnglishVaultPage() {
                       <button
                         type="button"
                         onClick={() => void handleCopyEssay()}
-                        className="inline-flex min-h-[38px] items-center gap-1 rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-bold text-[var(--accent-ch1-ink)]"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-bold text-[var(--accent-ch1-ink)]"
                       >
                         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Copy</span>
@@ -1183,7 +1183,7 @@ export function EnglishVaultPage() {
                   <ul className="space-y-2 text-xs text-[var(--text-primary)]">
                     {ESSAY_CHECKLIST.map((item) => (
                       <li key={item}>
-                        <label className="flex cursor-pointer items-center gap-2">
+                        <label className="flex min-h-[44px] cursor-pointer items-center gap-2">
                           <input type="checkbox" className="h-4 w-4 accent-[var(--color-success)]" />
                           <span>{item}</span>
                         </label>
@@ -1232,14 +1232,14 @@ function ReadingCard({ reading }: { reading: (typeof MINI_READINGS)[number] }) {
           <button
             type="button"
             onClick={() => speakEnglish(reading.text, false)}
-            className="min-h-[38px] rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-bold text-[var(--accent-ch1-ink)]"
+            className="min-h-[44px] rounded-xl bg-[var(--accent-ch1)] px-3 text-xs font-bold text-[var(--accent-ch1-ink)]"
           >
             🔊 Nghe bài
           </button>
           <button
             type="button"
             onClick={() => speakEnglish(reading.text, true)}
-            className="min-h-[38px] rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-bold text-[var(--color-success)]"
+            className="min-h-[44px] rounded-xl bg-[var(--color-success-soft)] px-3 text-xs font-bold text-[var(--color-success)]"
           >
             🐢 Đọc chậm
           </button>
@@ -1260,12 +1260,12 @@ function ReadingCard({ reading }: { reading: (typeof MINI_READINGS)[number] }) {
                 <input
                   type="text"
                   placeholder="Tự gõ câu trả lời ngắn..."
-                  className="min-h-[42px] flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-primary)] sm:text-sm"
+                  className="min-h-[44px] flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-xs text-[var(--text-primary)] sm:text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setRevealed((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                  className="min-h-[42px] shrink-0 rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]"
+                  className="min-h-[44px] shrink-0 rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]"
                 >
                   {shown ? 'Ẩn đáp án' : 'Xem đáp án'}
                 </button>

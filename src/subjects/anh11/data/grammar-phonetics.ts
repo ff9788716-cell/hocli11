@@ -429,9 +429,9 @@ export const ESSAY_LINKING_GROUPS = [
   {
     title: '① Liệt kê ý',
     lines: [
-      'Ý 1: Firstly, / First of all, / To begin with,',
-      'Ý 2: Secondly, / Moreover, / In addition, / Besides,',
-      'Ý cuối: Finally, / Lastly,',
+      'Firstly, / First of all, / To begin with,',
+      'Secondly, / Moreover, / In addition,',
+      'Finally, / Lastly,',
     ],
   },
   {
@@ -439,15 +439,31 @@ export const ESSAY_LINKING_GROUPS = [
     lines: [
       'On the one hand, (Một mặt...)',
       'On the other hand, (Mặt khác...)',
-      'However, (Tuy nhiên) / While... (Mặc dù)',
+      'However, / While... (Tuy nhiên / Mặc dù)',
     ],
   },
   {
-    title: '③ Kết quả · ④ Ví dụ · ⑤ Kết bài',
+    title: '③ Kết quả',
     lines: [
-      'Kết quả: As a result, / Therefore,',
-      'Ví dụ: For example, / For instance,',
-      'Kết bài: In conclusion, / To sum up,',
+      'As a result, (Kết quả là...)',
+      'Therefore, (Do đó...)',
+      'Consequently, (Hệ quả là...)',
+    ],
+  },
+  {
+    title: '④ Ví dụ',
+    lines: [
+      'For example, (Ví dụ...)',
+      'For instance, (Chẳng hạn...)',
+      'Such as... (Như là...)',
+    ],
+  },
+  {
+    title: '⑤ Kết bài',
+    lines: [
+      'In conclusion, (Tóm lại...)',
+      'To sum up, (Tóm lược lại...)',
+      'In short, (Nói ngắn gọn...)',
     ],
   },
 ];
@@ -516,25 +532,27 @@ export const SAMPLE_ASEAN_ESSAY: SampleEssayParagraph[] = [
 export const ESSAY_BUILDER_DEFAULTS = {
   adv: [
     { id: 'topic', label: 'Chủ đề chính', val: 'being a member of ASEAN' },
-    { id: 'a1', label: 'Lợi ích 1', val: 'helps grow the economy and create more jobs for local people' },
-    { id: 'a1e', label: 'Giải thích lợi ích 1', val: 'Vietnamese companies can sell more products to neighbouring countries' },
-    { id: 'a2', label: 'Lợi ích 2', val: 'gives people more chances to learn about other cultures and study abroad' },
-    { id: 'a2ex', label: 'Ví dụ lợi ích 2', val: 'Vietnamese students can join exchange programmes in Thailand or Singapore to improve their skills' },
-    { id: 'd1', label: 'Bất lợi 1', val: 'there is strong competition between companies from different countries' },
-    { id: 'd1r', label: 'Kết quả bất lợi 1', val: 'small Vietnamese businesses may find it hard to survive' },
-    { id: 'd2', label: 'Bất lợi 2', val: 'the language barrier can cause difficulties in working together' },
-    { id: 'd2r', label: 'Kết quả bất lợi 2', val: 'people need to spend more time learning English and new skills' },
-    { id: 'adv', label: 'Lời khuyên kết bài', val: 'improve our English and skills to take full advantage of this opportunity' },
+    { id: 'a1', label: 'Lợi ích 1', val: 'helps grow the economy and create more good jobs for local people' },
+    { id: 'a1e', label: 'Giải thích lợi ích 1', val: 'Vietnamese companies can sell more quality products to neighbouring countries in the region' },
+    { id: 'a2', label: 'Lợi ích 2', val: 'gives young people more chances to learn about other cultures and study abroad' },
+    { id: 'a2ex', label: 'Ví dụ lợi ích 2', val: 'Vietnamese students can join exchange programmes in Thailand or Singapore to improve their skills and make friends' },
+    { id: 'd1', label: 'Bất lợi 1', val: 'there is strong competition between companies from different member countries' },
+    { id: 'd1r', label: 'Kết quả bất lợi 1', val: 'small Vietnamese businesses may find it hard to survive and earn enough money' },
+    { id: 'd2', label: 'Bất lợi 2', val: 'the language barrier and cultural differences can cause difficulties in working together' },
+    { id: 'd2r', label: 'Kết quả bất lợi 2', val: 'people need to spend more time learning English and essential soft skills' },
+    { id: 'adv', label: 'Lời khuyên kết bài', val: 'improve our English and skills to take full advantage of this great opportunity for the future' },
   ],
   agree: [
     { id: 'topic', label: 'Nhận định đề bài', val: 'joining ASEAN brings great opportunities for Vietnamese youth' },
     { id: 'stance', label: 'Quan điểm (agree / disagree)', val: 'agree' },
-    { id: 'r1', label: 'Lý do 1', val: 'students can study abroad and join regional cultural exchange programmes' },
-    { id: 'r1e', label: 'Giải thích lý do 1', val: 'improve their English, confidence, and teamwork skills' },
-    { id: 'r1ex', label: 'Ví dụ lý do 1', val: 'many Vietnamese students win scholarships in Singapore or Malaysia every year' },
-    { id: 'r2', label: 'Lý do 2', val: 'regional cooperation creates many high-paying jobs for young graduates' },
-    { id: 'r2r', label: 'Kết quả lý do 2', val: 'young people have a brighter future and can support their families' },
-    { id: 'adv', label: 'Lời khuyên kết bài', val: 'study hard and learn foreign languages to prepare for regional integration' },
+    { id: 'r1', label: 'Lý do 1', val: 'students can study abroad and join regional cultural exchange programmes across Southeast Asia to widen their horizons' },
+    { id: 'r1e', label: 'Giải thích lý do 1', val: 'improve their English, build self-confidence, and develop valuable teamwork and leadership skills in real environments' },
+    { id: 'r1ex', label: 'Ví dụ lý do 1', val: 'many Vietnamese students win scholarships to study in Singapore or Malaysia every single year and return with great experience' },
+    { id: 'r2', label: 'Lý do 2', val: 'strong regional cooperation creates many high-paying jobs for talented young graduates in different fields' },
+    { id: 'r2e', label: 'Giải thích lý do 2', val: 'international companies open more offices in Viet Nam and actively look for young workers with good skills' },
+    { id: 'r2ex', label: 'Ví dụ lý do 2', val: 'graduates who speak English fluently can work in technology, tourism, or regional trade companies with good salaries' },
+    { id: 'r2r', label: 'Kết quả lý do 2', val: 'young people have a brighter future and can support their families comfortably' },
+    { id: 'adv', label: 'Lời khuyên kết bài', val: 'study hard, stay open-minded, and learn foreign languages to prepare for regional integration' },
   ],
 };
 

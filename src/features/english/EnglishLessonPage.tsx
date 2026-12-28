@@ -214,7 +214,7 @@ export function EnglishLessonPage() {
                       type="button"
                       onClick={() => speakEnglish(ex, false)}
                       aria-label={`Nghe ví dụ ${ex}`}
-                      className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
                     >
                       <Volume2 className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -323,7 +323,7 @@ export function EnglishLessonPage() {
           <h2 className="text-base font-bold text-[var(--text-primary)]">
             Bước 2 · 10 Từ vựng cốt lõi Unit {u.order}
           </h2>
-          <Link to="/anh/tu-vung" className="text-xs font-bold text-[var(--accent-ch1)] underline">
+          <Link to="/anh/tu-vung" className="inline-flex min-h-[44px] items-center text-xs font-bold text-[var(--accent-ch1)] underline">
             Mở Flashcard &amp; Game
           </Link>
         </div>
@@ -351,7 +351,7 @@ export function EnglishLessonPage() {
                     type="button"
                     onClick={() => speakEnglish(v.word, false)}
                     aria-label={`Nghe bản xứ ${v.word}`}
-                    className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg bg-[var(--bg-card)] text-[var(--accent-ch1)]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--bg-card)] text-[var(--accent-ch1)]"
                   >
                     <Volume2 className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -359,7 +359,7 @@ export function EnglishLessonPage() {
                     type="button"
                     onClick={() => speakEnglish(v.word, true)}
                     aria-label={`Nghe chậm ${v.word}`}
-                    className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-sm"
                   >
                     🐢
                   </button>
@@ -368,7 +368,7 @@ export function EnglishLessonPage() {
                     onClick={() => void handleToggleVocab(v.id)}
                     aria-pressed={mastered}
                     aria-label={`Đánh dấu thuộc ${v.word}`}
-                    className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border ${
+                    className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border ${
                       mastered
                         ? 'border-[var(--color-success)] bg-[var(--color-success)] text-white'
                         : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)]'
@@ -418,7 +418,7 @@ export function EnglishLessonPage() {
                       type="button"
                       onClick={() => speakEnglish(ex, false)}
                       aria-label="Nghe bản xứ"
-                      className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]"
                     >
                       <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -426,7 +426,7 @@ export function EnglishLessonPage() {
                       type="button"
                       onClick={() => speakEnglish(ex, true)}
                       aria-label="Nghe chậm"
-                      className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-xs"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-[var(--color-success-soft)] text-xs"
                     >
                       🐢
                     </button>
@@ -462,14 +462,14 @@ export function EnglishLessonPage() {
                 <button
                   type="button"
                   onClick={() => speakEnglish(unitReading.text, false)}
-                  className="min-h-[36px] rounded-lg bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]"
+                  className="min-h-[44px] rounded-lg bg-[var(--accent-ch1)] px-2.5 text-xs font-bold text-[var(--accent-ch1-ink)]"
                 >
                   🔊 Nghe
                 </button>
                 <button
                   type="button"
                   onClick={() => speakEnglish(unitReading.text, true)}
-                  className="min-h-[36px] rounded-lg bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]"
+                  className="min-h-[44px] rounded-lg bg-[var(--color-success-soft)] px-2.5 text-xs font-bold text-[var(--color-success)]"
                 >
                   🐢 Chậm
                 </button>
@@ -481,7 +481,7 @@ export function EnglishLessonPage() {
             <button
               type="button"
               onClick={() => setShowReadingAns((v) => !v)}
-              className="min-h-[40px] text-xs font-bold text-[var(--accent-ch1)] underline"
+              className="min-h-[44px] text-xs font-bold text-[var(--accent-ch1)] underline"
             >
               {showReadingAns ? 'Ẩn câu hỏi & đáp án đọc hiểu' : 'Hiện 3 câu hỏi đọc hiểu'}
             </button>
