@@ -11,6 +11,7 @@ import {
   ENGLISH_MCQ_QUESTIONS,
   type EnglishMcqQuestion,
 } from '@/subjects/anh11/data/questions';
+import { generateEnglishAutoMcqs } from '@/subjects/anh11/data/generator';
 import {
   recordEnglishAttempt,
   saveEnglishExamResult,
@@ -127,13 +128,13 @@ export function EnglishExamPage() {
     await progress.refresh();
   };
 
-  const startMixed = (kind: 'practice' | 'real', customList?: ShuffledMcq[]) => {
-    const pool =
-      customList ??
-      [...ENGLISH_MCQ_QUESTIONS]
-        .sort(() => Math.random() - 0.5)
-        .slice(0, Math.min(examSize, ENGLISH_MCQ_QUESTIONS.length))
-        .map(shuffleQuestion);
+  const startMixed = (kind: 'practice' | 'real', customList?: ShuffledMcq[], autoGenerate = false) => {
+    const source = autoGenerate
+      ? generateEnglishAutoMcqs(examSize)
+      : [...ENGLISH_MCQ_QUESTIONS]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, Math.min(examSize, ENGLISH_MCQ_QUESTIONS.length));
+    const pool = customList ?? source.map(shuffleQuestion);
     const mins = examSize === 20 ? 15 : examSize === 40 ? 30 : 45;
     setExamKind(kind);
     setMixedQs(pool);
@@ -515,8 +516,11 @@ export function EnglishExamPage() {
               <Button variant="secondary" onClick={() => startMixed('practice')}>
                 Luyện tập
               </Button>
-              <Button onClick={() => startMixed('real')}>
-                Thi thật (Bấm giờ)
+              <Button variant="secondary" onClick={() => startMixed('practice', undefined, true)}>
+                Tự sinh đề tổng hợp
+              </Button>
+              <Button onClick={() => startMixed('real', undefined, true)}>
+                Thi thật (Tự sinh · Bấm giờ)
               </Button>
             </div>
           </Card>

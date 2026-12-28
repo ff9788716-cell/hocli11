@@ -4,29 +4,16 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { ChemText } from '@/subjects/hoa11/components/ChemText';
 import {
-  HOA11_MCQS,
-  HOA11_SHORT_QUESTIONS,
-  HOA11_TF_QUESTIONS,
   calcChemistryTfPoints,
   normalizeChemNumber,
-  type ChemMcq,
-  type ChemShortQuestion,
-  type ChemTfQuestion,
 } from '@/subjects/hoa11/data/chemistry';
+import {
+  generateChemExam,
+  type GeneratedChemExam,
+} from '@/subjects/hoa11/data/generator';
 import { useChemistryProgress } from '@/subjects/hoa11/store';
 
-type ExamMode = 'full' | 'quick';
-
-interface ActiveExam {
-  mode: ExamMode;
-  mcqs: ChemMcq[];
-  tfs: ChemTfQuestion[];
-  shorts: ChemShortQuestion[];
-}
-
-function shuffle<T>(items: T[]): T[] {
-  return [...items].sort(() => Math.random() - 0.5);
-}
+type ExamMode = 'full' | 'quick' | 'all-year';
 
 function formatClock(secs: number): string {
   const m = Math.floor(secs / 60);
@@ -36,25 +23,25 @@ function formatClock(secs: number): string {
 
 export function ChemistryExamPage() {
   const { recordBestScore } = useChemistryProgress();
-  const [exam, setExam] = useState<ActiveExam | null>(null);
+  const [exam, setExam] = useState<GeneratedChemExam | null>(null);
   const [secsLeft, setSecsLeft] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [mcqAns, setMcqAns] = useState<Record<number, number>>({});
   const [tfAns, setTfAns] = useState<Record<string, boolean>>({});
   const [shortAns, setShortAns] = useState<Record<number, string>>({});
 
-  const submitExam = (currentExam: ActiveExam) => {
-    const isFull = currentExam.mode === 'full';
+  const submitExam = (currentExam: GeneratedChemExam) => {
+    const isQuick = currentExam.mode === 'quick';
     const p1Ok = currentExam.mcqs.filter((q) => mcqAns[q.id] === q.ans).length;
-    const p1Pts = p1Ok * (isFull ? 0.25 : 0.5);
+    const p1Pts = p1Ok * (isQuick ? 0.5 : 0.25);
     const p2Pts = currentExam.tfs.reduce((sum, q) => {
       const ok = q.items.filter((it) => tfAns[`${q.id}_${it.k}`] === it.ans).length;
-      return sum + calcChemistryTfPoints(ok) * (isFull ? 1 : 1.5);
+      return sum + calcChemistryTfPoints(ok) * (isQuick ? 1.5 : 1);
     }, 0);
     const p3Ok = currentExam.shorts.filter(
       (q) => normalizeChemNumber(shortAns[q.id] ?? '') === q.ans,
     ).length;
-    const p3Pts = p3Ok * (isFull ? 0.25 : 0.5);
+    const p3Pts = p3Ok * (isQuick ? 0.5 : 0.25);
     const total = Math.min(10, p1Pts + p2Pts + p3Pts);
     recordBestScore(total);
     setSubmitted(true);
@@ -73,14 +60,9 @@ export function ChemistryExamPage() {
   }, [exam, submitted, secsLeft]);
 
   const startExam = (mode: ExamMode) => {
-    const isFull = mode === 'full';
-    setExam({
-      mode,
-      mcqs: shuffle(HOA11_MCQS).slice(0, isFull ? 18 : 10),
-      tfs: shuffle(HOA11_TF_QUESTIONS).slice(0, isFull ? 4 : 2),
-      shorts: shuffle(HOA11_SHORT_QUESTIONS).slice(0, isFull ? 6 : 4),
-    });
-    setSecsLeft((isFull ? 45 : 15) * 60);
+    const next = generateChemExam(mode);
+    setExam(next);
+    setSecsLeft(next.durationMinutes * 60);
     setSubmitted(false);
     setMcqAns({});
     setTfAns({});
@@ -102,19 +84,35 @@ export function ChemistryExamPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Card className="space-y-4">
             <div className="space-y-1">
               <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-                Đề thi 45 phút (Thang 10đ)
+                Tổng hợp cả năm (Tự sinh)
               </h2>
               <ul className="space-y-1 text-sm text-[var(--text-secondary)]">
-                <li>• Phần I: <strong>18 câu</strong> Trắc nghiệm nhiều lựa chọn (4,5đ)</li>
+                <li>• <strong>18 câu TN</strong> tự sinh đổi số liệu từ cả 6 chương SGK (4,5đ)</li>
+                <li>• <strong>4 câu</strong> Đúng – Sai (4,0đ)</li>
+                <li>• <strong>6 câu</strong> Trả lời ngắn (1,5đ)</li>
+              </ul>
+            </div>
+            <Button fullWidth onClick={() => startExam('all-year')}>
+              Tự sinh đề cả năm (45p)
+            </Button>
+          </Card>
+
+          <Card className="space-y-4">
+            <div className="space-y-1">
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">
+                Đề 45 phút (Chương 2)
+              </h2>
+              <ul className="space-y-1 text-sm text-[var(--text-secondary)]">
+                <li>• Phần I: <strong>18 câu</strong> TN Nitrogen &amp; Sulfur (4,5đ)</li>
                 <li>• Phần II: <strong>4 câu</strong> Đúng – Sai (4,0đ)</li>
                 <li>• Phần III: <strong>6 câu</strong> Trả lời ngắn (1,5đ)</li>
               </ul>
             </div>
-            <Button fullWidth onClick={() => startExam('full')}>
+            <Button variant="secondary" fullWidth onClick={() => startExam('full')}>
               Bắt đầu thi 45 phút
             </Button>
           </Card>
@@ -122,7 +120,7 @@ export function ChemistryExamPage() {
           <Card className="space-y-4">
             <div className="space-y-1">
               <h2 className="text-lg font-semibold text-[var(--text-primary)]">
-                Luyện nhanh 15 phút (Thang 10đ)
+                Luyện nhanh 15 phút
               </h2>
               <ul className="space-y-1 text-sm text-[var(--text-secondary)]">
                 <li>• Phần I: <strong>10 câu</strong> Trắc nghiệm nhiều lựa chọn (5,0đ)</li>
@@ -139,7 +137,7 @@ export function ChemistryExamPage() {
     );
   }
 
-  const isFull = exam.mode === 'full';
+  const isFull = exam.mode !== 'quick';
   const p1Ok = exam.mcqs.filter((q) => mcqAns[q.id] === q.ans).length;
   const p1Pts = p1Ok * (isFull ? 0.25 : 0.5);
   const p2Pts = exam.tfs.reduce((sum, q) => {
@@ -158,7 +156,7 @@ export function ChemistryExamPage() {
       <div className="sticky top-[64px] z-20 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 shadow-xs">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-ch1)]">
-            {isFull ? 'Đề 45 phút' : 'Đề 15 phút'}
+            {exam.title}
           </span>
           <span
             className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-semibold tabular-nums ${
@@ -196,7 +194,10 @@ export function ChemistryExamPage() {
                 Phần I: {p1Pts.toFixed(2)}đ ({p1Ok}/{exam.mcqs.length}) · Phần II: {p2Pts.toFixed(2)}đ · Phần III: {p3Pts.toFixed(2)}đ ({p3Ok}/{exam.shorts.length})
               </p>
             </div>
-            <Button onClick={() => setExam(null)}>Làm đề mới</Button>
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => startExam(exam.mode)}>Sinh đề khác</Button>
+              <Button variant="secondary" onClick={() => setExam(null)}>Chọn chế độ</Button>
+            </div>
           </div>
           <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 tabular-nums">

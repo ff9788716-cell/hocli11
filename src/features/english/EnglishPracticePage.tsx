@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import {
   Bookmark,
   Lightbulb,
+  RefreshCw,
   StickyNote,
   Volume2,
 } from 'lucide-react';
@@ -18,6 +19,7 @@ import {
   type EnglishMcqQuestion,
   type EnglishRewriteQuestion,
 } from '@/subjects/anh11/data/questions';
+import { generateEnglishAutoMcqs } from '@/subjects/anh11/data/generator';
 import {
   recordEnglishAttempt,
   saveEnglishNote,
@@ -50,16 +52,21 @@ export function EnglishPracticePage() {
   const [writtenResults, setWrittenResults] = useState<Record<string, { ok: boolean; text: string }>>({});
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({});
+  const [autoBatch, setAutoBatch] = useState<EnglishMcqQuestion[] | null>(null);
 
   const progress = useEnglishProgress();
 
   const allItems: CombinedItem[] = useMemo(() => {
+    if (autoBatch) {
+      return autoBatch.map((data) => ({ kind: 'mcq', data }));
+    }
     const mcqs: CombinedItem[] = ENGLISH_MCQ_QUESTIONS.map((data) => ({ kind: 'mcq', data }));
     const writtens: CombinedItem[] = ENGLISH_REWRITE_QUESTIONS.map((data) => ({ kind: 'written', data }));
     return [...mcqs, ...writtens];
-  }, []);
+  }, [autoBatch]);
 
   const filtered = useMemo(() => {
+    if (autoBatch) return allItems;
     return allItems.filter((item) => {
       if (partId !== 'all' && item.data.partId !== partId) return false;
       const id = item.data.id;
@@ -70,7 +77,7 @@ export function EnglishPracticePage() {
       }
       return true;
     });
-  }, [allItems, partId, statusFilter, progress.wrongQuestionIds, progress.bookmarkIds, progress.correctQuestionIds]);
+  }, [autoBatch, allItems, partId, statusFilter, progress.wrongQuestionIds, progress.bookmarkIds, progress.correctQuestionIds]);
 
   const totalChunks = Math.max(1, Math.ceil(filtered.length / CHUNK_SIZE));
   const safeChunk = Math.min(chunkIdx, totalChunks - 1);
@@ -123,13 +130,40 @@ export function EnglishPracticePage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold text-[var(--text-primary)]">
-          Luyện tập chống mất gốc ({TOTAL_ENGLISH_QUESTIONS_COUNT} câu)
-        </h1>
-        <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-          {ENGLISH_MCQ_QUESTIONS.length} trắc nghiệm + {ENGLISH_REWRITE_QUESTIONS.length} viết lại câu (chấm linh hoạt don&apos;t ↔ do not). Chia cụm 5 câu cho nhẹ nhàng.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">
+            Luyện tập chống mất gốc ({TOTAL_ENGLISH_QUESTIONS_COUNT} câu)
+          </h1>
+          <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+            {autoBatch
+              ? `Đang hiển thị ${autoBatch.length} câu tự sinh (Từ vựng 10 Units + Phrasal Verbs + Ngân hàng đề).`
+              : `${ENGLISH_MCQ_QUESTIONS.length} trắc nghiệm + ${ENGLISH_REWRITE_QUESTIONS.length} viết lại câu (chấm linh hoạt don't ↔ do not). Chia cụm 5 câu cho nhẹ nhàng.`}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            onClick={() => {
+              setAutoBatch(generateEnglishAutoMcqs(10));
+              setMcqAnswers({});
+              setChunkIdx(0);
+            }}
+          >
+            <RefreshCw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            <span>{autoBatch ? 'Sinh 10 câu khác' : 'Tự sinh 10 câu mới'}</span>
+          </Button>
+          {autoBatch && (
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setAutoBatch(null);
+                setChunkIdx(0);
+              }}
+            >
+              Về bộ đề gốc
+            </Button>
+          )}
+        </div>
       </div>
 
       {/* Filters */}
