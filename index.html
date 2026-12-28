@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#F8FAFC" id="meta-theme-color" />
     <meta
       name="description"
-      content="Ứng dụng ôn thi Lớp 11 (Kết nối tri thức — Vật Lí 11 & Tiếng Anh 11 Global Success) dành cho học sinh mất gốc, tối ưu điện thoại 360px, hoạt động ngoại tuyến."
+      content="Ứng dụng ôn thi Lớp 11 (Kết nối tri thức — Vật Lí 11, Tiếng Anh 11 Global Success & Hóa Học 11) dành cho học sinh mất gốc, tối ưu điện thoại 360px, hoạt động ngoại tuyến."
     />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <title>Lớp 11 · Ôn Thi Cấp Tốc (KNTT)</title>
@@ -29,8 +29,15 @@
           }
           var lastSub = localStorage.getItem('hoc11.lastSubject');
           var path = window.location.pathname;
-          if (path === '/anh' || path.indexOf('/anh/') === 0 || ((path === '/toi' || path === '/de-cuong' || path === '/quan-tri') && lastSub === 'anh11')) {
+          var isShared =
+            path === '/toi' ||
+            path === '/de-cuong' ||
+            path === '/quan-tri' ||
+            path === '/vui';
+          if (path === '/anh' || path.indexOf('/anh/') === 0 || (isShared && lastSub === 'anh11')) {
             root.dataset.subject = 'anh11';
+          } else if (path === '/hoa' || path.indexOf('/hoa/') === 0 || (isShared && lastSub === 'hoa11')) {
+            root.dataset.subject = 'hoa11';
           } else {
             root.dataset.subject = 'vatli11';
           }

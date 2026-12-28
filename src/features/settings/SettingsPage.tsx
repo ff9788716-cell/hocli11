@@ -266,7 +266,9 @@ export function SettingsPage({
 
   const account = getStoredAccountSync();
   const activeSubject = useActiveSubject();
+  const isPhysics = activeSubject.id === 'vatli11';
   const isEnglish = activeSubject.id === 'anh11';
+  const isChemistry = activeSubject.id === 'hoa11';
 
   return (
     <div className="space-y-6">
@@ -324,7 +326,7 @@ export function SettingsPage({
           >
             <span className="inline-flex items-center gap-3">
               <Bot className="h-5 w-5 shrink-0 text-[var(--accent-ch1)]" aria-hidden="true" />
-              <span>{isEnglish ? 'Gia sư AI (Vật lí 11)' : 'Gia sư AI Vật lí 11'}</span>
+              <span>{isPhysics ? 'Gia sư AI Vật lí 11' : 'Gia sư AI (Vật lí 11)'}</span>
             </span>
             <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
           </Link>
@@ -334,7 +336,7 @@ export function SettingsPage({
           >
             <span className="inline-flex items-center gap-3">
               <CalendarCheck className="h-5 w-5 shrink-0 text-[var(--accent-ch1)]" aria-hidden="true" />
-              <span>{isEnglish ? 'Cấp tốc 7 ngày (Vật lí 11)' : 'Cấp tốc 7 ngày'}</span>
+              <span>{isPhysics ? 'Cấp tốc 7 ngày' : 'Cấp tốc 7 ngày (Vật lí 11)'}</span>
             </span>
             <ChevronRight className="h-5 w-5 shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
           </Link>
@@ -440,12 +442,14 @@ export function SettingsPage({
               <strong>Xem trước:</strong>{' '}
               {isEnglish
                 ? 'Practice makes progress — Learning English every day helps build confidence.'
-                : 'Bước sóng λ = v/f.'}{' '}
+                : isChemistry
+                  ? '2SO₂ + O₂ ⇌ 2SO₃ (xt V₂O₅, 450°C).'
+                  : 'Bước sóng λ = v/f.'}{' '}
               Đổi nhanh bằng nút <strong>Aa</strong> ở thanh trên cùng.
             </div>
           </div>
 
-          {!isEnglish && (
+          {isPhysics && (
             <>
               <hr className="border-[var(--border-subtle)]" />
 

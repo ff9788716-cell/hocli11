@@ -16,6 +16,8 @@ import { RichText } from '@/components/RichText';
 import { UnderlinedPrompt } from '@/features/english/EnglishLessonPage';
 import { PRACTICE_QUESTIONS } from '@/content/question-bank';
 import { ENGLISH_MCQ_QUESTIONS } from '@/subjects/anh11/data/questions';
+import { ChemText } from '@/subjects/hoa11/components/ChemText';
+import { HOA11_MCQS } from '@/subjects/hoa11/data/chemistry';
 import { getStoredAccountSync } from '@/lib/account';
 import {
   BADGE_DEFS,
@@ -29,7 +31,7 @@ import {
 
 interface BattleQ {
   id: string;
-  subject: 'vatli11' | 'anh11';
+  subject: 'vatli11' | 'anh11' | 'hoa11';
   prompt: string;
   opts: string[];
   ans: number;
@@ -43,7 +45,13 @@ interface LbEntry {
   bestCombo: number;
 }
 
-function pickBattleQuestions(subject: 'vatli11' | 'anh11'): BattleQ[] {
+function pickBattleQuestions(subject: 'vatli11' | 'anh11' | 'hoa11'): BattleQ[] {
+  if (subject === 'hoa11') {
+    return [...HOA11_MCQS]
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 10)
+      .map((q) => ({ id: `hoa-${q.id}`, subject: 'hoa11', prompt: q.q, opts: [...q.opts], ans: q.ans }));
+  }
   if (subject === 'anh11') {
     return [...ENGLISH_MCQ_QUESTIONS]
       .sort(() => Math.random() - 0.5)
@@ -75,7 +83,7 @@ export function FunZonePage() {
   const progressPct = Math.min(100, Math.round(((stats.xp - level.minXp) / Math.max(1, level.nextXp - level.minXp)) * 100));
 
   // Quick battle state
-  const [subject, setSubject] = useState<'vatli11' | 'anh11'>('anh11');
+  const [subject, setSubject] = useState<'vatli11' | 'anh11' | 'hoa11'>('anh11');
   const [qs, setQs] = useState<BattleQ[]>([]);
   const [idx, setIdx] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
@@ -156,7 +164,7 @@ export function FunZonePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [qs.length, done, secsLeft]);
 
-  const startBattle = (subj: 'vatli11' | 'anh11') => {
+  const startBattle = (subj: 'vatli11' | 'anh11' | 'hoa11') => {
     clearTimers();
     setSubject(subj);
     setQs(pickBattleQuestions(subj));
@@ -280,9 +288,10 @@ export function FunZonePage() {
               <h2 className="text-base font-semibold text-[var(--text-primary)]">
                 Chọn môn ôn tập nhanh (10 câu · 5 phút)
               </h2>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <Button onClick={() => startBattle('anh11')}>Bắt đầu: Tiếng Anh 11 (10 câu)</Button>
-                <Button variant="secondary" onClick={() => startBattle('vatli11')}>Bắt đầu: Vật lí 11 (10 câu)</Button>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <Button onClick={() => startBattle('anh11')}>Tiếng Anh 11 (10 câu)</Button>
+                <Button variant="secondary" onClick={() => startBattle('vatli11')}>Vật lí 11 (10 câu)</Button>
+                <Button variant="secondary" onClick={() => startBattle('hoa11')}>Hóa học 11 (10 câu)</Button>
               </div>
             </Card>
           ) : done ? (
@@ -316,7 +325,13 @@ export function FunZonePage() {
                 </div>
               </div>
               <div className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
-                {curQ.subject === 'anh11' ? <UnderlinedPrompt text={curQ.prompt} /> : <RichText text={curQ.prompt} />}
+                {curQ.subject === 'anh11' ? (
+                  <UnderlinedPrompt text={curQ.prompt} />
+                ) : curQ.subject === 'hoa11' ? (
+                  <ChemText text={curQ.prompt} />
+                ) : (
+                  <RichText text={curQ.prompt} />
+                )}
               </div>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {curQ.opts.map((opt, oi) => {
@@ -346,7 +361,13 @@ export function FunZonePage() {
                         {letter}
                       </span>
                       <span className="min-w-0 leading-snug">
-                        {curQ.subject === 'anh11' ? <UnderlinedPrompt text={opt} /> : <RichText text={opt} />}
+                        {curQ.subject === 'anh11' ? (
+                          <UnderlinedPrompt text={opt} />
+                        ) : curQ.subject === 'hoa11' ? (
+                          <ChemText text={opt} />
+                        ) : (
+                          <RichText text={opt} />
+                        )}
                       </span>
                     </button>
                   );

@@ -15,7 +15,7 @@ export default defineConfig({
         name: 'Lớp 11 — Ôn thi Kết nối tri thức',
         short_name: 'Lớp 11',
         description:
-          'Ứng dụng ôn thi Lớp 11 GDPT 2018 (Kết nối tri thức: Vật Lí 11 & Tiếng Anh 11 Global Success) chống mất gốc, học và thi thử offline.',
+          'Ứng dụng ôn thi Lớp 11 GDPT 2018 (Kết nối tri thức: Vật Lí 11, Tiếng Anh 11 Global Success & Hóa Học 11) chống mất gốc, học và thi thử offline.',
         lang: 'vi',
         theme_color: '#2563eb',
         background_color: '#f8fafc',
@@ -64,6 +64,7 @@ export default defineConfig({
           }
           if (id.includes('src/lib/parametric-engine')) return 'parametric-engine';
           if (id.includes('src/subjects/anh11/data')) return 'content-anh11';
+          if (id.includes('src/subjects/hoa11/data')) return 'content-hoa11';
           if (id.includes('src/content/question-factory-hk2')) return 'content-q-hk2';
           if (id.includes('src/content/question-factory') || id.includes('src/content/seed-questions')) {
             return 'content-q-hk1';

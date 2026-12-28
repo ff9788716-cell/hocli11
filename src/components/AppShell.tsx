@@ -45,6 +45,15 @@ const ENGLISH_DESKTOP_LINKS = [
   { to: '/toi', label: 'Tôi', end: false },
 ] as const;
 
+const CHEMISTRY_DESKTOP_LINKS = [
+  { to: '/hoa', label: 'Trang chủ', end: true },
+  { to: '/hoa/ly-thuyet', label: 'Lý thuyết', end: false },
+  { to: '/hoa/luyen', label: 'Luyện', end: false },
+  { to: '/hoa/tu-luan', label: 'Tự luận', end: false },
+  { to: '/hoa/thi', label: 'Thi thử', end: false },
+  { to: '/toi', label: 'Tôi', end: false },
+] as const;
+
 export function AppShell({
   resolvedTheme,
   onToggleTheme,
@@ -55,7 +64,12 @@ export function AppShell({
   const { pathname } = useLocation();
   const subject = useActiveSubject();
   const isEnglish = subject.id === 'anh11';
-  const desktopLinks = isEnglish ? ENGLISH_DESKTOP_LINKS : PHYSICS_DESKTOP_LINKS;
+  const desktopLinks =
+    subject.id === 'anh11'
+      ? ENGLISH_DESKTOP_LINKS
+      : subject.id === 'hoa11'
+        ? CHEMISTRY_DESKTOP_LINKS
+        : PHYSICS_DESKTOP_LINKS;
   const { prefs: audioPrefs } = useEnglishAudio();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [audioDrawerOpen, setAudioDrawerOpen] = useState(false);

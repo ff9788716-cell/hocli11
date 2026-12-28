@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BookOpen, BookText, Calculator, ClipboardCheck, Home, PenTool, User } from 'lucide-react';
+import { BookOpen, BookText, Calculator, ClipboardCheck, FileEdit, Home, PenTool, User } from 'lucide-react';
 import type { SubjectId } from '@/subjects/registry';
 
 const PHYSICS_NAV_ITEMS = [
@@ -20,12 +20,26 @@ const ENGLISH_NAV_ITEMS = [
   { to: '/toi', label: 'Tôi', Icon: User, end: false },
 ] as const;
 
+const CHEMISTRY_NAV_ITEMS = [
+  { to: '/hoa', label: 'Trang chủ', Icon: Home, end: true },
+  { to: '/hoa/ly-thuyet', label: 'Lý thuyết', Icon: BookOpen, end: false },
+  { to: '/hoa/luyen', label: 'Luyện', Icon: PenTool, end: false },
+  { to: '/hoa/tu-luan', label: 'Tự luận', Icon: FileEdit, end: false },
+  { to: '/hoa/thi', label: 'Thi', Icon: ClipboardCheck, end: false },
+  { to: '/toi', label: 'Tôi', Icon: User, end: false },
+] as const;
+
 interface BottomNavProps {
   subjectId: SubjectId;
 }
 
 export function BottomNav({ subjectId }: BottomNavProps) {
-  const items = subjectId === 'anh11' ? ENGLISH_NAV_ITEMS : PHYSICS_NAV_ITEMS;
+  const items =
+    subjectId === 'anh11'
+      ? ENGLISH_NAV_ITEMS
+      : subjectId === 'hoa11'
+        ? CHEMISTRY_NAV_ITEMS
+        : PHYSICS_NAV_ITEMS;
 
   return (
     <nav

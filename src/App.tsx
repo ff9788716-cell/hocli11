@@ -7,22 +7,25 @@ import { useTheme } from '@/hooks/useTheme';
 import { LAST_SUBJECT_KEY } from '@/subjects/registry';
 
 let launchChecked = false;
-let redirectToEnglishOnLaunch = false;
+let launchRedirectTarget: string | null = null;
 
-function shouldRedirectToEnglish(pathname: string): boolean {
+function getLaunchRedirectTarget(pathname: string): string | null {
   if (!launchChecked) {
     launchChecked = true;
     try {
       if (!sessionStorage.getItem('hoc11.launched')) {
         sessionStorage.setItem('hoc11.launched', '1');
-        redirectToEnglishOnLaunch =
-          pathname === '/' && localStorage.getItem(LAST_SUBJECT_KEY) === 'anh11';
+        if (pathname === '/') {
+          const last = localStorage.getItem(LAST_SUBJECT_KEY);
+          if (last === 'anh11') launchRedirectTarget = '/anh';
+          else if (last === 'hoa11') launchRedirectTarget = '/hoa';
+        }
       }
     } catch {
       // ignore storage errors
     }
   }
-  return redirectToEnglishOnLaunch && pathname === '/';
+  return pathname === '/' ? launchRedirectTarget : null;
 }
 
 const RoadmapPage = lazy(() =>
@@ -85,6 +88,31 @@ const EnglishPracticePage = lazy(() =>
 const EnglishExamPage = lazy(() =>
   import('@/features/english/EnglishExamPage').then((m) => ({ default: m.EnglishExamPage })),
 );
+const ChemistryDashboardPage = lazy(() =>
+  import('@/features/chemistry/ChemistryDashboardPage').then((m) => ({
+    default: m.ChemistryDashboardPage,
+  })),
+);
+const ChemistryTheoryPage = lazy(() =>
+  import('@/features/chemistry/ChemistryTheoryPage').then((m) => ({
+    default: m.ChemistryTheoryPage,
+  })),
+);
+const ChemistryPracticePage = lazy(() =>
+  import('@/features/chemistry/ChemistryPracticePage').then((m) => ({
+    default: m.ChemistryPracticePage,
+  })),
+);
+const ChemistryEssayPage = lazy(() =>
+  import('@/features/chemistry/ChemistryEssayPage').then((m) => ({
+    default: m.ChemistryEssayPage,
+  })),
+);
+const ChemistryExamPage = lazy(() =>
+  import('@/features/chemistry/ChemistryExamPage').then((m) => ({
+    default: m.ChemistryExamPage,
+  })),
+);
 
 function RouteLoadingFallback() {
   return (
@@ -97,18 +125,18 @@ function RouteLoadingFallback() {
 export function App() {
   const { theme, resolvedTheme, setTheme, toggleQuick, fontScale, setFontScale } = useTheme();
   const location = useLocation();
-  const doLaunchRedirect = shouldRedirectToEnglish(location.pathname);
+  const redirectTarget = getLaunchRedirectTarget(location.pathname);
 
   useEffect(() => {
-    if (doLaunchRedirect) {
-      redirectToEnglishOnLaunch = false;
+    if (redirectTarget) {
+      launchRedirectTarget = null;
     }
-  }, [doLaunchRedirect]);
+  }, [redirectTarget]);
 
   return (
     <AccountGate>
-      {doLaunchRedirect ? (
-        <Navigate to="/anh" replace />
+      {redirectTarget ? (
+        <Navigate to={redirectTarget} replace />
       ) : (
       <AppShell
         resolvedTheme={resolvedTheme}
@@ -138,6 +166,11 @@ export function App() {
           <Route path="/anh/luyen" element={<EnglishPracticePage />} />
           <Route path="/anh/thi" element={<EnglishExamPage />} />
           <Route path="/anh/tu-vung" element={<EnglishVaultPage />} />
+          <Route path="/hoa" element={<ChemistryDashboardPage />} />
+          <Route path="/hoa/ly-thuyet" element={<ChemistryTheoryPage />} />
+          <Route path="/hoa/luyen" element={<ChemistryPracticePage />} />
+          <Route path="/hoa/tu-luan" element={<ChemistryEssayPage />} />
+          <Route path="/hoa/thi" element={<ChemistryExamPage />} />
           <Route
             path="/toi"
             element={

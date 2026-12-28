@@ -1,4 +1,4 @@
-export type SubjectId = 'vatli11' | 'anh11';
+export type SubjectId = 'vatli11' | 'anh11' | 'hoa11';
 
 export interface SubjectConfig {
   id: SubjectId;
@@ -29,15 +29,24 @@ export const SUBJECTS: SubjectConfig[] = [
     homePath: '/anh',
     hasFormulaTools: false,
   },
+  {
+    id: 'hoa11',
+    name: 'Hóa Học 11',
+    shortName: 'Hóa Học 11',
+    glyph: 'H',
+    bookLabel: 'Nitrogen & Sulfur (HK I)',
+    homePath: '/hoa',
+    hasFormulaTools: false,
+  },
 ];
 
 export const COMING_SOON_SUBJECTS = [{ name: 'Toán 11', glyph: '∑' }] as const;
 
 export const LAST_SUBJECT_KEY = 'hoc11.lastSubject';
-export const SHARED_PATHS = ['/toi', '/de-cuong', '/quan-tri'] as const;
+export const SHARED_PATHS = ['/toi', '/de-cuong', '/quan-tri', '/vui'] as const;
 
 function isValidSubjectId(value: string | null | undefined): value is SubjectId {
-  return value === 'vatli11' || value === 'anh11';
+  return value === 'vatli11' || value === 'anh11' || value === 'hoa11';
 }
 
 export function isSharedPath(pathname: string): boolean {
@@ -47,6 +56,9 @@ export function isSharedPath(pathname: string): boolean {
 export function getSubjectFromPath(pathname: string): SubjectId {
   if (pathname === '/anh' || pathname.startsWith('/anh/')) {
     return 'anh11';
+  }
+  if (pathname === '/hoa' || pathname.startsWith('/hoa/')) {
+    return 'hoa11';
   }
   return 'vatli11';
 }

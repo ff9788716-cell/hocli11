@@ -101,6 +101,18 @@
   --accent-ch1-soft: #431407;
 }
 
+:root[data-subject='hoa11'] {
+  --accent-ch1: #0f766e;
+  --accent-ch1-ink: #ffffff;
+  --accent-ch1-soft: #f0fdfa;
+}
+
+:root.dark[data-subject='hoa11'] {
+  --accent-ch1: #2dd4bf;
+  --accent-ch1-ink: #0b1120;
+  --accent-ch1-soft: #134e4a;
+}
+
 @layer base {
   html {
     font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -16,6 +16,7 @@ interface SubjectSwitcherProps {
 const BADGE_COLORS: Record<SubjectId, string> = {
   vatli11: 'bg-[#2563eb] text-white',
   anh11: 'bg-[#c2410c] text-white',
+  hoa11: 'bg-[#0f766e] text-white',
 };
 
 export function SubjectSwitcher({ disabled = false }: SubjectSwitcherProps) {
