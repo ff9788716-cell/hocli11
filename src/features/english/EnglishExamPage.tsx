@@ -194,7 +194,7 @@ export function EnglishExamPage() {
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Phòng Thi Thử Tiếng Anh 11</h1>
         <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-          4 Đề định kỳ (có Listening), 3 bộ Đề trường Nhóm 2 (Cloze + Đọc hiểu + Nối từ + Viết lại) hoặc Trộn đề.
+          4 Đề định kỳ (có Listening), 6 bộ Đề trường Nhóm 1 &amp; Nhóm 2 (Cloze + Đọc hiểu + Nối từ + Phrasal + Viết) hoặc Trộn đề.
         </p>
       </div>
 
@@ -220,7 +220,7 @@ export function EnglishExamPage() {
               : 'text-[var(--text-secondary)]'
           }`}
         >
-          Đề Trường (3)
+          Đề Trường (6)
         </button>
         <button
           type="button"

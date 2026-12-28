@@ -35,7 +35,7 @@ const QUICK_LINKS = [
     sub: `${ENGLISH_MCQ_QUESTIONS.length} TN + ${ENGLISH_REWRITE_QUESTIONS.length} viết lại câu`,
     Icon: PenTool,
   },
-  { to: '/anh/thi?tab=school', label: 'Đề thi ở trường (Nhóm 2)', sub: 'Cloze, Đọc hiểu, Nối từ & 6 Set', Icon: Clock },
+  { to: '/anh/thi?tab=school', label: 'Đề thi ở trường (6 bộ)', sub: 'Nhóm 1 & 2: Cloze, Nối từ, Phrasal, Essay', Icon: Clock },
 ] as const;
 
 export function EnglishDashboardPage() {

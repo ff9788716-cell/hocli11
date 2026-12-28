@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { SCHOOL_EXAM_PACKS } from '@/subjects/anh11/data/school-exams';
 import { checkEnglishRewrite } from '@/subjects/anh11/grading';
 
-describe('School Exam Packs (Nhóm 2: Mock Test 01, 02 & Review Tuần 16)', () => {
-  it('contains all 3 packs with valid unique options, matching bijections, cloze blanks, and rewrites', () => {
-    expect(SCHOOL_EXAM_PACKS).toHaveLength(3);
+describe('School Exam Packs (Nhóm 1 & Nhóm 2: 6 full exams)', () => {
+  it('contains all 6 packs with valid unique options, matching bijections, cloze blanks, phrasal verbs, and rewrites', () => {
+    expect(SCHOOL_EXAM_PACKS).toHaveLength(6);
 
     for (const pack of SCHOOL_EXAM_PACKS) {
       for (const q of [...pack.pronunciation, ...pack.stress, ...pack.language]) {
@@ -35,15 +35,22 @@ describe('School Exam Packs (Nhóm 2: Mock Test 01, 02 & Review Tuần 16)', () 
       }
 
       if (pack.matching) {
-        expect(pack.matching.pairs).toHaveLength(10);
+        expect([5, 10]).toContain(pack.matching.pairs.length);
         const letters = new Set(pack.matching.pairs.map((p) => p.letter));
-        expect(letters.size).toBe(10);
+        expect(letters.size).toBe(pack.matching.pairs.length);
         for (const p of pack.matching.pairs) {
           expect(p.definition.length).toBeGreaterThan(10);
         }
       }
 
-      expect(pack.rewriteSets.length).toBeGreaterThanOrEqual(1);
+      if (pack.phrasalFill) {
+        expect(pack.phrasalFill.bank.length).toBeGreaterThanOrEqual(pack.phrasalFill.items.length);
+        for (const item of pack.phrasalFill.items) {
+          expect(item.ans.length).toBeGreaterThanOrEqual(1);
+          expect(checkEnglishRewrite(item.ans[0], item.ans).ok).toBe(true);
+        }
+      }
+
       for (const set of pack.rewriteSets) {
         expect(set.items).toHaveLength(4);
         for (const item of set.items) {

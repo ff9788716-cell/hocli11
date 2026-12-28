@@ -37,6 +37,18 @@ export interface SchoolRewriteSet {
   items: SchoolRewriteItem[];
 }
 
+export interface SchoolPhrasalItem {
+  q: string;
+  ans: string[];
+  exp: string;
+}
+
+export interface SchoolWritingPrompt {
+  prompt: string;
+  targetWords: string;
+  outline: string[];
+}
+
 export interface SchoolExamPack {
   id: string;
   title: string;
@@ -52,6 +64,12 @@ export interface SchoolExamPack {
     points: number;
     pairs: SchoolMatchingPair[];
   };
+  phrasalFill?: {
+    title: string;
+    bank: string[];
+    items: SchoolPhrasalItem[];
+  };
+  writing?: SchoolWritingPrompt;
   rewriteSets: SchoolRewriteSet[];
   notes?: string;
 }
@@ -1110,3 +1128,440 @@ export const SCHOOL_EXAM_PACKS: SchoolExamPack[] = [
     ],
   },
 ];
+
+// === NHÓM 1 (Mock Test 01, 02, 03) — bổ sung Cloze, Reading, Phrasal Verbs, Matching & Essay 200 từ ===
+const n2Mock1 = SCHOOL_EXAM_PACKS[0];
+const n2Mock2 = SCHOOL_EXAM_PACKS[1];
+const n2Rev16 = SCHOOL_EXAM_PACKS[2];
+
+SCHOOL_EXAM_PACKS.push(
+  {
+    id: 'nhom1-mock-01',
+    title: 'Mock Test 01 (Nhóm 1)',
+    subtitle: 'Phần chung + Reading + Cloze Cà Mau + 10 Phrasal Verbs + Nối 5 từ + Essay 200 từ',
+    badge: 'Đề trường · Nhóm 1 · Mã 01',
+    pronunciation: n2Mock1.pronunciation,
+    stress: n2Mock1.stress,
+    language: n2Mock1.language,
+    reading: {
+      title: 'Environmental Protection & Shared Responsibility',
+      text: 'Environmental protection has become one of the most urgent global concerns in recent decades. As industrial activities expand and urban populations grow, natural resources are being used up at an alarming rate. Forests are cleared for agriculture, fossil fuels are burned for energy, and large amounts of waste are released into the environment. These human activities have caused serious problems such as climate change, air pollution, and the loss of biodiversity. In response, governments and international organisations have introduced various policies to reduce environmental damage. Renewable energy sources, including wind and solar power, are being promoted as cleaner alternatives to fossil fuels. Many countries have also encouraged recycling programmes and stricter laws on waste disposal. Although these measures require significant investment, experts argue that they are essential for long-term sustainability. However, environmental protection does not depend solely on governments. Individuals also play a crucial role. Simple actions, such as reducing plastic use, saving electricity, and choosing public transport, can make a meaningful difference. Education is particularly important because it helps people understand the consequences of their behaviour and motivates them to act responsibly. If societies fail to take action now, environmental problems may become irreversible. Protecting the planet is not only about preserving nature for future generations but also about ensuring a healthy and stable environment for people living today.',
+      qs: [
+        {
+          q: '1. What is the best title for the passage?',
+          opts: [
+            'The History of Industrial Development',
+            'Environmental Problems and Shared Responsibility',
+            'The Advantages of Renewable Energy',
+            'Urban Growth in Modern Societies',
+          ],
+          ans: 1,
+          exp: 'Toàn bài nêu vấn đề môi trường và trách nhiệm chung của chính phủ lẫn cá nhân.',
+        },
+        {
+          q: '2. The word "promoted" in paragraph 2 is closest in meaning to ___.',
+          opts: ['discouraged', 'supported', 'ignored', 'replaced'],
+          ans: 1,
+          exp: 'promoted (được thúc đẩy/ủng hộ) đồng nghĩa với supported.',
+        },
+        {
+          q: '3. According to the passage, which of the following is mentioned as a way individuals can help protect the environment?',
+          opts: [
+            'Investing in large-scale energy projects',
+            'Reducing the use of plastic',
+            'Creating environmental laws',
+            'Building new factories',
+          ],
+          ans: 1,
+          exp: 'Đoạn 2 liệt kê: "reducing plastic use, saving electricity, and choosing public transport".',
+        },
+        {
+          q: '4. The word "these measures" in paragraph 2 refers to ___.',
+          opts: [
+            'industrial activities',
+            'environmental problems',
+            'recycling programmes and environmental policies',
+            'natural resources',
+          ],
+          ans: 2,
+          exp: '"these measures" thay cho các chính sách & chương trình tái chế vừa nêu ở câu trước.',
+        },
+      ],
+    },
+    cloze: {
+      title: "Ca Mau's Cultural Heritage",
+      text: "Ca Mau, located at the southernmost tip of Vietnam, is a province rich in natural beauty and cultural heritage. Its unique cultural identity has been shaped by the traditions of different communities, including the Kinh, Khmer and Hoa people. The province is well known for its traditional festivals, historical sites, folk music and distinctive local customs. One important aspect of Ca Mau's cultural heritage is its traditional music and festivals. These cultural activities help younger generations understand (1) ___. Among the region's valuable heritage sites are historical buildings and temples (2) ___ by local communities for generations. They reflect the history, beliefs and architectural styles of the people who have lived in this area. Traditional crafts and local festivals also play an important role in preserving cultural identity. Local organisations often (3) ___ cultural events to introduce traditional customs to visitors. These activities attract tourists and create opportunities for local people to share their knowledge and experiences. Preserving cultural heritage requires cooperation between local authorities and residents. (4) ___, encourage young people to participate in traditional festivals and cultural activities. In addition, local communities should actively (5) ___ their traditional values and pass them on to future generations.",
+      qs: [
+        {
+          q: '(1)',
+          opts: [
+            'how their ancestors lived and maintained their traditions',
+            'how did their ancestors live and maintain their traditions',
+            'how their ancestors did live and maintained their traditions',
+            'how were their ancestors living and maintaining their traditions',
+          ],
+          ans: 0,
+          exp: 'Mệnh đề danh từ tường thuật (không đảo trợ động từ did/were): S + V.',
+        },
+        {
+          q: '(2)',
+          opts: ['preserving', 'preserved', 'which preserving', 'were preserved'],
+          ans: 1,
+          exp: 'Rút gọn mệnh đề quan hệ bị động ("by local communities") → V3/ed: preserved.',
+        },
+        {
+          q: '(3)',
+          opts: ['take after', 'take off', 'take part in', 'take over'],
+          ans: 2,
+          exp: 'take part in cultural events = tham gia các sự kiện văn hóa.',
+        },
+        {
+          q: '(4)',
+          opts: [
+            'If communities want to protect their heritage',
+            'If communities wanted to protect their heritage',
+            'If communities will protect their heritage',
+            'If communities have protected their heritage',
+          ],
+          ans: 0,
+          exp: 'Mệnh đề chính dùng câu mệnh lệnh "encourage..." → Điều kiện loại 1 (hiện tại đơn).',
+        },
+        {
+          q: '(5)',
+          opts: ['damage', 'neglect', 'preserve', 'replace'],
+          ans: 2,
+          exp: 'preserve their traditional values = gìn giữ, bảo tồn giá trị truyền thống.',
+        },
+      ],
+    },
+    phrasalFill: {
+      title: 'Điền cụm động từ (Phrasal Verbs · 10 câu · 0,5đ)',
+      bank: [
+        'come across', 'come up with', 'come out', 'put forward', 'put off',
+        'put up', 'take in', 'take over', 'take up', 'get across',
+        'get together', 'turn into', 'turn up', 'look back on', 'look forward to',
+      ],
+      items: [
+        {
+          q: '1. Many young people in Ca Mau ___ traditional festivals to learn more about their cultural identity.',
+          ans: ['look forward to', 'take up', 'come across'],
+          exp: 'look forward to (mong đợi) / take up (theo đuổi) đều hợp ngữ cảnh lễ hội.',
+        },
+        {
+          q: '2. Local authorities have ___ several interesting ideas to promote tourism and protect historical sites.',
+          ans: ['come up with', 'put forward'],
+          exp: 'come up with / put forward ideas = đề xuất, nghĩ ra ý tưởng (sau "have" dùng V3 trùng nguyên mẫu).',
+        },
+        {
+          q: '3. The community decided to ___ a traditional cultural event because of unfavourable weather conditions.',
+          ans: ['put off'],
+          exp: 'put off = hoãn lại (vì thời tiết xấu).',
+        },
+        {
+          q: '4. Many visitors ___ traditional musical performances when exploring the cultural heritage of Ca Mau.',
+          ans: ['take in', 'come across'],
+          exp: 'take in = thưởng thức/xem các màn biểu diễn.',
+        },
+        {
+          q: '5. The local government plans to ___ a new exhibition area to introduce traditional crafts to tourists.',
+          ans: ['put up'],
+          exp: 'put up = dựng lên, xây dựng khu trưng bày.',
+        },
+        {
+          q: '6. Grandparents often ___ their childhood memories and share interesting stories about traditional festivals with younger generations.',
+          ans: ['look back on'],
+          exp: 'look back on = nhớ lại, hồi tưởng ký ức.',
+        },
+        {
+          q: '7. The local cultural centre organises meetings where residents can ___ and discuss ways to preserve their traditions.',
+          ans: ['get together'],
+          exp: 'get together = tụ họp, gặp gỡ.',
+        },
+        {
+          q: '8. Traditional villages can ___ attractive tourist destinations if local authorities invest in cultural tourism.',
+          ans: ['turn into'],
+          exp: 'turn into = biến thành, trở thành.',
+        },
+        {
+          q: "9. The documentary about Ca Mau's cultural heritage will ___ next month.",
+          ans: ['come out'],
+          exp: 'come out = ra mắt, phát hành (phim tài liệu).',
+        },
+        {
+          q: '10. Local guides should use interesting stories and examples to ___ the importance of preserving cultural heritage to international visitors.',
+          ans: ['get across'],
+          exp: 'get across = truyền đạt rõ ràng cho người nghe hiểu.',
+        },
+      ],
+    },
+    matching: {
+      title: 'Match the words with their meanings (0,5 pt · 5 cặp)',
+      points: 0.5,
+      pairs: [
+        { id: 1, word: 'Representative (n)', letter: 'd', definition: 'a person who has been chosen to speak or vote for somebody else or for a group of people, or to take the place of somebody else' },
+        { id: 2, word: 'Eye-opening (adj)', letter: 'a', definition: 'causing a feeling of surprise because it shows you something that you did not already know' },
+        { id: 3, word: 'Annual (adj)', letter: 'e', definition: 'happening or done once every year' },
+        { id: 4, word: 'Honour (v)', letter: 'c', definition: 'to do something that shows great respect for somebody/something' },
+        { id: 5, word: 'Contribution (n)', letter: 'b', definition: 'something that you give or do to help make something successful' },
+      ],
+    },
+    writing: {
+      prompt: "Vietnam's membership in ASEAN has brought many changes to the country. What are the advantages and disadvantages of being a member of a regional organization?",
+      targetWords: 'Khoảng 180–220 từ',
+      outline: [
+        'Mở bài: Giới thiệu việc Việt Nam gia nhập ASEAN và nêu bài viết bàn cả lợi ích lẫn thách thức.',
+        'Thân bài 1 (Lợi ích): On the one hand,... Firstly, tăng trưởng kinh tế & việc làm. Secondly, học hỏi văn hóa & du học (For example,...).',
+        'Thân bài 2 (Thách thức): On the other hand,... First, cạnh tranh gay gắt (As a result,...). Second, rào cản ngôn ngữ (Therefore,...).',
+        'Kết bài: In conclusion,... nên trau dồi tiếng Anh và kỹ năng mềm.',
+      ],
+    },
+    rewriteSets: [],
+  },
+  {
+    id: 'nhom1-mock-02',
+    title: 'Mock Test 02 (Nhóm 1)',
+    subtitle: 'Phần chung + Cloze + Reading Soil Pollution + Nối 10 từ + 5 Phrasal Verbs + Essay 200 từ',
+    badge: 'Đề trường · Nhóm 1 · Mã 02',
+    pronunciation: n2Mock2.pronunciation,
+    stress: n2Mock2.stress,
+    language: n2Mock2.language,
+    cloze: {
+      title: 'Environmental Protection & Collective Commitment',
+      text: 'Environmental protection has become a shared responsibility of the international community. Many countries are facing serious environmental challenges, including air pollution, deforestation and biodiversity loss. These problems have become (1) ___ they threaten both human health and natural ecosystems. Therefore, governments need to strengthen regional cooperation and develop practical solutions. Several international organisations work with member states to protect the environment. Environmental programmes (2) ___ by these organisations often focus on reducing carbon emissions, promoting renewable energy and improving waste management. Such initiatives also encourage people to adopt low-carbon lifestyles and use natural resources more responsibly. Individuals can also contribute to environmental protection. If your school wants to reduce plastic waste, (3) ___. Small changes in daily habits can make a difference when many people take part. Furthermore, investing (4) ___ clean energy technologies can help countries reduce their dependence on fossil fuels. Environmental protection requires a concerted effort. Through regional cooperation and a strong collective commitment, countries can promote (5) ___ development and create a healthier environment for future generations.',
+      qs: [
+        {
+          q: '(1)',
+          opts: ['so serious that', 'such serious that', 'so seriously that', 'such a serious that'],
+          ans: 0,
+          exp: 'become + tính từ (serious) → cấu trúc so + adj + that.',
+        },
+        {
+          q: '(2)',
+          opts: ['organizing', 'organized', 'having organized', 'to organise'],
+          ans: 1,
+          exp: 'Bị động ("by these organisations") → rút gọn mệnh đề quan hệ dùng V3/ed: organized.',
+        },
+        {
+          q: '(3)',
+          opts: [
+            'encourage students to bring reusable water bottles',
+            'encouraging students to bring reusable water bottles',
+            'will encourage students to bring reusable water bottles',
+            'to encourage students to bring reusable water bottles',
+          ],
+          ans: 0,
+          exp: 'Mệnh đề chính câu điều kiện loại 1 dùng câu mệnh lệnh (V nguyên mẫu): encourage...',
+        },
+        {
+          q: '(4)',
+          opts: ['at', 'on', 'in', 'for'],
+          ans: 2,
+          exp: 'Cụm cố định: invest IN sth (đầu tư vào).',
+        },
+        {
+          q: '(5)',
+          opts: ['sustainable', 'diplomatic', 'temporary', 'individual'],
+          ans: 0,
+          exp: 'sustainable development = phát triển bền vững.',
+        },
+      ],
+    },
+    reading: {
+      title: 'Soil Pollution: Causes, Consequences & Solutions',
+      text: 'Soil pollution has become a growing environmental concern as industrial activities, intensive farming and improper waste disposal continue to damage land worldwide. Unlike air or water pollution, which can sometimes be noticed immediately, soil contamination often remains hidden beneath the surface for years. Nevertheless, its consequences can be far-reaching, affecting food production, human health and entire ecosystems. One major source of soil pollution is the excessive use of chemical fertilisers and pesticides in agriculture. Although these substances can increase crop yields in the short term, their prolonged application may cause toxic chemicals to accumulate in the ground. Industrial waste presents another serious threat. Factories sometimes release untreated chemicals into surrounding areas, while poorly managed landfills allow hazardous substances to seep into the soil. These pollutants can gradually enter groundwater and be absorbed by crops, potentially exposing people to harmful substances through the food chain. Restoring contaminated land is often expensive and technically challenging. Some pollutants remain in the environment for decades, making natural recovery extremely slow. Furthermore, removing toxic substances without damaging the surrounding ecosystem requires specialised methods and careful monitoring. This process can be expensive, but it is essential for protecting the land. Governments, businesses and farmers must adopt a coordinated approach to address this problem. Enforcing stricter environmental regulations, promoting sustainable agricultural practices and improving waste management can significantly reduce soil contamination. Public awareness is equally important because individuals can contribute by disposing of household chemicals responsibly and supporting environmentally friendly products. Protecting soil is essential not only for present communities but also for future generations.',
+      qs: [
+        {
+          q: '1. Which of the following is the best title for the passage?',
+          opts: [
+            'The Economic Benefits of Intensive Agricultural Production',
+            'Soil Pollution: Causes, Consequences and Preventive Measures',
+            'Modern Technologies for Increasing Global Food Production',
+            'The Relationship Between Industrial Growth and Urban Development',
+          ],
+          ans: 1,
+          exp: 'Bài nêu rõ nguyên nhân, hậu quả và biện pháp ngăn ngừa ô nhiễm đất.',
+        },
+        {
+          q: '2. The word "prolonged" in paragraph 2 is OPPOSITE in meaning to ___.',
+          opts: ['temporary', 'continuous', 'extensive', 'frequent'],
+          ans: 0,
+          exp: 'prolonged (kéo dài) TRÁI NGHĨA với temporary (tạm thời).',
+        },
+        {
+          q: '3. According to paragraph 2, how can soil pollutants affect human health?',
+          opts: [
+            'They prevent crops from absorbing sufficient nutrients.',
+            'They reduce the amount of industrial waste produced.',
+            'They may enter the food chain through contaminated crops.',
+            'They encourage farmers to use more environmentally friendly products.',
+          ],
+          ans: 2,
+          exp: 'Đoạn 2: "potentially exposing people to harmful substances through the food chain".',
+        },
+        {
+          q: '4. The word "it" in paragraph 3 refers to ___.',
+          opts: [
+            'the surrounding ecosystem',
+            'removing toxic substances',
+            'careful monitoring',
+            'this process',
+          ],
+          ans: 1,
+          exp: '"This process... but it is essential for protecting the land" chỉ việc loại bỏ chất độc hại (removing toxic substances).',
+        },
+      ],
+    },
+    matching: n2Mock2.matching,
+    phrasalFill: {
+      title: 'Điền cụm động từ (Phrasal Verbs · 5 câu · 0,5đ)',
+      bank: [
+        'break off', 'take on', 'speed up', 'cut down', 'phase out', 'open up', 'build on',
+        'bring up', 'put aside', 'take over', 'look into', 'bring about', 'take after', 'come across',
+      ],
+      items: [
+        { q: '1. The government plans to ___ the use of coal-fired power plants to reduce greenhouse gas emissions.', ans: ['phase out'], exp: 'phase out = loại bỏ dần.' },
+        { q: '2. During the meeting, the environmental expert ___ an important issue concerning plastic pollution.', ans: ['brought up'], exp: 'bring up (quá khứ: brought up) = nêu lên, đề cập một vấn đề.' },
+        { q: '3. The company hopes to ___ its previous achievements and develop more environmentally friendly technologies.', ans: ['build on'], exp: 'build on = phát triển tiếp dựa trên thành tựu trước.' },
+        { q: '4. The authorities promised to ___ the causes of serious water pollution in the local area.', ans: ['look into'], exp: 'look into = điều tra, xem xét kỹ.' },
+        { q: '5. Technological innovation can ___ significant changes in the way people communicate and work.', ans: ['bring about'], exp: 'bring about = mang lại, gây ra sự thay đổi lớn.' },
+      ],
+    },
+    writing: {
+      prompt: 'Nowadays natural disasters occur more frequently, and its consequences are becoming more serious. In your opinion, what are the causes of this issue? What are some possible solutions to this?',
+      targetWords: 'Khoảng 180–220 từ',
+      outline: [
+        'Mở bài: Nêu thực trạng thiên tai ngày càng nhiều và giới thiệu bài viết phân tích nguyên nhân & giải pháp.',
+        'Thân bài 1 (Nguyên nhân): Biến đổi khí hậu do khí nhà kính từ đốt nhiên liệu hóa thạch, chặt phá rừng (deforestation).',
+        'Thân bài 2 (Giải pháp): Chuyển sang năng lượng tái tạo, trồng lại rừng, giảm nhựa và nâng cao ý thức cộng đồng.',
+        'Kết bài: Tóm lại cần sự chung tay của cả chính phủ và mỗi cá nhân.',
+      ],
+    },
+    rewriteSets: [],
+  },
+  {
+    id: 'nhom1-mock-03',
+    title: 'Mock Test 03 (Nhóm 1)',
+    subtitle: '2 bộ Phần chung (30 câu) + Cloze + Reading Xâm nhập mặn + Nối 10 từ + 5 Phrasal Verbs + Essay',
+    badge: 'Đề trường · Nhóm 1 · Mã 03',
+    pronunciation: n2Rev16.pronunciation,
+    stress: n2Rev16.stress,
+    language: n2Rev16.language,
+    cloze: {
+      title: "Preserving Vietnam's Cultural Heritage",
+      text: "Cultural heritage plays an important role in preserving the identity of a nation. In Vietnam, traditional festivals, historical sites and folk performances reflect the country's rich cultural diversity. However, many young people are becoming less interested in traditional customs, raising concerns about (1) ___. Several organisations have introduced programmes (2) ___ traditional music, folk dances and local festivals to younger audiences. These activities provide opportunities for students to learn about their history and develop greater cultural awareness. Schools also have an important role in protecting cultural heritage. If you visit a historical site with your classmates, (3) ___. Respecting local traditions and following preservation rules can help protect these valuable places. Moreover, investing (4) ___ educational activities about traditional culture can encourage young people to appreciate their national heritage. Preserving cultural heritage requires cooperation between families, schools and local communities. By making a concerted effort, Vietnam can protect its cultural identity and pass its valuable traditions on to (5) ___ generations.",
+      qs: [
+        {
+          q: '(1)',
+          opts: [
+            'how can future generations maintain their cultural identity',
+            'how future generations can maintain their cultural identity',
+            'how future generations maintaining their cultural identity',
+            'how can maintain their cultural identity future generations',
+          ],
+          ans: 1,
+          exp: 'Mệnh đề danh từ tường thuật (không đảo ngữ): how + S + can + V.',
+        },
+        {
+          q: '(2)',
+          opts: ['preserve', 'preserving', 'preserved', 'to preserving'],
+          ans: 1,
+          exp: 'Rút gọn mệnh đề quan hệ chủ động (programmes that preserve...) → V-ing: preserving.',
+        },
+        {
+          q: '(3)',
+          opts: [
+            'respecting the historical buildings and keeping the site clean',
+            'you would respect the historical buildings and keep the site clean',
+            'respect the historical buildings and keep the site clean',
+            'to respect the historical buildings and keep the site clean',
+          ],
+          ans: 2,
+          exp: 'Câu điều kiện loại 1 kết hợp mệnh lệnh thức: V nguyên mẫu (respect...).',
+        },
+        {
+          q: '(4)',
+          opts: ['at', 'on', 'with', 'in'],
+          ans: 3,
+          exp: 'Cụm cố định: invest IN sth.',
+        },
+        {
+          q: '(5)',
+          opts: ['future', 'temporary', 'regional', 'individual'],
+          ans: 0,
+          exp: 'future generations = các thế hệ tương lai.',
+        },
+      ],
+    },
+    reading: {
+      title: 'Seawater Intrusion in the Mekong Delta',
+      text: 'Seawater intrusion has become an increasingly serious environmental concern in many coastal regions, particularly in the Mekong Delta of Vietnam. It occurs when seawater moves inland and mixes with freshwater in rivers, canals and underground sources. This process is often more noticeable during the dry season, when river levels fall and freshwater supplies become limited. As a result, seawater intrusion can threaten agricultural production, damage natural ecosystems and affect the daily lives of local communities. One major factor contributing to seawater intrusion is the excessive extraction of groundwater. When too much underground freshwater is pumped out, seawater can move further inland and enter freshwater aquifers. Climate change also makes the situation more serious. Rising sea levels and changing rainfall patterns increase the risk of saltwater entering rivers and farmland. In coastal areas, farmers may find it difficult to grow traditional crops because high salt concentrations can reduce soil quality and prevent plants from absorbing enough water. Consequently, agricultural productivity may decline, threatening local incomes and food security. Dealing with seawater intrusion requires long-term planning and effective water management. Building freshwater storage facilities, improving irrigation systems and monitoring salt levels can help reduce its effects. However, these measures require investment and cooperation among local authorities, farmers and communities. Although the process may take considerable time, it is necessary to protect freshwater resources and support sustainable development. Governments and local residents must work together to address this challenge. Promoting water conservation, planting salt-tolerant crops and restoring coastal ecosystems can help communities adapt to changing conditions. Public awareness is also important because individuals can contribute by using water responsibly and following local guidance during the dry season. Protecting freshwater resources is essential not only for present communities but also for future generations.',
+      qs: [
+        {
+          q: '1. Which of the following is the best title for the passage?',
+          opts: [
+            'The Economic Benefits of Groundwater Extraction in Coastal Areas',
+            'Modern Farming Methods in the Mekong Delta',
+            'Seawater Intrusion: Causes, Effects and Possible Solutions',
+            'The Importance of Developing Coastal Tourism',
+          ],
+          ans: 2,
+          exp: 'Toàn bài trình bày nguyên nhân, tác động và giải pháp cho xâm nhập mặn.',
+        },
+        {
+          q: '2. The word "excessive" in paragraph 2 is OPPOSITE in meaning to ___.',
+          opts: ['limited', 'intensive', 'considerable', 'unnecessary'],
+          ans: 0,
+          exp: 'excessive (quá mức) TRÁI NGHĨA với limited (hạn chế, vừa ít).',
+        },
+        {
+          q: '3. According to paragraph 2, how can seawater intrusion affect agricultural production?',
+          opts: [
+            'It encourages farmers to increase groundwater extraction.',
+            'It improves soil quality and supports traditional crops.',
+            'It provides plants with more water during the dry season.',
+            'It reduces soil quality and makes it harder for plants to absorb water.',
+          ],
+          ans: 3,
+          exp: 'Đoạn 2: "high salt concentrations can reduce soil quality and prevent plants from absorbing enough water".',
+        },
+        {
+          q: '4. The word "it" in paragraph 3 refers to ___.',
+          opts: [
+            'freshwater resources',
+            'effective water management',
+            'the process of implementing these measures',
+            'sustainable development',
+          ],
+          ans: 2,
+          exp: '"Although the process may take considerable time, it is necessary..." chỉ quá trình triển khai các biện pháp.',
+        },
+      ],
+    },
+    matching: n2Rev16.matching,
+    phrasalFill: {
+      title: 'Điền cụm động từ (Phrasal Verbs · 5 câu · 0,5đ)',
+      bank: [
+        'break off', 'take on', 'speed up', 'cut down', 'phase out', 'open up', 'build on',
+        'bring up', 'put aside', 'take over', 'look into', 'bring about', 'take after', 'come across',
+      ],
+      items: [
+        { q: '1. The authorities promised to ___ reports of illegal fishing activities in the protected marine area.', ans: ['look into'], exp: 'look into = điều tra, kiểm tra báo cáo.' },
+        { q: '2. The new trade agreement is expected to ___ more opportunities for cooperation between coastal communities.', ans: ['open up', 'bring about'], exp: 'open up / bring about opportunities = mở ra / mang lại cơ hội.' },
+        { q: '3. The government plans to ___ the construction of freshwater storage facilities before the next dry season.', ans: ['speed up'], exp: 'speed up = đẩy nhanh tiến độ.' },
+        { q: '4. Local businesses should ___ their previous achievements to develop more sustainable tourism services.', ans: ['build on'], exp: 'build on = phát huy từ nền tảng/thành tựu trước.' },
+        { q: '5. During the environmental survey, researchers ___ several previously unknown species in the mangrove forest.', ans: ['came across'], exp: 'come across (quá khứ: came across) = tình cờ phát hiện.' },
+      ],
+    },
+    writing: {
+      prompt: 'Membership in international organisations has helped Vietnam attract foreign investment and create more job opportunities. What are the advantages and disadvantages of this trend?',
+      targetWords: 'Khoảng 180–220 từ',
+      outline: [
+        'Mở bài: Giới thiệu xu hướng thu hút vốn đầu tư nước ngoài & việc làm khi hội nhập quốc tế.',
+        'Thân bài 1 (Lợi ích): On the one hand,... nhiều việc làm thu nhập cao, chuyển giao công nghệ & kỹ năng quản lý.',
+        'Thân bài 2 (Bất lợi): On the other hand,... cạnh tranh gay gắt cho doanh nghiệp nhỏ, áp lực môi trường & phụ thuộc kinh tế.',
+        'Kết bài: In conclusion,... Việt Nam cần nâng cao chất lượng nhân lực và quản lý bền vững.',
+      ],
+    },
+    rewriteSets: [],
+  },
+);

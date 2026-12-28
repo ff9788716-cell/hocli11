@@ -8,7 +8,7 @@ import {
   type SchoolMcqItem,
 } from '@/subjects/anh11/data/school-exams';
 import { saveEnglishExamResult } from '@/subjects/anh11/db';
-import { checkEnglishRewrite } from '@/subjects/anh11/grading';
+import { checkEnglishRewrite, countEnglishWords } from '@/subjects/anh11/grading';
 
 interface Props {
   onGraded: () => Promise<void>;
@@ -23,6 +23,8 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
   const [clozeAns, setClozeAns] = useState<Record<number, number>>({});
   const [readAns, setReadAns] = useState<Record<number, number>>({});
   const [matchAns, setMatchAns] = useState<Record<number, string>>({});
+  const [phrasalAns, setPhrasalAns] = useState<Record<number, string>>({});
+  const [essayDraft, setEssayDraft] = useState('');
   const [rewAns, setRewAns] = useState<Record<string, string>>({});
   const [graded, setGraded] = useState(false);
   const [gradedSets, setGradedSets] = useState<Record<number, boolean>>({});
@@ -32,7 +34,10 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
     [packId],
   );
 
-  const activeRewriteSet = pack.rewriteSets[rewriteSetIdx] ?? pack.rewriteSets[0];
+  const activeRewriteSet =
+    pack.rewriteSets.length > 0
+      ? (pack.rewriteSets[rewriteSetIdx] ?? pack.rewriteSets[0])
+      : null;
 
   const sortedDefs = useMemo(() => {
     if (!pack.matching) return [];
@@ -46,6 +51,8 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
     setClozeAns({});
     setReadAns({});
     setMatchAns({});
+    setPhrasalAns({});
+    setEssayDraft('');
     setRewAns({});
     setGraded(false);
     setGradedSets({});
@@ -72,12 +79,20 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
           0,
         )
       : 0;
-    const rewOk = activeRewriteSet.items.reduce(
-      (s, it, i) => s + (checkEnglishRewrite(rewAns[`${rewriteSetIdx}:${i}`] ?? '', it.ans).ok ? 1 : 0),
-      0,
-    );
+    const phrasalOk = pack.phrasalFill
+      ? pack.phrasalFill.items.reduce(
+          (s, it, i) => s + (checkEnglishRewrite(phrasalAns[i] ?? '', it.ans).ok ? 1 : 0),
+          0,
+        )
+      : 0;
+    const rewOk = activeRewriteSet
+      ? activeRewriteSet.items.reduce(
+          (s, it, i) => s + (checkEnglishRewrite(rewAns[`${rewriteSetIdx}:${i}`] ?? '', it.ans).ok ? 1 : 0),
+          0,
+        )
+      : 0;
 
-    const totalCorrect = pronOk + stressOk + langOk + clozeOk + readOk + matchOk + rewOk;
+    const totalCorrect = pronOk + stressOk + langOk + clozeOk + readOk + matchOk + phrasalOk + rewOk;
     const totalItems =
       pack.pronunciation.length +
       pack.stress.length +
@@ -85,11 +100,12 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
       (pack.cloze?.qs.length ?? 0) +
       (pack.reading?.qs.length ?? 0) +
       (pack.matching?.pairs.length ?? 0) +
-      activeRewriteSet.items.length;
+      (pack.phrasalFill?.items.length ?? 0) +
+      (activeRewriteSet?.items.length ?? 0);
 
     const score10 = totalItems > 0 ? Math.round((totalCorrect / totalItems) * 100) / 10 : 0;
-    return { pronOk, stressOk, langOk, clozeOk, readOk, matchOk, rewOk, totalCorrect, totalItems, score10 };
-  }, [pack, pronAns, stressAns, langAns, clozeAns, readAns, matchAns, rewAns, rewriteSetIdx, activeRewriteSet]);
+    return { pronOk, stressOk, langOk, clozeOk, readOk, matchOk, phrasalOk, rewOk, totalCorrect, totalItems, score10 };
+  }, [pack, pronAns, stressAns, langAns, clozeAns, readAns, matchAns, phrasalAns, rewAns, rewriteSetIdx, activeRewriteSet]);
 
   const isActiveSetGraded = graded || Boolean(gradedSets[rewriteSetIdx]);
 
@@ -98,7 +114,7 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
     setGradedSets((prev) => ({ ...prev, [rewriteSetIdx]: true }));
     await saveEnglishExamResult({
       examId: `school-${pack.id}-${rewriteSetIdx}`,
-      title: `${pack.title}${pack.rewriteSets.length > 1 ? ` (${activeRewriteSet.label})` : ''}`,
+      title: `${pack.title}${activeRewriteSet && pack.rewriteSets.length > 1 ? ` (${activeRewriteSet.label})` : ''}`,
       mode: 'periodic',
       score: stats.score10,
       maxScore: 10,
@@ -323,87 +339,177 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
         </Card>
       )}
 
-      {/* VII. Sentence Transformation (Sets) */}
-      <Card className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-bold text-[var(--text-primary)]">
-            VII. Viết lại câu — {activeRewriteSet.label}
-          </h3>
-          {pack.rewriteSets.length > 1 && (
-            <div className="flex gap-1.5 overflow-x-auto pb-1">
-              {pack.rewriteSets.map((s, si) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  onClick={() => {
-                    setRewriteSetIdx(si);
-                  }}
-                  className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-bold ${
-                    rewriteSetIdx === si
-                      ? 'bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
-                      : 'border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
-                  }`}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-2.5">
-          {activeRewriteSet.items.map((item, i) => {
-            const key = `${rewriteSetIdx}:${i}`;
-            const ok = checkEnglishRewrite(rewAns[key] ?? '', item.ans).ok;
-            return (
-              <div
-                key={key}
-                className="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 text-xs sm:text-sm"
+      {/* VI-B. Phrasal Verb Fill-in */}
+      {pack.phrasalFill && (
+        <Card className="space-y-3">
+          <div>
+            <h3 className="text-base font-bold text-[var(--text-primary)]">{pack.phrasalFill.title}</h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Chọn đúng cụm động từ trong khung và chia đúng thì (VD: brought up, came across).
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
+            {pack.phrasalFill.bank.map((pv) => (
+              <span
+                key={pv}
+                lang="en"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-xs font-semibold text-[var(--accent-ch1)]"
               >
-                <p className="font-bold text-[var(--text-primary)]">{item.q}</p>
-                <p className="text-xs font-semibold text-[var(--text-secondary)]">
-                  Bắt đầu bằng:{' '}
-                  <code className="rounded bg-[var(--bg-card)] px-1.5 py-0.5 text-[var(--accent-ch1)]">
-                    {item.hint}
-                  </code>
-                </p>
-                <input
-                  type="text"
-                  disabled={isActiveSetGraded}
-                  value={rewAns[key] ?? ''}
-                  onChange={(e) => setRewAns((prev) => ({ ...prev, [key]: e.target.value }))}
-                  placeholder="Gõ câu viết lại hoàn chỉnh..."
-                  className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)]"
-                />
-                {isActiveSetGraded && (
-                  <div className="space-y-0.5 text-xs">
-                    <p className={`font-bold ${ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'}`}>
-                      {ok ? '✓ Chính xác!' : `✕ Đáp án chuẩn: ${item.ans[0]}`}
-                    </p>
-                    <p className="text-[var(--text-secondary)]">{item.exp}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        {pack.rewriteSets.length > 1 && (
-          <div className="flex flex-wrap gap-2">
-            {!isActiveSetGraded ? (
-              <Button
-                variant="secondary"
-                onClick={() => setGradedSets((prev) => ({ ...prev, [rewriteSetIdx]: true }))}
-              >
-                Chấm riêng {activeRewriteSet.label}
-              </Button>
-            ) : (
-              <span className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]">
-                Điểm {activeRewriteSet.label}: {stats.rewOk}/{activeRewriteSet.items.length}
+                {pv}
               </span>
+            ))}
+          </div>
+          <div className="space-y-2.5">
+            {pack.phrasalFill.items.map((item, i) => {
+              const ok = checkEnglishRewrite(phrasalAns[i] ?? '', item.ans).ok;
+              return (
+                <div
+                  key={item.q}
+                  className="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 text-xs sm:text-sm"
+                >
+                  <p className="font-bold text-[var(--text-primary)]">{item.q}</p>
+                  <input
+                    type="text"
+                    disabled={graded}
+                    value={phrasalAns[i] ?? ''}
+                    onChange={(e) => setPhrasalAns((prev) => ({ ...prev, [i]: e.target.value }))}
+                    placeholder="Điền cụm động từ..."
+                    className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)]"
+                  />
+                  {graded && (
+                    <div className="space-y-0.5 text-xs">
+                      <p className={`font-bold ${ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'}`}>
+                        {ok ? '✓ Chính xác!' : `✕ Đáp án: ${item.ans.join(' / ')}`}
+                      </p>
+                      <p className="text-[var(--text-secondary)]">{item.exp}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+      )}
+
+      {/* VII. Sentence Transformation (Sets) */}
+      {activeRewriteSet && (
+        <Card className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-bold text-[var(--text-primary)]">
+              VII. Viết lại câu — {activeRewriteSet.label}
+            </h3>
+            {pack.rewriteSets.length > 1 && (
+              <div className="flex gap-1.5 overflow-x-auto pb-1">
+                {pack.rewriteSets.map((s, si) => (
+                  <button
+                    key={s.label}
+                    type="button"
+                    onClick={() => {
+                      setRewriteSetIdx(si);
+                    }}
+                    className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-bold ${
+                      rewriteSetIdx === si
+                        ? 'bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
+                        : 'border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
-        )}
-      </Card>
+
+          <div className="space-y-2.5">
+            {activeRewriteSet.items.map((item, i) => {
+              const key = `${rewriteSetIdx}:${i}`;
+              const ok = checkEnglishRewrite(rewAns[key] ?? '', item.ans).ok;
+              return (
+                <div
+                  key={key}
+                  className="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 text-xs sm:text-sm"
+                >
+                  <p className="font-bold text-[var(--text-primary)]">{item.q}</p>
+                  <p className="text-xs font-semibold text-[var(--text-secondary)]">
+                    Bắt đầu bằng:{' '}
+                    <code className="rounded bg-[var(--bg-card)] px-1.5 py-0.5 text-[var(--accent-ch1)]">
+                      {item.hint}
+                    </code>
+                  </p>
+                  <input
+                    type="text"
+                    disabled={isActiveSetGraded}
+                    value={rewAns[key] ?? ''}
+                    onChange={(e) => setRewAns((prev) => ({ ...prev, [key]: e.target.value }))}
+                    placeholder="Gõ câu viết lại hoàn chỉnh..."
+                    className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)]"
+                  />
+                  {isActiveSetGraded && (
+                    <div className="space-y-0.5 text-xs">
+                      <p className={`font-bold ${ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'}`}>
+                        {ok ? '✓ Chính xác!' : `✕ Đáp án chuẩn: ${item.ans[0]}`}
+                      </p>
+                      <p className="text-[var(--text-secondary)]">{item.exp}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          {pack.rewriteSets.length > 1 && (
+            <div className="flex flex-wrap gap-2">
+              {!isActiveSetGraded ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => setGradedSets((prev) => ({ ...prev, [rewriteSetIdx]: true }))}
+                >
+                  Chấm riêng {activeRewriteSet.label}
+                </Button>
+              ) : (
+                <span className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]">
+                  Điểm {activeRewriteSet.label}: {stats.rewOk}/{activeRewriteSet.items.length}
+                </span>
+              )}
+            </div>
+          )}
+        </Card>
+      )}
+
+      {/* VIII. Essay Writing (~200 words) */}
+      {pack.writing && (
+        <Card className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-bold text-[var(--text-primary)]">
+              Viết Essay (1,0 pt · {pack.writing.targetWords})
+            </h3>
+            <span
+              className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                countEnglishWords(essayDraft) >= 180 && countEnglishWords(essayDraft) <= 220
+                  ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                  : 'bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)]'
+              }`}
+            >
+              {countEnglishWords(essayDraft)} từ
+            </span>
+          </div>
+          <p lang="en" className="rounded-xl bg-[var(--bg-page)] p-3 text-sm font-semibold text-[var(--text-primary)]">
+            {pack.writing.prompt}
+          </p>
+          <ul className="space-y-1 rounded-xl bg-[var(--color-warn-soft)]/60 p-3 text-xs text-[var(--text-primary)]">
+            {pack.writing.outline.map((line) => (
+              <li key={line}>• {line}</li>
+            ))}
+          </ul>
+          <textarea
+            rows={7}
+            value={essayDraft}
+            onChange={(e) => setEssayDraft(e.target.value)}
+            placeholder="Viết bài Essay tiếng Anh khoảng 200 từ tại đây..."
+            aria-label="Bài viết Essay"
+            className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-page)] p-3 text-sm leading-relaxed text-[var(--text-primary)]"
+          />
+        </Card>
+      )}
 
       {/* Submit & Score Breakdown */}
       <Card className="space-y-3 border-[var(--accent-ch1)]">
@@ -425,7 +531,8 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
               {pack.cloze && <span>Cloze: <strong>{stats.clozeOk}/{pack.cloze.qs.length}</strong></span>}
               {pack.reading && <span>Đọc hiểu: <strong>{stats.readOk}/{pack.reading.qs.length}</strong></span>}
               {pack.matching && <span>Nối từ: <strong>{stats.matchOk}/{pack.matching.pairs.length}</strong></span>}
-              <span>Viết lại: <strong>{stats.rewOk}/{activeRewriteSet.items.length}</strong></span>
+              {pack.phrasalFill && <span>Phrasal: <strong>{stats.phrasalOk}/{pack.phrasalFill.items.length}</strong></span>}
+              {activeRewriteSet && <span>Viết lại: <strong>{stats.rewOk}/{activeRewriteSet.items.length}</strong></span>}
             </div>
           </div>
         )}
