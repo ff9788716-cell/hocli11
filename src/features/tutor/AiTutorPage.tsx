@@ -58,6 +58,7 @@ export function AiTutorPage() {
   const [checkGuardian, setCheckGuardian] = useState(false);
 
   const [chapter, setChapter] = useState<ChapterId>('ch1');
+  const [tutorStyle, setTutorStyle] = useState<'standard' | 'friendly'>('standard');
   const [quota, setQuota] = useState<LocalAiQuota>({
     dayKey: '',
     used: 0,
@@ -117,6 +118,7 @@ export function AiTutorPage() {
       chapter,
       topicTitle: currentChapter.label,
       history: messages,
+      style: tutorStyle,
     });
 
     setLoading(false);
@@ -159,6 +161,22 @@ export function AiTutorPage() {
           <p className="mt-1 text-base text-[var(--text-secondary)]">
             Hỏi đáp từng bước bám sát Sổ công thức &amp; bài học KNTT. Nội dung do AI sinh — luôn đối chiếu Sổ công thức và thầy cô.
           </p>
+          <div className="mt-2 inline-flex gap-1 rounded-xl bg-[var(--bg-subtle)] p-1">
+            <button
+              type="button"
+              onClick={() => setTutorStyle('standard')}
+              className={`min-h-[44px] rounded-lg px-3 text-xs font-bold ${tutorStyle === 'standard' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)]'}`}
+            >
+              📘 Chuẩn SGK
+            </button>
+            <button
+              type="button"
+              onClick={() => setTutorStyle('friendly')}
+              className={`min-h-[44px] rounded-lg px-3 text-xs font-bold ${tutorStyle === 'friendly' ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs' : 'text-[var(--text-secondary)]'}`}
+            >
+              😄 Bạn thân Gen Z
+            </button>
+          </div>
         </div>
 
         {isEnabled && (

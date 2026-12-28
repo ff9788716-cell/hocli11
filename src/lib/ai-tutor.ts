@@ -140,6 +140,7 @@ export async function askAiTutor(params: {
   chapter: ChapterId;
   topicTitle: string;
   history: TutorChatMessage[];
+  style?: 'standard' | 'friendly';
   database?: VatLi11DB;
   fetchImpl?: typeof fetch;
 }): Promise<AskTutorResult> {
@@ -186,6 +187,7 @@ export async function askAiTutor(params: {
         groundedContext,
         history: compactHistory,
         clientId,
+        style: params.style ?? 'standard',
       }),
     });
 

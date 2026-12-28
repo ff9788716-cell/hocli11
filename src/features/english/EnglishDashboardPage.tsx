@@ -286,6 +286,24 @@ export function EnglishDashboardPage() {
         </div>
       </Card>
 
+      {/* Fun Zone link */}
+      <Card>
+        <Link to="/vui" className="flex min-h-[52px] items-center justify-between gap-3">
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-warn-soft)] text-lg">
+              🏆
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-bold text-[var(--text-primary)]">Đấu nhanh 5p &amp; Bảng xếp hạng</span>
+              <span className="block text-xs text-[var(--text-secondary)]">
+                Tích XP lên cấp, săn Combo x5, huy hiệu và đua top cùng bạn bè
+              </span>
+            </span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
+        </Link>
+      </Card>
+
       {/* Image Study Guide link */}
       <Card>
         <Link to="/de-cuong" className="flex min-h-[52px] items-center justify-between gap-3">

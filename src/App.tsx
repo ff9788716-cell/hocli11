@@ -64,6 +64,9 @@ const AdminReviewPage = lazy(() =>
 const AiTutorPage = lazy(() =>
   import('@/features/tutor/AiTutorPage').then((m) => ({ default: m.AiTutorPage })),
 );
+const FunZonePage = lazy(() =>
+  import('@/features/fun/FunZonePage').then((m) => ({ default: m.FunZonePage })),
+);
 const EnglishDashboardPage = lazy(() =>
   import('@/features/english/EnglishDashboardPage').then((m) => ({ default: m.EnglishDashboardPage })),
 );
@@ -128,6 +131,7 @@ export function App() {
           <Route path="/cap-toc-7-ngay" element={<Sprint7DaysPage />} />
           <Route path="/quan-tri" element={<AdminReviewPage />} />
           <Route path="/gia-su" element={<AiTutorPage />} />
+          <Route path="/vui" element={<FunZonePage />} />
           <Route path="/anh" element={<EnglishDashboardPage />} />
           <Route path="/anh/hoc" element={<EnglishRoadmapPage />} />
           <Route path="/anh/hoc/:lessonId" element={<EnglishLessonPage />} />

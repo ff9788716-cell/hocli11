@@ -58,11 +58,15 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-function buildSystemInstruction(topicTitle: string, groundedContext: string): string {
+function buildSystemInstruction(topicTitle: string, groundedContext: string, style: 'standard' | 'friendly'): string {
+  const styleRule =
+    style === 'friendly'
+      ? 'Giọng điệu: Như một người bạn thân Gen Z hài hước, vui vẻ, dùng ví dụ đời thường dễ nhớ nhưng tuyệt đối giữ chính xác 100% kiến thức Vật lí.'
+      : 'Giọng điệu: Rõ ràng, chuẩn mực SGK. Khi giải bài tập trình bày theo 4 ý (1. Công thức -> 2. Đổi đơn vị -> 3. Thay số -> 4. Bẫy hay sai).';
   return [
     'Bạn là Gia sư Vật lí 11 (SGK Kết nối tri thức với cuộc sống) hỗ trợ học sinh mất gốc tại Việt Nam.',
     'Quy tắc bắt buộc:',
-    '1. Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. Khi giải bài tập trình bày theo 4 ý (1. Công thức -> 2. Đổi đơn vị -> 3. Thay số -> 4. Bẫy hay sai).',
+    `1. Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt. ${styleRule}`,
     '2. Dùng công thức LaTeX trong dấu $...$ (ví dụ $\\lambda = vT$). KHÔNG xuất thẻ HTML (<br>, <b>, <div>...).',
     '3. Nếu đề bài thiếu dữ kiện, hãy nêu rõ thiếu đại lượng nào thay vì tự đoán.',
     topicTitle ? `Chủ đề đang học: ${topicTitle}` : '',
@@ -119,6 +123,7 @@ export async function onRequest(context: CfContext): Promise<Response> {
     groundedContext?: unknown;
     history?: unknown;
     clientId?: unknown;
+    style?: unknown;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -176,7 +181,8 @@ export async function onRequest(context: CfContext): Promise<Response> {
   const topicTitle = typeof body.topicTitle === 'string' ? body.topicTitle.trim().slice(0, 140) : '';
   const groundedContext =
     typeof body.groundedContext === 'string' ? body.groundedContext.trim().slice(0, MAX_CONTEXT_LEN) : '';
-  const systemPrompt = buildSystemInstruction(topicTitle, groundedContext);
+  const style: 'standard' | 'friendly' = body.style === 'friendly' ? 'friendly' : 'standard';
+  const systemPrompt = buildSystemInstruction(topicTitle, groundedContext, style);
 
   const rawHistory = Array.isArray(body.history) ? body.history : [];
   const safeHistory = rawHistory
