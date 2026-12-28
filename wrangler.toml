@@ -2,12 +2,10 @@ name = "hocli11"
 compatibility_date = "2026-01-01"
 pages_build_output_dir = "dist"
 
-# Optional durable KV bindings — create namespaces in Cloudflare Dashboard (Workers & Pages -> KV),
-# then uncomment and paste the IDs (or bind them directly under Pages -> Settings -> Bindings):
-# [[kv_namespaces]]
-# binding = "ACCOUNTS_KV"
-# id = "<your-accounts-kv-id>"
-#
-# [[kv_namespaces]]
-# binding = "SYNC_KV"
-# id = "<your-sync-kv-id>"
+[[kv_namespaces]]
+binding = "ACCOUNTS_KV"
+id = "adca421ac3944689a5cd451f6eae5e9d"
+
+[[kv_namespaces]]
+binding = "SYNC_KV"
+id = "206b2745979d40c6a440fb60527bf287"
