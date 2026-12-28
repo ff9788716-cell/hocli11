@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Clock } from 'lucide-react';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { UnderlinedPrompt } from './EnglishLessonPage';
+import { EnglishSchoolExamView } from './EnglishSchoolExamView';
 import { speakEnglish } from '@/subjects/anh11/audio';
 import { PERIODIC_EXAMS } from '@/subjects/anh11/data/exams';
 import {
@@ -33,7 +35,11 @@ function shuffleQuestion(q: EnglishMcqQuestion): ShuffledMcq {
 }
 
 export function EnglishExamPage() {
-  const [modeTab, setModeTab] = useState<'periodic' | 'mixed'>('periodic');
+  const [searchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab');
+  const [modeTab, setModeTab] = useState<'periodic' | 'school' | 'mixed'>(
+    initialTab === 'school' ? 'school' : initialTab === 'mixed' ? 'mixed' : 'periodic',
+  );
   const progress = useEnglishProgress();
 
   // Periodic exam state
@@ -188,35 +194,49 @@ export function EnglishExamPage() {
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Phòng Thi Thử Tiếng Anh 11</h1>
         <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-          4 Đề kiểm tra định kỳ (có Listening Audio Studio) hoặc Trộn đề bấm giờ.
+          4 Đề định kỳ (có Listening), 3 bộ Đề trường Nhóm 2 (Cloze + Đọc hiểu + Nối từ + Viết lại) hoặc Trộn đề.
         </p>
       </div>
 
       {/* Mode Switch */}
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--bg-subtle)] p-1">
+      <div className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-subtle)] p-1">
         <button
           type="button"
           onClick={() => setModeTab('periodic')}
-          className={`min-h-[44px] rounded-lg px-2 text-xs font-bold sm:text-sm ${
+          className={`min-h-[44px] rounded-lg px-1.5 text-xs font-bold sm:text-sm ${
             modeTab === 'periodic'
               ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
               : 'text-[var(--text-secondary)]'
           }`}
         >
-          4 Đề Định Kỳ (Có Nghe)
+          Đề Định Kỳ (4)
+        </button>
+        <button
+          type="button"
+          onClick={() => setModeTab('school')}
+          className={`min-h-[44px] rounded-lg px-1.5 text-xs font-bold sm:text-sm ${
+            modeTab === 'school'
+              ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
+              : 'text-[var(--text-secondary)]'
+          }`}
+        >
+          Đề Trường (3)
         </button>
         <button
           type="button"
           onClick={() => setModeTab('mixed')}
-          className={`min-h-[44px] rounded-lg px-2 text-xs font-bold sm:text-sm ${
+          className={`min-h-[44px] rounded-lg px-1.5 text-xs font-bold sm:text-sm ${
             modeTab === 'mixed'
               ? 'bg-[var(--bg-card)] text-[var(--accent-ch1)] shadow-xs'
               : 'text-[var(--text-secondary)]'
           }`}
         >
-          Trộn Đề ({ENGLISH_MCQ_QUESTIONS.length} câu)
+          Trộn Đề ({ENGLISH_MCQ_QUESTIONS.length})
         </button>
       </div>
+
+      {/* ==================== SCHOOL EXAMS (NHÓM 2) ==================== */}
+      {modeTab === 'school' && <EnglishSchoolExamView onGraded={progress.refresh} />}
 
       {/* ==================== PERIODIC EXAMS ==================== */}
       {modeTab === 'periodic' && (
