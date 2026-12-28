@@ -93,6 +93,16 @@ const ChemistryDashboardPage = lazy(() =>
     default: m.ChemistryDashboardPage,
   })),
 );
+const ChemistryRoadmapPage = lazy(() =>
+  import('@/features/chemistry/ChemistryRoadmapPage').then((m) => ({
+    default: m.ChemistryRoadmapPage,
+  })),
+);
+const ChemistryLessonPage = lazy(() =>
+  import('@/features/chemistry/ChemistryLessonPage').then((m) => ({
+    default: m.ChemistryLessonPage,
+  })),
+);
 const ChemistryTheoryPage = lazy(() =>
   import('@/features/chemistry/ChemistryTheoryPage').then((m) => ({
     default: m.ChemistryTheoryPage,
@@ -167,6 +177,8 @@ export function App() {
           <Route path="/anh/thi" element={<EnglishExamPage />} />
           <Route path="/anh/tu-vung" element={<EnglishVaultPage />} />
           <Route path="/hoa" element={<ChemistryDashboardPage />} />
+          <Route path="/hoa/hoc" element={<ChemistryRoadmapPage />} />
+          <Route path="/hoa/hoc/:lessonId" element={<ChemistryLessonPage />} />
           <Route path="/hoa/ly-thuyet" element={<ChemistryTheoryPage />} />
           <Route path="/hoa/luyen" element={<ChemistryPracticePage />} />
           <Route path="/hoa/tu-luan" element={<ChemistryEssayPage />} />

@@ -20,6 +20,7 @@ import {
   HOA11_SHORT_QUESTIONS,
   type OxidationStep,
 } from '@/subjects/hoa11/data/chemistry';
+import { TOTAL_HOA11_LESSONS_COUNT } from '@/subjects/hoa11/data/syllabus-hk2';
 import { useChemistryProgress } from '@/subjects/hoa11/store';
 
 function stepToneClass(tone: OxidationStep['tone']): string {
@@ -37,22 +38,22 @@ function stepToneClass(tone: OxidationStep['tone']): string {
 
 const QUICK_LINKS = [
   {
-    to: '/hoa/ly-thuyet',
-    label: 'Lý thuyết & 16 Flashcard',
-    sub: 'Bẫy đề cương Nitrogen & Sulfur',
+    to: '/hoa/hoc',
+    label: `Lộ trình SGK (${TOTAL_HOA11_LESSONS_COUNT} bài)`,
+    sub: '5 bài bù gốc + 6 chương HK I & HK II',
     Icon: BookOpen,
+  },
+  {
+    to: '/hoa/ly-thuyet',
+    label: 'Bẫy & 16 Flashcard 3D',
+    sub: 'Ôn nhanh trọng tâm Nitrogen & Sulfur',
+    Icon: RefreshCw,
   },
   {
     to: '/hoa/luyen?tab=mcq',
     label: 'Luyện 50 câu Trắc nghiệm',
-    sub: 'Phân loại 4 chủ đề, giải thích từng câu',
+    sub: '4 chủ đề, Đúng–Sai (4), TLN (8)',
     Icon: PenTool,
-  },
-  {
-    to: '/hoa/luyen?tab=tf',
-    label: 'Đúng–Sai & Trả lời ngắn',
-    sub: '4 câu Đ/S thang mới + 8 câu TLN',
-    Icon: ClipboardCheck,
   },
   {
     to: '/hoa/tu-luan',
@@ -66,6 +67,7 @@ export function ChemistryDashboardPage() {
   const { progress, resetAll } = useChemistryProgress();
   const [confirmReset, setConfirmReset] = useState(false);
 
+  const lessonPct = Math.round((progress.completedLessons.length / TOTAL_HOA11_LESSONS_COUNT) * 100);
   const mcqPct = Math.round((progress.mcqCorrect.length / HOA11_MCQS.length) * 100);
   const shortPct = Math.round((progress.shortCorrect.length / HOA11_SHORT_QUESTIONS.length) * 100);
   const fcPct = Math.round((progress.masteredFc.length / HOA11_FLASHCARDS.length) * 100);
@@ -79,11 +81,11 @@ export function ChemistryDashboardPage() {
               Đề cương cuối HK I · 2026–2027
             </span>
             <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-              Hóa Học 11 · Nitrogen &amp; Sulfur
+              Hóa Học 11 · Kết nối tri thức
             </h1>
             <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">
-              50 câu trắc nghiệm, 4 câu Đúng–Sai (thang 0,1 – 0,25 – 0,5 – 1,0đ), 8 câu trả lời ngắn,
-              2 chuỗi phản ứng tương tác, 24 phương trình, bài tập tự luận và phòng thi thử 45 phút.
+              Trọn bộ <strong>{TOTAL_HOA11_LESSONS_COUNT} bài học SGK &amp; bù gốc</strong> (6 chương HK I &amp; HK II),
+              kèm bộ đề cương ôn thi cuối HK I (50 TN, 4 Đ/S, 8 TLN, 2 chuỗi phản ứng, 24 PT &amp; thi thử 45 phút).
             </p>
           </div>
           {confirmReset ? (
@@ -120,11 +122,11 @@ export function ChemistryDashboardPage() {
 
         <div className="flex flex-wrap gap-2.5">
           <Link
-            to="/hoa/luyen?tab=mcq"
+            to="/hoa/hoc"
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--accent-ch1)] px-4 text-sm font-semibold text-[var(--accent-ch1-ink)] transition-opacity hover:opacity-90"
           >
-            <PenTool className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span>Bắt đầu luyện 50 câu TN</span>
+            <BookOpen className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+            <span>Học lộ trình SGK ({progress.completedLessons.length}/{TOTAL_HOA11_LESSONS_COUNT})</span>
             <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           </Link>
           <Link
@@ -159,6 +161,20 @@ export function ChemistryDashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Card className="space-y-1.5 p-4">
+          <p className="text-xs font-medium text-[var(--text-secondary)]">Bài học SGK đã xong</p>
+          <p className="text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
+            {progress.completedLessons.length}
+            <span className="text-sm font-normal text-[var(--text-secondary)]">/{TOTAL_HOA11_LESSONS_COUNT}</span>
+          </p>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+            <div
+              className="h-full rounded-full bg-[var(--accent-ch1)] transition-all"
+              style={{ width: `${lessonPct}%` }}
+            />
+          </div>
+        </Card>
+
+        <Card className="space-y-1.5 p-4">
           <p className="text-xs font-medium text-[var(--text-secondary)]">Trắc nghiệm đã đúng</p>
           <p className="text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {progress.mcqCorrect.length}
@@ -170,20 +186,9 @@ export function ChemistryDashboardPage() {
               style={{ width: `${mcqPct}%` }}
             />
           </div>
-        </Card>
-
-        <Card className="space-y-1.5 p-4">
-          <p className="text-xs font-medium text-[var(--text-secondary)]">Trả lời ngắn đúng</p>
-          <p className="text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
-            {progress.shortCorrect.length}
-            <span className="text-sm font-normal text-[var(--text-secondary)]">/{HOA11_SHORT_QUESTIONS.length}</span>
+          <p className="text-[11px] tabular-nums text-[var(--text-secondary)]">
+            TLN: {progress.shortCorrect.length}/{HOA11_SHORT_QUESTIONS.length} ({shortPct}%)
           </p>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
-            <div
-              className="h-full rounded-full bg-[var(--accent-ch1)] transition-all"
-              style={{ width: `${shortPct}%` }}
-            />
-          </div>
         </Card>
 
         <Card className="space-y-1.5 p-4">

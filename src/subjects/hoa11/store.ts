@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 export const HOA11_STORE_KEY = 'hoa11_hk1_2026_v1';
 
 export interface ChemistryProgress {
+  completedLessons: string[];
   masteredFc: number[];
   mcqCorrect: number[];
   mcqWrong: number[];
@@ -11,6 +12,7 @@ export interface ChemistryProgress {
 }
 
 const EMPTY_PROGRESS: ChemistryProgress = {
+  completedLessons: [],
   masteredFc: [],
   mcqCorrect: [],
   mcqWrong: [],
@@ -24,6 +26,7 @@ function readProgress(): ChemistryProgress {
     if (!raw) return EMPTY_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<ChemistryProgress>;
     return {
+      completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
       masteredFc: Array.isArray(parsed.masteredFc) ? parsed.masteredFc : [],
       mcqCorrect: Array.isArray(parsed.mcqCorrect) ? parsed.mcqCorrect : [],
       mcqWrong: Array.isArray(parsed.mcqWrong) ? parsed.mcqWrong : [],
@@ -53,6 +56,20 @@ export function useChemistryProgress() {
       return next;
     });
   }, []);
+
+  const markLessonCompleted = useCallback(
+    (id: string, done: boolean) => {
+      update((prev) => {
+        const has = prev.completedLessons.includes(id);
+        if (done && !has) return { ...prev, completedLessons: [...prev.completedLessons, id] };
+        if (!done && has) {
+          return { ...prev, completedLessons: prev.completedLessons.filter((x) => x !== id) };
+        }
+        return prev;
+      });
+    },
+    [update],
+  );
 
   const markFlashcard = useCallback(
     (id: number, mastered: boolean) => {
@@ -114,6 +131,7 @@ export function useChemistryProgress() {
 
   return {
     progress,
+    markLessonCompleted,
     markFlashcard,
     recordMcq,
     recordShort,

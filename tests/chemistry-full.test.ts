@@ -13,6 +13,13 @@ import {
   calcChemistryTfPoints,
   normalizeChemNumber,
 } from '@/subjects/hoa11/data/chemistry';
+import {
+  HOA11_ALL_LESSONS,
+  HOA11_CHAPTERS,
+  TOTAL_HOA11_LESSONS_COUNT,
+  getChemLessonById,
+  getChemLessonsByChapter,
+} from '@/subjects/hoa11/data/syllabus-hk2';
 import { getSubjectFromPath, resolveActiveSubject } from '@/subjects/registry';
 
 describe('Chemistry 11 (hoa11) full dataset and helpers', () => {
@@ -96,5 +103,39 @@ describe('Chemistry 11 (hoa11) full dataset and helpers', () => {
       { tag: 'sub', children: ['2'] },
       ' <script>alert(1)</script>',
     ]);
+  });
+
+  it('contains complete full-year SGK Hóa Học 11 KNTT syllabus (Chặng 0 + 6 chapters, 30 lessons)', () => {
+    expect(HOA11_CHAPTERS).toHaveLength(7);
+    expect(TOTAL_HOA11_LESSONS_COUNT).toBe(30);
+    expect(HOA11_ALL_LESSONS).toHaveLength(30);
+    expect(new Set(HOA11_ALL_LESSONS.map((l) => l.id)).size).toBe(30);
+
+    // Chặng 0: 5 foundation lessons; Chapters 1-6: 25 SGK lessons (Bài 1..25)
+    expect(getChemLessonsByChapter('ch0')).toHaveLength(5);
+    expect(getChemLessonsByChapter('ch1')).toHaveLength(3);
+    expect(getChemLessonsByChapter('ch2')).toHaveLength(6);
+    expect(getChemLessonsByChapter('ch3')).toHaveLength(5);
+    expect(getChemLessonsByChapter('ch4')).toHaveLength(4);
+    expect(getChemLessonsByChapter('ch5')).toHaveLength(4);
+    expect(getChemLessonsByChapter('ch6')).toHaveLength(3);
+
+    expect(getChemLessonById('b6')?.title).toContain('oxygen');
+    expect(getChemLessonById('b25')?.isReview).toBe(true);
+    expect(getChemLessonById('missing')).toBeUndefined();
+
+    for (const lesson of HOA11_ALL_LESSONS) {
+      expect(lesson.objectives.length).toBeGreaterThanOrEqual(1);
+      expect(lesson.sections.length).toBeGreaterThanOrEqual(1);
+      expect(lesson.summaryTip.length).toBeGreaterThan(10);
+
+      for (const mcq of [lesson.warmup, ...lesson.quickChecks]) {
+        expect(mcq.opts).toHaveLength(4);
+        expect(new Set(mcq.opts.map((o) => o.trim().toLowerCase())).size).toBe(4);
+        expect(mcq.ans).toBeGreaterThanOrEqual(0);
+        expect(mcq.ans).toBeLessThanOrEqual(3);
+        expect(mcq.exp.length).toBeGreaterThan(5);
+      }
+    }
   });
 });

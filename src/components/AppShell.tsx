@@ -47,7 +47,8 @@ const ENGLISH_DESKTOP_LINKS = [
 
 const CHEMISTRY_DESKTOP_LINKS = [
   { to: '/hoa', label: 'Trang chủ', end: true },
-  { to: '/hoa/ly-thuyet', label: 'Lý thuyết', end: false },
+  { to: '/hoa/hoc', label: 'Học', end: false },
+  { to: '/hoa/ly-thuyet', label: 'Flashcard', end: false },
   { to: '/hoa/luyen', label: 'Luyện', end: false },
   { to: '/hoa/tu-luan', label: 'Tự luận', end: false },
   { to: '/hoa/thi', label: 'Thi thử', end: false },

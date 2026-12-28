@@ -22,7 +22,7 @@ const ENGLISH_NAV_ITEMS = [
 
 const CHEMISTRY_NAV_ITEMS = [
   { to: '/hoa', label: 'Trang chủ', Icon: Home, end: true },
-  { to: '/hoa/ly-thuyet', label: 'Lý thuyết', Icon: BookOpen, end: false },
+  { to: '/hoa/hoc', label: 'Học', Icon: BookOpen, end: false },
   { to: '/hoa/luyen', label: 'Luyện', Icon: PenTool, end: false },
   { to: '/hoa/tu-luan', label: 'Tự luận', Icon: FileEdit, end: false },
   { to: '/hoa/thi', label: 'Thi', Icon: ClipboardCheck, end: false },
