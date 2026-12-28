@@ -24,7 +24,7 @@ const MAX_CONTEXT_LEN = 3000;
 const MAX_HISTORY_ITEMS = 6;
 const DEFAULT_USER_DAILY_LIMIT = 15;
 const DEFAULT_GLOBAL_DAILY_LIMIT = 500;
-const DEFAULT_CF_MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const DEFAULT_CF_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const DEFAULT_GROQ_MODEL = 'llama-3.3-70b-versatile';
 
 // shortcut: in-memory daily quota resets on isolate eviction, upgrade to KV counter when scaling
@@ -218,7 +218,9 @@ export async function onRequest(context: CfContext): Promise<Response> {
     const cfModel = env.CF_AI_MODEL?.trim() || DEFAULT_CF_MODEL;
     try {
       const res = await env.AI.run(cfModel, { messages, max_tokens: 700 });
-      answer = res?.response?.trim() || null;
+      answer = (res as { response?: string; result?: { response?: string } })?.response?.trim()
+        || (res as { result?: { response?: string } })?.result?.response?.trim()
+        || null;
       if (answer) usedModel = cfModel;
     } catch {
       // handled below
