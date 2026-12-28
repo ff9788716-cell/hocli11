@@ -1,9 +1,29 @@
-import { Suspense, lazy } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Suspense, lazy, useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AccountGate } from '@/components/AccountGate';
 import { AppShell } from '@/components/AppShell';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { useTheme } from '@/hooks/useTheme';
+import { LAST_SUBJECT_KEY } from '@/subjects/registry';
+
+let launchChecked = false;
+let redirectToEnglishOnLaunch = false;
+
+function shouldRedirectToEnglish(pathname: string): boolean {
+  if (!launchChecked) {
+    launchChecked = true;
+    try {
+      if (!sessionStorage.getItem('hoc11.launched')) {
+        sessionStorage.setItem('hoc11.launched', '1');
+        redirectToEnglishOnLaunch =
+          pathname === '/' && localStorage.getItem(LAST_SUBJECT_KEY) === 'anh11';
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+  return redirectToEnglishOnLaunch && pathname === '/';
+}
 
 const RoadmapPage = lazy(() =>
   import('@/features/learn/RoadmapPage').then((m) => ({ default: m.RoadmapPage })),
@@ -44,6 +64,24 @@ const AdminReviewPage = lazy(() =>
 const AiTutorPage = lazy(() =>
   import('@/features/tutor/AiTutorPage').then((m) => ({ default: m.AiTutorPage })),
 );
+const EnglishDashboardPage = lazy(() =>
+  import('@/features/english/EnglishDashboardPage').then((m) => ({ default: m.EnglishDashboardPage })),
+);
+const EnglishRoadmapPage = lazy(() =>
+  import('@/features/english/EnglishRoadmapPage').then((m) => ({ default: m.EnglishRoadmapPage })),
+);
+const EnglishLessonPage = lazy(() =>
+  import('@/features/english/EnglishLessonPage').then((m) => ({ default: m.EnglishLessonPage })),
+);
+const EnglishVaultPage = lazy(() =>
+  import('@/features/english/EnglishVaultPage').then((m) => ({ default: m.EnglishVaultPage })),
+);
+const EnglishPracticePage = lazy(() =>
+  import('@/features/english/EnglishPracticePage').then((m) => ({ default: m.EnglishPracticePage })),
+);
+const EnglishExamPage = lazy(() =>
+  import('@/features/english/EnglishExamPage').then((m) => ({ default: m.EnglishExamPage })),
+);
 
 function RouteLoadingFallback() {
   return (
@@ -55,9 +93,20 @@ function RouteLoadingFallback() {
 
 export function App() {
   const { theme, resolvedTheme, setTheme, toggleQuick, fontScale, setFontScale } = useTheme();
+  const location = useLocation();
+  const doLaunchRedirect = shouldRedirectToEnglish(location.pathname);
+
+  useEffect(() => {
+    if (doLaunchRedirect) {
+      redirectToEnglishOnLaunch = false;
+    }
+  }, [doLaunchRedirect]);
 
   return (
     <AccountGate>
+      {doLaunchRedirect ? (
+        <Navigate to="/anh" replace />
+      ) : (
       <AppShell
         resolvedTheme={resolvedTheme}
         onToggleTheme={toggleQuick}
@@ -79,6 +128,12 @@ export function App() {
           <Route path="/cap-toc-7-ngay" element={<Sprint7DaysPage />} />
           <Route path="/quan-tri" element={<AdminReviewPage />} />
           <Route path="/gia-su" element={<AiTutorPage />} />
+          <Route path="/anh" element={<EnglishDashboardPage />} />
+          <Route path="/anh/hoc" element={<EnglishRoadmapPage />} />
+          <Route path="/anh/hoc/:lessonId" element={<EnglishLessonPage />} />
+          <Route path="/anh/luyen" element={<EnglishPracticePage />} />
+          <Route path="/anh/thi" element={<EnglishExamPage />} />
+          <Route path="/anh/tu-vung" element={<EnglishVaultPage />} />
           <Route
             path="/toi"
             element={
@@ -95,6 +150,7 @@ export function App() {
         </Routes>
       </Suspense>
     </AppShell>
+      )}
     </AccountGate>
   );
 }

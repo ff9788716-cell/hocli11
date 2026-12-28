@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#F8FAFC" id="meta-theme-color" />
     <meta
       name="description"
-      content="Ứng dụng ôn thi Vật lí 11 (Kết nối tri thức) dành cho học sinh mất gốc — tối ưu điện thoại 360px, hoạt động ngoại tuyến."
+      content="Ứng dụng ôn thi Lớp 11 (Kết nối tri thức — Vật Lí 11 & Tiếng Anh 11 Global Success) dành cho học sinh mất gốc, tối ưu điện thoại 360px, hoạt động ngoại tuyến."
     />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <title>Vật Lí 11 · Ôn Thi Cấp Tốc (KNTT)</title>
+    <title>Lớp 11 · Ôn Thi Cấp Tốc (KNTT)</title>
     <script>
       (function () {
         try {
@@ -22,8 +22,17 @@
           var meta = document.getElementById('meta-theme-color');
           if (meta) meta.setAttribute('content', isDark ? '#020617' : '#F8FAFC');
           var scale = localStorage.getItem('vatli11_font_scale');
-          if (scale === '1.12' || scale === '1.25') {
+          var allowed = ['0.875', '0.9375', '1', '1.0625', '1.125', '1.25', '1.375'];
+          if (scale === '1.12') scale = '1.125';
+          if (allowed.indexOf(scale) !== -1) {
             root.style.setProperty('--font-scale', scale);
+          }
+          var lastSub = localStorage.getItem('hoc11.lastSubject');
+          var path = window.location.pathname;
+          if (path === '/anh' || path.indexOf('/anh/') === 0 || ((path === '/toi' || path === '/de-cuong' || path === '/quan-tri') && lastSub === 'anh11')) {
+            root.dataset.subject = 'anh11';
+          } else {
+            root.dataset.subject = 'vatli11';
           }
         } catch (e) {}
       })();

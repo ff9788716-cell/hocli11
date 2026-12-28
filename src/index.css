@@ -72,6 +72,18 @@
   --color-warn-soft: #451a03;
 }
 
+:root[data-subject='anh11'] {
+  --accent-ch1: #c2410c;
+  --accent-ch1-ink: #ffffff;
+  --accent-ch1-soft: #fff7ed;
+}
+
+:root.dark[data-subject='anh11'] {
+  --accent-ch1: #fb923c;
+  --accent-ch1-ink: #020617;
+  --accent-ch1-soft: #431407;
+}
+
 @layer base {
   html {
     font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;

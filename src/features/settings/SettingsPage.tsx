@@ -28,6 +28,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import type { TfScoringMode } from '@/content/schemas';
 import { FONT_SCALE_OPTIONS, stepFontScaleValue, type FontScale, type ThemeMode } from '@/hooks/useTheme';
+import { useActiveSubject } from '@/hooks/useActiveSubject';
 import { formatShortDeviceId, getStoredAccountSync } from '@/lib/account';
 import { exportBackup, importBackup, type RestoreMode } from '@/lib/backup';
 import {
@@ -264,6 +265,8 @@ export function SettingsPage({
   };
 
   const account = getStoredAccountSync();
+  const activeSubject = useActiveSubject();
+  const isEnglish = activeSubject.id === 'anh11';
 
   return (
     <div className="space-y-6">
@@ -434,13 +437,19 @@ export function SettingsPage({
               })}
             </div>
             <div className="rounded-xl bg-[var(--bg-subtle)]/70 p-3 text-sm text-[var(--text-primary)]">
-              <strong>Xem trước:</strong> Bước sóng λ = v/f. Đổi nhanh bằng nút <strong>Aa</strong> ở thanh trên cùng.
+              <strong>Xem trước:</strong>{' '}
+              {isEnglish
+                ? 'Practice makes progress — Learning English every day helps build confidence.'
+                : 'Bước sóng λ = v/f.'}{' '}
+              Đổi nhanh bằng nút <strong>Aa</strong> ở thanh trên cùng.
             </div>
           </div>
 
-          <hr className="border-[var(--border-subtle)]" />
+          {!isEnglish && (
+            <>
+              <hr className="border-[var(--border-subtle)]" />
 
-          <div className="space-y-3">
+              <div className="space-y-3">
             <h3 className="text-base font-bold text-[var(--text-primary)]">Cách chấm câu Đúng / Sai</h3>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <button
@@ -471,6 +480,8 @@ export function SettingsPage({
               </button>
             </div>
           </div>
+            </>
+          )}
         </Card>
       </section>
 

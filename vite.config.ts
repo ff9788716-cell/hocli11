@@ -12,10 +12,10 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Vật Lí 11 — Ôn thi Kết nối tri thức',
-        short_name: 'Vật Lí 11',
+        name: 'Lớp 11 — Ôn thi Kết nối tri thức',
+        short_name: 'Lớp 11',
         description:
-          'Ứng dụng ôn thi Vật lí 11 GDPT 2018 (Kết nối tri thức) chống mất gốc, luyện đủ 4 dạng bài và thi thử 45 phút offline.',
+          'Ứng dụng ôn thi Lớp 11 GDPT 2018 (Kết nối tri thức: Vật Lí 11 & Tiếng Anh 11 Global Success) chống mất gốc, học và thi thử offline.',
         lang: 'vi',
         theme_color: '#1e3a8a',
         background_color: '#0f172a',
@@ -63,6 +63,7 @@ export default defineConfig({
             return 'react-vendor';
           }
           if (id.includes('src/lib/parametric-engine')) return 'parametric-engine';
+          if (id.includes('src/subjects/anh11/data')) return 'content-anh11';
           if (id.includes('src/content/question-factory-hk2')) return 'content-q-hk2';
           if (id.includes('src/content/question-factory') || id.includes('src/content/seed-questions')) {
             return 'content-q-hk1';

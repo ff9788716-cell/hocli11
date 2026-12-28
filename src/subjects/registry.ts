@@ -1,0 +1,63 @@
+export type SubjectId = 'vatli11' | 'anh11';
+
+export interface SubjectConfig {
+  id: SubjectId;
+  name: string;
+  shortName: string;
+  glyph: string;
+  bookLabel: string;
+  homePath: string;
+  hasFormulaTools: boolean;
+}
+
+export const SUBJECTS: SubjectConfig[] = [
+  {
+    id: 'vatli11',
+    name: 'Vật Lí 11',
+    shortName: 'Vật Lí 11',
+    glyph: 'λ',
+    bookLabel: 'SGK Kết nối tri thức',
+    homePath: '/',
+    hasFormulaTools: true,
+  },
+  {
+    id: 'anh11',
+    name: 'Tiếng Anh 11',
+    shortName: 'Tiếng Anh 11',
+    glyph: 'EN',
+    bookLabel: 'Global Success (KNTT)',
+    homePath: '/anh',
+    hasFormulaTools: false,
+  },
+];
+
+export const COMING_SOON_SUBJECTS = [{ name: 'Toán 11', glyph: '∑' }] as const;
+
+export const LAST_SUBJECT_KEY = 'hoc11.lastSubject';
+export const SHARED_PATHS = ['/toi', '/de-cuong', '/quan-tri'] as const;
+
+function isValidSubjectId(value: string | null | undefined): value is SubjectId {
+  return value === 'vatli11' || value === 'anh11';
+}
+
+export function isSharedPath(pathname: string): boolean {
+  return SHARED_PATHS.some((base) => pathname === base || pathname.startsWith(`${base}/`));
+}
+
+export function getSubjectFromPath(pathname: string): SubjectId {
+  if (pathname === '/anh' || pathname.startsWith('/anh/')) {
+    return 'anh11';
+  }
+  return 'vatli11';
+}
+
+export function resolveActiveSubject(pathname: string, last?: string | null): SubjectId {
+  if (isSharedPath(pathname)) {
+    return isValidSubjectId(last) ? last : 'vatli11';
+  }
+  return getSubjectFromPath(pathname);
+}
+
+export function getSubjectConfig(id: SubjectId): SubjectConfig {
+  return SUBJECTS.find((s) => s.id === id) ?? SUBJECTS[0];
+}

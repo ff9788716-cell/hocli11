@@ -1,7 +1,8 @@
 import { NavLink } from 'react-router-dom';
-import { BookOpen, Calculator, ClipboardCheck, Home, PenTool, User } from 'lucide-react';
+import { BookOpen, BookText, Calculator, ClipboardCheck, Home, PenTool, User } from 'lucide-react';
+import type { SubjectId } from '@/subjects/registry';
 
-const NAV_ITEMS = [
+const PHYSICS_NAV_ITEMS = [
   { to: '/', label: 'Trang chủ', Icon: Home, end: true },
   { to: '/hoc', label: 'Học', Icon: BookOpen, end: false },
   { to: '/luyen', label: 'Luyện', Icon: PenTool, end: false },
@@ -10,14 +11,29 @@ const NAV_ITEMS = [
   { to: '/toi', label: 'Tôi', Icon: User, end: false },
 ] as const;
 
-export function BottomNav() {
+const ENGLISH_NAV_ITEMS = [
+  { to: '/anh', label: 'Trang chủ', Icon: Home, end: true },
+  { to: '/anh/hoc', label: 'Học', Icon: BookOpen, end: false },
+  { to: '/anh/luyen', label: 'Luyện', Icon: PenTool, end: false },
+  { to: '/anh/thi', label: 'Thi', Icon: ClipboardCheck, end: false },
+  { to: '/anh/tu-vung', label: 'Từ vựng', Icon: BookText, end: false },
+  { to: '/toi', label: 'Tôi', Icon: User, end: false },
+] as const;
+
+interface BottomNavProps {
+  subjectId: SubjectId;
+}
+
+export function BottomNav({ subjectId }: BottomNavProps) {
+  const items = subjectId === 'anh11' ? ENGLISH_NAV_ITEMS : PHYSICS_NAV_ITEMS;
+
   return (
     <nav
       aria-label="Điều hướng chính"
       className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur-sm md:hidden"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-6 gap-0.5 px-0.5 pt-1">
-        {NAV_ITEMS.map(({ to, label, Icon, end }) => (
+        {items.map(({ to, label, Icon, end }) => (
           <li key={to} className="min-w-0">
             <NavLink
               to={to}
