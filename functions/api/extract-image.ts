@@ -6,6 +6,29 @@ interface CfContext {
 const MAX_IMAGE_BASE64_LEN = 3_500_000;
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const DEFAULT_MODEL = 'gemini-2.5-flash';
+const DEFAULT_USER_DAILY_LIMIT = 8;
+const DEFAULT_GLOBAL_DAILY_LIMIT = 200;
+
+// shortcut: in-memory daily quota resets on isolate eviction, upgrade to KV counter when scaling
+const quotaState = {
+  dayKey: '',
+  globalCount: 0,
+  byClient: new Map<string, number>(),
+};
+
+function getVnDayKey(now = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+function parsePositiveInt(raw: string | undefined, fallback: number): number {
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
+}
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -63,6 +86,29 @@ export async function onRequest(context: CfContext): Promise<Response> {
     );
   }
 
+  const dayKey = getVnDayKey();
+  if (quotaState.dayKey !== dayKey) {
+    quotaState.dayKey = dayKey;
+    quotaState.globalCount = 0;
+    quotaState.byClient.clear();
+  }
+  const userLimit = parsePositiveInt(context.env.AI_EXTRACT_DAILY_LIMIT, DEFAULT_USER_DAILY_LIMIT);
+  const globalLimit = parsePositiveInt(context.env.AI_EXTRACT_GLOBAL_DAILY_LIMIT, DEFAULT_GLOBAL_DAILY_LIMIT);
+  const clientIp =
+    req.headers.get('cf-connecting-ip')?.trim() ||
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'local';
+  const used = quotaState.byClient.get(clientIp) ?? 0;
+  if (quotaState.globalCount >= globalLimit || used >= userLimit) {
+    return jsonResponse(
+      {
+        error: 'LIMIT_REACHED',
+        message: 'Đã chạm hạn mức quét ảnh AI hôm nay. Em vẫn học tốt bằng Phiếu trả lời offline!',
+      },
+      429,
+    );
+  }
+
   const model = context.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
   const prompt = [
     `Hãy đọc ảnh đề cương Vật lí 11 (ưu tiên chapter "${chapter}") và chuyển các câu hỏi rõ ràng thành MẢNG JSON hợp lệ (KHÔNG giải thích ngoài JSON).`,
@@ -100,6 +146,8 @@ export async function onRequest(context: CfContext): Promise<Response> {
     const rawText = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('').trim() ?? '';
     const parsed = JSON.parse(stripJsonFence(rawText));
     const questions = Array.isArray(parsed) ? parsed : [parsed];
+    quotaState.globalCount += 1;
+    quotaState.byClient.set(clientIp, used + 1);
     return jsonResponse({ ok: true, questions });
   } catch {
     return jsonResponse(

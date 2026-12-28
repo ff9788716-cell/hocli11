@@ -25,6 +25,7 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
   const [matchAns, setMatchAns] = useState<Record<number, string>>({});
   const [rewAns, setRewAns] = useState<Record<string, string>>({});
   const [graded, setGraded] = useState(false);
+  const [gradedSets, setGradedSets] = useState<Record<number, boolean>>({});
 
   const pack = useMemo(
     () => SCHOOL_EXAM_PACKS.find((p) => p.id === packId) ?? SCHOOL_EXAM_PACKS[0],
@@ -47,6 +48,7 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
     setMatchAns({});
     setRewAns({});
     setGraded(false);
+    setGradedSets({});
   };
 
   const switchPack = (id: string) => {
@@ -89,8 +91,11 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
     return { pronOk, stressOk, langOk, clozeOk, readOk, matchOk, rewOk, totalCorrect, totalItems, score10 };
   }, [pack, pronAns, stressAns, langAns, clozeAns, readAns, matchAns, rewAns, rewriteSetIdx, activeRewriteSet]);
 
+  const isActiveSetGraded = graded || Boolean(gradedSets[rewriteSetIdx]);
+
   const handleSubmit = async () => {
     setGraded(true);
+    setGradedSets((prev) => ({ ...prev, [rewriteSetIdx]: true }));
     await saveEnglishExamResult({
       examId: `school-${pack.id}-${rewriteSetIdx}`,
       title: `${pack.title}${pack.rewriteSets.length > 1 ? ` (${activeRewriteSet.label})` : ''}`,
@@ -332,7 +337,6 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
                   type="button"
                   onClick={() => {
                     setRewriteSetIdx(si);
-                    setGraded(false);
                   }}
                   className={`min-h-[44px] shrink-0 rounded-xl px-3 text-xs font-bold ${
                     rewriteSetIdx === si
@@ -365,13 +369,13 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
                 </p>
                 <input
                   type="text"
-                  disabled={graded}
+                  disabled={isActiveSetGraded}
                   value={rewAns[key] ?? ''}
                   onChange={(e) => setRewAns((prev) => ({ ...prev, [key]: e.target.value }))}
                   placeholder="Gõ câu viết lại hoàn chỉnh..."
                   className="min-h-[44px] w-full rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-sm text-[var(--text-primary)]"
                 />
-                {graded && (
+                {isActiveSetGraded && (
                   <div className="space-y-0.5 text-xs">
                     <p className={`font-bold ${ok ? 'text-[var(--color-success)]' : 'text-[var(--color-error)]'}`}>
                       {ok ? '✓ Chính xác!' : `✕ Đáp án chuẩn: ${item.ans[0]}`}
@@ -383,6 +387,22 @@ export function EnglishSchoolExamView({ onGraded }: Props) {
             );
           })}
         </div>
+        {pack.rewriteSets.length > 1 && (
+          <div className="flex flex-wrap gap-2">
+            {!isActiveSetGraded ? (
+              <Button
+                variant="secondary"
+                onClick={() => setGradedSets((prev) => ({ ...prev, [rewriteSetIdx]: true }))}
+              >
+                Chấm riêng {activeRewriteSet.label}
+              </Button>
+            ) : (
+              <span className="inline-flex min-h-[44px] items-center rounded-xl bg-[var(--accent-ch1-soft)] px-3 text-xs font-bold text-[var(--accent-ch1)]">
+                Điểm {activeRewriteSet.label}: {stats.rewOk}/{activeRewriteSet.items.length}
+              </span>
+            )}
+          </div>
+        )}
       </Card>
 
       {/* Submit & Score Breakdown */}

@@ -44,7 +44,7 @@ export function AdminUsersPanel() {
       });
       const ct = res.headers.get('content-type') ?? '';
       if (!ct.includes('application/json')) {
-        setError('API quản trị chỉ hoạt động trên máy chủ Netlify (không có trên vite preview cục bộ).');
+        setError('API quản trị chỉ hoạt động trên máy chủ Cloudflare Pages (không có trên vite preview cục bộ).');
         setLoading(false);
         return false;
       }
@@ -172,7 +172,7 @@ export function AdminUsersPanel() {
               Quản lí tài khoản người dùng
             </h2>
             <p className="text-sm text-[var(--text-secondary)]">
-              Nhập mật khẩu quản trị (biến <code>ADMIN_SECRET</code> trên Netlify) để xem danh sách, gỡ khóa thiết bị hoặc khóa tài khoản.
+              Nhập mật khẩu quản trị (biến <code>ADMIN_SECRET</code> trên Cloudflare Pages) để xem danh sách, gỡ khóa thiết bị hoặc khóa tài khoản.
             </p>
           </div>
         </div>

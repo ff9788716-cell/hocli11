@@ -13,11 +13,18 @@ function makeMockKv() {
     delete: async (k: string) => {
       map.delete(k);
     },
-    list: async (opts?: { prefix?: string }) => ({
-      keys: Array.from(map.keys())
+    list: async (opts?: { prefix?: string; cursor?: string }) => {
+      const allKeys = Array.from(map.keys())
         .filter((k) => !opts?.prefix || k.startsWith(opts.prefix))
-        .map((name) => ({ name })),
-    }),
+        .sort();
+      if (!opts?.cursor && allKeys.length > 1) {
+        return { keys: [{ name: allKeys[0] }], list_complete: false, cursor: 'page2' };
+      }
+      if (opts?.cursor === 'page2') {
+        return { keys: allKeys.slice(1).map((name) => ({ name })), list_complete: true };
+      }
+      return { keys: allKeys.map((name) => ({ name })), list_complete: true };
+    },
   };
 }
 
@@ -50,6 +57,16 @@ describe('Cloudflare Pages Functions migration', () => {
     });
     expect(conflictRes.status).toBe(409);
 
+    const createRes2 = await accountHandler({
+      request: new Request('https://hocli11.pages.dev/api/account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': '203.0.113.11' },
+        body: JSON.stringify({ username: 'Gia Bao', deviceId: '33333333-3333-4333-8333-333333333333' }),
+      }),
+      env,
+    });
+    expect(createRes2.status).toBe(201);
+
     const listRes = await accountHandler({
       request: new Request('https://hocli11.pages.dev/api/account?admin=1', {
         headers: { 'x-admin-secret': 'test-secret-123' },
@@ -58,8 +75,8 @@ describe('Cloudflare Pages Functions migration', () => {
     });
     expect(listRes.status).toBe(200);
     const listData = (await listRes.json()) as { users: Array<{ usernameKey: string }> };
-    expect(listData.users).toHaveLength(1);
-    expect(listData.users[0].usernameKey).toBe('minh anh');
+    expect(listData.users).toHaveLength(2);
+    expect(listData.users.map((u) => u.usernameKey).sort()).toEqual(['gia bao', 'minh anh']);
   });
 
   it('supports PUT/GET/DELETE on SYNC_KV and returns 503 when GEMINI_API_KEY missing', async () => {

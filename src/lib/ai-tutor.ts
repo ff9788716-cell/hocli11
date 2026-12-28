@@ -194,7 +194,7 @@ export async function askAiTutor(params: {
       return {
         ok: false,
         code: 'UNAVAILABLE',
-        error: 'Gia sư AI cần chạy qua Netlify Function (/api/ai-tutor) có biến GEMINI_API_KEY. Dưới đây là công thức liên quan để em tra ngay (offline):',
+        error: 'Gia sư AI cần chạy trên máy chủ (/api/ai-tutor) có biến GEMINI_API_KEY. Dưới đây là công thức liên quan để em tra ngay (offline):',
         fallbackFormulas: findOfflineFormulaFallback(question, params.chapter),
       };
     }

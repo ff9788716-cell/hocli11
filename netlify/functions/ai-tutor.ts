@@ -105,7 +105,7 @@ export async function handleAiTutorRequest(req: Request, deps: AiTutorDeps = {})
     return jsonResponse(
       {
         error: 'AI_NOT_CONFIGURED',
-        message: 'Gia sư AI chưa được cấu hình GEMINI_API_KEY trên máy chủ Netlify.',
+        message: 'Gia sư AI chưa được cấu hình GEMINI_API_KEY trên máy chủ.',
       },
       503,
     );
@@ -156,6 +156,7 @@ export async function handleAiTutorRequest(req: Request, deps: AiTutorDeps = {})
   ensureQuotaDay(dayKey);
 
   const clientIp =
+    req.headers.get('cf-connecting-ip') ??
     req.headers.get('x-nf-client-connection-ip') ??
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
     'local';

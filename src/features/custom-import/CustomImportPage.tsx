@@ -1250,7 +1250,7 @@ export function CustomImportPage() {
               {studySubTab === 'ai' && activePage && (
                 <Card className="space-y-3">
                   <p className="text-sm text-[var(--text-secondary)]">
-                    Quét tự động câu hỏi từ trang ảnh đề cương hiện tại thành bài luyện trắc nghiệm / trả lời ngắn. (Cần bật <code>GEMINI_API_KEY</code> trên máy chủ Netlify; khi offline em cứ dùng tab <strong>Phiếu trả lời</strong>.)
+                    Quét tự động câu hỏi từ trang ảnh đề cương hiện tại thành bài luyện trắc nghiệm / trả lời ngắn. (Cần bật <code>GEMINI_API_KEY</code> trên máy chủ Cloudflare Pages; khi offline em cứ dùng tab <strong>Phiếu trả lời</strong>.)
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <Button onClick={() => void handleScanImageAi()} disabled={aiLoading}>

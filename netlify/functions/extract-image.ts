@@ -71,7 +71,7 @@ export async function handleExtractImageRequest(req: Request): Promise<Response>
     return jsonResponse(
       {
         error: 'AI_NOT_CONFIGURED',
-        message: 'Tính năng quét ảnh tự động bằng AI chưa cấu hình GEMINI_API_KEY trên máy chủ Netlify. Em vẫn có thể học trực tiếp bằng ảnh & Phiếu trả lời offline ngay bên cạnh!',
+        message: 'Tính năng quét ảnh tự động bằng AI chưa cấu hình GEMINI_API_KEY trên máy chủ. Em vẫn có thể học trực tiếp bằng ảnh & Phiếu trả lời offline ngay bên cạnh!',
       },
       503,
     );
@@ -103,6 +103,7 @@ export async function handleExtractImageRequest(req: Request): Promise<Response>
   const userLimit = parsePositiveInt(env.AI_EXTRACT_DAILY_LIMIT, DEFAULT_USER_DAILY_LIMIT);
   const globalLimit = parsePositiveInt(env.AI_EXTRACT_GLOBAL_DAILY_LIMIT, DEFAULT_GLOBAL_DAILY_LIMIT);
   const clientIp =
+    req.headers.get('cf-connecting-ip') ??
     req.headers.get('x-nf-client-connection-ip') ??
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
     'local';

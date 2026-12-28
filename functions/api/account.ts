@@ -2,7 +2,11 @@ interface KvLike {
   get(key: string): Promise<string | null>;
   put(key: string, value: string): Promise<void>;
   delete(key: string): Promise<void>;
-  list(options?: { prefix?: string }): Promise<{ keys: Array<{ name: string }> }>;
+  list(options?: { prefix?: string; cursor?: string }): Promise<{
+    keys: Array<{ name: string }>;
+    list_complete?: boolean;
+    cursor?: string;
+  }>;
 }
 
 interface CfContext {
@@ -54,8 +58,14 @@ function resolveStorage(kv?: KvLike) {
       set: (k: string, v: string) => kv.put(k, v),
       delete: (k: string) => kv.delete(k),
       list: async (prefix: string) => {
-        const res = await kv.list({ prefix });
-        return res.keys.map((item) => item.name);
+        const names: string[] = [];
+        let cursor: string | undefined;
+        do {
+          const res = await kv.list({ prefix, ...(cursor ? { cursor } : {}) });
+          for (const item of res.keys) names.push(item.name);
+          cursor = res.list_complete === false ? res.cursor : undefined;
+        } while (cursor);
+        return names;
       },
     };
   }

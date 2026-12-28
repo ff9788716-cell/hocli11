@@ -98,7 +98,7 @@ export async function pushBackupToCloud(
     if (!contentType.includes('application/json')) {
       return {
         ok: false,
-        error: 'Máy chủ đồng bộ (/api/sync) chưa chạy ở môi trường này. Hãy deploy lên Netlify hoặc dùng xuất file JSON.',
+        error: 'Máy chủ đồng bộ (/api/sync) chưa chạy ở môi trường này. Hãy mở bản đã triển khai (Cloudflare Pages) hoặc dùng xuất file JSON.',
       };
     }
     const data = (await res.json()) as { ok?: boolean; updatedAt?: string; message?: string };
@@ -132,7 +132,7 @@ export async function pullBackupFromCloud(
     if (!contentType.includes('application/json')) {
       return {
         ok: false,
-        error: 'Máy chủ đồng bộ (/api/sync) chưa chạy ở môi trường này. Hãy deploy lên Netlify hoặc dùng nhập file JSON.',
+        error: 'Máy chủ đồng bộ (/api/sync) chưa chạy ở môi trường này. Hãy mở bản đã triển khai (Cloudflare Pages) hoặc dùng nhập file JSON.',
       };
     }
     const data = (await res.json()) as {

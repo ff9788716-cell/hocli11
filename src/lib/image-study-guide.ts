@@ -246,7 +246,7 @@ export type ExtractImageResult =
   | { ok: false; error: string; code?: string };
 
 /**
- * Calls optional Netlify AI Vision proxy (`/api/extract-image`) to convert a photo
+ * Calls optional AI Vision proxy (`/api/extract-image`) to convert a photo
  * of a study guide into validated interactive `Question[]` items.
  */
 export async function extractQuestionsFromImage(

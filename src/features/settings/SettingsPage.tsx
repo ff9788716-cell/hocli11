@@ -576,7 +576,7 @@ export function SettingsPage({
                         className="mt-1 h-5 w-5 shrink-0 accent-[var(--accent-ch1)]"
                       />
                       <span className="text-sm text-[var(--text-primary)]">
-                        Em đồng ý lưu bản sao tiến độ học (dạng ẩn danh theo mã băm SHA-256) trên đám mây Netlify Blobs và có thể xóa bất kỳ lúc nào.
+                        Em đồng ý lưu bản sao tiến độ học (dạng ẩn danh theo mã băm SHA-256) trên đám mây Cloudflare KV và có thể xóa bất kỳ lúc nào.
                       </span>
                     </label>
                     <label className="flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
