@@ -26,6 +26,11 @@ import {
   type EnglishGenCategory,
 } from '@/subjects/anh11/data/generator';
 import {
+  canGenerateForPart,
+  generateNewItemsForPart,
+  type GeneratedPracticeItem,
+} from '@/subjects/anh11/data/part-generators';
+import {
   recordEnglishAttempt,
   saveEnglishNote,
   toggleEnglishBookmark,
@@ -57,7 +62,8 @@ export function EnglishPracticePage() {
   const [writtenResults, setWrittenResults] = useState<Record<string, { ok: boolean; text: string }>>({});
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({});
-  const [autoBatch, setAutoBatch] = useState<EnglishMcqQuestion[] | null>(null);
+  const [autoBatch, setAutoBatch] = useState<GeneratedPracticeItem[] | null>(null);
+  const [genBatchLabel, setGenBatchLabel] = useState<string>('');
   const [genCategory, setGenCategory] = useState<EnglishGenCategory>('phrasal');
   const [genUnit, setGenUnit] = useState<number>(0);
 
@@ -65,7 +71,7 @@ export function EnglishPracticePage() {
 
   const allItems: CombinedItem[] = useMemo(() => {
     if (autoBatch) {
-      return autoBatch.map((data) => ({ kind: 'mcq', data }));
+      return autoBatch;
     }
     const mcqs: CombinedItem[] = ENGLISH_MCQ_QUESTIONS.map((data) => ({ kind: 'mcq', data }));
     const writtens: CombinedItem[] = ENGLISH_REWRITE_QUESTIONS.map((data) => ({ kind: 'written', data }));
@@ -111,13 +117,15 @@ export function EnglishPracticePage() {
       ...prev,
       [w.id]: { ok: res.ok, text: res.feedback },
     }));
-    await recordEnglishAttempt({
-      questionId: w.id,
-      unitId: w.unitId,
-      category: w.category,
-      isCorrect: res.ok,
-    });
-    await progress.refresh();
+    if (!w.id.startsWith('en-gen-')) {
+      await recordEnglishAttempt({
+        questionId: w.id,
+        unitId: w.unitId,
+        category: w.category,
+        isCorrect: res.ok,
+      });
+      await progress.refresh();
+    }
   };
 
   const handleRevealWritten = (w: EnglishRewriteQuestion) => {
@@ -146,7 +154,7 @@ export function EnglishPracticePage() {
           </h1>
           <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
             {autoBatch
-              ? `Đang hiển thị ${autoBatch.length} câu tự sinh (Từ vựng 10 Units + Phrasal Verbs + Ngân hàng đề).`
+              ? `Đang hiển thị ${autoBatch.length} câu MỚI TỰ SINH${genBatchLabel ? ` · ${genBatchLabel}` : ''}.`
               : `${ENGLISH_MCQ_QUESTIONS.length} trắc nghiệm + ${ENGLISH_REWRITE_QUESTIONS.length} viết lại câu (chấm linh hoạt don't ↔ do not). Chia cụm 5 câu cho nhẹ nhàng.`}
           </p>
         </div>
@@ -188,8 +196,13 @@ export function EnglishPracticePage() {
                       10,
                       genCategory === 'vocab' && genUnit > 0 ? genUnit : undefined,
                     );
-              setAutoBatch(next);
+              setAutoBatch(next.map((data) => ({ kind: 'mcq' as const, data })));
+              setGenBatchLabel(
+                ENGLISH_GEN_CATEGORIES.find((c) => c.id === genCategory)?.label ?? '',
+              );
               setMcqAnswers({});
+              setWrittenInputs({});
+              setWrittenResults({});
               setChunkIdx(0);
             }}
           >
@@ -246,6 +259,8 @@ export function EnglishPracticePage() {
               key={p.id}
               type="button"
               onClick={() => {
+                setAutoBatch(null);
+                setGenBatchLabel('');
                 setPartId(p.id);
                 setChunkIdx(0);
               }}
@@ -258,6 +273,47 @@ export function EnglishPracticePage() {
               {p.label}
             </button>
           ))}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-ch1-soft)] px-3 py-2">
+          <span className="text-xs font-semibold text-[var(--accent-ch1)]">
+            {autoBatch
+              ? `Đề mới tự sinh: ${genBatchLabel}`
+              : ENGLISH_PRACTICE_PARTS.find((p) => p.id === partId)?.label ?? 'Tất cả'}
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                const activeLabel =
+                  ENGLISH_PRACTICE_PARTS.find((p) => p.id === partId)?.label ?? 'Tất cả';
+                const target = canGenerateForPart(partId) ? partId : 'all';
+                setAutoBatch(generateNewItemsForPart(target, 5));
+                setGenBatchLabel(activeLabel.replace(/\s*\(\d+\)$/, ''));
+                setMcqAnswers({});
+                setWrittenInputs({});
+                setWrittenResults({});
+                setChunkIdx(0);
+              }}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[var(--accent-ch1)] px-3 text-xs font-semibold text-[var(--accent-ch1-ink)] transition-opacity hover:opacity-90"
+            >
+              <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+              <span>{autoBatch ? 'Tạo 5 câu mới khác' : 'Tự sinh đề mới cho phần này'}</span>
+            </button>
+            {autoBatch && (
+              <button
+                type="button"
+                onClick={() => {
+                  setAutoBatch(null);
+                  setGenBatchLabel('');
+                  setChunkIdx(0);
+                }}
+                className="min-h-[38px] rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-primary)]"
+              >
+                Về câu gốc
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap gap-2">

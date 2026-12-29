@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  canGenerateForPart,
+  generateNewItemsForPart,
+} from '@/subjects/anh11/data/part-generators';
+import { checkEnglishRewrite } from '@/subjects/anh11/grading';
+import {
   generateEnglishAutoMcqs,
   generateEnglishByCategory,
   generateEnglishStructuredExam,
@@ -75,5 +80,29 @@ describe('Targeted per-category generators & Nhóm 1 complete content', () => {
 
     const flat = generateEnglishAutoMcqs(12);
     expect(flat).toHaveLength(12);
+  });
+
+  it('creates genuinely new composed questions for every ENGLISH_PRACTICE_PARTS tab (p1..p8)', () => {
+    const parts = ['p1', 'p2', 'p3', 'p4', 'p5', 'p_hk1', 'p_hk2a', 'p_hk2b', 'p6', 'p7', 'p8'];
+    for (const part of parts) {
+      expect(canGenerateForPart(part)).toBe(true);
+      const batch = generateNewItemsForPart(part, 5);
+      expect(batch.length).toBeGreaterThanOrEqual(3);
+      for (const item of batch) {
+        if (item.kind === 'mcq') {
+          expect(item.data.opts).toHaveLength(4);
+          expect(new Set(item.data.opts.map((o) => o.trim().toLowerCase())).size).toBe(4);
+          expect(item.data.ans).toBeGreaterThanOrEqual(0);
+          expect(item.data.ans).toBeLessThanOrEqual(3);
+          expect(item.data.id.startsWith('en-gen-')).toBe(true);
+        } else {
+          expect(item.data.acceptedAnswers.length).toBeGreaterThanOrEqual(1);
+          expect(
+            checkEnglishRewrite(item.data.acceptedAnswers[0], item.data.acceptedAnswers).ok,
+          ).toBe(true);
+          expect(item.data.id.startsWith('en-gen-')).toBe(true);
+        }
+      }
+    }
   });
 });
