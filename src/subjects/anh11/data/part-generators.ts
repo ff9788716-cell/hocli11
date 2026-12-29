@@ -233,9 +233,14 @@ function genP3(): EnglishMcqQuestion {
   }
   const a = rand(NAMES);
   const b = rand(NAMES.filter((n) => n !== a));
-  const hazard = rand(['The floor is very wet.', 'The pan is extremely hot.', 'A car is coming fast.', 'There is broken glass there.']);
+  const hazard = rand([
+    { en: 'The floor is very wet.', vi: 'Sàn nhà ướt lắm đấy.' },
+    { en: 'The pan is extremely hot.', vi: 'Cái chảo nóng lắm đấy.' },
+    { en: 'A car is coming fast.', vi: 'Có xe đang lao tới nhanh đấy.' },
+    { en: 'There is broken glass there.', vi: 'Ở đó có mảnh kính vỡ đấy.' },
+  ]);
   const { opts, ans } = packMcqOpts("Thanks for warning me. I'll be careful.", [
-    "Congratulations! Well done.",
+    'Congratulations! Well done.',
     "It's nice to meet you.",
     'Yes, I agree with the policy.',
   ]);
@@ -244,8 +249,8 @@ function genP3(): EnglishMcqQuestion {
     partId: 'p3',
     unitId: 'u4',
     category: 'P3 · Giao tiếp (Tự sinh)',
-    q: `${a}: "Watch out! ${hazard}" — ${b}: "_______"`,
-    vi: `${a}: "Cẩn thận nhé! ${hazard}"`,
+    q: `${a}: "Watch out! ${hazard.en}" — ${b}: "_______"`,
+    vi: `${a}: "Cẩn thận nhé! ${hazard.vi}"`,
     opts,
     ans,
     hint: 'Đáp lại lời cảnh báo nguy hiểm.',
@@ -306,7 +311,7 @@ function genP4(): EnglishMcqQuestion {
     const { opts, ans } = packMcqOpts(correct, [
       `Unless you don't ${u.cond}, ${u.res}.`,
       `If you ${u.cond}, ${u.res}.`,
-      `Unless you saved, ${u.res}.`,
+      `Unless you will ${u.cond}, ${u.res}.`,
     ]);
     return {
       id: makeId('p4'),
@@ -358,12 +363,12 @@ function genP4(): EnglishMcqQuestion {
 
 // ==================== P5: MỆNH ĐỀ QUAN HỆ, DANH TỪ & SO/SUCH (TRUE COMPOSER) ====================
 const SO_SUCH_SETS = [
-  { adj: 'hot', noun: 'day', art: 'a', pl: 'days', res: 'we stayed indoors all afternoon' },
-  { adj: 'difficult', noun: 'test', art: 'a', pl: 'tests', res: 'nobody finished it early' },
-  { adj: 'interesting', noun: 'programme', art: 'an', pl: 'programmes', res: 'all students wanted to join' },
-  { adj: 'strong', noun: 'storm', art: 'a', pl: 'storms', res: 'many trees fell down' },
-  { adj: 'crowded', noun: 'city', art: 'a', pl: 'cities', res: 'traffic jams happen every day' },
-  { adj: 'important', noun: 'event', art: 'an', pl: 'events', res: 'ten leaders attended it' },
+  { adj: 'hot', noun: 'day', art: 'a', pl: 'days', res: 'we stayed indoors all afternoon', plRes: 'we stayed indoors all week' },
+  { adj: 'difficult', noun: 'test', art: 'a', pl: 'tests', res: 'nobody finished it early', plRes: 'nobody finished them early' },
+  { adj: 'interesting', noun: 'programme', art: 'an', pl: 'programmes', res: 'all students wanted to join', plRes: 'all students wanted to join them' },
+  { adj: 'strong', noun: 'storm', art: 'a', pl: 'storms', res: 'many trees fell down', plRes: 'many trees fell down' },
+  { adj: 'crowded', noun: 'city', art: 'a', pl: 'cities', res: 'traffic jams happen every day', plRes: 'traffic jams happen every day' },
+  { adj: 'important', noun: 'event', art: 'an', pl: 'events', res: 'ten leaders attended it', plRes: 'ten leaders attended them' },
 ];
 
 function genP5(): EnglishMcqQuestion {
@@ -416,7 +421,7 @@ function genP5(): EnglishMcqQuestion {
       partId: 'p5',
       unitId: 'u4',
       category: 'P5 · So / Such...that (Tự sinh)',
-      q: `There were _______ ${s.adj} ${s.pl} that ${s.res}.`,
+      q: `There were _______ ${s.adj} ${s.pl} that ${s.plRes}.`,
       opts,
       ans,
       hint: `Danh từ "${s.pl}" là SỐ NHIỀU + có "that".`,
@@ -513,11 +518,11 @@ function genP5(): EnglishMcqQuestion {
 
 // ==================== P_HK1: UNITS 1–2 (TENSES & MODALS) ====================
 const TENSE_VERBS = [
-  { v1: 'visit', v2: 'visited', pp: 'has visited', obj: 'the museum' },
-  { v1: 'finish', v2: 'finished', pp: 'has finished', obj: 'the health report' },
-  { v1: 'run', v2: 'ran', pp: 'has run', obj: 'five kilometres' },
-  { v1: 'join', v2: 'joined', pp: 'has joined', obj: 'the fitness club' },
-  { v1: 'improve', v2: 'improved', pp: 'has improved', obj: 'his diet' },
+  { v1: 'visit', v2: 'visited', pp: 'has visited', ing: 'visiting', obj: 'the museum' },
+  { v1: 'finish', v2: 'finished', pp: 'has finished', ing: 'finishing', obj: 'the health report' },
+  { v1: 'run', v2: 'ran', pp: 'has run', ing: 'running', obj: 'five kilometres' },
+  { v1: 'join', v2: 'joined', pp: 'has joined', ing: 'joining', obj: 'the fitness club' },
+  { v1: 'improve', v2: 'improved', pp: 'has improved', ing: 'improving', obj: 'daily exercise habits' },
 ];
 
 function genPHk1(): EnglishMcqQuestion {
@@ -526,7 +531,7 @@ function genPHk1(): EnglishMcqQuestion {
   const v = rand(TENSE_VERBS);
   if (mode === 'past') {
     const time = rand(['yesterday', 'last week', 'two days ago', 'in 2022']);
-    const { opts, ans } = packMcqOpts(v.v2, [v.pp, v.v1, `is ${v.v1}ing`]);
+    const { opts, ans } = packMcqOpts(v.v2, [v.pp, v.v1, `is ${v.ing}`]);
     return {
       id: makeId('p_hk1'),
       partId: 'p_hk1',
