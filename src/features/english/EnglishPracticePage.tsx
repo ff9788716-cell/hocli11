@@ -19,7 +19,12 @@ import {
   type EnglishMcqQuestion,
   type EnglishRewriteQuestion,
 } from '@/subjects/anh11/data/questions';
-import { generateEnglishAutoMcqs } from '@/subjects/anh11/data/generator';
+import {
+  ENGLISH_GEN_CATEGORIES,
+  generateEnglishAutoMcqs,
+  generateEnglishByCategory,
+  type EnglishGenCategory,
+} from '@/subjects/anh11/data/generator';
 import {
   recordEnglishAttempt,
   saveEnglishNote,
@@ -53,6 +58,8 @@ export function EnglishPracticePage() {
   const [openHints, setOpenHints] = useState<Record<string, boolean>>({});
   const [openNotes, setOpenNotes] = useState<Record<string, boolean>>({});
   const [autoBatch, setAutoBatch] = useState<EnglishMcqQuestion[] | null>(null);
+  const [genCategory, setGenCategory] = useState<EnglishGenCategory>('phrasal');
+  const [genUnit, setGenUnit] = useState<number>(0);
 
   const progress = useEnglishProgress();
 
@@ -143,16 +150,51 @@ export function EnglishPracticePage() {
               : `${ENGLISH_MCQ_QUESTIONS.length} trắc nghiệm + ${ENGLISH_REWRITE_QUESTIONS.length} viết lại câu (chấm linh hoạt don't ↔ do not). Chia cụm 5 câu cho nhẹ nhàng.`}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={genCategory}
+            onChange={(e) => setGenCategory(e.target.value as EnglishGenCategory)}
+            aria-label="Chọn dạng câu muốn tự sinh"
+            className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-primary)]"
+          >
+            {ENGLISH_GEN_CATEGORIES.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+          {genCategory === 'vocab' && (
+            <select
+              value={genUnit}
+              onChange={(e) => setGenUnit(Number(e.target.value))}
+              aria-label="Chọn Unit từ vựng"
+              className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-primary)]"
+            >
+              <option value={0}>Cả 10 Units</option>
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((u) => (
+                <option key={u} value={u}>
+                  Unit {u}
+                </option>
+              ))}
+            </select>
+          )}
           <Button
             onClick={() => {
-              setAutoBatch(generateEnglishAutoMcqs(10));
+              const next =
+                genCategory === 'all'
+                  ? generateEnglishAutoMcqs(12)
+                  : generateEnglishByCategory(
+                      genCategory,
+                      10,
+                      genCategory === 'vocab' && genUnit > 0 ? genUnit : undefined,
+                    );
+              setAutoBatch(next);
               setMcqAnswers({});
               setChunkIdx(0);
             }}
           >
             <RefreshCw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            <span>{autoBatch ? 'Sinh 10 câu khác' : 'Tự sinh 10 câu mới'}</span>
+            <span>{autoBatch ? 'Sinh lượt khác' : 'Sinh đúng mục này'}</span>
           </Button>
           {autoBatch && (
             <Button

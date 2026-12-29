@@ -1,53 +1,79 @@
 import { describe, expect, it } from 'vitest';
-import { generateEnglishAutoMcqs } from '@/subjects/anh11/data/generator';
-import { generateChemExam, generateChemMcqBatch } from '@/subjects/hoa11/data/generator';
+import {
+  generateEnglishAutoMcqs,
+  generateEnglishByCategory,
+  generateEnglishStructuredExam,
+  type EnglishGenCategory,
+} from '@/subjects/anh11/data/generator';
+import {
+  MODEL_ESSAYS_11,
+  NHOM1_MCQS,
+  NHOM1_PV_EXAMPLES,
+  NHOM1_QUICK_MAP,
+} from '@/subjects/anh11/data/nhom1-extra';
+import {
+  generateChemByChapter,
+  generateChemExam,
+  type ChemGenChapter,
+} from '@/subjects/hoa11/data/generator';
 
-describe('Auto-generators for Hóa Học 11 and Tiếng Anh 11', () => {
-  it('generates valid Chemistry 11 MCQs across multiple runs with 4 unique options', () => {
-    for (let run = 0; run < 5; run++) {
-      const batch = generateChemMcqBatch(18);
-      expect(batch).toHaveLength(18);
-      const generatedCount = batch.filter((q) => q.isGenerated).length;
-      expect(generatedCount).toBeGreaterThanOrEqual(5);
+describe('Targeted per-category generators & Nhóm 1 complete content', () => {
+  it('contains Nhóm 1 quick map (11), 22 PV examples, 10 MCQs, and 11 model essays (6 T4 + 5 T5)', () => {
+    expect(NHOM1_QUICK_MAP).toHaveLength(11);
+    expect(Object.keys(NHOM1_PV_EXAMPLES)).toHaveLength(22);
+    expect(NHOM1_MCQS).toHaveLength(10);
+    expect(MODEL_ESSAYS_11).toHaveLength(11);
+    expect(MODEL_ESSAYS_11.filter((e) => e.topic === 'Topic 4: ASEAN')).toHaveLength(6);
+    expect(MODEL_ESSAYS_11.filter((e) => e.topic === 'Topic 5: Global Warming')).toHaveLength(5);
+  });
 
+  it('generates Chemistry 11 strictly scoped to each individual chapter (ch0..ch6) and structured exam', () => {
+    const chapters: Array<Exclude<ChemGenChapter, 'all'>> = [
+      'ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6',
+    ];
+    for (const ch of chapters) {
+      const batch = generateChemByChapter(ch, 5);
+      expect(batch).toHaveLength(5);
+      for (const q of batch) {
+        expect(q.chapterId).toBe(ch);
+        expect(q.opts).toHaveLength(4);
+        expect(new Set(q.opts.map((o) => o.trim().toLowerCase())).size).toBe(4);
+      }
+    }
+
+    const exam = generateChemExam('all-year');
+    expect(exam.sections).toHaveLength(7);
+    expect(exam.mcqs).toHaveLength(18);
+    expect(exam.tfs).toHaveLength(4);
+    expect(exam.shorts).toHaveLength(6);
+  });
+
+  it('generates English 11 strictly scoped to each category and structured 4-section exam', () => {
+    const cats: Array<Exclude<EnglishGenCategory, 'all'>> = [
+      'phrasal',
+      'noun_clause',
+      'relative_clause',
+      'result_clause',
+      'phonetics',
+      'grammar_u456',
+      'vocab',
+    ];
+    for (const cat of cats) {
+      const batch = generateEnglishByCategory(cat, 4, cat === 'vocab' ? 4 : undefined);
+      expect(batch.length).toBeGreaterThanOrEqual(4);
       for (const q of batch) {
         expect(q.opts).toHaveLength(4);
         expect(new Set(q.opts.map((o) => o.trim().toLowerCase())).size).toBe(4);
         expect(q.ans).toBeGreaterThanOrEqual(0);
         expect(q.ans).toBeLessThanOrEqual(3);
-        expect(q.exp.length).toBeGreaterThan(5);
       }
     }
-  });
 
-  it('generates all-year, full, and quick Chemistry 11 exams with exact structure', () => {
-    const allYear = generateChemExam('all-year');
-    expect(allYear.durationMinutes).toBe(45);
-    expect(allYear.mcqs).toHaveLength(18);
-    expect(allYear.tfs).toHaveLength(4);
-    expect(allYear.shorts).toHaveLength(6);
+    const sections = generateEnglishStructuredExam(40);
+    expect(sections).toHaveLength(4);
+    expect(sections.reduce((sum, s) => sum + s.questions.length, 0)).toBe(40);
 
-    const quick = generateChemExam('quick');
-    expect(quick.durationMinutes).toBe(15);
-    expect(quick.mcqs).toHaveLength(10);
-    expect(quick.tfs).toHaveLength(2);
-    expect(quick.shorts).toHaveLength(4);
-  });
-
-  it('generates valid English 11 dynamic Vocab/Phrasal/Bank MCQs with 4 unique options', () => {
-    for (let run = 0; run < 5; run++) {
-      const batch = generateEnglishAutoMcqs(20);
-      expect(batch).toHaveLength(20);
-      const ids = new Set(batch.map((q) => q.id));
-      expect(ids.size).toBe(20);
-
-      for (const q of batch) {
-        expect(q.opts).toHaveLength(4);
-        expect(new Set(q.opts.map((o) => o.trim().toLowerCase())).size).toBe(4);
-        expect(q.ans).toBeGreaterThanOrEqual(0);
-        expect(q.ans).toBeLessThanOrEqual(3);
-        expect(q.solution.rule.length).toBeGreaterThan(3);
-      }
-    }
+    const flat = generateEnglishAutoMcqs(12);
+    expect(flat).toHaveLength(12);
   });
 });

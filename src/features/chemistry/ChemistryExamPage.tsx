@@ -237,73 +237,85 @@ export function ChemistryExamPage() {
         <h2 className="text-base font-semibold text-[var(--accent-ch1)]">
           Phần I · Trắc nghiệm nhiều lựa chọn ({exam.mcqs.length} câu)
         </h2>
-        {exam.mcqs.map((q, i) => {
-          const chosen = mcqAns[q.id];
-          const ok = chosen === q.ans;
-          return (
-            <Card key={q.id} id={`hoa-ex-mcq-${i}`} className="space-y-3">
-              <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
-                <strong className="tabular-nums text-[var(--accent-ch1)]">Câu {i + 1}.</strong>{' '}
-                <ChemText text={q.q} />
-              </p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {q.opts.map((opt, oi) => {
-                  const letter = String.fromCharCode(65 + oi);
-                  let cls =
-                    'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-ch1)]';
-                  let keyCls =
-                    'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
-                  if (submitted) {
-                    if (oi === q.ans) {
-                      cls =
-                        'border-[var(--color-success-border)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-medium';
-                      keyCls = 'border-[var(--color-success)] bg-[var(--color-success)] text-white';
-                    } else if (oi === chosen) {
-                      cls =
-                        'border-[var(--color-error-border)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-medium';
-                      keyCls = 'border-[var(--color-error)] bg-[var(--color-error)] text-white';
-                    }
-                  } else if (oi === chosen) {
-                    cls =
-                      'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)] font-medium';
-                    keyCls =
-                      'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]';
-                  }
-                  return (
-                    <button
-                      key={oi}
-                      type="button"
-                      disabled={submitted}
-                      onClick={() => setMcqAns((prev) => ({ ...prev, [q.id]: oi }))}
-                      className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-left text-[15px] transition-all duration-150 active:scale-[0.99] ${cls}`}
-                    >
-                      <span
-                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${keyCls}`}
-                      >
-                        {letter}
-                      </span>
-                      <span className="min-w-0 leading-snug">
-                        <ChemText text={opt} />
-                      </span>
-                    </button>
-                  );
-                })}
+        {(exam.sections ?? [{ chapterId: 'ch2', title: '', questions: exam.mcqs }]).map((sec) => (
+          <div key={sec.chapterId} className="space-y-3">
+            {sec.title && (
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-ch1-soft)] px-4 py-2">
+                <h3 className="text-sm font-semibold text-[var(--accent-ch1)]">
+                  {sec.title} ({sec.questions.length} câu)
+                </h3>
               </div>
-              {submitted && (
-                <p
-                  className={`rounded-xl p-2.5 text-xs leading-relaxed ${
-                    ok
-                      ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
-                      : 'bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
-                  }`}
-                >
-                  <strong>Giải thích: </strong>
-                  <ChemText text={q.exp} />
-                </p>
-              )}
-            </Card>
-          );
-        })}
+            )}
+            {sec.questions.map((q) => {
+              const i = exam.mcqs.findIndex((m) => m.id === q.id);
+              const chosen = mcqAns[q.id];
+              const ok = chosen === q.ans;
+              return (
+                <Card key={q.id} id={`hoa-ex-mcq-${i}`} className="space-y-3">
+                  <p className="text-[15px] font-medium leading-relaxed text-[var(--text-primary)]">
+                    <strong className="tabular-nums text-[var(--accent-ch1)]">Câu {i + 1}.</strong>{' '}
+                    <ChemText text={q.q} />
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {q.opts.map((opt, oi) => {
+                      const letter = String.fromCharCode(65 + oi);
+                      let cls =
+                        'border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent-ch1)]';
+                      let keyCls =
+                        'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]';
+                      if (submitted) {
+                        if (oi === q.ans) {
+                          cls =
+                            'border-[var(--color-success-border)] bg-[var(--color-success-soft)] text-[var(--color-success)] font-medium';
+                          keyCls = 'border-[var(--color-success)] bg-[var(--color-success)] text-white';
+                        } else if (oi === chosen) {
+                          cls =
+                            'border-[var(--color-error-border)] bg-[var(--color-error-soft)] text-[var(--color-error)] font-medium';
+                          keyCls = 'border-[var(--color-error)] bg-[var(--color-error)] text-white';
+                        }
+                      } else if (oi === chosen) {
+                        cls =
+                          'border-[var(--accent-ch1)] bg-[var(--accent-ch1-soft)] text-[var(--accent-ch1)] font-medium';
+                        keyCls =
+                          'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]';
+                      }
+                      return (
+                        <button
+                          key={oi}
+                          type="button"
+                          disabled={submitted}
+                          onClick={() => setMcqAns((prev) => ({ ...prev, [q.id]: oi }))}
+                          className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-left text-[15px] transition-all duration-150 active:scale-[0.99] ${cls}`}
+                        >
+                          <span
+                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-semibold ${keyCls}`}
+                          >
+                            {letter}
+                          </span>
+                          <span className="min-w-0 leading-snug">
+                            <ChemText text={opt} />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {submitted && (
+                    <p
+                      className={`rounded-xl p-2.5 text-xs leading-relaxed ${
+                        ok
+                          ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                          : 'bg-[var(--color-warn-soft)] text-[var(--color-warn)]'
+                      }`}
+                    >
+                      <strong>Giải thích: </strong>
+                      <ChemText text={q.exp} />
+                    </p>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+        ))}
 
         <h2 className="pt-2 text-base font-semibold text-[var(--accent-ch1)]">
           Phần II · Trắc nghiệm Đúng – Sai ({exam.tfs.length} câu)

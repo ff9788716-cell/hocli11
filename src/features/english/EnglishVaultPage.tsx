@@ -28,6 +28,11 @@ import {
   UNIT_PRONUNCIATION_10,
 } from '@/subjects/anh11/data/grammar-phonetics';
 import {
+  MODEL_ESSAYS_11,
+  NHOM1_PV_EXAMPLES,
+  NHOM1_QUICK_MAP,
+} from '@/subjects/anh11/data/nhom1-extra';
+import {
   ASEAN_ESSAY_VOCAB,
   PHRASAL_VERBS,
   TEN_TABLES_META,
@@ -88,6 +93,8 @@ export function EnglishVaultPage() {
 
   // Grammar state
   const [grammarId, setGrammarId] = useState(1);
+  const [essayFilter, setEssayFilter] = useState<'ALL' | 'T4' | 'T5' | 'K1' | 'K2'>('ALL');
+  const [openEssayId, setOpenEssayId] = useState<string>('e-t4-0');
 
   // Read & Essay state
   const [rwSub, setRwSub] = useState<'read' | 'essay'>('read');
@@ -531,9 +538,21 @@ export function EnglishVaultPage() {
 
                     <p className="text-sm font-semibold text-[var(--text-primary)]">{item.mean}</p>
                     {vSource === 'pv' && (
-                      <p className="rounded-lg bg-[var(--color-warn-soft)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]">
-                        <strong>Mẹo:</strong> {item.tip}
-                      </p>
+                      <div className="space-y-1.5">
+                        {NHOM1_PV_EXAMPLES[item.id] && (
+                          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1.5 text-xs">
+                            <p lang="en" className="font-medium text-[var(--text-primary)]">
+                              {NHOM1_PV_EXAMPLES[item.id].en}
+                            </p>
+                            <p className="text-[var(--text-secondary)]">
+                              {NHOM1_PV_EXAMPLES[item.id].vi}
+                            </p>
+                          </div>
+                        )}
+                        <p className="rounded-lg bg-[var(--color-warn-soft)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]">
+                          <strong>Mẹo:</strong> {item.tip}
+                        </p>
+                      </div>
                     )}
                   </Card>
                 ))
@@ -767,6 +786,43 @@ export function EnglishVaultPage() {
       {/* ==================== TAB 2: 11 NGỮ PHÁP ==================== */}
       {tab === 'grammar' && (
         <div className="space-y-4">
+          <Card className="space-y-3">
+            <div>
+              <h2 className="text-base font-bold text-[var(--text-primary)]">
+                Bản đồ tra nhanh: Nhìn thấy gì trên đề → Áp dụng công thức nào
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Dành cho học sinh mất gốc — định vị đúng dạng bài trong 3 giây (tài liệu Nhóm 1 &amp; Units 4–6).
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="bg-[var(--bg-subtle)] text-[var(--text-primary)]">
+                    <th className="border border-[var(--border-subtle)] p-2">Phần trong đề</th>
+                    <th className="border border-[var(--border-subtle)] p-2">Dấu hiệu nhìn thấy</th>
+                    <th className="border border-[var(--border-subtle)] p-2">Áp dụng</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {NHOM1_QUICK_MAP.map((row) => (
+                    <tr key={row.part}>
+                      <td className="border border-[var(--border-subtle)] p-2 font-semibold text-[var(--text-primary)]">
+                        {row.part}
+                      </td>
+                      <td className="border border-[var(--border-subtle)] p-2 text-[var(--text-secondary)]">
+                        {row.signal}
+                      </td>
+                      <td className="border border-[var(--border-subtle)] p-2 font-medium text-[var(--accent-ch1)]">
+                        {row.target}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {GRAMMAR_TOPICS.map((g) => (
               <button
@@ -1235,6 +1291,118 @@ export function EnglishVaultPage() {
                   </table>
                 </Card>
               </div>
+
+              {/* Trọn bộ 11 Bài mẫu Essay (Topic 4 & Topic 5) */}
+              <Card className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-base font-bold text-[var(--text-primary)]">
+                      Trọn bộ 11 Bài mẫu Essay 180–200 từ (Topic 4 &amp; Topic 5)
+                    </h3>
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      6 bài Topic 4 (ASEAN) + 5 bài Topic 5 (Global Warming) theo Khung 1 (2 mặt) và Khung 2 (Agree/Disagree).
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(
+                      [
+                        ['ALL', 'Tất cả (11)'],
+                        ['T4', 'Topic 4 (6)'],
+                        ['T5', 'Topic 5 (5)'],
+                        ['K1', 'Khung 1'],
+                        ['K2', 'Khung 2'],
+                      ] as const
+                    ).map(([id, lbl]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setEssayFilter(id)}
+                        className={`min-h-[36px] rounded-lg border px-2.5 text-xs font-semibold ${
+                          essayFilter === id
+                            ? 'border-[var(--accent-ch1)] bg-[var(--accent-ch1)] text-[var(--accent-ch1-ink)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  {MODEL_ESSAYS_11.filter((e) => {
+                    if (essayFilter === 'T4') return e.topic === 'Topic 4: ASEAN';
+                    if (essayFilter === 'T5') return e.topic === 'Topic 5: Global Warming';
+                    if (essayFilter === 'K1') return e.frame === 'KHUNG 1';
+                    if (essayFilter === 'K2') return e.frame === 'KHUNG 2';
+                    return true;
+                  }).map((essay) => {
+                    const opened = openEssayId === essay.id;
+                    const wc = countEnglishWords(essay.body);
+                    return (
+                      <div
+                        key={essay.id}
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="rounded-md bg-[var(--accent-ch1-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-ch1)]">
+                                {essay.frame}
+                              </span>
+                              <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                                {essay.topic}
+                              </span>
+                              <span className="rounded-md bg-[var(--color-success-soft)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--color-success)]">
+                                {wc} từ
+                              </span>
+                            </div>
+                            <h4 className="text-sm font-semibold text-[var(--text-primary)]">
+                              {essay.title}
+                            </h4>
+                          </div>
+                          <div className="flex gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => speakEnglish(essay.body, false)}
+                              aria-label="Nghe bài mẫu"
+                              className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-primary)]"
+                            >
+                              <Volume2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                              <span>Nghe</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setOpenEssayId(opened ? '' : essay.id)}
+                              className="min-h-[38px] rounded-lg bg-[var(--accent-ch1)] px-3 text-xs font-semibold text-[var(--accent-ch1-ink)]"
+                            >
+                              {opened ? 'Thu gọn' : 'Xem bài mẫu'}
+                            </button>
+                          </div>
+                        </div>
+
+                        {opened && (
+                          <div className="mt-3 space-y-2.5 border-t border-[var(--border-subtle)] pt-3">
+                            <p lang="en" className="text-xs italic text-[var(--text-secondary)]">
+                              <strong>Đề bài:</strong> {essay.prompt}
+                            </p>
+                            <div
+                              lang="en"
+                              className="whitespace-pre-line rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 text-sm leading-relaxed text-[var(--text-primary)]"
+                            >
+                              {essay.body}
+                            </div>
+                            <p className="rounded-lg bg-[var(--color-warn-soft)] px-3 py-2 text-xs text-[var(--color-warn)]">
+                              <strong>Ý chính dễ nhớ: </strong>
+                              {essay.summaryVi}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </Card>
             </div>
           )}
         </div>

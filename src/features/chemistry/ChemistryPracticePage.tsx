@@ -15,7 +15,9 @@ import {
   type ChemTopic,
 } from '@/subjects/hoa11/data/chemistry';
 import {
+  CHEM_GEN_CHAPTERS,
   generateChemMcqBatch,
+  type ChemGenChapter,
   type GeneratedChemMcq,
 } from '@/subjects/hoa11/data/generator';
 import {
@@ -50,14 +52,21 @@ export function ChemistryPracticePage() {
   // Session answers (resettable without wiping saved history)
   const [mcqAnswers, setMcqAnswers] = useState<Record<number, number>>({});
   const [genBatch, setGenBatch] = useState<GeneratedChemMcq[] | null>(null);
+  const [genChapter, setGenChapter] = useState<ChemGenChapter>('all');
   const [genAnswers, setGenAnswers] = useState<Record<string, number>>({});
   const [tfAnswers, setTfAnswers] = useState<Record<string, boolean>>({});
   const [tfGraded, setTfGraded] = useState(false);
   const [shortInputs, setShortInputs] = useState<Record<number, string>>({});
   const [shortChecked, setShortChecked] = useState<Record<number, boolean>>({});
 
-  const triggerGenerateBatch = () => {
-    setGenBatch(generateChemMcqBatch(10, wrongOnly || topic === 'ALL' ? undefined : topic));
+  const triggerGenerateBatch = (targetChapter: ChemGenChapter = genChapter) => {
+    setGenBatch(
+      generateChemMcqBatch(
+        10,
+        targetChapter === 'ch2' && !wrongOnly && topic !== 'ALL' ? topic : undefined,
+        targetChapter,
+      ),
+    );
     setGenAnswers({});
   };
 
@@ -167,14 +176,26 @@ export function ChemistryPracticePage() {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                value={genChapter}
+                onChange={(e) => setGenChapter(e.target.value as ChemGenChapter)}
+                aria-label="Chọn chương Hóa muốn tự sinh"
+                className="min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-3 text-xs font-semibold text-[var(--text-primary)]"
+              >
+                {CHEM_GEN_CHAPTERS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
               <button
                 type="button"
-                onClick={triggerGenerateBatch}
+                onClick={() => triggerGenerateBatch(genChapter)}
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--accent-ch1)] bg-[var(--accent-ch1)] px-3 text-xs font-semibold text-[var(--accent-ch1-ink)] transition-opacity hover:opacity-90"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                <span>{genBatch ? 'Sinh 10 câu khác' : 'Tự sinh câu mới'}</span>
+                <span>{genBatch ? 'Sinh 10 câu khác' : 'Sinh đúng chương này'}</span>
               </button>
               {genBatch && (
                 <button

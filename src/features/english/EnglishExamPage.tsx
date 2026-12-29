@@ -11,7 +11,10 @@ import {
   ENGLISH_MCQ_QUESTIONS,
   type EnglishMcqQuestion,
 } from '@/subjects/anh11/data/questions';
-import { generateEnglishAutoMcqs } from '@/subjects/anh11/data/generator';
+import {
+  generateEnglishStructuredExam,
+  type EnglishExamSection,
+} from '@/subjects/anh11/data/generator';
 import {
   recordEnglishAttempt,
   saveEnglishExamResult,
@@ -59,6 +62,7 @@ export function EnglishExamPage() {
   const [examSize, setExamSize] = useState(20);
   const [examKind, setExamKind] = useState<'practice' | 'real'>('practice');
   const [mixedQs, setMixedQs] = useState<ShuffledMcq[]>([]);
+  const [mixedSections, setMixedSections] = useState<Array<Omit<EnglishExamSection, 'questions'> & { questions: ShuffledMcq[] }> | null>(null);
   const [mixedAns, setMixedAns] = useState<Record<string, number>>({});
   const [mixedSubmitted, setMixedSubmitted] = useState(false);
   const [mixedOpenHints, setMixedOpenHints] = useState<Record<string, boolean>>({});
@@ -130,17 +134,29 @@ export function EnglishExamPage() {
   };
 
   const startMixed = (kind: 'practice' | 'real', customList?: ShuffledMcq[], autoGenerate = false) => {
-    const source = autoGenerate
-      ? generateEnglishAutoMcqs(examSize)
-      : [...ENGLISH_MCQ_QUESTIONS]
-          .sort(() => Math.random() - 0.5)
-          .slice(0, Math.min(examSize, ENGLISH_MCQ_QUESTIONS.length));
-    const pool = customList ?? source.map(shuffleQuestion);
     const mins = examSize === 20 ? 15 : examSize === 40 ? 30 : 45;
+    if (autoGenerate && !customList) {
+      const normalizedSize: 20 | 40 | 50 = examSize <= 20 ? 20 : examSize <= 40 ? 40 : 50;
+      const secs = generateEnglishStructuredExam(normalizedSize).map((sec) => ({
+        ...sec,
+        questions: sec.questions.map(shuffleQuestion),
+      }));
+      setMixedSections(secs);
+      setMixedQs(secs.flatMap((s) => s.questions));
+    } else {
+      const pool =
+        customList ??
+        [...ENGLISH_MCQ_QUESTIONS]
+          .sort(() => Math.random() - 0.5)
+          .slice(0, Math.min(examSize, ENGLISH_MCQ_QUESTIONS.length))
+          .map(shuffleQuestion);
+      setMixedSections(null);
+      setMixedQs(pool);
+    }
     setExamKind(kind);
-    setMixedQs(pool);
     setMixedAns({});
     setMixedSubmitted(false);
+    setMixedOpenHints({});
     setSecsLeft(mins * 60);
   };
 
@@ -596,12 +612,23 @@ export function EnglishExamPage() {
                 </Card>
               )}
 
-              <div className="space-y-3">
-                {mixedQs.map((q, idx) => {
-                  const chosen = mixedAns[q.id];
-                  const showRes = mixedSubmitted || (examKind === 'practice' && chosen !== undefined);
-                  const ok = chosen === q.shuffledAns;
-                  return (
+              <div className="space-y-4">
+                {(mixedSections ?? [{ id: 'flat', title: '', subtitle: '', questions: mixedQs }]).map((sec) => (
+                  <div key={sec.id} className="space-y-3">
+                    {sec.title && (
+                      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--accent-ch1-soft)] px-4 py-2.5">
+                        <h3 className="text-sm font-semibold text-[var(--accent-ch1)]">
+                          {sec.title} ({sec.questions.length} câu)
+                        </h3>
+                        <p className="text-xs text-[var(--text-secondary)]">{sec.subtitle}</p>
+                      </div>
+                    )}
+                    {sec.questions.map((q) => {
+                      const idx = mixedQs.findIndex((m) => m.id === q.id);
+                      const chosen = mixedAns[q.id];
+                      const showRes = mixedSubmitted || (examKind === 'practice' && chosen !== undefined);
+                      const ok = chosen === q.shuffledAns;
+                      return (
                     <Card key={q.id} className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2 text-xs font-bold">
                         <span className="rounded-lg bg-[var(--accent-ch1-soft)] px-2 py-0.5 text-[var(--accent-ch1)]">
@@ -679,8 +706,10 @@ export function EnglishExamPage() {
                         </p>
                       )}
                     </Card>
-                  );
-                })}
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
             </>
           )}

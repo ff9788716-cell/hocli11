@@ -9,14 +9,44 @@ import {
 } from './chemistry';
 import { HOA11_ALL_LESSONS } from './syllabus-hk2';
 
+export type ChemGenChapter = 'all' | 'ch0' | 'ch1' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6';
+
+export const CHEM_GEN_CHAPTERS: Array<{ id: ChemGenChapter; label: string }> = [
+  { id: 'all', label: 'Cả năm (tách theo chương)' },
+  { id: 'ch0', label: 'Chặng 0 · Nền tảng' },
+  { id: 'ch1', label: 'Ch1 · Cân bằng & pH' },
+  { id: 'ch2', label: 'Ch2 · Nitrogen – Sulfur' },
+  { id: 'ch3', label: 'Ch3 · Đại cương HC' },
+  { id: 'ch4', label: 'Ch4 · Hydrocarbon' },
+  { id: 'ch5', label: 'Ch5 · Alcohol & Phenol' },
+  { id: 'ch6', label: 'Ch6 · Carbonyl & Acid' },
+];
+
 export interface GeneratedChemMcq {
   id: string;
+  chapterId: Exclude<ChemGenChapter, 'all'>;
   chapterLabel: string;
   q: string;
   opts: [string, string, string, string];
   ans: 0 | 1 | 2 | 3;
   exp: string;
   isGenerated: boolean;
+}
+
+export interface ChemExamSection {
+  chapterId: Exclude<ChemGenChapter, 'all'>;
+  title: string;
+  questions: ChemMcq[];
+}
+
+export interface GeneratedChemExam {
+  mode: 'full' | 'quick' | 'all-year';
+  title: string;
+  durationMinutes: number;
+  mcqs: ChemMcq[];
+  sections?: ChemExamSection[];
+  tfs: ChemTfQuestion[];
+  shorts: ChemShortQuestion[];
 }
 
 function randInt(min: number, max: number): number {
@@ -72,11 +102,37 @@ function tplMolGasDkc(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(correct, wrong);
   return {
     id: nextId('dkc'),
+    chapterId: 'ch0',
     chapterLabel: 'Chặng 0 · Nền tảng',
     q: `Số mol của ${fmtVi(vol, 4)} L khí ${gas} ở điều kiện chuẩn (25°C, 1 bar) là`,
     opts,
     ans,
     exp: `n = V / 24,79 = ${fmtVi(vol, 4)} / 24,79 = <b>${fmtVi(n, 2)} mol</b> (dùng 24,79 theo chuẩn GDPT 2018).`,
+    isGenerated: true,
+  };
+}
+
+function tplMolSolution(): GeneratedChemMcq {
+  const vMl = pick([100, 150, 200, 250, 400, 500]);
+  const cm = pick([0.2, 0.4, 0.5, 0.8, 1.0, 1.5]);
+  const salt = pick(['NaCl', 'Na<sub>2</sub>SO<sub>4</sub>', 'KOH', 'HNO<sub>3</sub>']);
+  const n = Number(((vMl / 1000) * cm).toFixed(3));
+  const correct = `${fmtVi(n, 3)} mol.`;
+  const wrong = [
+    `${fmtVi(n * 10, 3)} mol.`,
+    `${fmtVi(n * 2, 3)} mol.`,
+    `${fmtVi(n / 2, 3)} mol.`,
+    `${fmtVi(n + 0.1, 3)} mol.`,
+  ];
+  const { opts, ans } = shuffleWithAnswer(correct, wrong);
+  return {
+    id: nextId('cmv'),
+    chapterId: 'ch0',
+    chapterLabel: 'Chặng 0 · Nền tảng',
+    q: `Số mol ${salt} có trong ${vMl} mL dung dịch ${fmtVi(cm, 1)} M là`,
+    opts,
+    ans,
+    exp: `Đổi ${vMl} mL = ${fmtVi(vMl / 1000, 2)} L ⇒ n = C<sub>M</sub>·V = ${fmtVi(cm, 1)} × ${fmtVi(vMl / 1000, 2)} = <b>${fmtVi(n, 3)} mol</b>.`,
     isGenerated: true,
   };
 }
@@ -98,6 +154,7 @@ function tplPhStrong(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(correct, wrong);
   return {
     id: nextId('ph'),
+    chapterId: 'ch1',
     chapterLabel: 'Chương 1 · Cân bằng',
     q: `Giá trị pH của dung dịch ${substance} ${concStr} M ở 25°C là`,
     opts,
@@ -125,6 +182,7 @@ function tplTitration(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(correct, wrong);
   return {
     id: nextId('titr'),
+    chapterId: 'ch1',
     chapterLabel: 'Chương 1 · Cân bằng',
     q: `Chuẩn độ ${vAcid} mL dung dịch HCl cần vừa đủ ${fmtVi(vBase, 1)} mL dung dịch NaOH ${fmtVi(cBase, 2)} M. Nồng độ mol của dung dịch HCl là`,
     opts,
@@ -150,7 +208,8 @@ function tplKcAmmonia(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(correct, wrong);
   return {
     id: nextId('kc'),
-    chapterLabel: 'Chương 1 & 2 · K_C',
+    chapterId: 'ch2',
+    chapterLabel: 'Chương 2 · Nitrogen – Sulfur',
     q: `Cho cân bằng N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g). Tại cân bằng: [N<sub>2</sub>] = ${fmtVi(n2, 1)} M; [H<sub>2</sub>] = ${fmtVi(h2, 1)} M; [NH<sub>3</sub>] = ${fmtVi(nh3, 1)} M. Hằng số cân bằng K<sub>C</sub> xấp xỉ bằng`,
     opts,
     ans,
@@ -174,7 +233,8 @@ function tplBaSO4Precipitate(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(correct, wrong);
   return {
     id: nextId('baso4'),
-    chapterLabel: 'Chương 2 · Sulfur',
+    chapterId: 'ch2',
+    chapterLabel: 'Chương 2 · Nitrogen – Sulfur',
     q: `Cho dung dịch BaCl<sub>2</sub> dư vào ${vMl} mL dung dịch Na<sub>2</sub>SO<sub>4</sub> ${fmtVi(cm, 1)} M. Khối lượng kết tủa trắng BaSO<sub>4</sub> thu được là`,
     opts,
     ans,
@@ -197,7 +257,8 @@ function tplOleumNeutralize(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(correct, wrong);
   return {
     id: nextId('oleum'),
-    chapterLabel: 'Chương 2 · H₂SO₄',
+    chapterId: 'ch2',
+    chapterLabel: 'Chương 2 · Nitrogen – Sulfur',
     q: `Hòa tan hết ${fmtVi(mOleum, 2)} gam oleum H<sub>2</sub>SO<sub>4</sub>·${k > 1 ? k : ''}SO<sub>3</sub> vào nước dư. Thể tích dung dịch KOH ${cKOH} M cần để trung hòa hoàn toàn dung dịch thu được là`,
     opts,
     ans,
@@ -221,7 +282,8 @@ function tplEmpiricalMs(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(`${p.formula}.`, wrongPool);
   return {
     id: nextId('ms'),
-    chapterLabel: 'Chương 3 · Hữu cơ',
+    chapterId: 'ch3',
+    chapterLabel: 'Chương 3 · Đại cương HC',
     q: `Hợp chất hữu cơ X có công thức đơn giản nhất là ${p.emp}. Phổ khối lượng (MS) của X có pic ion phân tử lớn nhất ở m/z = ${M}. Công thức phân tử của X là`,
     opts,
     ans,
@@ -242,11 +304,38 @@ function tplAlkaneCombustion(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(formula, wrong);
   return {
     id: nextId('alkane'),
+    chapterId: 'ch4',
     chapterLabel: 'Chương 4 · Hydrocarbon',
     q: `Đốt cháy hoàn toàn một alkane mạch hở X thu được ${fmtVi(nCO2, 2)} mol CO<sub>2</sub> và ${fmtVi(nH2O, 2)} mol H<sub>2</sub>O. Công thức phân tử của X là`,
     opts,
     ans,
     exp: `n<sub>X</sub> = n<sub>H2O</sub> − n<sub>CO2</sub> = ${fmtVi(nAlkane, 2)} mol ⇒ số C = n<sub>CO2</sub> / n<sub>X</sub> = ${cCount} ⇒ <b>C<sub>${cCount}</sub>H<sub>${2 * cCount + 2}</sub></b>.`,
+    isGenerated: true,
+  };
+}
+
+function tplAlcoholHydrogen(): GeneratedChemMcq {
+  const nAlc = pick([0.1, 0.2, 0.3, 0.4, 0.5]);
+  const ohCount = pick([1, 2, 3]);
+  const name = ohCount === 1 ? 'ethanol (C<sub>2</sub>H<sub>5</sub>OH)' : ohCount === 2 ? 'ethylene glycol (C<sub>2</sub>H<sub>4</sub>(OH)<sub>2</sub>)' : 'glycerol (C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>)';
+  const nH2 = Number((nAlc * (ohCount / 2)).toFixed(3));
+  const vH2 = Number((nH2 * 24.79).toFixed(3));
+  const correct = `${fmtVi(vH2, 3)} L.`;
+  const wrong = [
+    `${fmtVi(nAlc * ohCount * 24.79, 3)} L.`,
+    `${fmtVi((nAlc * 24.79) / 2, 3)} L.`,
+    `${fmtVi(nAlc * 24.79, 3)} L.`,
+    `${fmtVi(vH2 + 2.479, 3)} L.`,
+  ];
+  const { opts, ans } = shuffleWithAnswer(correct, wrong);
+  return {
+    id: nextId('alc'),
+    chapterId: 'ch5',
+    chapterLabel: 'Chương 5 · Alcohol & Phenol',
+    q: `Cho ${fmtVi(nAlc, 1)} mol ${name} tác dụng hoàn toàn với Na dư. Thể tích khí H<sub>2</sub> thu được (đkc: 24,79 L/mol) là`,
+    opts,
+    ans,
+    exp: `Mỗi nhóm -OH tạo 0,5 mol H<sub>2</sub> ⇒ n<sub>H2</sub> = (${ohCount}/2) × ${fmtVi(nAlc, 1)} = ${fmtVi(nH2, 3)} mol ⇒ V = ${fmtVi(nH2, 3)} × 24,79 = <b>${fmtVi(vH2, 3)} L</b>.`,
     isGenerated: true,
   };
 }
@@ -268,7 +357,8 @@ function tplSilverMirror(): GeneratedChemMcq {
   const { opts, ans } = shuffleWithAnswer(correct, wrong);
   return {
     id: nextId('ag'),
-    chapterLabel: 'Chương 6 · Carbonyl',
+    chapterId: 'ch6',
+    chapterLabel: 'Chương 6 · Carbonyl & Acid',
     q: `Cho ${fmtVi(nAld, 2)} mol ${name} phản ứng hoàn toàn với lượng dư thuốc thử Tollens ([Ag(NH<sub>3</sub>)<sub>2</sub>]OH). Khối lượng Ag kết tủa thu được là`,
     opts,
     ans,
@@ -277,35 +367,34 @@ function tplSilverMirror(): GeneratedChemMcq {
   };
 }
 
-const PARAMETRIC_TEMPLATES = [
-  tplMolGasDkc,
-  tplPhStrong,
-  tplTitration,
-  tplKcAmmonia,
-  tplBaSO4Precipitate,
-  tplOleumNeutralize,
-  tplEmpiricalMs,
-  tplAlkaneCombustion,
-  tplSilverMirror,
-];
+const CHAPTER_TEMPLATES: Record<Exclude<ChemGenChapter, 'all'>, Array<() => GeneratedChemMcq>> = {
+  ch0: [tplMolGasDkc, tplMolSolution],
+  ch1: [tplPhStrong, tplTitration],
+  ch2: [tplKcAmmonia, tplBaSO4Precipitate, tplOleumNeutralize],
+  ch3: [tplEmpiricalMs],
+  ch4: [tplAlkaneCombustion],
+  ch5: [tplAlcoholHydrogen],
+  ch6: [tplSilverMirror],
+};
 
-function fromStaticBank(topic?: ChemTopic): GeneratedChemMcq[] {
-  const ch2 = HOA11_MCQS.filter((q) => !topic || q.topic === topic).map<GeneratedChemMcq>((q) => ({
-    id: `ch2-${q.id}`,
-    chapterLabel: q.topic,
-    q: q.q,
-    opts: q.opts,
-    ans: q.ans,
-    exp: q.exp,
-    isGenerated: false,
-  }));
-  if (topic) return ch2;
+const CHAPTER_TITLES: Record<Exclude<ChemGenChapter, 'all'>, string> = {
+  ch0: 'Chặng 0 · Nền tảng (Mol & đkc)',
+  ch1: 'Chương 1 · Cân bằng hóa học & pH',
+  ch2: 'Chương 2 · Nitrogen – Sulfur',
+  ch3: 'Chương 3 · Đại cương hóa học hữu cơ',
+  ch4: 'Chương 4 · Hydrocarbon',
+  ch5: 'Chương 5 · Dẫn xuất halogen – Alcohol – Phenol',
+  ch6: 'Chương 6 · Carbonyl – Carboxylic acid',
+};
 
-  const lessonPool: GeneratedChemMcq[] = [];
+function staticPoolForChapter(chapterId: Exclude<ChemGenChapter, 'all'>, topic?: ChemTopic): GeneratedChemMcq[] {
+  const fromLessons: GeneratedChemMcq[] = [];
   for (const lesson of HOA11_ALL_LESSONS) {
+    if (lesson.chapterId !== chapterId) continue;
     for (const q of [lesson.warmup, ...lesson.quickChecks]) {
-      lessonPool.push({
+      fromLessons.push({
         id: `lsn-${q.id}`,
+        chapterId,
         chapterLabel: `${lesson.code} · ${lesson.title}`,
         q: q.q,
         opts: q.opts,
@@ -315,55 +404,102 @@ function fromStaticBank(topic?: ChemTopic): GeneratedChemMcq[] {
       });
     }
   }
-  return [...ch2, ...lessonPool];
+  if (chapterId === 'ch2') {
+    const ch2 = HOA11_MCQS.filter((q) => !topic || q.topic === topic).map<GeneratedChemMcq>((q) => ({
+      id: `ch2-${q.id}`,
+      chapterId: 'ch2',
+      chapterLabel: q.topic,
+      q: q.q,
+      opts: q.opts,
+      ans: q.ans,
+      exp: q.exp,
+      isGenerated: false,
+    }));
+    return topic ? ch2 : [...ch2, ...fromLessons];
+  }
+  return fromLessons;
 }
 
-export function generateChemMcqBatch(count = 10, topic?: ChemTopic): GeneratedChemMcq[] {
-  const result: GeneratedChemMcq[] = [];
-  const tplList = topic
-    ? [tplKcAmmonia, tplBaSO4Precipitate, tplOleumNeutralize, tplMolGasDkc]
-    : PARAMETRIC_TEMPLATES;
-
-  const parametricCount = Math.min(count, Math.max(3, Math.ceil(count * 0.5)));
-  for (let i = 0; i < parametricCount; i++) {
-    const fn = tplList[i % tplList.length];
-    result.push(fn());
+export function generateChemByChapter(
+  chapter: Exclude<ChemGenChapter, 'all'>,
+  count = 8,
+  topic?: ChemTopic,
+): GeneratedChemMcq[] {
+  const out: GeneratedChemMcq[] = [];
+  const tpls = CHAPTER_TEMPLATES[chapter];
+  const calcCount = Math.min(count, Math.max(2, Math.ceil(count * 0.5)));
+  for (let i = 0; i < calcCount; i++) {
+    out.push(tpls[i % tpls.length]());
   }
-
-  const staticPool = fromStaticBank(topic).sort(() => Math.random() - 0.5);
-  for (const item of staticPool) {
-    if (result.length >= count) break;
-    result.push(item);
+  const pool = staticPoolForChapter(chapter, topic).sort(() => Math.random() - 0.5);
+  for (const q of pool) {
+    if (out.length >= count) break;
+    out.push(q);
   }
-  return result.sort(() => Math.random() - 0.5);
+  while (out.length < count) {
+    out.push(tpls[out.length % tpls.length]());
+  }
+  return out;
 }
 
-export interface GeneratedChemExam {
-  mode: 'full' | 'quick' | 'all-year';
-  title: string;
-  durationMinutes: number;
-  mcqs: ChemMcq[];
-  tfs: ChemTfQuestion[];
-  shorts: ChemShortQuestion[];
+export function generateChemMcqBatch(
+  count = 10,
+  topic?: ChemTopic,
+  chapter: ChemGenChapter = 'all',
+): GeneratedChemMcq[] {
+  if (chapter !== 'all') {
+    return generateChemByChapter(chapter, count, chapter === 'ch2' ? topic : undefined);
+  }
+  if (topic) {
+    return generateChemByChapter('ch2', count, topic);
+  }
+  // Structured per-chapter batch (keeps each chapter grouped in order instead of randomly dumping)
+  const chapters: Array<Exclude<ChemGenChapter, 'all'>> = ['ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6'];
+  const out: GeneratedChemMcq[] = [];
+  let idx = 0;
+  while (out.length < count) {
+    const ch = chapters[idx % chapters.length];
+    const q = generateChemByChapter(ch, 1)[0];
+    if (q) out.push(q);
+    idx += 1;
+  }
+  return out;
 }
 
 export function generateChemExam(mode: 'full' | 'quick' | 'all-year'): GeneratedChemExam {
   const shuffle = <T,>(arr: T[]) => [...arr].sort(() => Math.random() - 0.5);
 
   if (mode === 'all-year') {
-    const generated18 = generateChemMcqBatch(18).map<ChemMcq>((g, idx) => ({
-      id: 1000 + idx,
-      topic: 'Nitrogen',
-      q: `[${g.chapterLabel}] ${g.q}`,
-      opts: g.opts,
-      ans: g.ans,
-      exp: g.exp,
+    // Structured 18 MCQs explicitly grouped per chapter (total 18 = 2+3+4+2+3+2+2)
+    const blueprint: Array<{ ch: Exclude<ChemGenChapter, 'all'>; count: number }> = [
+      { ch: 'ch0', count: 2 },
+      { ch: 'ch1', count: 3 },
+      { ch: 'ch2', count: 4 },
+      { ch: 'ch3', count: 2 },
+      { ch: 'ch4', count: 3 },
+      { ch: 'ch5', count: 2 },
+      { ch: 'ch6', count: 2 },
+    ];
+    let runningId = 1000;
+    const sections: ChemExamSection[] = blueprint.map(({ ch, count }) => ({
+      chapterId: ch,
+      title: CHAPTER_TITLES[ch],
+      questions: generateChemByChapter(ch, count).map<ChemMcq>((g) => ({
+        id: runningId++,
+        topic: 'Nitrogen',
+        q: g.q,
+        opts: g.opts,
+        ans: g.ans,
+        exp: g.exp,
+      })),
     }));
+    const mcqs = sections.flatMap((s) => s.questions);
     return {
       mode,
-      title: 'Đề tổng hợp cả năm (Tự sinh · 45 phút)',
+      title: 'Đề cả năm theo cấu trúc từng chương (45 phút)',
       durationMinutes: 45,
-      mcqs: generated18,
+      mcqs,
+      sections,
       tfs: shuffle(HOA11_TF_QUESTIONS).slice(0, 4),
       shorts: shuffle(HOA11_SHORT_QUESTIONS).slice(0, 6),
     };
