@@ -4,6 +4,7 @@ import { Check, ChevronDown } from 'lucide-react';
 import { useActiveSubject } from '@/hooks/useActiveSubject';
 import {
   COMING_SOON_SUBJECTS,
+  EXTERNAL_SUBJECTS,
   LAST_SUBJECT_KEY,
   SUBJECTS,
   type SubjectId,
@@ -146,6 +147,39 @@ export function SubjectSwitcher({ disabled = false }: SubjectSwitcherProps) {
               </button>
             );
           })}
+
+          {EXTERNAL_SUBJECTS.map((es) => (
+            <a
+              key={es.id}
+              href={es.href}
+              onClick={() => {
+                try {
+                  localStorage.setItem(LAST_SUBJECT_KEY, es.id);
+                } catch {
+                  // ignore storage errors
+                }
+                setOpen(false);
+              }}
+              className="flex min-h-[52px] w-full items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-left text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]"
+            >
+              <span className="flex min-w-0 items-center gap-2.5">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-lg font-bold ${es.badgeClass}`}
+                  aria-hidden="true"
+                >
+                  {es.glyph}
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-bold text-[var(--text-primary)]">
+                    {es.name}
+                  </span>
+                  <span className="block truncate text-xs text-[var(--text-secondary)]">
+                    {es.bookLabel}
+                  </span>
+                </span>
+              </span>
+            </a>
+          ))}
 
           {COMING_SOON_SUBJECTS.map((cs) => (
             <button

@@ -14,3 +14,18 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/toan11/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/toan11/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/toan11/style.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/toan11/app.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/toan11/data.js
+  Cache-Control: public, max-age=0, must-revalidate

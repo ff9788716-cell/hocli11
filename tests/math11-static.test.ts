@@ -1,0 +1,270 @@
+// @ts-expect-error no @types/node in repo
+import fs from 'node:fs';
+// @ts-expect-error no @types/node in repo
+import path from 'node:path';
+// @ts-expect-error no @types/node in repo
+import vm from 'node:vm';
+import katex from 'katex';
+import { describe, expect, it } from 'vitest';
+
+// @ts-expect-error no @types/node in repo
+const ROOT = path.resolve(__dirname, '..');
+const TOAN_DIR = path.join(ROOT, 'public', 'toan11');
+
+function loadToanGlobals() {
+  const ctx: Record<string, any> = {
+    console,
+    Math,
+    Date,
+    Object,
+    Array,
+    Number,
+    String,
+    Boolean,
+    RegExp,
+    JSON,
+    parseFloat,
+    parseInt,
+    isFinite,
+    isNaN,
+    setTimeout,
+    clearTimeout,
+    setInterval,
+    clearInterval,
+  };
+  ctx.globalThis = ctx;
+  ctx.window = undefined;
+  vm.createContext(ctx);
+  const dataCode = fs.readFileSync(path.join(TOAN_DIR, 'data.js'), 'utf8');
+  const appCode = fs.readFileSync(path.join(TOAN_DIR, 'app.js'), 'utf8');
+  vm.runInContext(dataCode, ctx, { filename: 'data.js' });
+  vm.runInContext(appCode, ctx, { filename: 'app.js' });
+  return ctx;
+}
+
+function collectStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach((v) => collectStrings(v, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => collectStrings(v, out));
+  return out;
+}
+
+describe('Toán 11 KNTT Static Vanilla SPA', () => {
+  it('contains all 4 standalone files without stray emojis', () => {
+    for (const file of ['index.html', 'style.css', 'app.js', 'data.js']) {
+      const fullPath = path.join(TOAN_DIR, file);
+      expect(fs.existsSync(fullPath), `${file} missing`).toBe(true);
+      const content = fs.readFileSync(fullPath, 'utf8');
+      expect(content.length).toBeGreaterThan(500);
+      // No decorative AI emojis
+      expect(content).not.toMatch(/[🚀✨🔥💡🎉🤖⚠️✏️]/u);
+    }
+  });
+
+  const g = loadToanGlobals();
+  const data = g.MATH11_DATA as any[];
+  const diagnostic = g.MATH11_DIAGNOSTIC as any[];
+  const casioGuides = g.MATH11_CASIO_GUIDES as any[];
+  const hooks = g.MATH11_TEST_HOOKS;
+
+  it('has exactly 9 chapters and 33 continuously numbered SGK lessons (1..33)', () => {
+    expect(data).toHaveLength(9);
+    expect(data.map((c) => c.id)).toEqual(['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9']);
+
+    const lessonNums: number[] = [];
+    for (const ch of data) {
+      for (const l of ch.lessons) {
+        lessonNums.push(l.lessonNumber);
+        expect(l.theoryHtml).toBeTruthy();
+        expect(l.methodsHtml).toBeTruthy();
+        expect(l.casioTipsHtml).toBeTruthy();
+        expect(l.trap).toBeTruthy();
+      }
+    }
+    expect(lessonNums).toEqual(Array.from({ length: 33 }, (_, i) => i + 1));
+  });
+
+  it('has sufficient flashcards, MCQs, True/False, Short Answer (<=4 chars), Essay, Diagnostic & Casio guides', () => {
+    const fcs = data.flatMap((c) => c.flashcards);
+    const qs = data.flatMap((c) => c.questions);
+    const mcqs = qs.filter((q) => q.type === 'mcq');
+    const tfs = qs.filter((q) => q.type === 'true_false');
+    const sas = qs.filter((q) => q.type === 'short_answer');
+    const essays = qs.filter((q) => q.type === 'essay');
+
+    expect(fcs.length).toBeGreaterThanOrEqual(45);
+    expect(mcqs.length).toBeGreaterThanOrEqual(36);
+    expect(tfs.length).toBeGreaterThanOrEqual(12);
+    expect(sas.length).toBeGreaterThanOrEqual(18);
+    expect(essays.length).toBeGreaterThanOrEqual(9);
+    expect(diagnostic).toHaveLength(18);
+    expect(casioGuides.length).toBeGreaterThanOrEqual(4);
+
+    // Every HK I & HK II has enough TF for 45p exams, and total supports 12/4/6 90p exam
+    const hk1 = data.filter((c) => c.semester === 'HK I').flatMap((c) => c.questions);
+    const hk2 = data.filter((c) => c.semester === 'HK II').flatMap((c) => c.questions);
+    expect(hk1.filter((q) => q.type === 'mcq').length).toBeGreaterThanOrEqual(12);
+    expect(hk1.filter((q) => q.type === 'true_false').length).toBeGreaterThanOrEqual(4);
+    expect(hk1.filter((q) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(6);
+    expect(hk2.filter((q) => q.type === 'mcq').length).toBeGreaterThanOrEqual(12);
+    expect(hk2.filter((q) => q.type === 'true_false').length).toBeGreaterThanOrEqual(4);
+    expect(hk2.filter((q) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(6);
+
+    // Every TF has 4 statements a, b, c, d
+    for (const tf of tfs) {
+      expect(tf.statements).toHaveLength(4);
+      expect(tf.statements.map((s: any) => s.label)).toEqual(['a', 'b', 'c', 'd']);
+      for (const s of tf.statements) {
+        expect(typeof s.answer).toBe('boolean');
+        expect(s.explain).toBeTruthy();
+      }
+    }
+
+    // Every Short Answer fits within 4 characters (comma decimal)
+    for (const sa of sas) {
+      const formatted = String(sa.answer).replace('.', ',');
+      expect(formatted.length, `SA ${sa.id} answer "${formatted}" exceeds 4 chars`).toBeLessThanOrEqual(4);
+    }
+
+    // Every chapter has exactly 2 diagnostic items
+    for (const ch of data) {
+      expect(diagnostic.filter((d) => d.chapterId === ch.id)).toHaveLength(2);
+    }
+  });
+
+  it('passes strict KaTeX parsing and has zero unescaped control chars in LaTeX', () => {
+    const strings = [
+      ...collectStrings(data),
+      ...collectStrings(diagnostic),
+      ...collectStrings(casioGuides),
+    ];
+
+    const latexErrors: string[] = [];
+    let mathCount = 0;
+
+    for (const s of strings) {
+      // Detect accidental \t, \f, \b, \r from unescaped LaTeX like \tan, \frac, \beta, \right
+      if (/[\x08\x0c\r\t]/.test(s)) {
+        latexErrors.push(`Control char found in: ${JSON.stringify(s.slice(0, 80))}`);
+      }
+      // Match $$...$$ first, then $...$
+      const stripped = s.replace(/\$\$([\s\S]*?)\$\$/g, (_, expr: string) => {
+        mathCount++;
+        try {
+          katex.renderToString(expr, { displayMode: true, throwOnError: true, strict: false });
+        } catch (err: any) {
+          latexErrors.push(`Display KaTeX error [${expr}]: ${err.message}`);
+        }
+        return '';
+      });
+      stripped.replace(/\$([^$]+)\$/g, (_, expr: string) => {
+        mathCount++;
+        try {
+          katex.renderToString(expr, { displayMode: false, throwOnError: true, strict: false });
+        } catch (err: any) {
+          latexErrors.push(`Inline KaTeX error [${expr}]: ${err.message}`);
+        }
+        return '';
+      });
+    }
+
+    expect(mathCount).toBeGreaterThan(250);
+    expect(latexErrors).toEqual([]);
+  });
+
+  it('verifies outward-CCW face normals and closed manifold edges for all 5 3D solids', () => {
+    const models = hooks.GEOMETRY_MODELS;
+    const keys = Object.keys(models);
+    expect(keys).toEqual(['tetra', 'pyr_sa', 'pyr_reg', 'prism', 'box']);
+
+    for (const k of keys) {
+      const m = models[k];
+      const verts = Object.values(m.vertices) as number[][];
+      const centroid = [0, 1, 2].map((axis) => verts.reduce((sum, v) => sum + v[axis], 0) / verts.length);
+
+      const edgeCount = new Map<string, number>();
+      for (const face of m.faces as string[][]) {
+        const pts = face.map((vk) => m.vertices[vk] as number[]);
+        const n = hooks.computeFaceNormal(pts) as number[];
+        const toFace = [pts[0][0] - centroid[0], pts[0][1] - centroid[1], pts[0][2] - centroid[2]];
+        const dot = n[0] * toFace[0] + n[1] * toFace[1] + n[2] * toFace[2];
+        expect(dot, `Solid ${k} face ${face.join('-')} normal points INWARD (dot=${dot})`).toBeGreaterThan(0);
+
+        for (let i = 0; i < face.length; i++) {
+          const a = face[i];
+          const b = face[(i + 1) % face.length];
+          const ek = a < b ? `${a}|${b}` : `${b}|${a}`;
+          edgeCount.set(ek, (edgeCount.get(ek) ?? 0) + 1);
+        }
+      }
+
+      // Every edge in a closed convex polyhedron must be shared by exactly 2 faces
+      for (const [edge, count] of edgeCount.entries()) {
+        expect(count, `Solid ${k} edge ${edge} has ${count} incident faces`).toBe(2);
+      }
+    }
+  });
+
+  it('accurately computes stepped True/False scoring, smart Short Answer, CSC/CSN, grouped stats & angle conversion', () => {
+    expect(hooks.STORAGE_PREFIX).toBe('math11_kntt_');
+
+    // Stepped TF scoring: 0, 0.1, 0.25, 0.5, 1.0
+    const stmts = [
+      { label: 'a', answer: true },
+      { label: 'b', answer: false },
+      { label: 'c', answer: true },
+      { label: 'd', answer: false },
+    ];
+    expect(hooks.scoreTrueFalse(stmts, {}).points).toBe(0);
+    expect(hooks.scoreTrueFalse(stmts, { a: true }).points).toBe(0.1);
+    expect(hooks.scoreTrueFalse(stmts, { a: true, b: false }).points).toBe(0.25);
+    expect(hooks.scoreTrueFalse(stmts, { a: true, b: false, c: true }).points).toBe(0.5);
+    expect(hooks.scoreTrueFalse(stmts, { a: true, b: false, c: true, d: false }).points).toBe(1.0);
+
+    // Smart Short Answer
+    expect(hooks.checkShortAnswer('0,5', 0.5, 0.001, false).ok).toBe(true);
+    expect(hooks.checkShortAnswer('0.5', 0.5, 0.001, false).ok).toBe(true);
+    const fracPractice = hooks.checkShortAnswer('1/2', 0.5, 0.001, true);
+    expect(fracPractice.ok).toBe(true);
+    expect(fracPractice.formatReminder).toBe(true);
+    expect(fracPractice.message).toContain('0,5');
+    expect(hooks.checkShortAnswer('1/2', 0.5, 0.001, false).ok).toBe(false);
+
+    // CSC & CSN
+    const csc = hooks.solveArithmeticProgression(3, 4, 5);
+    expect(csc.un).toBe(19);
+    expect(csc.sn).toBe(55);
+    const csn = hooks.solveGeometricProgression(2, 0.5, 4);
+    expect(csn.un).toBe(0.25);
+    expect(csn.sInf).toBe(4);
+    const csn1 = hooks.solveGeometricProgression(5, 1, 6);
+    expect(csn1.sn).toBe(30);
+    expect(csn1.sInf).toBeNull();
+
+    // Grouped Stats ([0;10):4, [10;20):10, [20;30):6)
+    const stats = hooks.solveGroupedStats([
+      { a: 0, b: 10, n: 4 },
+      { a: 10, b: 20, n: 10 },
+      { a: 20, b: 30, n: 6 },
+    ]);
+    expect(stats.n).toBe(20);
+    expect(stats.mean).toBe(16);
+    expect(stats.median.value).toBe(16);
+    expect(stats.q1.value).toBe(11);
+    expect(stats.q3.value).toBe(21.6667);
+    expect(stats.mode.value).toBe(16);
+
+    // Angle converter
+    const ang = hooks.convertAngle(150, 'deg');
+    expect(ang.piText).toBe('5π/6');
+    expect(ang.sin).toBeCloseTo(0.5, 5);
+
+    // Parametric generator
+    for (const kind of ['csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq', 'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol']) {
+      const q = hooks.generateParametricQuestion(kind);
+      expect(q.isGenerated).toBe(true);
+      expect(typeof q.answer).toBe('number');
+      expect(Number.isFinite(q.answer)).toBe(true);
+    }
+  });
+});

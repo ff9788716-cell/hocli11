@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F8FAFC" id="meta-theme-color" />
+    <meta
+      name="description"
+      content="Toán 11 · Kết nối tri thức (GDPT 2018) — 9 chương, 33 bài, Flashcard 3D, phòng thí nghiệm đồ thị 2D & hình không gian 3D nét đứt chuẩn SGK, thi thử 90 phút chuẩn 2025."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Toán 11 · Kết nối tri thức (GDPT 2018)</title>
+
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- KaTeX CDN for sharp math rendering -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Anti-FOUC: sync theme & font scale with Vật Lí 11 on same domain -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vatli11_theme') || 'system';
+          var isDark =
+            saved === 'dark' ||
+            (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#F8FAFC');
+          var scale = localStorage.getItem('vatli11_font_scale');
+          var allowed = ['0.875', '0.9375', '1', '1.0625', '1.125', '1.25', '1.375'];
+          if (scale === '1.12') scale = '1.125';
+          if (allowed.indexOf(scale) !== -1) {
+            root.style.setProperty('--font-scale', scale);
+          }
+          localStorage.setItem('hoc11.lastSubject', 'toan11');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Top Bar Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <!-- Left: Subject Badge & Switcher Dropdown -->
+        <div class="switcher-wrap" id="subject-switcher-wrap">
+          <button
+            type="button"
+            class="switcher-btn"
+            id="subject-switcher-btn"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-label="Lớp 11 — Chọn môn học (đang chọn Toán 11)"
+          >
+            <span class="subject-badge badge-math" aria-hidden="true">&#8721;</span>
+            <span class="switcher-labels">
+              <span class="switcher-kicker">Lớp 11</span>
+              <span class="switcher-title">Toán 11</span>
+            </span>
+            <svg class="switcher-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+
+          <div class="dropdown-panel dropdown-left hidden" id="subject-dropdown" role="dialog" aria-label="Chọn môn học Lớp 11">
+            <div class="dropdown-heading">Lớp 11 · Chọn môn</div>
+            <button type="button" class="dropdown-item is-active" id="switch-to-math" aria-current="true">
+              <span class="dropdown-item-left">
+                <span class="subject-badge badge-math" aria-hidden="true">&#8721;</span>
+                <span>
+                  <span class="dropdown-item-title">Toán 11</span>
+                  <span class="dropdown-item-sub">SGK Kết nối tri thức</span>
+                </span>
+              </span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-ch1)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </button>
+            <a href="/" class="dropdown-item" data-subject-link="vatli11">
+              <span class="dropdown-item-left">
+                <span class="subject-badge badge-physics" aria-hidden="true">&lambda;</span>
+                <span>
+                  <span class="dropdown-item-title">Vật Lí 11</span>
+                  <span class="dropdown-item-sub">SGK Kết nối tri thức</span>
+                </span>
+              </span>
+            </a>
+            <a href="/anh" class="dropdown-item" data-subject-link="anh11">
+              <span class="dropdown-item-left">
+                <span class="subject-badge badge-english" aria-hidden="true">EN</span>
+                <span>
+                  <span class="dropdown-item-title">Tiếng Anh 11</span>
+                  <span class="dropdown-item-sub">Global Success (KNTT)</span>
+                </span>
+              </span>
+            </a>
+            <a href="/hoa" class="dropdown-item" data-subject-link="hoa11">
+              <span class="dropdown-item-left">
+                <span class="subject-badge badge-chem" aria-hidden="true">H</span>
+                <span>
+                  <span class="dropdown-item-title">Hóa Học 11</span>
+                  <span class="dropdown-item-sub">Nitrogen &amp; Sulfur (HK I)</span>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Center: Desktop 6-Tab Navigation -->
+        <nav class="desktop-nav" aria-label="Điều hướng máy tính" id="desktop-nav"></nav>
+
+        <!-- Right: Pill Container with 3 Buttons (Calculator / Aa / Theme) -->
+        <div class="header-actions" id="header-actions">
+          <div class="header-pill">
+            <button
+              type="button"
+              class="pill-btn"
+              id="btn-open-casio"
+              aria-label="Mở Trạm Toán Cụ và Casio 580VN X"
+              title="Trạm Toán Cụ &amp; Casio 580VN X"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="8" y1="10" x2="8.01" y2="10"></line>
+                <line x1="12" y1="10" x2="12.01" y2="10"></line>
+                <line x1="16" y1="10" x2="16.01" y2="10"></line>
+                <line x1="8" y1="14" x2="8.01" y2="14"></line>
+                <line x1="12" y1="14" x2="12.01" y2="14"></line>
+                <line x1="16" y1="14" x2="16.01" y2="14"></line>
+                <line x1="8" y1="18" x2="12" y2="18"></line>
+                <line x1="16" y1="18" x2="16.01" y2="18"></line>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="pill-btn"
+              id="btn-font-menu"
+              aria-expanded="false"
+              aria-label="Chỉnh cỡ chữ"
+              title="Cỡ chữ"
+            >
+              Aa
+            </button>
+            <button
+              type="button"
+              class="pill-btn"
+              id="btn-theme-toggle"
+              aria-label="Chuyển đổi giao diện Sáng / Tối"
+              title="Sáng / Tối"
+            >
+              <svg id="theme-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="dropdown-panel dropdown-right hidden" id="font-popover" role="dialog" aria-label="Chọn cỡ chữ hiển thị">
+            <div class="row-between">
+              <span class="text-sm font-bold">Cỡ chữ: <span id="font-current-label" style="color: var(--accent-ch1);">16px</span></span>
+              <div class="row">
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-font-dec" aria-label="Giảm cỡ chữ">A−</button>
+                <button type="button" class="btn btn-subtle btn-sm" id="btn-font-inc" aria-label="Tăng cỡ chữ">A+</button>
+              </div>
+            </div>
+            <div class="font-grid" id="font-grid"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic SPA Container -->
+    <main class="app-main" id="app-main"></main>
+
+    <!-- Mobile 6-Tab Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <ul class="bottom-nav-list" id="bottom-nav-list"></ul>
+    </nav>
+
+    <!-- Modal: Trạm Toán Cụ & Casio 580VN X -->
+    <div class="modal-backdrop hidden" id="casio-modal" role="dialog" aria-modal="true" aria-labelledby="casio-modal-title">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 class="section-title" id="casio-modal-title">Trạm Toán Cụ &amp; Casio 580VN X</h2>
+          <button type="button" class="btn btn-subtle btn-sm" id="btn-close-casio" aria-label="Đóng cửa sổ">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="casio-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Floating Scratchpad Button (shown on Practice / Exam / Diagnostic) -->
+    <button
+      type="button"
+      class="scratchpad-fab hidden"
+      id="scratchpad-fab"
+      aria-label="Mở bảng nháp tay"
+      title="Bảng nháp tay trực tiếp"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+      </svg>
+    </button>
+
+    <!-- Scratchpad Canvas Overlay -->
+    <div class="scratchpad-overlay hidden" id="scratchpad-overlay" role="dialog" aria-label="Bảng nháp tay trực tiếp">
+      <div class="scratchpad-toolbar">
+        <div class="row-wrap">
+          <strong class="text-sm" id="scratchpad-label">Nháp tay</strong>
+          <button type="button" class="ink-swatch is-active" data-ink="#2563eb" style="background:#2563eb;" aria-label="Mực xanh"></button>
+          <button type="button" class="ink-swatch" data-ink="#0f172a" style="background:#0f172a;" aria-label="Mực đen"></button>
+          <button type="button" class="ink-swatch" data-ink="#e11d48" style="background:#e11d48;" aria-label="Mực đỏ"></button>
+          <button type="button" class="ink-swatch" data-ink="#059669" style="background:#059669;" aria-label="Mực xanh lá"></button>
+          <button type="button" class="btn btn-subtle btn-sm" id="scratchpad-eraser">Tẩy</button>
+          <button type="button" class="btn btn-subtle btn-sm" id="scratchpad-undo">Hoàn tác</button>
+          <button type="button" class="btn btn-danger btn-sm" id="scratchpad-clear">Xóa nháp</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="scratchpad-close">Thu gọn</button>
+      </div>
+      <canvas class="scratchpad-canvas" id="scratchpad-canvas"></canvas>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

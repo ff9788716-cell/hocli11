@@ -40,7 +40,19 @@ export const SUBJECTS: SubjectConfig[] = [
   },
 ];
 
-export const COMING_SOON_SUBJECTS = [{ name: 'Toán 11', glyph: '∑' }] as const;
+export const EXTERNAL_SUBJECTS = [
+  {
+    id: 'toan11',
+    name: 'Toán 11',
+    shortName: 'Toán 11',
+    glyph: '∑',
+    bookLabel: 'SGK Kết nối tri thức',
+    href: '/toan11/',
+    badgeClass: 'bg-[#2563eb] text-white',
+  },
+] as const;
+
+export const COMING_SOON_SUBJECTS: readonly { name: string; glyph: string }[] = [];
 
 export const LAST_SUBJECT_KEY = 'hoc11.lastSubject';
 export const SHARED_PATHS = ['/toi', '/de-cuong', '/quan-tri', '/vui'] as const;

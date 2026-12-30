@@ -15,7 +15,7 @@ export default defineConfig({
         name: 'Lớp 11 — Ôn thi Kết nối tri thức',
         short_name: 'Lớp 11',
         description:
-          'Ứng dụng ôn thi Lớp 11 GDPT 2018 (Kết nối tri thức: Vật Lí 11, Tiếng Anh 11 Global Success & Hóa Học 11) chống mất gốc, học và thi thử offline.',
+          'Ứng dụng ôn thi Lớp 11 GDPT 2018 (Kết nối tri thức: Vật Lí 11, Toán 11, Tiếng Anh 11 Global Success & Hóa Học 11) chống mất gốc, học và thi thử offline.',
         lang: 'vi',
         theme_color: '#2563eb',
         background_color: '#f8fafc',
@@ -34,6 +34,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2,ttf}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        navigateFallbackDenylist: [/^\/toan11(\/|$)/, /^\/api(\/|$)/],
         cleanupOutdatedCaches: true,
       },
       devOptions: {
