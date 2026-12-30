@@ -1599,7 +1599,8 @@
     practiceChapter: 'all',
     practiceType: 'all',    // all | mcq | true_false | short_answer | essay | generated
     practiceMode: 'chunk',  // chunk | mistakes | generated
-    practiceGenCh: 'all',   // all | ch1 | ch2 | ch3 | ch4 | ch5 | ch6 | ch7 | ch8 | ch9
+    practiceGenCh: 'adaptive', // adaptive | all | ch1 | ch2 | ch3 | ch4 | ch5 | ch6 | ch7 | ch8 | ch9
+    autoExamPreset: 'K',
     practiceChunkIdx: 0,
     practiceList: [],
     practiceAnswers: {},    // qId -> value
@@ -1801,7 +1802,31 @@
         state.mistakes[q.id] = m;
         writeJson('mistakes', state.mistakes);
       }
+    } else if (q.chapterId) {
+      var gs = readJson('gen_stats', {});
+      var cs = gs[q.chapterId] || { ok: 0, total: 0 };
+      cs.total += 1;
+      if (isCorrect) cs.ok += 1;
+      if (cs.total > 40) { cs.ok = Math.round(cs.ok * 30 / cs.total); cs.total = 30; }
+      gs[q.chapterId] = cs;
+      writeJson('gen_stats', gs);
     }
+  }
+
+  // Tỉ lệ đúng theo chương (câu tự sinh + ngân hàng) để luyện thích ứng
+  function getAdaptiveStats() {
+    var out = {};
+    var gs = readJson('gen_stats', {});
+    Object.keys(gs).forEach(function (ch) { out[ch] = { ok: gs[ch].ok, total: gs[ch].total }; });
+    Object.keys(state.attempts).forEach(function (id) {
+      var a = state.attempts[id];
+      if (!a || !a.chapterId) return;
+      var c = out[a.chapterId] || { ok: 0, total: 0 };
+      c.ok += Math.min(a.correct, a.total);
+      c.total += a.total;
+      out[a.chapterId] = c;
+    });
+    return out;
   }
 
   function getChapterStats(chId) {
@@ -2273,7 +2298,10 @@
   function buildPracticeList() {
     if (state.practiceMode === 'generated') {
       if (state.practiceList.length === 0 || !state.practiceList[0].isGenerated) {
-        if (state.practiceGenCh === 'ch1') {
+        var ENG = global.MATH11_ENGINE;
+        if (ENG && state.practiceGenCh === 'adaptive') {
+          state.practiceList = ENG.adaptiveBatch(5, getAdaptiveStats());
+        } else if (state.practiceGenCh === 'ch1') {
           state.practiceList = [
             generateParametricQuestion('trig_deg_rad_val'),
             generateParametricQuestion('trig_count_roots'),
@@ -2353,6 +2381,13 @@
             generateParametricQuestion('pyr_rect_suite'),
             generateParametricQuestion('deriv_vmax')
           ];
+        }
+        if (ENG && state.practiceGenCh !== 'adaptive') {
+          var engTypes = ['mcq', 'mcq', 'true_false'];
+          for (var ei = 0; ei < engTypes.length; ei++) {
+            var eq = ENG.generate({ type: engTypes[ei], ch: /^ch\d$/.test(state.practiceGenCh) ? state.practiceGenCh : undefined, tag: 'p' + ei });
+            if (eq) state.practiceList[ei] = eq;
+          }
         }
       }
       return state.practiceList;
@@ -2480,6 +2515,9 @@
           ? '<div class="trap-box"><div class="trap-title">' + icon('bulb', 16) + '<span>Gợi ý bước đầu</span></div><div>' + renderRichInline(q.hint) + '</div></div>'
           : '') +
         feedbackHtml +
+        (opts.reroll && checked
+          ? '<div class="row-wrap"><button type="button" class="btn btn-subtle btn-sm" data-reroll-q="' + escapeHtml(q.id) + '">' + icon('refresh', 15) + '<span>' + (q.isGenerated ? 'Đổi số làm lại dạng này' : 'Luyện thêm câu tương tự (số mới)') + '</span></button></div>'
+          : '') +
       '</article>'
     );
   }
@@ -2528,6 +2566,7 @@
             ? '<div class="card stack-xs" style="padding:0.875rem;">' +
                 '<div class="row-wrap">' +
                   '<select id="practice-gen-ch" class="select" style="flex:1; min-width:170px;">' +
+                    '<option value="adaptive"' + (state.practiceGenCh === 'adaptive' ? ' selected' : '') + '>Luyện thích ứng (ưu tiên chương hay sai)</option>' +
                     '<option value="all"' + (state.practiceGenCh === 'all' ? ' selected' : '') + '>Trộn cả năm (9 chương)</option>' +
                     '<option value="ch1"' + (state.practiceGenCh === 'ch1' ? ' selected' : '') + '>Chương I · Lượng giác &amp; đếm nghiệm</option>' +
                     '<option value="ch2"' + (state.practiceGenCh === 'ch2' ? ' selected' : '') + '>Chương II · Dãy số, CSC &amp; CSN</option>' +
@@ -2564,7 +2603,8 @@
                 answer: state.practiceAnswers[q.id],
                 checked: state.practiceChecked[q.id],
                 showHint: !!state.practiceHints[q.id],
-                extraAction: extra
+                extraAction: extra,
+                reroll: true
               });
             }).join('')) +
       '</div>'
@@ -2727,6 +2767,27 @@
     render();
   }
 
+  function renderAutoExamCard() {
+    var ENG = global.MATH11_ENGINE;
+    if (!ENG) return '';
+    var opts = 'ABCDEFGHIJK'.split('').map(function (k) {
+      return '<option value="' + k + '"' + (state.autoExamPreset === k ? ' selected' : '') + '>' + escapeHtml(ENG.PRESETS[k].title) + '</option>';
+    }).join('');
+    return (
+      '<div class="card stack-sm">' +
+        '<div class="row-between"><span class="badge badge-success">Tự sinh 100%</span><span class="badge">Số liệu mới mỗi lần</span></div>' +
+        '<h2 class="section-title">Sinh đề tự động theo ma trận</h2>' +
+        '<p class="text-sm text-muted" style="margin:0;">Đề 15p, 45p và 90p được lắp mới hoàn toàn ngay trên thiết bị, lời giải khớp số liệu. Mỗi đề có mã riêng để mở lại hoặc gửi cho bạn bè.</p>' +
+        '<select id="auto-exam-preset" class="select">' + opts + '</select>' +
+        '<button type="button" class="btn btn-primary btn-full" id="btn-auto-exam">Sinh đề mới</button>' +
+        '<div class="row-wrap">' +
+          '<input id="auto-exam-code" class="input" style="flex:1; min-width:150px;" placeholder="Nhập mã đề, ví dụ #T11-H8492A" autocomplete="off" autocapitalize="characters">' +
+          '<button type="button" class="btn btn-subtle btn-sm" id="btn-auto-exam-code">Mở lại theo mã</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderExamView() {
     var ex = state.examSession;
     if (!ex) {
@@ -2771,6 +2832,8 @@
             '</div>' +
           '</div>' +
 
+          renderAutoExamCard() +
+
           '<div class="card stack-sm">' +
             '<div class="row-between"><span class="badge">Trộn ngẫu nhiên</span><span class="badge tabular-nums">90 phút · Thang 10</span></div>' +
             '<h2 class="section-title">Thi thử tổng hợp cả năm (ngẫu nhiên)</h2>' +
@@ -2809,10 +2872,11 @@
           '<div class="card stack-sm">' +
             '<h2 class="section-title">Tự tạo đề ôn tập theo chương</h2>' +
             '<div class="row-wrap">' +
-              '<select id="custom-exam-ch" class="select" style="flex:1; min-width:160px;">' +
-                '<option value="all">Tất cả 9 chương</option>' +
-                chapters.map(function (c) { return '<option value="' + c.id + '">' + escapeHtml(c.number + ': ' + c.title) + '</option>'; }).join('') +
-              '</select>' +
+              '<div class="row-wrap" style="width:100%;">' +
+                chapters.map(function (c) {
+                  return '<label class="text-xs" style="display:inline-flex; gap:4px; align-items:center;"><input type="checkbox" data-ce-ch="' + c.id + '" checked>' + escapeHtml(c.number.replace('Chương ', 'Ch. ')) + '</label>';
+                }).join('') +
+              '</div>' +
               '<select id="custom-exam-min" class="select" style="width:120px;">' +
                 '<option value="15">15 phút</option>' +
                 '<option value="45" selected>45 phút</option>' +
@@ -2824,6 +2888,15 @@
               '<label class="text-xs text-muted">Đúng/Sai<input id="ce-tf" type="number" min="0" max="6" value="1" class="input" style="margin-top:4px;"></label>' +
               '<label class="text-xs text-muted">TL ngắn<input id="ce-sa" type="number" min="0" max="10" value="2" class="input" style="margin-top:4px;"></label>' +
             '</div>' +
+            '<div class="row-wrap">' +
+              '<select id="ce-lv" class="select" style="flex:1; min-width:140px;">' +
+                '<option value="basic">Cơ bản</option><option value="exam" selected>Chuẩn thi</option><option value="hard">Nâng cao 8+ 9+</option>' +
+              '</select>' +
+              '<select id="ce-src" class="select" style="flex:1; min-width:170px;">' +
+                '<option value="mix">Ngân hàng + tự sinh mới</option><option value="gen" selected>100% tự sinh số liệu mới</option>' +
+              '</select>' +
+            '</div>' +
+            '<input id="ce-seed" class="input" placeholder="Mã đề (tùy chọn, để mở lại đề tự sinh cũ)" autocomplete="off" autocapitalize="characters">' +
             '<button type="button" class="btn btn-subtle btn-full" id="btn-start-custom">Tạo &amp; bắt đầu làm đề</button>' +
           '</div>' +
 
@@ -4654,6 +4727,33 @@
     if (pt) pt.addEventListener('change', function () { state.practiceType = pt.value; state.practiceChunkIdx = 0; render(); });
     var pgc = document.getElementById('practice-gen-ch');
     if (pgc) pgc.addEventListener('change', function () { state.practiceGenCh = pgc.value; state.practiceList = []; state.practiceChecked = {}; state.practiceAnswers = {}; render(); });
+    main.querySelectorAll('[data-reroll-q]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var ENG = global.MATH11_ENGINE;
+        if (!ENG) return;
+        var qid = b.getAttribute('data-reroll-q');
+        var list = buildPracticeList();
+        var idx = -1;
+        for (var li = 0; li < list.length; li++) if (list[li].id === qid) { idx = li; break; }
+        if (idx < 0) return;
+        var old = list[idx];
+        var nq = ENG.reroll(old);
+        if (!nq) { showToast('Chưa sinh được câu mới, hãy thử lại.'); return; }
+        delete state.practiceChecked[old.id];
+        delete state.practiceAnswers[old.id];
+        delete state.practiceHints[old.id];
+        if (old.isGenerated && state.practiceMode === 'generated') {
+          state.practiceList[idx] = nq;
+        } else {
+          state.practiceMode = 'generated';
+          state.practiceGenCh = old.chapterId;
+          state.practiceList = ENG.chapterBatch(old.chapterId, 5);
+          state.practiceList[0] = nq;
+          state.practiceChunkIdx = 0;
+        }
+        render();
+      });
+    });
     var regP = document.getElementById('btn-regen-practice');
     if (regP) regP.addEventListener('click', function () { state.practiceList = []; state.practiceChecked = {}; state.practiceAnswers = {}; render(); });
     var cp = document.getElementById('btn-chunk-prev');
@@ -4804,17 +4904,52 @@
     if (bg2) bg2.addEventListener('click', function () { var d = buildStandardExam('gk2'); startExamSession(d.title, d.minutes, d.questions); });
     var bh2 = document.getElementById('btn-start-hk2');
     if (bh2) bh2.addEventListener('click', function () { var d = buildStandardExam('hk2'); startExamSession(d.title, d.minutes, d.questions); });
+    var aps = document.getElementById('auto-exam-preset');
+    if (aps) aps.addEventListener('change', function () { state.autoExamPreset = aps.value; });
+    var bAuto = document.getElementById('btn-auto-exam');
+    if (bAuto) bAuto.addEventListener('click', function () {
+      var ENG = global.MATH11_ENGINE;
+      if (!ENG) return;
+      var exm = ENG.composePreset(document.getElementById('auto-exam-preset').value);
+      if (!exm.questions.length) { showToast('Chưa sinh được đề, hãy thử lại.'); return; }
+      startExamSession(exm.title, exm.minutes, exm.questions);
+    });
+    var bAutoCode = document.getElementById('btn-auto-exam-code');
+    if (bAutoCode) bAutoCode.addEventListener('click', function () {
+      var ENG = global.MATH11_ENGINE;
+      if (!ENG) return;
+      var exm = ENG.composeFromCode(document.getElementById('auto-exam-code').value);
+      if (!exm) { showToast('Mã đề không hợp lệ. Mã có dạng #T11-H8492A.'); return; }
+      startExamSession(exm.title, exm.minutes, exm.questions);
+    });
     var bc = document.getElementById('btn-start-custom');
     if (bc) bc.addEventListener('click', function () {
-      var ch = document.getElementById('custom-exam-ch').value;
+      var ENG = global.MATH11_ENGINE;
+      var chs = Array.prototype.slice.call(main.querySelectorAll('[data-ce-ch]')).filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-ce-ch'); });
+      if (chs.length === 0) { showToast('Hãy chọn ít nhất một chương.'); return; }
       var min = Number(document.getElementById('custom-exam-min').value) || 45;
       var nM = Number(document.getElementById('ce-mcq').value) || 0;
       var nT = Number(document.getElementById('ce-tf').value) || 0;
       var nS = Number(document.getElementById('ce-sa').value) || 0;
-      var pool = getAllQuestions().filter(function (q) { return ch === 'all' || q.chapterId === ch; });
-      var qs = shuffle(pool.filter(function (q) { return q.type === 'mcq'; })).slice(0, nM)
-        .concat(shuffle(pool.filter(function (q) { return q.type === 'true_false'; })).slice(0, nT))
-        .concat(shuffle(pool.filter(function (q) { return q.type === 'short_answer'; })).slice(0, nS));
+      var lv = document.getElementById('ce-lv').value;
+      var src = document.getElementById('ce-src').value;
+      var seedTxt = document.getElementById('ce-seed').value;
+      if (ENG && src === 'gen') {
+        var pc = seedTxt ? ENG.parseCode(seedTxt) : null;
+        if (seedTxt && !pc) { showToast('Mã đề không hợp lệ. Mã có dạng #T11-Z8492A.'); return; }
+        var cx = ENG.composeCustom({ chapters: chs, mcq: nM, tf: nT, sa: nS, lv: lv, minutes: min, seed: pc ? pc.seed : 0 });
+        if (cx.questions.length === 0) { showToast('Hãy nhập số câu lớn hơn 0.'); return; }
+        startExamSession(cx.title, min, cx.questions);
+        return;
+      }
+      var pool = getAllQuestions().filter(function (q) { return chs.indexOf(q.chapterId) !== -1; });
+      var gM = ENG ? Math.floor(nM / 2) : 0, gT = ENG ? Math.floor(nT / 2) : 0, gS = ENG ? Math.floor(nS / 2) : 0;
+      var gx = ENG ? ENG.composeCustom({ chapters: chs, mcq: gM, tf: gT, sa: gS, lv: lv, minutes: min }).questions : [];
+      function part(type, n, g) {
+        return shuffle(pool.filter(function (q) { return q.type === type; })).slice(0, n - g)
+          .concat(gx.filter(function (q) { return q.type === type; }));
+      }
+      var qs = part('mcq', nM, gM).concat(part('true_false', nT, gT)).concat(part('short_answer', nS, gS));
       if (qs.length === 0) { showToast('Không đủ câu hỏi trong chương đã chọn.'); return; }
       startExamSession('Đề tự tạo (' + qs.length + ' câu)', min, qs);
     });
