@@ -366,52 +366,97 @@
       semester: 'HK I',
       title: 'Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm',
       category: 'Thống kê & Xác suất',
-      subtitle: 'Số trung bình, trung vị, tứ phân vị và mốt trên bảng tần số',
+      subtitle: 'Mẫu ghép nhóm, hiệu chỉnh biên rời rạc, số trung bình, trung vị, tứ phân vị và mốt',
       lessons: [
         {
           id: 'ch3_l8',
           lessonNumber: 8,
           title: 'Bài 8: Mẫu số liệu ghép nhóm',
           theoryHtml:
-            '<p>Mẫu số liệu ghép nhóm gồm các nhóm nửa khoảng $[a_i; a_{i+1})$ với tần số $n_i$ (nhóm cuối có thể đóng $[a_k; a_{k+1}]$).</p>' +
+            '<p>Khi cỡ mẫu lớn, ta gom các số liệu gần nhau thành các nhóm dạng <strong>nửa khoảng</strong> $[a_i; a_{i+1})$ liên tiếp không giao nhau (riêng nhóm cuối có thể lấy đoạn đóng $[a_k; a_{k+1}]$).</p>' +
+            '<div class="formula-block">$$\\text{Độ dài nhóm: } h_i = a_{i+1} - a_i,\\qquad \\text{Giá trị đại diện: } x_i = \\frac{a_i + a_{i+1}}{2},\\qquad \\text{Cỡ mẫu: } n = \\sum_{i=1}^{k} m_i$$</div>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Nhóm</th><th>$[0; 10)$</th><th>$[10; 20)$</th><th>$[20; 30)$</th><th>Tổng</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td class="row-head">Giá trị đại diện $x_i$</td><td>$5$</td><td>$15$</td><td>$25$</td><td>—</td></tr>' +
+                '<tr><td class="row-head">Tần số $m_i$</td><td>$4$</td><td>$10$</td><td>$6$</td><td>$n = 20$</td></tr>' +
+                '<tr><td class="row-head">Tần số tích lũy $cf_i$</td><td>$4$</td><td>$14$</td><td>$20$</td><td>—</td></tr>' +
+              '</tbody>' +
+            '</table></div>' +
             '<ul>' +
-            '<li><strong>Giá trị đại diện</strong> của nhóm $[a_i; b_i)$: $x_i = \\frac{a_i + b_i}{2}$.</li>' +
-            '<li><strong>Độ dài nhóm:</strong> $h_i = b_i - a_i$.</li>' +
-            '<li><strong>Cỡ mẫu:</strong> $n = n_1 + n_2 + \\cdots + n_k$.</li>' +
+              '<li><strong>Cách ghép nhóm mẫu không ghép nhóm:</strong> Tìm khoảng biến thiên $R = x_{\\max} - x_{\\min}$, chọn số nhóm $k$ hợp lí (thường $5 \\le k \\le 10$) và độ dài nhóm $h \\ge \\frac{R}{k}$ gọn đẹp để mọi giá trị đều rơi vào một nhóm.</li>' +
+              '<li><strong>Quy tắc hiệu chỉnh biên cho số liệu rời rạc:</strong> Nếu đề cho các nhóm dạng đoạn rời rạc $[k_1; k_2], [k_2 + 1; k_3], \\dots$ (thường là số tuổi, số lỗi, điểm nguyên), ta phải mở rộng mỗi đầu mút thêm $0{,}5$ thành nửa khoảng liên tiếp $[k_1 - 0{,}5; k_2 + 0{,}5)$, $[k_2 + 0{,}5; k_3 + 0{,}5)$, ... trước khi tính $M_e, Q_1, Q_3, M_o$.</li>' +
             '</ul>',
           methodsHtml:
             '<ul>' +
-            '<li>Hiệu chỉnh ranh giới nhóm nếu đề bài cho dữ liệu rời rạc dạng $[1; 5], [6; 10]$: lấy mốc giữa $5{,}5$ thành $[0{,}5; 5{,}5), [5{,}5; 10{,}5)$.</li>' +
-            '<li>Luôn lập thêm cột <strong>tần số tích lũy</strong> $cf_i = n_1 + \\cdots + n_i$ để tìm nhanh nhóm chứa $M_e, Q_1, Q_3$.</li>' +
+              '<li><strong>Dạng 1 — Lập bảng ghép nhóm &amp; tính $x_i$:</strong> Với mỗi nhóm $[a_i; a_{i+1})$, đếm đúng số phần tử $x$ thỏa $a_i \\le x < a_{i+1}$. Luôn kiểm tra tổng các tần số đúng bằng cỡ mẫu $n$.</li>' +
+              '<li><strong>Dạng 2 — Hiệu chỉnh mẫu số liệu rời rạc (ví dụ điểm kiểm tra):</strong></li>' +
+            '</ul>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Trước hiệu chỉnh</th><th>$[1; 5]$</th><th>$[6; 10]$</th><th>$[11; 15]$</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td class="row-head">Sau hiệu chỉnh</td><td>$[0{,}5; 5{,}5)$</td><td>$[5{,}5; 10{,}5)$</td><td>$[10{,}5; 15{,}5)$</td></tr>' +
+                '<tr><td class="row-head">Giá trị đại diện $x_i$</td><td>$3$</td><td>$8$</td><td>$13$</td></tr>' +
+                '<tr><td class="row-head">Độ dài nhóm $h$</td><td>$5$</td><td>$5$</td><td>$5$</td></tr>' +
+              '</tbody>' +
+            '</table></div>' +
+            '<ul>' +
+              '<li><strong>Dạng 3 — Lập cột tần số tích lũy:</strong> $cf_1 = m_1$; $cf_i = cf_{i-1} + m_i$. Giá trị cuối $cf_k$ luôn bằng cỡ mẫu $n$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Bật cột tần số: <kbd>SHIFT</kbd> <kbd>MENU</kbd> mũi tên xuống <kbd>3</kbd> <kbd>1</kbd> (Frequency ON). Sau đó vào <kbd>MENU</kbd> <kbd>6</kbd> <kbd>1</kbd> nhập $x_i$ và $n_i$.</p>',
-          trap: 'Hay quên tính lại giá trị đại diện $x_i = \\frac{a_i + b_i}{2}$ và lấy nhầm đầu mút trái $a_i$ để nhân $n_i$.'
+            '<p><strong>Bật cột tần số (Frequency ON) trên Casio fx-580VN X:</strong> Bấm <kbd>SHIFT</kbd> <kbd>MENU</kbd> mũi tên xuống <kbd>↓</kbd> <kbd>3</kbd> (Statistics) <kbd>1</kbd> (On).</p>' +
+            '<p>Sau đó bấm <kbd>MENU</kbd> <kbd>6</kbd> <kbd>1</kbd>, nhập <strong>giá trị đại diện $x_i$</strong> vào cột $x$ và tần số $m_i$ vào cột <code>Freq</code>. (Trên 880BTG: <kbd>HOME</kbd> → <strong>Statistics</strong> → <strong>1-Variable</strong>, bật Frequency trong <strong>TOOLS</strong>).</p>',
+          trap: 'Ba lỗi mất điểm thường gặp: (1) Lấy đầu mút trái $a_i$ thay cho giá trị đại diện $x_i = \\frac{a_i + a_{i+1}}{2}$; (2) Quên hiệu chỉnh biên $0{,}5$ với bảng rời rạc $[1; 5], [6; 10]$ (khiến độ dài nhóm tính sai thành $4$ thay vì $5$!); (3) Đếm trùng giá trị nằm ngay biên $a_{i+1}$ vào cả hai nhóm.'
         },
         {
           id: 'ch3_l9',
           lessonNumber: 9,
           title: 'Bài 9: Các số đặc trưng đo xu thế trung tâm',
           theoryHtml:
-            '<div class="formula-block">$$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{k} n_i x_i,\\qquad M_e = u_m + \\frac{\\frac{n}{2} - C}{n_m}\\cdot(u_{m+1} - u_m)$$</div>' +
-            '<div class="formula-block">$$Q_p = u_m + \\frac{\\frac{pn}{4} - C}{n_m}\\cdot(u_{m+1} - u_m)\\;(p=1,3),\\qquad M_o = u_m + \\frac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})}\\cdot h$$</div>' +
-            '<p>Trong đó $C$ là tổng tần số của <strong>các nhóm đứng trước</strong> nhóm chứa $M_e$ (hoặc $Q_p$), $n_m$ là tần số của chính nhóm đó, $u_m$ là đầu mút trái.</p>',
+            '<p><strong>1. Số trung bình $\\bar{x}$:</strong> Đại diện cho mức giá trị chung của toàn mẫu khi dữ liệu không bị lệch mạnh.</p>' +
+            '<div class="formula-block">$$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{k} m_i x_i = \\frac{m_1 x_1 + m_2 x_2 + \\cdots + m_k x_k}{n}$$</div>' +
+            '<p><strong>2. Trung vị $M_e$:</strong> Chia mẫu thành 2 phần bằng nhau (50% bên trái, 50% bên phải). Gọi $[u_m; u_{m+1})$ là nhóm đầu tiên có tần số tích lũy $\\ge \\frac{n}{2}$:</p>' +
+            '<div class="formula-block">$$M_e = u_m + \\frac{\\frac{n}{2} - C}{n_m}(u_{m+1} - u_m)$$</div>' +
+            '<p><strong>3. Tứ phân vị $Q_1, Q_2, Q_3$:</strong> Chia mẫu đã sắp xếp thành 4 phần bằng nhau (25%, 50%, 75%), trong đó $Q_2 = M_e$. Với $r \\in \\{1, 2, 3\\}$, gọi $[u_p; u_{p+1})$ là nhóm đầu tiên có tần số tích lũy $\\ge \\frac{r \\cdot n}{4}$:</p>' +
+            '<div class="formula-block">$$Q_r = u_p + \\frac{\\frac{r \\cdot n}{4} - C}{n_p}(u_{p+1} - u_p)$$</div>' +
+            '<p>Trong đó $C$ là tổng tần số của <strong>các nhóm đứng trước</strong> nhóm chứa $M_e$ (hoặc $Q_r$); $n_m$ (hay $n_p$) là tần số của <strong>chính nhóm đó</strong>.</p>' +
+            '<p><strong>4. Mốt $M_o$:</strong> Giá trị xuất hiện phổ biến nhất. Gọi $[u_m; u_{m+1})$ là nhóm có tần số $n_m$ lớn nhất:</p>' +
+            '<div class="formula-block">$$M_o = u_m + \\frac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})}(u_{m+1} - u_m)$$</div>' +
+            '<p><em>Quy ước biên:</em> Nếu nhóm đầu tiên có tần số lớn nhất thì đặt $n_0 = 0$; nếu nhóm cuối cùng lớn nhất thì đặt $n_{k+1} = 0$.</p>',
           methodsHtml:
+            '<p><strong>Ví dụ mẫu chuẩn 4 nhóm</strong> — Thời gian chờ khám (phút) của $40$ bệnh nhân:</p>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Thời gian (phút)</th><th>$[0; 5)$</th><th>$[5; 10)$</th><th>$[10; 15)$</th><th>$[15; 20)$</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td class="row-head">Giá trị đại diện $x_i$</td><td>$2{,}5$</td><td>$7{,}5$</td><td>$12{,}5$</td><td>$17{,}5$</td></tr>' +
+                '<tr><td class="row-head">Số bệnh nhân $m_i$</td><td>$6$</td><td>$14$</td><td>$12$</td><td>$8$</td></tr>' +
+                '<tr><td class="row-head">Tích lũy $cf_i$</td><td>$6$</td><td>$20$</td><td>$32$</td><td>$40$</td></tr>' +
+              '</tbody>' +
+            '</table></div>' +
             '<ul>' +
-            '<li><strong>Tìm nhóm chứa $M_e$:</strong> Nhóm đầu tiên có tần số tích lũy $\\ge \\frac{n}{2}$ (tương tự $\\frac{n}{4}$ cho $Q_1$, $\\frac{3n}{4}$ cho $Q_3$).</li>' +
-            '<li><strong>Tìm nhóm chứa Mốt $M_o$:</strong> Nhóm có tần số $n_m$ lớn nhất. Nếu nhóm đầu/cuối có tần số lớn nhất thì quy ước $n_0 = 0$ hoặc $n_{k+1} = 0$.</li>' +
+              '<li><strong>Số trung bình:</strong> $\\bar{x} = \\frac{6\\cdot 2{,}5 + 14\\cdot 7{,}5 + 12\\cdot 12{,}5 + 8\\cdot 17{,}5}{40} = \\frac{410}{40} = 10{,}25$ (phút).</li>' +
+              '<li><strong>Trung vị:</strong> $\\frac{n}{2} = 20 \\Rightarrow M_e \\in [5; 10)$ ($C = 6, n_m = 14, h = 5$): $M_e = 5 + \\frac{20 - 6}{14}\\cdot 5 = 10$ (phút).</li>' +
+              '<li><strong>Tứ phân vị:</strong> $Q_1$ ($\\frac{n}{4} = 10$) $\\in [5; 10) \\Rightarrow Q_1 = 5 + \\frac{10 - 6}{14}\\cdot 5 \\approx 6{,}43$; $Q_3$ ($\\frac{3n}{4} = 30$) $\\in [10; 15) \\Rightarrow Q_3 = 10 + \\frac{30 - 20}{12}\\cdot 5 \\approx 14{,}17$.</li>' +
+              '<li><strong>Mốt:</strong> Nhóm mốt là $[5; 10)$ ($n_m = 14, n_{m-1} = 6, n_{m+1} = 12$): $M_o = 5 + \\frac{14 - 6}{(14 - 6) + (14 - 12)}\\cdot 5 = 5 + 4 = 9$ (phút).</li>' +
+              '<li><strong>Ví dụ nhóm đầu có tần số lớn nhất ($n_0 = 0$):</strong> Cho $[0; 5): 12$, $[5; 10): 8$, $[10; 15): 4$. Vì nhóm đầu lớn nhất nên $n_0 = 0, n_m = 12, n_2 = 8 \\Rightarrow M_o = 0 + \\frac{12 - 0}{(12 - 0) + (12 - 8)}\\cdot 5 = 3{,}75$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Mở <strong>Trạm Toán Cụ → Tab A → Bộ tính Mẫu số liệu ghép nhóm</strong> để nhập bảng và xem toàn bộ bước thay số cho $\\bar{x}, M_e, Q_1, Q_3, M_o$.</p>',
-          trap: 'Lỗi mất điểm thường gặp: lấy $C$ bao gồm luôn tần số của nhóm chứa $M_e$ (đúng là chỉ cộng các nhóm <strong>đứng trước</strong> nhóm đó)!'
+            '<p>Nhập xong bảng $(x_i, m_i)$ trong <kbd>MENU</kbd> <kbd>6</kbd> <kbd>1</kbd>, bấm <kbd>AC</kbd> rồi bấm <kbd>OPTN</kbd> <kbd>2</kbd> (<strong>1-Variable Calc</strong>): màn hình đọc ngay <strong>$\\bar{x}$</strong>, tổng <strong>$\\sum x$</strong> và cỡ mẫu <strong>$n$</strong>.</p>' +
+            '<p>Mở <strong>Trạm Toán Cụ → Tab A → Mẫu ghép nhóm</strong> để kiểm chứng đầy đủ $\\bar{x}, M_e, Q_1, Q_3, M_o$ từng bước.</p>',
+          trap: 'Bẫy cực nặng: (1) Lấy $C$ cộng luôn cả tần số $n_m$ của chính nhóm chứa $M_e/Q_r$ (đúng ra $C$ chỉ cộng các nhóm <strong>đứng trước</strong>); (2) Khi nhóm đầu tiên có tần số lớn nhất lại bỏ sót hoặc báo không tính được Mốt (phải quy ước $n_0 = 0$!); (3) Viết nhầm tử số Mốt thành $n_m - n_{m+1}$ (phải là $n_m - n_{m-1}$).'
         }
       ],
       flashcards: [
-        { id: 'fc_ch3_1', front: 'Giá trị đại diện của nhóm $[a_i; b_i)$', back: '$x_i = \\frac{a_i + b_i}{2}$', note: 'VD: nhóm $[10; 20)$ có $x_i = 15$.', trap: 'Không lấy đầu mút trái.' },
-        { id: 'fc_ch3_2', front: 'Công thức số trung bình $\\bar{x}$', back: '$\\bar{x} = \\frac{n_1x_1 + n_2x_2 + \\cdots + n_kx_k}{n}$', note: 'Với $n = \\sum n_i$ là cỡ mẫu.', trap: 'Nhớ chia cho cỡ mẫu $n$, không phải chia số nhóm $k$.' },
-        { id: 'fc_ch3_3', front: 'Công thức trung vị $M_e$ ghép nhóm', back: '$M_e = u_m + \\frac{\\frac{n}{2} - C}{n_m}(u_{m+1} - u_m)$', note: '$C$ là tần số tích lũy trước nhóm $m$.', trap: 'Tuyệt đối không cộng $n_m$ vào $C$.' },
-        { id: 'fc_ch3_4', front: 'Vị trí $Q_1, Q_2, Q_3$', back: 'Lần lượt ứng với $\\frac{n}{4}, \\; \\frac{n}{2}, \\; \\frac{3n}{4}$', note: 'Luôn có $Q_2 = M_e$.', trap: 'Nhớ đổi đúng $\\frac{n}{4}$ và $\\frac{3n}{4}$.' },
-        { id: 'fc_ch3_5', front: 'Công thức Mốt $M_o$ ghép nhóm', back: '$M_o = u_m + \\frac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})}\\cdot h$', note: '$u_m$ là đầu trái của nhóm có tần số cao nhất $n_m$.', trap: 'Tử số là $n_m - n_{m-1}$ (bên trái), không phải $n_m - n_{m+1}$.' }
+        { id: 'fc_ch3_1', front: 'Giá trị đại diện của nhóm $[a_i; a_{i+1})$', back: '$x_i = \\frac{a_i + a_{i+1}}{2}$', note: 'Ví dụ: nhóm $[10; 20)$ có $x_i = 15$.', trap: 'Không lấy đầu mút trái $a_i$ để nhân tần số.' },
+        { id: 'fc_ch3_2', front: 'Độ dài nhóm $[a_i; a_{i+1})$', back: '$h_i = a_{i+1} - a_i$', note: 'Ví dụ: nhóm $[5; 10)$ có độ dài $h = 5$.', trap: 'Với bảng rời rạc $[1; 5], [6; 10]$ phải hiệu chỉnh biên trước khi trừ.' },
+        { id: 'fc_ch3_3', front: 'Quy tắc hiệu chỉnh biên số liệu rời rạc', back: '$[k_1; k_2] \\to [k_1 - 0{,}5; \\; k_2 + 0{,}5)$', note: 'Ví dụ: $[1; 5], [6; 10] \\to [0{,}5; 5{,}5), [5{,}5; 10{,}5)$.', trap: 'Quên hiệu chỉnh làm độ dài nhóm sai từ $5$ thành $4$.' },
+        { id: 'fc_ch3_4', front: 'Công thức số trung bình $\\bar{x}$ ghép nhóm', back: '$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^k m_i x_i$', note: 'Với $n = m_1 + m_2 + \\cdots + m_k$ là cỡ mẫu.', trap: 'Chia cho cỡ mẫu $n$, không phải chia số nhóm $k$.' },
+        { id: 'fc_ch3_5', front: 'Công thức trung vị $M_e$ ghép nhóm', back: '$M_e = u_m + \\frac{\\frac{n}{2} - C}{n_m}(u_{m+1} - u_m)$', note: '$C$ là tần số tích lũy **trước** nhóm chứa $M_e$.', trap: 'Tuyệt đối không cộng $n_m$ vào $C$.' },
+        { id: 'fc_ch3_6', front: 'Công thức tổng quát tứ phân vị $Q_r$ ($r = 1, 2, 3$)', back: '$Q_r = u_p + \\frac{\\frac{r \\cdot n}{4} - C}{n_p}(u_{p+1} - u_p)$', note: 'Trong đó $Q_2 = M_e$.', trap: 'Nhớ thay đúng $\\frac{n}{4}$ cho $Q_1$ và $\\frac{3n}{4}$ cho $Q_3$.' },
+        { id: 'fc_ch3_7', front: 'Vị trí nhóm chứa $Q_1, Q_2, Q_3$', back: 'Nhóm đầu tiên có $cf_i \\ge \\frac{n}{4}, \\; \\frac{n}{2}, \\; \\frac{3n}{4}$', note: 'Luôn lập cột tần số tích lũy $cf_i$ trước.', trap: 'Nếu $cf_i$ vừa đúng bằng $\\frac{n}{2}$ thì $M_e$ vẫn thuộc nhóm đó.' },
+        { id: 'fc_ch3_8', front: 'Công thức Mốt $M_o$ ghép nhóm', back: '$M_o = u_m + \\frac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})}(u_{m+1} - u_m)$', note: '$[u_m; u_{m+1})$ là nhóm có tần số $n_m$ lớn nhất.', trap: 'Tử số là $n_m - n_{m-1}$ (bên trái), không phải $n_m - n_{m+1}$.' },
+        { id: 'fc_ch3_9', front: 'Xử lí Mốt khi nhóm đầu tiên có tần số lớn nhất', back: 'Quy ước $n_0 = 0 \\Rightarrow M_o = u_1 + \\frac{n_1}{n_1 + (n_1 - n_2)}h$', note: 'Tương tự, nếu nhóm cuối lớn nhất thì đặt $n_{k+1} = 0$.', trap: 'Không được bỏ sót $n_0 = 0$.' },
+        { id: 'fc_ch3_10', front: 'Khi mẫu có giá trị ngoại lệ rất lớn/nhỏ, nên chọn đặc trưng nào?', back: 'Chọn **Trung vị** $M_e$ (ít bị kéo lệch)', note: 'Số trung bình $\\bar{x}$ bị ảnh hưởng mạnh bởi giá trị ngoại lệ.', trap: 'Không phải lúc nào $\\bar{x}$ cũng phản ánh tốt nhất.' }
       ],
       questions: [
         {
@@ -419,76 +464,188 @@
           stem: 'Giá trị đại diện của nhóm $[20; 30)$ là:',
           options: ['$20$', '$25$', '$30$', '$10$'],
           answer: 1,
-          hint: 'Lấy trung bình cộng 2 đầu mút.',
+          hint: 'Lấy trung bình cộng hai đầu mút $\\frac{a + b}{2}$.',
           trap: '$10$ là độ dài nhóm, không phải giá trị đại diện.',
           explanation: '$x_i = \\frac{20 + 30}{2} = 25$. Chọn **B**.'
         },
         {
           id: 'q_ch3_m2', type: 'mcq', difficulty: 'Thông hiểu',
-          stem: 'Mẫu số liệu có 3 nhóm: $[0; 10)$ tần số $4$, $[10; 20)$ tần số $10$, $[20; 30)$ tần số $6$. Nhóm chứa trung vị $M_e$ là:',
-          options: ['$[0; 10)$', '$[10; 20)$', '$[20; 30)$', 'Không xác định'],
+          stem: 'Một mẫu số liệu rời rạc gồm các nhóm điểm $[1; 5], [6; 10], [11; 15]$. Sau khi hiệu chỉnh biên thành nửa khoảng liên tiếp, nhóm thứ hai là:',
+          options: ['$[6; 10)$', '$[5{,}5; 10{,}5)$', '$[5; 10)$', '$[5{,}5; 11)$'],
           answer: 1,
-          hint: 'Tính $n = 20$, tìm nhóm đầu tiên có tần số tích lũy $\\ge \\frac{n}{2} = 10$.',
-          trap: 'Đừng nhầm trung vị với nhóm cuối.',
-          explanation: 'Cỡ mẫu $n = 4 + 10 + 6 = 20$, $\\frac{n}{2} = 10$. Tích lũy: $4, 14, 20 \\Rightarrow M_e \\in [10; 20)$. Chọn **B**.'
+          hint: 'Lấy đầu trái trừ $0{,}5$ và đầu phải cộng $0{,}5$.',
+          trap: 'Đừng giữ nguyên $[6; 10)$ vì sẽ bị hở khoảng từ $5$ đến $6$.',
+          explanation: 'Hiệu chỉnh biên: $6 - 0{,}5 = 5{,}5$ và $10 + 0{,}5 = 10{,}5$, được nhóm $[5{,}5; 10{,}5)$ có độ dài $h = 5$. Chọn **B**.'
         },
         {
           id: 'q_ch3_m3', type: 'mcq', difficulty: 'Thông hiểu',
-          stem: 'Trong mẫu số liệu ở câu trên ($n=20$: $[0;10):4, [10;20):10, [20;30):6$), số trung bình $\\bar{x}$ bằng:',
+          stem: 'Cho bảng phân bố tần số ghép nhóm sau. Nhóm chứa trung vị $M_e$ là:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[0; 10)$</th><th>$[10; 20)$</th><th>$[20; 30)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số $m_i$</td><td>$4$</td><td>$10$</td><td>$6$</td></tr></tbody></table>',
+          options: ['$[0; 10)$', '$[10; 20)$', '$[20; 30)$', 'Không xác định'],
+          answer: 1,
+          hint: 'Tính $n = 20$ và cột tích lũy $cf_i$: $4, 14, 20$.',
+          trap: 'Nhóm chứa $M_e$ là nhóm đầu tiên có $cf_i \\ge \\frac{n}{2} = 10$.',
+          explanation: 'Cỡ mẫu $n = 4 + 10 + 6 = 20 \\Rightarrow \\frac{n}{2} = 10$. Vì $cf_1 = 4 < 10 \\le cf_2 = 14$ nên $M_e \\in [10; 20)$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch3_m4', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Với bảng tần số ghép nhóm dưới đây, số trung bình $\\bar{x}$ bằng:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[0; 10)$</th><th>$[10; 20)$</th><th>$[20; 30)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số $m_i$</td><td>$4$</td><td>$10$</td><td>$6$</td></tr></tbody></table>',
           options: ['$15$', '$16$', '$17$', '$18$'],
           answer: 1,
           hint: 'Giá trị đại diện lần lượt là $5, 15, 25$.',
-          trap: 'Chia cho $n = 20$, không phải chia cho $3$.',
-          explanation: '$\\bar{x} = \\frac{4\\cdot 5 + 10\\cdot 15 + 6\\cdot 25}{20} = \\frac{20 + 150 + 150}{20} = \\frac{320}{20} = 16$. Chọn **B**.'
+          trap: 'Chia cho cỡ mẫu $n = 20$, không chia cho số nhóm $3$.',
+          explanation: '$\\bar{x} = \\frac{4 \\cdot 5 + 10 \\cdot 15 + 6 \\cdot 25}{20} = \\frac{20 + 150 + 150}{20} = \\frac{320}{20} = 16$. Chọn **B**.'
         },
         {
-          id: 'q_ch3_m4', type: 'mcq', difficulty: 'Vận dụng',
-          stem: 'Với cùng bảng tần số $[0;10):4, [10;20):10, [20;30):6$, mốt $M_o$ của mẫu số liệu bằng:',
+          id: 'q_ch3_m5', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Với cùng bảng tần số ở trên ($[0; 10): 4$, $[10; 20): 10$, $[20; 30): 6$), mốt $M_o$ bằng:',
           options: ['$14$', '$15$', '$16$', '$18$'],
           answer: 2,
-          hint: 'Nhóm mốt là $[10; 20)$ với $n_m = 10, n_{m-1} = 4, n_{m+1} = 6$.',
-          trap: 'Tử số là $10 - 4 = 6$, mẫu là $(10-4)+(10-6) = 10$.',
+          hint: 'Nhóm mốt là $[10; 20)$ có $n_m = 10, n_{m-1} = 4, n_{m+1} = 6, h = 10$.',
+          trap: 'Tử số là $n_m - n_{m-1} = 6$, mẫu số là $6 + 4 = 10$.',
           explanation: '$M_o = 10 + \\frac{10 - 4}{(10 - 4) + (10 - 6)}\\cdot 10 = 10 + \\frac{6}{10}\\cdot 10 = 16$. Chọn **C**.'
         },
         {
+          id: 'q_ch3_m6', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Một mẫu số liệu có tần số cao nhất rơi vào **nhóm đầu tiên** như bảng sau. Mốt $M_o$ của mẫu số liệu bằng:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[0; 5)$</th><th>$[5; 10)$</th><th>$[10; 15)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số $m_i$</td><td>$12$</td><td>$8$</td><td>$4$</td></tr></tbody></table>',
+          options: ['$2{,}5$', '$3{,}75$', '$3{,}33$', '$1{,}25$'],
+          answer: 1,
+          hint: 'Vì nhóm đầu lớn nhất nên quy ước $n_0 = 0$.',
+          trap: 'Nhiều bạn bỏ quên quy ước $n_0 = 0$ nên không tính được tử số.',
+          explanation: 'Áp dụng công thức với $n_0 = 0, n_1 = 12, n_2 = 8, h = 5$: $M_o = 0 + \\frac{12 - 0}{(12 - 0) + (12 - 8)}\\cdot 5 = \\frac{12}{16}\\cdot 5 = 3{,}75$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch3_m7', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Cho mẫu số liệu về thời gian đi học của $40$ học sinh. Nhóm chứa tứ phân vị thứ ba $Q_3$ là:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Phút</th><th>$[0; 5)$</th><th>$[5; 10)$</th><th>$[10; 15)$</th><th>$[15; 20)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Số HS</td><td>$6$</td><td>$14$</td><td>$12$</td><td>$8$</td></tr></tbody></table>',
+          options: ['$[0; 5)$', '$[5; 10)$', '$[10; 15)$', '$[15; 20)$'],
+          answer: 2,
+          hint: 'Tính $\\frac{3n}{4} = 30$ và dò cột tích lũy $6, 20, 32, 40$.',
+          trap: 'Đừng nhầm $Q_3$ với $Q_1$ ($\\frac{n}{4} = 10$).',
+          explanation: 'Ta có $\\frac{3n}{4} = \\frac{3 \\cdot 40}{4} = 30$. Vì $cf_2 = 20 < 30 \\le cf_3 = 32$ nên $Q_3 \\in [10; 15)$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch3_m8', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Khi thu nhập của một nhóm nhân viên có 1 người hưởng lương cao bất thường (giá trị ngoại lệ), số đặc trưng nào đại diện tốt nhất cho mức thu nhập điển hình?',
+          options: ['Số trung bình $\\bar{x}$', 'Trung vị $M_e$', 'Tổng các giá trị đại diện', 'Cỡ mẫu $n$'],
+          answer: 1,
+          hint: 'Số trung bình dễ bị kéo lệch bởi giá trị quá lớn.',
+          trap: 'Đừng máy móc luôn chọn $\\bar{x}$.',
+          explanation: 'Trung vị $M_e$ chỉ phụ thuộc thứ tự sắp xếp nên không bị ảnh hưởng bởi giá trị ngoại lệ. Chọn **B**.'
+        },
+        {
           id: 'q_ch3_tf1', type: 'true_false', difficulty: 'Vận dụng',
-          stem: 'Thời gian chờ khám bệnh (phút) của 40 bệnh nhân: $[0;5): 6$, $[5;10): 14$, $[10;15): 12$, $[15;20): 8$. Xét tính đúng sai:',
+          stem: 'Thời gian chờ khám bệnh (phút) của $40$ bệnh nhân được thống kê như bảng sau. Xét tính đúng sai của các mệnh đề:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Thời gian</th><th>$[0; 5)$</th><th>$[5; 10)$</th><th>$[10; 15)$</th><th>$[15; 20)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Số bệnh nhân</td><td>$6$</td><td>$14$</td><td>$12$</td><td>$8$</td></tr></tbody></table>',
           statements: [
-            { label: 'a', text: 'Nhóm chứa mốt là $[5; 10)$.', answer: true, explain: 'Tần số lớn nhất là $14$ thuộc nhóm $[5; 10)$.' },
-            { label: 'b', text: 'Nhóm chứa trung vị $M_e$ là $[10; 15)$.', answer: false, explain: 'Tần số tích lũy đến hết nhóm $[5;10)$ là $6+14 = 20 = \\frac{n}{2}$, nên $M_e \\in [5; 10)$.' },
+            { label: 'a', text: 'Nhóm chứa mốt là $[5; 10)$ và giá trị mốt là $M_o = 9$.', answer: true, explain: 'Tần số lớn nhất $n_m = 14$ ở $[5; 10)$: $M_o = 5 + \\frac{14-6}{(14-6)+(14-12)}\\cdot 5 = 9$.' },
+            { label: 'b', text: 'Nhóm chứa trung vị $M_e$ là $[10; 15)$.', answer: false, explain: 'Tần số tích lũy hết nhóm $[5; 10)$ là $6 + 14 = 20 = \\frac{n}{2}$, nên $M_e \\in [5; 10)$.' },
             { label: 'c', text: 'Tứ phân vị thứ nhất $Q_1$ thuộc nhóm $[5; 10)$.', answer: true, explain: '$\\frac{n}{4} = 10$, tích lũy $6 < 10 \\le 20 \\Rightarrow Q_1 \\in [5; 10)$.' },
-            { label: 'd', text: 'Giá trị $Q_3 = 15$.', answer: false, explain: '$\\frac{3n}{4} = 30$, tích lũy $20 < 30 \\le 32 \\Rightarrow Q_3 = 10 + \\frac{30-20}{12}\\cdot 5 \\approx 14{,}17$.' }
+            { label: 'd', text: 'Số trung bình của mẫu số liệu là $\\bar{x} = 10{,}25$ phút.', answer: true, explain: '$\\bar{x} = \\frac{6\\cdot 2{,}5 + 14\\cdot 7{,}5 + 12\\cdot 12{,}5 + 8\\cdot 17{,}5}{40} = \\frac{410}{40} = 10{,}25$.' }
           ],
-          trap: 'Khi tần số tích lũy vừa bằng $\\frac{n}{2}$ thì $M_e$ thuộc nhóm đó (lấy đầu mút phải $= 10$).',
-          explanation: 'Kết quả: a Đúng, b Sai, c Đúng, d Sai.'
+          trap: 'Khi tần số tích lũy đúng bằng $\\frac{n}{2}$ thì $M_e$ thuộc chính nhóm đó (không nhảy sang nhóm kế tiếp).',
+          explanation: 'Kết quả: a Đúng, b Sai, c Đúng, d Đúng.'
+        },
+        {
+          id: 'q_ch3_tf2', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Điểm kiểm tra (làm tròn số nguyên) của $16$ học sinh được ghi nhận theo bảng rời rạc dưới đây. Xét tính đúng sai:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Điểm</th><th>$[1; 5]$</th><th>$[6; 10]$</th><th>$[11; 15]$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Số HS</td><td>$4$</td><td>$8$</td><td>$4$</td></tr></tbody></table>',
+          statements: [
+            { label: 'a', text: 'Sau khi hiệu chỉnh biên, nhóm thứ hai là $[5{,}5; 10{,}5)$ có độ dài $h = 5$.', answer: true, explain: 'Hiệu chỉnh mở rộng $0{,}5$ mỗi phía: $10{,}5 - 5{,}5 = 5$.' },
+            { label: 'b', text: 'Số trung bình của mẫu là $\\bar{x} = 8$.', answer: true, explain: 'Giá trị đại diện là $3, 8, 13 \\Rightarrow \\bar{x} = \\frac{4\\cdot 3 + 8\\cdot 8 + 4\\cdot 13}{16} = \\frac{128}{16} = 8$.' },
+            { label: 'c', text: 'Giá trị $Q_1 = 5{,}5$ và $Q_3 = 10{,}5$.', answer: true, explain: '$Q_1 = 0{,}5 + \\frac{4-0}{4}\\cdot 5 = 5{,}5$; $Q_3 = 5{,}5 + \\frac{12-4}{8}\\cdot 5 = 10{,}5$.' },
+            { label: 'd', text: 'Trung vị của mẫu bằng $10$.', answer: false, explain: '$M_e = 5{,}5 + \\frac{8-4}{8}\\cdot 5 = 8$ (không phải $10$).' }
+          ],
+          trap: 'Bắt buộc hiệu chỉnh biên $[1; 5] \\to [0{,}5; 5{,}5)$ trước khi tính $Q_1, M_e, Q_3$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
         },
         {
           id: 'q_ch3_s1', type: 'short_answer', difficulty: 'Thông hiểu',
-          stem: 'Cho mẫu: $[0;10): 4$, $[10;20): 10$, $[20;30): 6$. Tính trung vị $M_e$.',
+          stem: 'Tính trung vị $M_e$ của mẫu số liệu ghép nhóm sau:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[0; 10)$</th><th>$[10; 20)$</th><th>$[20; 30)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số</td><td>$4$</td><td>$10$</td><td>$6$</td></tr></tbody></table>',
           answer: 16, tolerance: 0.01,
-          hint: '$n = 20$, $\\frac{n}{2} = 10$, nhóm chứa $M_e$ là $[10; 20)$, $C = 4, n_m = 10$.',
-          trap: 'Không cộng $10$ vào $C$; $C$ chỉ bằng $4$.',
-          explanation: '$M_e = 10 + \\frac{10 - 4}{10}\\cdot 10 = 16$. Đáp số: **16**.'
+          hint: '$n = 20, \\frac{n}{2} = 10$, nhóm chứa $M_e$ là $[10; 20)$ với $C = 4, n_m = 10$.',
+          trap: 'Không cộng $10$ vào $C$; $C$ chỉ là tần số tích lũy của nhóm đứng trước ($C = 4$).',
+          explanation: '$M_e = 10 + \\frac{10 - 4}{10}\\cdot 10 = 10 + 6 = 16$. Đáp số: **16**.'
         },
         {
           id: 'q_ch3_s2', type: 'short_answer', difficulty: 'Vận dụng',
-          stem: 'Cho mẫu: $[0;4): 2$, $[4;8): 6$, $[8;12): 2$. Tính số trung bình $\\bar{x}$.',
+          stem: 'Tính số trung bình $\\bar{x}$ của mẫu số liệu ghép nhóm sau:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[0; 4)$</th><th>$[4; 8)$</th><th>$[8; 12)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số</td><td>$2$</td><td>$6$</td><td>$2$</td></tr></tbody></table>',
           answer: 6, tolerance: 0.01,
-          hint: 'Bảng đối xứng quanh nhóm giữa $[4; 8)$ có giá trị đại diện bằng $6$.',
-          trap: 'Đừng quên nhân với $n_i$ trước khi chia $n=10$.',
+          hint: 'Giá trị đại diện lần lượt là $2, 6, 10$; cỡ mẫu $n = 10$.',
+          trap: 'Đừng quên nhân tần số $m_i$ với $x_i$ trước khi chia cho $n = 10$.',
           explanation: '$\\bar{x} = \\frac{2\\cdot 2 + 6\\cdot 6 + 2\\cdot 10}{10} = \\frac{60}{10} = 6$. Đáp số: **6**.'
         },
         {
+          id: 'q_ch3_s3', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Tính tứ phân vị thứ nhất $Q_1$ của mẫu số liệu ghép nhóm sau:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[10; 20)$</th><th>$[20; 30)$</th><th>$[30; 40)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số</td><td>$4$</td><td>$10$</td><td>$6$</td></tr></tbody></table>',
+          answer: 21, tolerance: 0.01,
+          hint: '$n = 20 \\Rightarrow \\frac{n}{4} = 5$. Nhóm chứa $Q_1$ là $[20; 30)$ với $C = 4, n_p = 10$.',
+          trap: 'Dùng $\\frac{n}{4} = 5$, đừng nhầm với $\\frac{n}{2} = 10$.',
+          explanation: '$Q_1 = 20 + \\frac{5 - 4}{10}\\cdot 10 = 20 + 1 = 21$. Đáp số: **21**.'
+        },
+        {
+          id: 'q_ch3_s4', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Tính mốt $M_o$ của mẫu số liệu có nhóm đầu tiên đạt tần số lớn nhất (nhập dạng số thập phân):',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[0; 5)$</th><th>$[5; 10)$</th><th>$[10; 15)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số</td><td>$12$</td><td>$8$</td><td>$4$</td></tr></tbody></table>',
+          answer: 3.75, tolerance: 0.01,
+          hint: 'Quy ước $n_0 = 0$, $n_m = 12, n_2 = 8, h = 5$.',
+          trap: 'Phải đặt $n_0 = 0$ khi nhóm đầu là nhóm mốt.',
+          explanation: '$M_o = 0 + \\frac{12 - 0}{(12 - 0) + (12 - 8)}\\cdot 5 = \\frac{12}{16}\\cdot 5 = 3{,}75$. Khi thi thật tô **3,75**.'
+        },
+        {
           id: 'q_ch3_e1', type: 'essay', difficulty: 'Vận dụng',
-          stem: 'Tính $Q_1, M_e, M_o$ của bảng: $[10;20): 4$, $[20;30): 8$, $[30;40): 4$.',
-          hint: 'Cỡ mẫu $n = 16$, tích lũy: $4, 12, 16$.',
+          stem: 'Tính đầy đủ số trung bình $\\bar{x}$, tứ phân vị $Q_1, M_e, Q_3$ và mốt $M_o$ của mẫu số liệu ghép nhóm sau:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[10; 20)$</th><th>$[20; 30)$</th><th>$[30; 40)$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Tần số</td><td>$4$</td><td>$8$</td><td>$4$</td></tr></tbody></table>',
+          hint: 'Cỡ mẫu $n = 16$, tích lũy: $4, 12, 16$. Giá trị đại diện: $15, 25, 35$.',
           trap: 'Khi tần số tích lũy đúng bằng $\\frac{n}{4} = 4$, thay vào công thức cho $Q_1 = 20$.',
           rubric: [
-            'Tính $n = 16$, xác định đúng các nhóm chứa $Q_1, M_e, M_o$ (0,25đ)',
-            'Tính đúng $Q_1 = 20$ và $M_e = 25$ (0,5đ)',
-            'Tính đúng $M_o = 25$ (0,25đ)'
+            'Lập giá trị đại diện $15, 25, 35$, tính $n = 16$ và $\\bar{x} = 25$ (0,25đ)',
+            'Tính đúng $Q_1 = 20$, $M_e = 25$, $Q_3 = 30$ (0,5đ)',
+            'Tính đúng $M_o = 25$ và nhận xét phân bố đối xứng (0,25đ)'
           ],
-          explanation: '$Q_1 = 10 + \\frac{4-0}{4}\\cdot 10 = 20$; $M_e = 20 + \\frac{8-4}{8}\\cdot 10 = 25$; $M_o = 20 + \\frac{8-4}{(8-4)+(8-4)}\\cdot 10 = 25$.'
+          explanation: '$\\bar{x} = \\frac{4\\cdot 15 + 8\\cdot 25 + 4\\cdot 35}{16} = 25$; $Q_1 = 10 + \\frac{4-0}{4}\\cdot 10 = 20$; $M_e = 20 + \\frac{8-4}{8}\\cdot 10 = 25$; $Q_3 = 20 + \\frac{12-4}{8}\\cdot 10 = 30$; $M_o = 20 + \\frac{8-4}{(8-4)+(8-4)}\\cdot 10 = 25$.'
+        },
+        {
+          id: 'q_ch3_e2', type: 'essay', difficulty: 'Vận dụng',
+          stem: 'Hãy hiệu chỉnh biên bảng số liệu rời rạc về số lỗi chính tả dưới đây rồi tính $\\bar{x}$ và $M_e$:',
+          tableHtml:
+            '<table class="stats-table"><thead><tr><th>Số lỗi</th><th>$[1; 5]$</th><th>$[6; 10]$</th><th>$[11; 15]$</th></tr></thead>' +
+            '<tbody><tr><td class="row-head">Số bài</td><td>$4$</td><td>$8$</td><td>$4$</td></tr></tbody></table>',
+          hint: 'Chuyển thành $[0{,}5; 5{,}5)$, $[5{,}5; 10{,}5)$, $[10{,}5; 15{,}5)$ với $h = 5$.',
+          trap: 'Đừng quên hiệu chỉnh biên $0{,}5$ trước khi áp dụng công thức $M_e$.',
+          rubric: [
+            'Hiệu chỉnh biên đúng 3 nửa khoảng và độ dài $h = 5$ (0,3đ)',
+            'Tính đúng $x_i = 3, 8, 13$ và $\\bar{x} = 8$ (0,35đ)',
+            'Tính đúng $M_e = 5{,}5 + \\frac{8-4}{8}\\cdot 5 = 8$ (0,35đ)'
+          ],
+          explanation: 'Hiệu chỉnh biên được $[0{,}5; 5{,}5): 4$, $[5{,}5; 10{,}5): 8$, $[10{,}5; 15{,}5): 4$ ($n = 16, h = 5$). Trung bình $\\bar{x} = \\frac{4\\cdot 3 + 8\\cdot 8 + 4\\cdot 13}{16} = 8$. Trung vị $M_e = 5{,}5 + \\frac{8-4}{8}\\cdot 5 = 8$.'
         }
       ]
     },
@@ -500,130 +657,220 @@
       semester: 'HK I',
       title: 'Quan hệ song song trong không gian',
       category: 'Hình học & Đo lường',
-      subtitle: 'Giao tuyến, hai đường thẳng/mặt phẳng song song, thiết diện và phép chiếu song song',
+      subtitle: 'Giao tuyến, giao điểm, hai đường/mặt phẳng song song, Thalès, thiết diện và phép chiếu song song',
       lessons: [
         {
           id: 'ch4_l10',
           lessonNumber: 10,
           title: 'Bài 10: Đường thẳng và mặt phẳng trong không gian',
           theoryHtml:
-            '<p>Các cách xác định một mặt phẳng duy nhất: (1) Ba điểm không thẳng hàng; (2) Một điểm và một đường thẳng không đi qua nó; (3) Hai đường thẳng cắt nhau; (4) Hai đường thẳng song song.</p>' +
-            '<p><strong>Giao tuyến của 2 mặt phẳng:</strong> Muốn tìm $d = (P) \\cap (Q)$, ta tìm 2 điểm chung phân biệt $A, B$; khi đó $d = AB$.</p>',
+            '<p><strong>6 tính chất thừa nhận cốt lõi:</strong> (1) Có 1 đường thẳng đi qua 2 điểm phân biệt; (2) Có 1 mặt phẳng đi qua 3 điểm không thẳng hàng; (3) Tồn tại 4 điểm không đồng phẳng; (4) Nếu 2 mp phân biệt có 1 điểm chung thì có 1 đường thẳng chung duy nhất (giao tuyến); (5) Đường thẳng có 2 điểm thuộc $(P)$ thì nằm trọn trong $(P)$; (6) Trên mỗi mp, mọi kết quả hình học phẳng đều đúng.</p>' +
+            '<p><strong>3 cách xác định mặt phẳng duy nhất:</strong> (1) Qua 3 điểm không thẳng hàng; (2) Qua 1 đường thẳng và 1 điểm không thuộc nó; (3) Qua 2 đường thẳng cắt nhau. <em>(Hệ quả: 2 đường thẳng song song cũng xác định duy nhất 1 mp).</em></p>' +
+            '<p><strong>Hình chóp &amp; Tứ diện:</strong> Hình chóp $S.A_1A_2\\dots A_n$ có đáy là đa giác $n$ cạnh và $n$ mặt bên là tam giác. Tứ diện $S.ABC$ là hình chóp tam giác (4 đỉnh, 4 mặt, 6 cạnh).</p>',
           methodsHtml:
             '<ul>' +
-            '<li><strong>Tìm giao điểm $I = d \\cap (P)$:</strong> Chọn mặt phẳng phụ $(Q) \\supset d$, tìm giao tuyến $\\Delta = (Q) \\cap (P)$, khi đó $I = d \\cap \\Delta$.</li>' +
-            '<li><strong>Chứng minh 3 điểm thẳng hàng:</strong> Chứng minh cả 3 điểm cùng thuộc 2 mặt phẳng phân biệt (nên cùng thuộc giao tuyến).</li>' +
+              '<li><strong>Tìm giao tuyến $d = (P) \\cap (Q)$:</strong> Tìm 2 điểm chung phân biệt $A, B \\in (P) \\cap (Q) \\Rightarrow d = AB$.</li>' +
+              '<li><strong>Tìm giao điểm $I = d \\cap (P)$ (3 bước):</strong> (B1) Chọn mp phụ $(Q) \\supset d$; (B2) Tìm giao tuyến $\\Delta = (Q) \\cap (P)$; (B3) Trong $(Q)$, gọi $I = d \\cap \\Delta \\Rightarrow I = d \\cap (P)$.</li>' +
+              '<li><strong>Chứng minh 3 điểm thẳng hàng:</strong> Chứng minh cả 3 điểm cùng thuộc 2 mặt phẳng phân biệt (nên cùng nằm trên giao tuyến).</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Mở <strong>Phòng Hình Không Gian 3D</strong> trong tab Học để xoay hình chóp và xem từng bước kẻ giao tuyến, mặt phẳng phụ.</p>',
-          trap: 'Trong không gian, không được cho hai đường thẳng tự ý cắt nhau nếu chúng <strong>không cùng nằm trong một mặt phẳng</strong> (chéo nhau).',
-          labLink: { tab: 'solid3d', mode: 'intersection', label: 'Mở mô hình 3D Giao tuyến' }
+            '<p>Mở <strong>Phòng Hình Không Gian 3D → Mô hình 1 (Giao tuyến &amp; giao điểm)</strong> để xoay hình chóp $S.ABCD$, đối chiếu nét liền/nét đứt và từng bước nối đường chéo $AC, BD$ cắt nhau tại $O$.</p>',
+          trap: 'Bẫy ngộ nhận đồng phẳng: Trong không gian, tuyệt đối KHÔNG được tùy tiện cho hai đường thẳng cắt nhau khi chưa chứng minh chúng <strong>cùng nằm trong một mặt phẳng</strong>!',
+          labLink: { tab: 'solid3d', mode: 'intersection', label: 'Mở 3D: Giao tuyến & Giao điểm' }
         },
         {
           id: 'ch4_l11',
           lessonNumber: 11,
           title: 'Bài 11: Hai đường thẳng song song',
           theoryHtml:
-            '<p>Hai đường thẳng $a, b$ trong không gian có 4 vị trí tương đối: <strong>trùng nhau, cắt nhau, song song, chéo nhau</strong>.</p>' +
-            '<p><strong>Định lí về giao tuyến của 3 mặt phẳng:</strong> Nếu 3 mặt phẳng đôi một cắt nhau theo 3 giao tuyến phân biệt $a, b, c$ thì $a, b, c$ <em>hoặc đồng quy, hoặc đôi một song song</em>.</p>',
+            '<p><strong>4 vị trí tương đối của 2 đường thẳng $a, b$ trong không gian:</strong></p>' +
+            '<ul>' +
+              '<li><strong>Đồng phẳng (cùng thuộc 1 mp):</strong> trùng nhau, cắt nhau (1 điểm chung), hoặc song song (không có điểm chung).</li>' +
+              '<li><strong>Không đồng phẳng:</strong> <strong>chéo nhau</strong> (không có điểm chung và không có mp nào chứa cả hai).</li>' +
+            '</ul>' +
+            '<p><strong>Tính chất bắc cầu:</strong> Nếu $a \\parallel c$ và $b \\parallel c$ thì $a \\parallel b$ (hoặc trùng).</p>' +
+            '<p><strong>Định lí về giao tuyến của 3 mặt phẳng:</strong> Nếu 3 mp phân biệt đôi một cắt nhau theo 3 giao tuyến phân biệt $a, b, c$ thì $a, b, c$ <em>hoặc đồng quy, hoặc đôi một song song</em>.</p>' +
+            '<div class="formula-block">$$\\begin{cases} a \\subset (P),\\; b \\subset (Q) \\\\ a \\parallel b \\\\ (P) \\cap (Q) = c \\end{cases} \\implies c \\parallel a \\parallel b$$</div>',
           methodsHtml:
             '<ul>' +
-            '<li><strong>Hệ quả tìm giao tuyến:</strong> Nếu $(P)$ chứa $a$, $(Q)$ chứa $b$, $a \\parallel b$ và $(P) \\cap (Q) = c$ thì $c \\parallel a \\parallel b$ (hoặc trùng).</li>' +
-            '<li>Dùng đường trung bình trong tam giác hoặc định lí Thalès để chứng minh hai đường song song.</li>' +
+              '<li><strong>4 cách chứng minh $a \\parallel b$:</strong> (1) Đưa vào 1 mp dùng đường trung bình / định lí Thalès phẳng / hình bình hành; (2) Tính chất bắc cầu qua đường thứ ba; (3) Hệ quả định lí giao tuyến 3 mp; (4) Giao tuyến của 2 mp song song với 1 mp thứ ba.</li>' +
+              '<li><strong>Ví dụ mẫu:</strong> Hình chóp $S.ABCD$ đáy hình bình hành: vì $S \\in (SAB) \\cap (SCD)$ và $AB \\parallel CD$ nên giao tuyến $(SAB) \\cap (SCD)$ là đường thẳng qua $S$ và song song với $AB, CD$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Khi kẻ hình không gian: cạnh nhìn thấy vẽ nét liền, cạnh bị khuất vẽ nét đứt — đối chiếu trực tiếp bằng thuật toán pháp tuyến trong Phòng 3D.</p>',
-          trap: 'Ngộ nhận kinh điển: "Hai đường thẳng không cắt nhau trong không gian thì song song" — <strong>SAI</strong>, vì chúng có thể <strong>chéo nhau</strong>!'
+            '<p>Trong Phòng 3D, quan sát hình chóp $S.ABCD$ từ nhiều góc để thấy rõ các cặp cạnh <strong>chéo nhau</strong> (như $SA$ và $BC$, $SB$ và $CD$) không bao giờ cắt nhau.</p>',
+          trap: 'Ngộ nhận kinh điển: "Hai đường thẳng không cắt nhau trong không gian thì song song" — <strong>SAI</strong>! Chúng có thể <strong>chéo nhau</strong>.',
+          labLink: { tab: 'solid3d', mode: 'intersection', label: 'Mở 3D: Giao tuyến song song' }
         },
         {
           id: 'ch4_l12',
           lessonNumber: 12,
           title: 'Bài 12: Đường thẳng và mặt phẳng song song',
           theoryHtml:
-            '<p><strong>Định lí dấu hiệu:</strong> Nếu $d \\not\\subset (P)$ và $d \\parallel d\'$ với $d\' \\subset (P)$ thì $d \\parallel (P)$.</p>' +
-            '<p><strong>Tính chất:</strong> Nếu $d \\parallel (P)$, mặt phẳng $(Q) \\supset d$ cắt $(P)$ theo giao tuyến $\\Delta$ thì $\\Delta \\parallel d$.</p>',
+            '<p>3 vị trí tương đối giữa đường thẳng $d$ và mp $(\\alpha)$: $d$ nằm trong $(\\alpha)$, $d$ cắt $(\\alpha)$ tại 1 điểm, hoặc $d \\parallel (\\alpha)$ (không có điểm chung).</p>' +
+            '<div class="formula-block">$$\\text{Dấu hiệu: } \\begin{cases} d \\not\\subset (\\alpha) \\\\ d \\parallel d\' \\subset (\\alpha) \\end{cases} \\implies d \\parallel (\\alpha)$$</div>' +
+            '<div class="formula-block">$$\\text{Tính chất: } \\begin{cases} d \\parallel (\\alpha) \\\\ d \\subset (\\beta) \\\\ (\\beta) \\cap (\\alpha) = \\Delta \\end{cases} \\implies \\Delta \\parallel d$$</div>' +
+            '<p><strong>Hệ quả:</strong> Nếu 2 mặt phẳng phân biệt cùng song song với đường thẳng $d$ thì giao tuyến của chúng (nếu có) cũng song song với $d$.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Dựng thiết diện song song với đường thẳng $d$: qua điểm $M$ thuộc thiết diện, kẻ đường thẳng song song với $d$ nằm trong mặt phẳng tương ứng.</li>' +
+              '<li><strong>Dựng thiết diện song song với đường thẳng $d$ (3 bước):</strong> (B1) Xác định điểm chung $M$ thuộc thiết diện và mặt phẳng chứa $d$; (B2) Qua $M$, kẻ đường thẳng song song với $d$ cắt các cạnh của mặt đó; (B3) Lặp lại cho các mặt kế tiếp đến khi khép kín đa giác thiết diện.</li>' +
+              '<li>Áp dụng chứng minh đường thẳng song song mặt phẳng bằng đường trung bình trong tam giác (VD: $MN$ là đường trung bình $\\triangle SAD \\Rightarrow MN \\parallel AD \\parallel BC \\Rightarrow MN \\parallel (SBC)$).</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Dùng <strong>Mô hình 2 (Thiết diện)</strong> trong Phòng 3D để quan sát các cạnh thiết diện song song.</p>',
-          trap: 'Quên điều kiện $d \\not\\subset (P)$ khi kết luận $d \\parallel (P)$.',
-          labLink: { tab: 'solid3d', mode: 'section', label: 'Mở mô hình 3D Thiết diện' }
+            '<p>Mở <strong>Phòng Hình Không Gian 3D → Mô hình 2 (Thiết diện song song)</strong> để xem mặt phẳng cắt bán trong suốt và từng bước kẻ song song.</p>',
+          trap: 'Hay quên ghi điều kiện bắt buộc $d \\not\\subset (\\alpha)$ khi áp dụng dấu hiệu nhận biết $d \\parallel (\\alpha)$!',
+          labLink: { tab: 'solid3d', mode: 'section', label: 'Mở 3D: Dựng thiết diện song song' }
         },
         {
           id: 'ch4_l13',
           lessonNumber: 13,
           title: 'Bài 13: Hai mặt phẳng song song',
           theoryHtml:
-            '<p><strong>Dấu hiệu:</strong> Nếu $(P)$ chứa <strong>hai đường thẳng cắt nhau</strong> $a, b$ cùng song song với $(Q)$ thì $(P) \\parallel (Q)$.</p>' +
-            '<p><strong>Tính chất:</strong> Một mặt phẳng thứ ba $(R)$ cắt hai mặt phẳng song song $(P), (Q)$ theo hai giao tuyến song song với nhau.</p>' +
-            '<p><strong>Định lí Thalès trong không gian:</strong> Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ.</p>',
+            '<p>Hai mp $(P), (Q)$ gọi là song song nếu chúng không có điểm chung. Kí hiệu: $(P) \\parallel (Q)$.</p>' +
+            '<div class="formula-block">$$\\begin{cases} a, b \\subset (P),\\; a \\cap b = \\{I\\} \\\\ a \\parallel (Q),\\; b \\parallel (Q) \\end{cases} \\implies (P) \\parallel (Q)$$</div>' +
+            '<p><strong>Tính chất giao tuyến:</strong> Nếu $(P) \\parallel (Q)$ và mp $(R)$ cắt $(P)$ theo giao tuyến $a$ thì $(R)$ cũng cắt $(Q)$ theo giao tuyến $b$ với $a \\parallel b$.</p>' +
+            '<div class="formula-block">$$\\text{Định lí Thalès không gian: } \\frac{AB}{A\'B\'} = \\frac{BC}{B\'C\'} = \\frac{AC}{A\'C\'}$$</div>' +
+            '<p>(Khi 3 mp đôi một song song chắn trên hai cát tuyến bất kì các đoạn tương ứng $AB, BC, AC$ và $A\'B\', B\'C\', A\'C\'$.)</p>' +
+            '<p><strong>Hình lăng trụ, hình hộp &amp; hình chóp cụt:</strong> Lăng trụ có 2 đáy là đa giác bằng nhau nằm trên 2 mp song song, các cạnh bên song song và bằng nhau. Hình hộp là lăng trụ đáy hình bình hành (6 mặt đều là hình bình hành). Hình chóp cụt tạo bởi mặt phẳng cắt chóp song song với đáy.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Chứng minh $a \\parallel (Q)$ bằng cách suy ra từ $(P) \\parallel (Q)$ và $a \\subset (P)$ (rất nhanh trong bài thi!).</li>' +
+              '<li><strong>Tỉ số diện tích thiết diện song song đáy:</strong> Khi mp $(\\alpha) \\parallel$ đáy cắt cạnh bên $SA$ tại $M$ theo tỉ số $k = \\frac{SM}{SA}$, thiết diện đồng dạng với đáy theo tỉ số $k$ nên:</li>' +
+            '</ul>' +
+            '<div class="formula-block">$$S_{\\text{thiết diện}} = k^2 \\cdot S_{\\text{đáy}} = \\left(\\frac{SM}{SA}\\right)^2 S_{\\text{đáy}}$$</div>' +
+            '<ul>' +
+              '<li><strong>Ví dụ:</strong> Chóp $S.ABCD$ đáy hình vuông cạnh $6$ ($S_{\\text{đáy}} = 36$), mp qua trung điểm $M \\in SA$ song song đáy có $k = \\frac{1}{2} \\Rightarrow S_{\\text{td}} = \\frac{1}{4}\\cdot 36 = 9$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Nhớ kiểm tra 2 đường thẳng trong $(P)$ phải <strong>cắt nhau</strong> (không được lấy 2 đường song song).</p>',
-          trap: 'Chỉ cần $a, b \\subset (P)$ cùng song song $(Q)$ là kết luận $(P) \\parallel (Q)$ — <strong>SAI</strong> nếu thiếu điều kiện $a, b$ <strong>cắt nhau</strong>!'
+            '<p>Xoay khối <strong>Lăng trụ đứng</strong> và <strong>Hình hộp</strong> trong Phòng 3D và bật <em>Thiết diện / tâm O</em> để kiểm chứng 2 đáy song song và các cạnh bên song song bằng nhau.</p>',
+          trap: 'Sai lầm cực kì phổ biến: Chỉ thấy 2 đường $a, b \\subset (P)$ cùng song song với $(Q)$ đã kết luận $(P) \\parallel (Q)$ mà <strong>quên kiểm tra $a$ và $b$ phải cắt nhau</strong>! Ngoài ra hay quên bình phương tỉ số $k$ khi tính diện tích thiết diện.',
+          labLink: { tab: 'solid3d', mode: 'section', label: 'Mở 3D: Thiết diện song song đáy' }
         },
         {
           id: 'ch4_l14',
           lessonNumber: 14,
           title: 'Bài 14: Phép chiếu song song',
           theoryHtml:
-            '<p>Phép chiếu song song theo phương $l$ lên mặt phẳng $(P)$ (với $l$ cắt $(P)$):</p>' +
+            '<p>Cho mp $(\\alpha)$ và đường thẳng $l$ cắt $(\\alpha)$. Qua mỗi điểm $M$, đường thẳng đi qua $M$ song song với $l$ cắt $(\\alpha)$ tại duy nhất điểm $M\'$ gọi là <strong>hình chiếu song song</strong> của $M$ lên $(\\alpha)$ theo phương $l$.</p>' +
             '<ul>' +
-            '<li>Bảo toàn: sự thẳng hàng, thứ tự điểm, tính song song, và <strong>tỉ số độ dài của 2 đoạn thẳng cùng nằm trên một đường thẳng hoặc song song</strong>.</li>' +
-            '<li>Không bảo toàn: góc, độ dài đoạn thẳng (nói chung), tính vuông góc.</li>' +
-            '</ul>',
+              '<li><strong>Tính chất bảo toàn:</strong> (1) Biến 3 điểm thẳng hàng thành 3 điểm thẳng hàng và giữ nguyên thứ tự; (2) Biến 2 đường song song thành 2 đường song song hoặc trùng nhau; (3) Giữ nguyên <strong>tỉ số độ dài của 2 đoạn thẳng nằm trên 1 đường thẳng hoặc trên 2 đường song song</strong>: $\\frac{A\'B\'}{C\'D\'} = \\frac{AB}{CD}$.</li>' +
+              '<li><strong>Không bảo toàn:</strong> Số đo góc, tính vuông góc, và độ dài đoạn thẳng (nói chung).</li>' +
+            '</ul>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Hình trong không gian</th><th>Hình biểu diễn chuẩn SGK</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td>Tam giác (đều, vuông, cân)</td><td>Tam giác thường</td></tr>' +
+                '<tr><td>Hình vuông, chữ nhật, thoi, bình hành</td><td><strong>Hình bình hành</strong></td></tr>' +
+                '<tr><td>Hình thang (giữ tỉ số 2 đáy)</td><td>Hình thang (cùng tỉ số 2 đáy)</td></tr>' +
+                '<tr><td>Đường tròn (tâm $O$)</td><td><strong>Đường elip</strong> (tâm $O\'$)</td></tr>' +
+              '</tbody>' +
+            '</table></div>',
           methodsHtml:
             '<ul>' +
-            '<li>Hình biểu diễn của hình vuông, chữ nhật, thoi, bình hành đều là <strong>hình bình hành</strong>.</li>' +
-            '<li>Hình biểu diễn của đường tròn là <strong>đường elip</strong>.</li>' +
+              '<li><strong>Tính tỉ số trên hình chiếu:</strong> Vì trung điểm luôn biến thành trung điểm và tỉ số đoạn cùng phương được bảo toàn, chỉ cần xét các đoạn song song để lập tỉ lệ $A\'B\' = \\frac{AB}{CD} \\cdot C\'D\'$.</li>' +
+              '<li><strong>Nguyên tắc vẽ hình không gian:</strong> Cạnh nhìn thấy vẽ nét liền; cạnh bị che khuất vẽ nét đứt; các cặp cạnh song song phải vẽ song song.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Phép chiếu trực giao trong Phòng 3D chính là một phép chiếu song song với phương chiếu vuông góc với màn hình!</p>',
-          trap: 'Tưởng rằng phép chiếu song song bảo toàn góc vuông hoặc tỉ số hai đoạn thẳng không song song.'
+            '<p>Bản thân phép vẽ hình lên màn hình của <strong>Phòng Hình Không Gian 3D</strong> chính là một phép chiếu song song trực giao theo phương vuông góc với màn hình!</p>',
+          trap: 'Ngộ nhận phép chiếu song song biến hình vuông thành hình vuông, biến góc vuông thành góc vuông, hoặc giữ nguyên tỉ số của hai đoạn thẳng <strong>không cùng phương</strong>.',
+          labLink: { tab: 'solid3d', mode: 'intersection', label: 'Xem 3D: Phép chiếu song song' }
         }
       ],
       flashcards: [
-        { id: 'fc_ch4_1', front: 'Hai đường thẳng không có điểm chung trong không gian thì?', back: 'Song song hoặc chéo nhau', note: 'Hai đường thẳng chéo nhau không cùng thuộc một mặt phẳng.', trap: 'Đừng quên trường hợp chéo nhau.' },
-        { id: 'fc_ch4_2', front: 'Điều kiện để $(P) \\parallel (Q)$', back: '$(P)$ chứa hai đường thẳng **cắt nhau** cùng song song với $(Q)$', note: 'Đủ 2 yếu tố: cắt nhau + song song $(Q)$.', trap: 'Hai đường song song thì không đủ!' },
-        { id: 'fc_ch4_3', front: 'Điều kiện để $d \\parallel (P)$', back: '$d \\not\\subset (P)$ và $d \\parallel d\'$ với $d\' \\subset (P)$', note: 'Ba điều kiện ngắn gọn.', trap: 'Quên ghi $d \\not\\subset (P)$.' },
-        { id: 'fc_ch4_4', front: 'Phép chiếu song song bảo toàn đại lượng nào?', back: 'Tính thẳng hàng, song song, và tỉ số đoạn thẳng cùng phương', note: 'Không bảo toàn góc vuông nói chung.', trap: 'Hình vuông chiếu song song thành hình bình hành.' },
-        { id: 'fc_ch4_5', front: 'Giao tuyến của $(P) \\supset a, (Q) \\supset b$ khi $a \\parallel b$', back: 'Giao tuyến $c$ (nếu có) song song với cả $a$ và $b$', note: 'Rất hay dùng để dựng thiết diện hình chóp.', trap: 'Hai mặt phẳng phải có ít nhất 1 điểm chung thì mới có giao tuyến.' }
+        { id: 'fc_ch4_1', front: '3 cách xác định duy nhất một mặt phẳng', back: '(1) 3 điểm không thẳng hàng; (2) 1 đường thẳng &amp; 1 điểm ngoài nó; (3) 2 đường thẳng cắt nhau', note: 'Hệ quả: 2 đường thẳng song song cũng xác định 1 mp duy nhất.', trap: '3 điểm thẳng hàng không xác định được mp duy nhất.' },
+        { id: 'fc_ch4_2', front: 'Hai đường thẳng không có điểm chung trong không gian thì?', back: 'Song song hoặc chéo nhau', note: 'Đồng phẳng $\\Rightarrow$ song song; không đồng phẳng $\\Rightarrow$ chéo nhau.', trap: 'Đừng quên trường hợp chéo nhau!' },
+        { id: 'fc_ch4_3', front: 'Định lí về giao tuyến của 3 mặt phẳng', back: 'Hoặc **đồng quy**, hoặc **đôi một song song**', note: 'Áp dụng cho 3 giao tuyến phân biệt của 3 mp đôi một cắt nhau.', trap: 'Không thể có 2 giao tuyến cắt nhau mà giao tuyến thứ 3 song song.' },
+        { id: 'fc_ch4_4', front: 'Dấu hiệu nhận biết $d \\parallel (\\alpha)$', back: '$d \\not\\subset (\\alpha)$ và $d \\parallel d\'$ với $d\' \\subset (\\alpha)$', note: 'Đủ 3 điều kiện khi trình bày tự luận.', trap: 'Hay quên ghi điều kiện $d \\not\\subset (\\alpha)$.' },
+        { id: 'fc_ch4_5', front: 'Tính chất giao tuyến khi $d \\parallel (\\alpha)$', back: '$(\\beta) \\supset d,\\; (\\beta) \\cap (\\alpha) = \\Delta \\implies \\Delta \\parallel d$', note: 'Công cụ chính để dựng thiết diện song song.', trap: 'Phải có thêm $(\\beta)$ cắt $(\\alpha)$ theo $\\Delta$.' },
+        { id: 'fc_ch4_6', front: 'Điều kiện để hai mặt phẳng $(P) \\parallel (Q)$', back: '$(P)$ chứa hai đường thẳng **cắt nhau** cùng song song với $(Q)$', note: 'Cần đủ 2 yếu tố: cắt nhau + song song $(Q)$.', trap: 'Hai đường song song cùng song song $(Q)$ là KHÔNG đủ!' },
+        { id: 'fc_ch4_7', front: 'Định lí Thalès trong không gian', back: '$\\frac{AB}{A\'B\'} = \\frac{BC}{B\'C\'} = \\frac{AC}{A\'C\'}$', note: 'Khi 3 mp đôi một song song cắt 2 cát tuyến.', trap: 'Phải lấy đúng các đoạn thẳng tương ứng giữa cùng cặp mặt phẳng.' },
+        { id: 'fc_ch4_8', front: 'Tỉ số diện tích thiết diện song song đáy hình chóp', back: '$S_{\\text{td}} = k^2 \\cdot S_{\\text{đáy}}$ với $k = \\frac{SM}{SA}$', note: 'Nếu $M$ là trung điểm $SA$ thì $S_{\\text{td}} = \\frac{1}{4} S_{\\text{đáy}}$.', trap: 'Rất nhiều bạn quên bình phương $k$!' },
+        { id: 'fc_ch4_9', front: 'Tính chất đặc trưng của hình hộp', back: 'Có 6 mặt đều là **hình bình hành**', note: 'Mọi cặp mặt đối diện song song và bằng nhau; 4 đường chéo đồng quy tại trung điểm mỗi đường.', trap: 'Hình hộp nói chung không có góc vuông (chỉ hình hộp chữ nhật mới có).' },
+        { id: 'fc_ch4_10', front: 'Phép chiếu song song bảo toàn đại lượng nào?', back: 'Tính thẳng hàng, thứ tự, song song và tỉ số đoạn cùng phương', note: 'Hình vuông $\\to$ hình bình hành; đường tròn $\\to$ elip.', trap: 'Không bảo toàn góc vuông và độ dài nói chung.' }
       ],
       questions: [
         {
           id: 'q_ch4_m1', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Trong không gian, yếu tố nào sau đây **KHÔNG** xác định được duy nhất một mặt phẳng?',
+          options: [
+            'Ba điểm không thẳng hàng.',
+            'Một đường thẳng và một điểm không thuộc nó.',
+            'Hai đường thẳng song song.',
+            'Ba điểm thẳng hàng.'
+          ],
+          answer: 3,
+          hint: 'Có vô số mặt phẳng cùng chứa một đường thẳng đi qua 3 điểm thẳng hàng.',
+          trap: 'Hai đường thẳng song song vẫn xác định duy nhất 1 mp.',
+          explanation: 'Ba điểm thẳng hàng chỉ xác định 1 đường thẳng nên có vô số mặt phẳng đi qua chúng. Chọn **D**.'
+        },
+        {
+          id: 'q_ch4_m2', type: 'mcq', difficulty: 'Nhận biết',
           stem: 'Trong không gian, hai đường thẳng không có điểm chung thì:',
           options: ['Luôn song song', 'Chéo nhau hoặc song song', 'Cắt nhau', 'Trùng nhau'],
           answer: 1,
-          hint: 'Nhớ có 4 vị trí tương đối trong không gian.',
-          trap: 'Bẫy kinh điển: quên trường hợp chéo nhau.',
+          hint: 'Nhớ có 4 vị trí tương đối phân thành 2 nhóm: đồng phẳng và không đồng phẳng.',
+          trap: 'Bẫy kinh điển: quên trường hợp hai đường thẳng chéo nhau.',
           explanation: 'Hai đường thẳng không có điểm chung có thể đồng phẳng (song song) hoặc không đồng phẳng (chéo nhau). Chọn **B**.'
         },
         {
-          id: 'q_ch4_m2', type: 'mcq', difficulty: 'Thông hiểu',
+          id: 'q_ch4_m3', type: 'mcq', difficulty: 'Thông hiểu',
           stem: 'Cho hình chóp $S.ABCD$ đáy $ABCD$ là hình bình hành. Giao tuyến của hai mặt phẳng $(SAB)$ và $(SCD)$ là đường thẳng:',
           options: ['Đi qua $S$ và song song với $AB$', 'Đi qua $S$ và song song với $AD$', 'Là đường thẳng $SO$', 'Là đường thẳng $AC$'],
           answer: 0,
           hint: 'Ta có $S$ chung, $AB \\parallel CD$, $AB \\subset (SAB), CD \\subset (SCD)$.',
-          trap: 'Đừng nhầm với giao tuyến $(SAD)$ và $(SBC)$ là đường song song $AD$.',
-          explanation: 'Theo hệ quả định lí giao tuyến: giao tuyến qua $S$ và song song với $AB, CD$. Chọn **A**.'
+          trap: 'Đừng nhầm với giao tuyến $(SAD) \\cap (SBC)$ là đường song song $AD$.',
+          explanation: 'Theo hệ quả định lí giao tuyến 3 mặt phẳng: giao tuyến đi qua $S$ và song song với $AB, CD$. Chọn **A**.'
         },
         {
-          id: 'q_ch4_m3', type: 'mcq', difficulty: 'Thông hiểu',
-          stem: 'Cho hình chóp $S.ABCD$ đáy hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm $SA, SD$. Đường thẳng $MN$ song song với mặt phẳng nào dưới đây?',
+          id: 'q_ch4_m4', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm $SA, SD$. Đường thẳng $MN$ song song với mặt phẳng nào?',
           options: ['$(SAD)$', '$(SBC)$', '$(SAC)$', '$(SBD)$'],
           answer: 1,
           hint: '$MN$ là đường trung bình của $\\triangle SAD \\Rightarrow MN \\parallel AD$.',
-          trap: '$MN$ nằm trong $(SAD)$ nên không song song $(SAD)$.',
-          explanation: '$MN \\parallel AD \\parallel BC$ và $BC \\subset (SBC)$, $MN \\not\\subset (SBC) \\Rightarrow MN \\parallel (SBC)$. Chọn **B**.'
+          trap: '$MN$ nằm trong $(SAD)$ nên không song song với $(SAD)$.',
+          explanation: 'Ta có $MN \\parallel AD \\parallel BC$, mà $BC \\subset (SBC)$ và $MN \\not\\subset (SBC)$ nên $MN \\parallel (SBC)$. Chọn **B**.'
         },
         {
-          id: 'q_ch4_m4', type: 'mcq', difficulty: 'Nhận biết',
+          id: 'q_ch4_m5', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Điều kiện nào sau đây đủ để kết luận hai mặt phẳng phân biệt $(P)$ và $(Q)$ song song với nhau?',
+          options: [
+            'Có một đường thẳng $a \\subset (P)$ song song với $(Q)$.',
+            'Có hai đường thẳng song song $a, b \\subset (P)$ cùng song song với $(Q)$.',
+            'Có hai đường thẳng **cắt nhau** $a, b \\subset (P)$ cùng song song với $(Q)$.',
+            'Mọi đường thẳng trong $(P)$ không cắt đường thẳng cho trước $d \\subset (Q)$.'
+          ],
+          answer: 2,
+          hint: 'Định lí dấu hiệu nhận biết $(P) \\parallel (Q)$.',
+          trap: 'Hai đường thẳng song song nằm trong $(P)$ cùng song song $(Q)$ không đủ đảm bảo $(P) \\parallel (Q)$.',
+          explanation: 'Theo định lí, $(P)$ phải chứa **hai đường thẳng cắt nhau** cùng song song với $(Q)$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch4_m6', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Ba mặt phẳng đôi một song song $(P), (Q), (R)$ chắn trên cát tuyến $d_1$ các đoạn $AB = 3, BC = 6$, và trên cát tuyến $d_2$ đoạn $A\'B\' = 4$. Độ dài đoạn $B\'C\'$ bằng:',
+          options: ['$6$', '$8$', '$9$', '$7$'],
+          answer: 1,
+          hint: 'Áp dụng định lí Thalès trong không gian: $\\frac{AB}{A\'B\'} = \\frac{BC}{B\'C\'}$.',
+          trap: 'Nhớ ghép đúng cặp đoạn tương ứng giữa cùng 2 mặt phẳng.',
+          explanation: 'Ta có $\\frac{B\'C\'}{BC} = \\frac{A\'B\'}{AB} \\Rightarrow B\'C\' = 6 \\cdot \\frac{4}{3} = 8$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch4_m7', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Trong hình hộp $ABCD.A\'B\'C\'D\'$, mặt phẳng $(AB\'D\')$ song song với mặt phẳng nào?',
+          options: ['$(BDC\')$', '$(BCC\'B\')$', '$(CDD\'C\')$', '$(ACC\'A\')$'],
+          answer: 0,
+          hint: 'Xét hai cặp cạnh song song: $AB\' \\parallel DC\'$ và $AD\' \\parallel BC\'$.',
+          trap: 'Nhớ đối chiếu hai đường chéo mặt đối diện.',
+          explanation: 'Ta có $AB\' \\parallel DC\'$ và $AD\' \\parallel BC\'$ (các hình bình hành $ADC\'B\'$, $ABC\'D\'$); hai đường cắt nhau nên $(AB\'D\') \\parallel (BDC\')$. Chọn **A**.'
+        },
+        {
+          id: 'q_ch4_m8', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy có diện tích $S_{\\text{đáy}} = 36$. Mặt phẳng $(\\alpha) \\parallel (ABCD)$ cắt cạnh $SA$ tại $M$ sao cho $\\frac{SM}{SA} = \\frac{1}{3}$. Diện tích thiết diện bằng:',
+          options: ['$12$', '$6$', '$4$', '$9$'],
+          answer: 2,
+          hint: 'Tỉ số diện tích bằng **bình phương** tỉ số đồng dạng $k^2$.',
+          trap: 'Sai lầm phổ biến: lấy $k \\cdot S_{\\text{đáy}} = \\frac{1}{3}\\cdot 36 = 12$ mà quên bình phương!',
+          explanation: '$S_{\\text{td}} = \\left(\\frac{1}{3}\\right)^2 \\cdot 36 = \\frac{36}{9} = 4$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch4_m9', type: 'mcq', difficulty: 'Nhận biết',
           stem: 'Khẳng định nào sau đây là **SAI** về phép chiếu song song?',
           options: [
             'Biến ba điểm thẳng hàng thành ba điểm thẳng hàng.',
@@ -633,48 +880,101 @@
           ],
           answer: 2,
           hint: 'Phép chiếu song song không bảo toàn góc vuông.',
-          trap: 'Chỉ hình bình hành mới chắc chắn bảo toàn.',
-          explanation: 'Hình biểu diễn của hình vuông qua phép chiếu song song là hình bình hành. Chọn **C**.'
+          trap: 'Hình vuông chiếu song song nói chung thành hình bình hành.',
+          explanation: 'Hình biểu diễn của hình vuông qua phép chiếu song song là hình bình hành (không nhất thiết là hình vuông). Chọn **C**.'
         },
         {
           id: 'q_ch4_tf1', type: 'true_false', difficulty: 'Vận dụng',
           stem: 'Cho hình chóp $S.ABCD$ đáy hình thang $ABCD$ ($AD \\parallel BC$, $AD = 2BC$). Gọi $M, N$ lần lượt là trung điểm của $SA, SD$. Xét tính đúng sai:',
           statements: [
-            { label: 'a', text: 'Đường thẳng $MN$ song song với $BC$.', answer: true, explain: '$MN \\parallel AD$ và $AD \\parallel BC \\Rightarrow MN \\parallel BC$.' },
+            { label: 'a', text: 'Đường thẳng $MN$ song song với $BC$.', answer: true, explain: '$MN$ là đường trung bình $\\triangle SAD \\Rightarrow MN \\parallel AD \\parallel BC$.' },
             { label: 'b', text: 'Tứ giác $BCNM$ là hình bình hành.', answer: true, explain: '$MN = \\frac{1}{2}AD = BC$ và $MN \\parallel BC$ nên $BCNM$ là hình bình hành.' },
-            { label: 'c', text: 'Giao tuyến của $(MBC)$ và $(SAD)$ là đường thẳng $MN$.', answer: true, explain: '$M, N$ đều thuộc cả $(SAD)$ và mặt phẳng chứa $BC, M$ vì $MN \\parallel BC$.' },
-            { label: 'd', text: 'Hai đường thẳng $MB$ và $CD$ song song nhau.', answer: false, explain: '$MB$ và $CD$ không đồng phẳng nên chéo nhau (vì $MN$ cắt $SD$ không cho $MB \\parallel CD$).' }
+            { label: 'c', text: 'Giao tuyến của $(MBC)$ và $(SAD)$ là đường thẳng $MN$.', answer: true, explain: 'Vì $M$ chung, $BC \\parallel AD$ nên giao tuyến qua $M$ song song $AD$, chính là $MN$.' },
+            { label: 'd', text: 'Hai đường thẳng $MB$ và $CD$ song song nhau.', answer: false, explain: '$MB$ và $CD$ không đồng phẳng nên chúng chéo nhau.' }
           ],
-          trap: 'Luôn kiểm tra cả 2 điều kiện song song và bằng nhau khi chứng minh hình bình hành.',
+          trap: 'Cần cả 2 điều kiện song song và bằng nhau để kết luận tứ giác là hình bình hành.',
           explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'q_ch4_tf2', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hình hộp $ABCD.A\'B\'C\'D\'$. Xét tính đúng sai của các mệnh đề sau:',
+          statements: [
+            { label: 'a', text: 'Mặt phẳng $(ABB\'A\')$ song song với mặt phẳng $(CDD\'C\')$.', answer: true, explain: 'Hai mặt đối diện của hình hộp luôn song song nhau.' },
+            { label: 'b', text: 'Hai đường thẳng $AC$ và $B\'D\'$ cắt nhau.', answer: false, explain: '$AC \\subset (ABCD)$ và $B\'D\' \\subset (A\'B\'C\'D\')$ nằm trên 2 mp song song và không cùng phương nên chúng **chéo nhau**!' },
+            { label: 'c', text: 'Mặt phẳng $(BDA\')$ song song với mặt phẳng $(B\'D\'C)$.', answer: true, explain: '$BD \\parallel B\'D\'$ và $BA\' \\parallel CD\'$ (hai đường cắt nhau).' },
+            { label: 'd', text: 'Bốn đường chéo của hình hộp đồng quy tại trung điểm mỗi đường.', answer: true, explain: 'Đây là tính chất cơ bản của mọi hình hộp.' }
+          ],
+          trap: 'Hai đường thẳng nằm trên 2 mặt phẳng song song có thể song song hoặc chéo nhau (không bao giờ cắt nhau).',
+          explanation: 'Kết quả: a Đúng, b Sai, c Đúng, d Đúng.'
+        },
+        {
+          id: 'q_ch4_tf3', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho 3 mặt phẳng đôi một song song $(P), (Q), (R)$ chắn trên 2 cát tuyến $d_1, d_2$ lần lượt tại $A, B, C$ và $A\', B\', C\'$ (với $B$ giữa $A, C$). Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Ta luôn có tỉ số $\\frac{AB}{BC} = \\frac{A\'B\'}{B\'C\'}$.', answer: true, explain: 'Hệ quả trực tiếp của định lí Thalès trong không gian.' },
+            { label: 'b', text: 'Ta luôn có $AB = A\'B\'$.', answer: false, explain: 'Chỉ bằng nhau khi 2 cát tuyến song song nhau.' },
+            { label: 'c', text: 'Nếu $B$ là trung điểm $AC$ thì $B\'$ là trung điểm $A\'C\'$.', answer: true, explain: 'Vì $\\frac{A\'B\'}{B\'C\'} = \\frac{AB}{BC} = 1$.' },
+            { label: 'd', text: 'Phép chiếu song song theo phương song song với $(P)$ không chiếu được điểm $A$ lên $(Q)$.', answer: true, explain: 'Phương chiếu bắt buộc phải cắt mặt phẳng chiếu.' }
+          ],
+          trap: 'Định lí Thalès bảo toàn **tỉ số** các đoạn tương ứng, không bảo toàn độ dài tuyệt đối.',
+          explanation: 'Kết quả: a Đúng, b Sai, c Đúng, d Đúng.'
         },
         {
           id: 'q_ch4_s1', type: 'short_answer', difficulty: 'Nhận biết',
           stem: 'Một hình tứ diện $S.ABC$ có tất cả bao nhiêu cạnh?',
           answer: 6, tolerance: 0.01,
           hint: 'Đếm 3 cạnh đáy + 3 cạnh bên.',
-          trap: 'Không đếm trùng cạnh.',
-          explanation: 'Tứ diện có 4 đỉnh, số cạnh là $C_4^2 = 6$. Đáp số: **6**.'
+          trap: 'Không đếm trùng cạnh chung.',
+          explanation: 'Tứ diện có 4 đỉnh nên số cạnh là $C_4^2 = 6$. Đáp số: **6**.'
         },
         {
           id: 'q_ch4_s2', type: 'short_answer', difficulty: 'Thông hiểu',
-          stem: 'Cho hình chóp $S.ABCD$ đáy là hình thang có $AD = 8, BC = 4$ ($AD \\parallel BC$). Gọi $M, N$ là trung điểm $SA, SD$. Tính độ dài đoạn $MN$.',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình thang có $AD = 8, BC = 4$ ($AD \\parallel BC$). Gọi $M, N$ là trung điểm $SA, SD$. Tính độ dài đoạn $MN$.',
           answer: 4, tolerance: 0.01,
           hint: '$MN$ là đường trung bình của $\\triangle SAD$.',
-          trap: 'Độ dài $MN$ phụ thuộc $AD$, không phải $BC+AD$.',
+          trap: 'Độ dài $MN$ chỉ phụ thuộc $AD$, không phải $AD + BC$.',
           explanation: '$MN = \\frac{1}{2}AD = \\frac{8}{2} = 4$. Đáp số: **4**.'
         },
         {
+          id: 'q_ch4_s3', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Trong $\\triangle SAB$, lấy trung điểm $M$ của $SA$ và điểm $N$ trên cạnh $SB$ sao cho $\\frac{SN}{SB} = \\frac{1}{3}$. Gọi $I = MN \\cap AB$. Tính tỉ số $\\frac{IA}{IB}$ (dùng Menelaus, nhập số thập phân).',
+          answer: 0.5, tolerance: 0.01,
+          hint: 'Áp dụng Menelaus cho $\\triangle SAB$ và cát tuyến $M, N, I$: $\\frac{MS}{MA}\\cdot \\frac{IA}{IB}\\cdot \\frac{NB}{NS} = 1$.',
+          trap: 'Nhớ $\\frac{NB}{NS} = \\frac{2}{1} = 2$, không phải $\\frac{1}{2}$!',
+          explanation: 'Ta có $\\frac{MS}{MA} = 1$ và $\\frac{NB}{NS} = 2$. Theo Menelaus: $1 \\cdot \\frac{IA}{IB} \\cdot 2 = 1 \\Rightarrow \\frac{IA}{IB} = \\frac{1}{2} = 0{,}5$. Khi thi thật tô **0,5**.'
+        },
+        {
+          id: 'q_ch4_s4', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $6$. Mặt phẳng $(\\alpha)$ qua trung điểm $M$ của $SA$ và song song với $(ABCD)$. Tính diện tích thiết diện tạo bởi $(\\alpha)$ và hình chóp.',
+          answer: 9, tolerance: 0.01,
+          hint: '$S_{\\text{đáy}} = 36$, tỉ số đồng dạng $k = \\frac{SM}{SA} = \\frac{1}{2}$.',
+          trap: 'Diện tích tỉ lệ với $k^2 = \\frac{1}{4}$, không phải $k = \\frac{1}{2}$!',
+          explanation: '$S_{\\text{td}} = \\left(\\frac{1}{2}\\right)^2 \\cdot 6^2 = \\frac{36}{4} = 9$. Đáp số: **9**.'
+        },
+        {
           id: 'q_ch4_e1', type: 'essay', difficulty: 'Vận dụng',
-          stem: 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm của $SA, SB$. Chứng minh rằng $(OMN) \\parallel (SCD)$.',
-          hint: 'Chứng minh $MN \\parallel (SCD)$ và $MO \\parallel (SCD)$ (hoặc $NO \\parallel (SCD)$).',
-          trap: 'Ghi đủ điều kiện $MN, MO$ cắt nhau tại $M$ và cùng nằm trong $(OMN)$.',
+          stem: 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$. Gọi $M, N$ lần lượt là trung điểm của $SA, SB$. Chứng minh $(OMN) \\parallel (SCD)$ và tìm giao tuyến $(OMN) \\cap (SBC)$.',
+          hint: 'Chứng minh $MN \\parallel (SCD)$ và $MO \\parallel (SCD)$ (cắt nhau tại $M$); dùng giao tuyến song song với $MN$.',
+          trap: 'Bắt buộc ghi rõ điều kiện $MN, MO$ cắt nhau tại $M$ và cùng nằm trong $(OMN)$.',
           rubric: [
-            'Chứng minh $MN \\parallel AB \\parallel CD \\Rightarrow MN \\parallel (SCD)$ (0,4đ)',
-            'Chứng minh $MO \\parallel SC$ (đường trung bình $\\triangle SAC$) $\\Rightarrow MO \\parallel (SCD)$ (0,4đ)',
-            'Nêu $MN \\cap MO = M$ suy ra $(OMN) \\parallel (SCD)$ (0,2đ)'
+            'Chứng minh $MN \\parallel AB \\parallel CD \\Rightarrow MN \\parallel (SCD)$ (0,3đ)',
+            'Chứng minh $MO \\parallel SC$ (đường trung bình $\\triangle SAC$) $\\Rightarrow MO \\parallel (SCD)$ (0,3đ)',
+            'Kết luận $(OMN) \\parallel (SCD)$ vì $MN \\cap MO = M$ (0,2đ)',
+            'Tìm giao tuyến $(OMN) \\cap (SBC)$: qua $N$ song song với $BC$ (0,2đ)'
           ],
-          explanation: 'Trong $\\triangle SAB$, $MN \\parallel AB \\parallel CD \\Rightarrow MN \\parallel (SCD)$. Trong $\\triangle SAC$, $O$ là trung điểm $AC$, $M$ là trung điểm $SA$ nên $MO \\parallel SC \\Rightarrow MO \\parallel (SCD)$. Vì $MN, MO \\subset (OMN)$ và cắt nhau tại $M$ nên $(OMN) \\parallel (SCD)$.'
+          explanation: 'Trong $\\triangle SAB$, $MN \\parallel AB \\parallel CD \\Rightarrow MN \\parallel (SCD)$. Trong $\\triangle SAC$, $O$ trung điểm $AC$, $M$ trung điểm $SA \\Rightarrow MO \\parallel SC \\Rightarrow MO \\parallel (SCD)$. Do $MN \\cap MO = M$ nên $(OMN) \\parallel (SCD)$. Giao tuyến $(OMN) \\cap (SBC)$ đi qua $N$ và song song $BC$ (vì $NO \\parallel AD \\parallel BC$ hoặc $(OMN) \\parallel (SCD)$).'
+        },
+        {
+          id: 'q_ch4_e2', type: 'essay', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy là hình vuông cạnh $a$. Lấy điểm $M$ trên cạnh $SA$ sao cho $\\frac{SM}{SA} = \\frac{2}{3}$. Dựng thiết diện của hình chóp cắt bởi mp $(\\alpha)$ qua $M$ song song với $(ABCD)$ và tính diện tích thiết diện theo $a$.',
+          hint: 'Kẻ các đường thẳng song song với các cạnh đáy lần lượt trên từng mặt bên để khép kín tứ giác $MNPQ$.',
+          trap: 'Quên chứng minh $MNPQ$ là hình vuông đồng dạng với $ABCD$ trước khi bình phương tỉ số.',
+          rubric: [
+            'Dựng đúng $MN \\parallel AB$, $NP \\parallel BC$, $PQ \\parallel CD$, $QM \\parallel DA$ (0,4đ)',
+            'Chứng minh $MNPQ$ là hình vuông cạnh $\\frac{2}{3}a$ (0,3đ)',
+            'Tính đúng $S_{MNPQ} = \\frac{4}{9}a^2$ (0,3đ)'
+          ],
+          explanation: 'Do $(\\alpha) \\parallel (ABCD)$ nên các giao tuyến song song với từng cạnh đáy tương ứng. Theo định lí Thalès, $MN = NP = PQ = QM = \\frac{2}{3}a$ và các góc vuông được bảo toàn trong mặt phẳng song song đáy. Vậy thiết diện là hình vuông có diện tích $S = \\left(\\frac{2}{3}a\\right)^2 = \\frac{4}{9}a^2$.'
         }
       ]
     },

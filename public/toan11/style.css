@@ -1700,6 +1700,39 @@ kbd {
 .table-scroll {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.q-table-wrap {
+  margin: 0.375rem 0 0.5rem;
+}
+
+.lesson-block .stats-table,
+.q-table-wrap .stats-table {
+  min-width: 280px;
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.lesson-block .stats-table th,
+.q-table-wrap .stats-table th {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.lesson-block .stats-table td,
+.q-table-wrap .stats-table td {
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+
+.stats-table .row-head {
+  background-color: var(--bg-subtle);
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -500,10 +500,168 @@
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
+  function buildFreqTableHtml(groups, unitLabel) {
+    var head = '<th>' + (unitLabel || 'Nhóm') + '</th>';
+    var row = '<td class="row-head">Tần số</td>';
+    for (var i = 0; i < groups.length; i++) {
+      head += '<th>$[' + groups[i].a + '; ' + groups[i].b + ')$</th>';
+      row += '<td>$' + groups[i].n + '$</td>';
+    }
+    return '<table class="stats-table"><thead><tr>' + head + '</tr></thead><tbody><tr>' + row + '</tr></tbody></table>';
+  }
+
   function generateParametricQuestion(kind) {
-    var types = ['csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq', 'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol'];
+    var types = [
+      'csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq',
+      'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol',
+      'stats_mean', 'stats_median', 'stats_quantile', 'stats_mode',
+      'geo_thales', 'geo_menelaus', 'geo_section_area'
+    ];
     var pick = kind && types.indexOf(kind) !== -1 ? kind : types[randInt(0, types.length - 1)];
     var id = 'gen_' + pick + '_' + Date.now().toString(36) + randInt(10, 99);
+
+    if (pick === 'stats_mean') {
+      var smA0 = randInt(0, 4) * 5;
+      var smH = randInt(0, 1) === 0 ? 4 : 10;
+      var smPairs = [[2, 6, 2], [4, 12, 4], [3, 4, 3], [1, 8, 1]];
+      var smF = smPairs[randInt(0, smPairs.length - 1)];
+      var smGroups = [
+        { a: smA0, b: smA0 + smH, n: smF[0] },
+        { a: smA0 + smH, b: smA0 + 2 * smH, n: smF[1] },
+        { a: smA0 + 2 * smH, b: smA0 + 3 * smH, n: smF[2] }
+      ];
+      var smRes = solveGroupedStats(smGroups);
+      return {
+        id: id, chapterId: 'ch3', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Tính số trung bình $\\bar{x}$ của mẫu số liệu ghép nhóm sau:',
+        tableHtml: buildFreqTableHtml(smGroups),
+        answer: smRes.mean, tolerance: 0.01,
+        hint: 'Tính giá trị đại diện $x_i = \\frac{a_i + a_{i+1}}{2}$ và cỡ mẫu $n = ' + smRes.n + '$.',
+        trap: 'Chia cho cỡ mẫu $n = ' + smRes.n + '$, không phải chia cho số nhóm $3$.',
+        explanation: 'Giá trị đại diện là $' + smRes.groups.map(function (g) { return g.x; }).join(', ') + '$. $\\bar{x} = \\frac{' + smRes.groups.map(function (g) { return g.n + '\\cdot ' + g.x; }).join(' + ') + '}{' + smRes.n + '} = ' + fmtVi(smRes.mean, 2) + '$.'
+      };
+    }
+    if (pick === 'stats_median') {
+      var mdA0 = randInt(0, 4) * 5;
+      var mdH = 10;
+      var mdSets = [[4, 10, 6], [2, 10, 8], [6, 10, 4], [3, 10, 7]];
+      var mdF = mdSets[randInt(0, mdSets.length - 1)];
+      var mdGroups = [
+        { a: mdA0, b: mdA0 + mdH, n: mdF[0] },
+        { a: mdA0 + mdH, b: mdA0 + 2 * mdH, n: mdF[1] },
+        { a: mdA0 + 2 * mdH, b: mdA0 + 3 * mdH, n: mdF[2] }
+      ];
+      var mdRes = solveGroupedStats(mdGroups);
+      var mg = mdRes.median.group;
+      return {
+        id: id, chapterId: 'ch3', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính trung vị $M_e$ của mẫu số liệu ghép nhóm sau:',
+        tableHtml: buildFreqTableHtml(mdGroups),
+        answer: mdRes.median.value, tolerance: 0.01,
+        hint: 'Cỡ mẫu $n = ' + mdRes.n + ' \\Rightarrow \\frac{n}{2} = ' + (mdRes.n / 2) + '$. Nhóm chứa $M_e$ là $[' + mg.a + '; ' + mg.b + ')$ với $C = ' + mdRes.median.C + '$.',
+        trap: 'Chỉ cộng tần số của các nhóm **đứng trước** vào $C = ' + mdRes.median.C + '$, tuyệt đối không cộng $n_m = ' + mg.n + '$.',
+        explanation: '$M_e = ' + mg.a + ' + \\frac{' + (mdRes.n / 2) + ' - ' + mdRes.median.C + '}{' + mg.n + '}\\cdot ' + mg.h + ' = ' + fmtVi(mdRes.median.value, 2) + '$.'
+      };
+    }
+    if (pick === 'stats_quantile') {
+      var qA0 = randInt(0, 3) * 5;
+      var qH = 10;
+      var askQ1 = randInt(0, 1) === 0;
+      var qF = askQ1 ? [3, 10, 7] : [3, 7, 10];
+      var qGroups = [
+        { a: qA0, b: qA0 + qH, n: qF[0] },
+        { a: qA0 + qH, b: qA0 + 2 * qH, n: qF[1] },
+        { a: qA0 + 2 * qH, b: qA0 + 3 * qH, n: qF[2] }
+      ];
+      var qRes = solveGroupedStats(qGroups);
+      var qObj = askQ1 ? qRes.q1 : qRes.q3;
+      var qName = askQ1 ? 'Q_1' : 'Q_3';
+      var qPos = askQ1 ? qRes.n / 4 : (3 * qRes.n) / 4;
+      var qFrac = askQ1 ? '\\frac{n}{4}' : '\\frac{3n}{4}';
+      return {
+        id: id, chapterId: 'ch3', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính tứ phân vị $' + qName + '$ của mẫu số liệu ghép nhóm sau:',
+        tableHtml: buildFreqTableHtml(qGroups),
+        answer: qObj.value, tolerance: 0.01,
+        hint: 'Cỡ mẫu $n = ' + qRes.n + ' \\Rightarrow ' + qFrac + ' = ' + qPos + '$. Nhóm chứa $' + qName + '$ là $[' + qObj.group.a + '; ' + qObj.group.b + ')$.',
+        trap: 'Phân biệt đúng vị trí ' + qFrac + ' = ' + qPos + ' và tần số tích lũy trước đó $C = ' + qObj.C + '$.',
+        explanation: '$' + qName + ' = ' + qObj.group.a + ' + \\frac{' + qPos + ' - ' + qObj.C + '}{' + qObj.group.n + '}\\cdot ' + qObj.group.h + ' = ' + fmtVi(qObj.value, 2) + '$.'
+      };
+    }
+    if (pick === 'stats_mode') {
+      var isFirstModal = randInt(0, 1) === 0;
+      var moA0 = randInt(0, 4) * 5;
+      var moH = isFirstModal ? 5 : 10;
+      var moPool = isFirstModal
+        ? (moA0 === 0 ? [[12, 8, 4], [12, 4, 2], [16, 12, 4], [14, 8, 4]] : [[12, 4, 2], [16, 12, 4], [14, 8, 4]])
+        : [[4, 10, 6], [2, 10, 8], [6, 10, 4], [5, 15, 5]];
+      var moF = moPool[randInt(0, moPool.length - 1)];
+      var moGroups = [
+        { a: moA0, b: moA0 + moH, n: moF[0] },
+        { a: moA0 + moH, b: moA0 + 2 * moH, n: moF[1] },
+        { a: moA0 + 2 * moH, b: moA0 + 3 * moH, n: moF[2] }
+      ];
+      var moRes = solveGroupedStats(moGroups);
+      var mom = moRes.mode;
+      var d1 = mom.group.n - mom.nPrev;
+      var d2 = mom.group.n - mom.nNext;
+      return {
+        id: id, chapterId: 'ch3', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính mốt $M_o$ của mẫu số liệu ghép nhóm sau' + (isFirstModal ? ' (chú ý quy ước nhóm đầu)' : '') + ':',
+        tableHtml: buildFreqTableHtml(moGroups),
+        answer: mom.value, tolerance: 0.01,
+        hint: isFirstModal
+          ? 'Nhóm đầu tiên có tần số lớn nhất $\\Rightarrow$ quy ước $n_0 = 0$.'
+          : 'Nhóm mốt là $[' + mom.group.a + '; ' + mom.group.b + ')$ với $n_{m-1} = ' + mom.nPrev + ', n_{m+1} = ' + mom.nNext + '$.',
+        trap: 'Tử số là $n_m - n_{m-1} = ' + d1 + '$, mẫu số là $(n_m - n_{m-1}) + (n_m - n_{m+1}) = ' + (d1 + d2) + '$.',
+        explanation: '$M_o = ' + mom.group.a + ' + \\frac{' + d1 + '}{' + d1 + ' + ' + d2 + '}\\cdot ' + mom.group.h + ' = ' + fmtVi(mom.value, 2) + '$.'
+      };
+    }
+    if (pick === 'geo_thales') {
+      var ab = randInt(2, 5);
+      var bc = randInt(2, 6);
+      var mul = randInt(2, 3);
+      var apbp = ab * mul;
+      var bpcp = bc * mul;
+      return {
+        id: id, chapterId: 'ch4', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Ba mặt phẳng đôi một song song $(P), (Q), (R)$ chắn trên cát tuyến $d_1$ các đoạn $AB = ' + ab + ',\\; BC = ' + bc + '$ và trên cát tuyến $d_2$ đoạn $A\'B\' = ' + apbp + '$. Tính độ dài $B\'C\'$.',
+        answer: bpcp, tolerance: 0.01,
+        hint: 'Định lí Thalès trong không gian: $\\frac{AB}{A\'B\'} = \\frac{BC}{B\'C\'}$.',
+        trap: 'Phải ghép đúng cặp đoạn tương ứng nằm giữa cùng 2 mặt phẳng song song.',
+        explanation: '$B\'C\' = BC \\cdot \\frac{A\'B\'}{AB} = ' + bc + ' \\cdot \\frac{' + apbp + '}{' + ab + '} = ' + bpcp + '$.'
+      };
+    }
+    if (pick === 'geo_menelaus') {
+      var mpPairs = [[1, 2], [1, 4], [2, 1], [1, 5], [2, 2], [2, 5]];
+      var mp = mpPairs[randInt(0, mpPairs.length - 1)];
+      var pVal = mp[0], rVal = mp[1];
+      var mAns = roundNum(1 / (pVal * rVal), 2);
+      return {
+        id: id, chapterId: 'ch4', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Trong $\\triangle SAB$, lấy điểm $M \\in SA$ thỏa $\\frac{MS}{MA} = ' + pVal + '$ và điểm $N \\in SB$ thỏa $\\frac{NB}{NS} = ' + rVal + '$. Gọi $I = MN \\cap AB$. Tính tỉ số $\\frac{IA}{IB}$ (dạng số thập phân).',
+        answer: mAns, tolerance: 0.005,
+        hint: 'Định lí Menelaus: $\\frac{MS}{MA}\\cdot \\frac{IA}{IB}\\cdot \\frac{NB}{NS} = 1$.',
+        trap: 'Cẩn thận thứ tự đỉnh trong Menelaus — đừng đảo ngược phân số $\\frac{IA}{IB}$ thành $\\frac{IB}{IA}$!',
+        explanation: 'Ta có $' + pVal + ' \\cdot \\frac{IA}{IB} \\cdot ' + rVal + ' = 1 \\Rightarrow \\frac{IA}{IB} = \\frac{1}{' + (pVal * rVal) + '} = ' + fmtVi(mAns, 2) + '$.'
+      };
+    }
+    if (pick === 'geo_section_area') {
+      var qDen = randInt(2, 3);
+      var pNum = randInt(1, qDen - 1);
+      var mScale = randInt(1, 3);
+      var sideBase = mScale * qDen;
+      var sBase = sideBase * sideBase;
+      var sTd = (pNum * mScale) * (pNum * mScale);
+      return {
+        id: id, chapterId: 'ch4', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $' + sideBase + '$. Mặt phẳng $(\\alpha) \\parallel (ABCD)$ cắt $SA$ tại $M$ sao cho $\\frac{SM}{SA} = \\frac{' + pNum + '}{' + qDen + '}$. Tính diện tích thiết diện.',
+        answer: sTd, tolerance: 0.01,
+        hint: 'Dùng $S_{\\text{td}} = \\left(\\frac{SM}{SA}\\right)^2 \\cdot S_{\\text{đáy}}$ với $S_{\\text{đáy}} = ' + sBase + '$.',
+        trap: 'Bắt buộc **bình phương** tỉ số đồng dạng $\\left(\\frac{' + pNum + '}{' + qDen + '}\\right)^2 = \\frac{' + (pNum * pNum) + '}{' + (qDen * qDen) + '}$!',
+        explanation: '$S_{\\text{td}} = \\left(\\frac{' + pNum + '}{' + qDen + '}\\right)^2 \\cdot ' + sBase + ' = ' + sTd + '$.'
+      };
+    }
 
     if (pick === 'csc_un') {
       var u1 = randInt(-5, 8);
@@ -807,6 +965,7 @@
     practiceChapter: 'all',
     practiceType: 'all',    // all | mcq | true_false | short_answer | essay | generated
     practiceMode: 'chunk',  // chunk | mistakes | generated
+    practiceGenCh: 'all',   // all | ch3 | ch4 | other
     practiceChunkIdx: 0,
     practiceList: [],
     practiceAnswers: {},    // qId -> value
@@ -1460,13 +1619,39 @@
   function buildPracticeList() {
     if (state.practiceMode === 'generated') {
       if (state.practiceList.length === 0 || !state.practiceList[0].isGenerated) {
-        state.practiceList = [
-          generateParametricQuestion('csc_un'),
-          generateParametricQuestion('csn_un'),
-          generateParametricQuestion('lim_frac'),
-          generateParametricQuestion('log_eq'),
-          generateParametricQuestion('deriv_at')
-        ];
+        if (state.practiceGenCh === 'ch3') {
+          state.practiceList = [
+            generateParametricQuestion('stats_mean'),
+            generateParametricQuestion('stats_median'),
+            generateParametricQuestion('stats_quantile'),
+            generateParametricQuestion('stats_mode'),
+            generateParametricQuestion('stats_median')
+          ];
+        } else if (state.practiceGenCh === 'ch4') {
+          state.practiceList = [
+            generateParametricQuestion('geo_thales'),
+            generateParametricQuestion('geo_menelaus'),
+            generateParametricQuestion('geo_section_area'),
+            generateParametricQuestion('geo_thales'),
+            generateParametricQuestion('geo_section_area')
+          ];
+        } else if (state.practiceGenCh === 'other') {
+          state.practiceList = [
+            generateParametricQuestion('csc_un'),
+            generateParametricQuestion('csn_un'),
+            generateParametricQuestion('lim_frac'),
+            generateParametricQuestion('log_eq'),
+            generateParametricQuestion('deriv_at')
+          ];
+        } else {
+          state.practiceList = [
+            generateParametricQuestion('stats_median'),
+            generateParametricQuestion('stats_mode'),
+            generateParametricQuestion('geo_section_area'),
+            generateParametricQuestion('geo_menelaus'),
+            generateParametricQuestion('log_eq')
+          ];
+        }
       }
       return state.practiceList;
     }
@@ -1581,6 +1766,7 @@
           (opts.extraAction || '') +
         '</div>' +
         '<div class="text-body">' + renderRichInline(q.stem) + '</div>' +
+        (q.tableHtml ? '<div class="table-scroll q-table-wrap">' + q.tableHtml + '</div>' : '') +
         body +
         (!isExam && !checked
           ? '<div class="row-wrap">' +
@@ -1637,9 +1823,17 @@
               '</div>' +
             '</div>'
           : state.practiceMode === 'generated'
-            ? '<div class="row-between">' +
-                '<span class="text-sm text-muted">Bộ 5 bài toán sinh tham số mới hoàn toàn bằng JavaScript.</span>' +
-                '<button type="button" class="btn btn-primary btn-sm" id="btn-regen-practice">' + icon('refresh', 16) + '<span>Sinh cụm 5 câu mới</span></button>' +
+            ? '<div class="card stack-xs" style="padding:0.875rem;">' +
+                '<div class="row-wrap">' +
+                  '<select id="practice-gen-ch" class="select" style="flex:1; min-width:170px;">' +
+                    '<option value="all"' + (state.practiceGenCh === 'all' ? ' selected' : '') + '>Trộn nhiều chương (có Ch.III &amp; IV)</option>' +
+                    '<option value="ch3"' + (state.practiceGenCh === 'ch3' ? ' selected' : '') + '>Chương III · Thống kê ghép nhóm</option>' +
+                    '<option value="ch4"' + (state.practiceGenCh === 'ch4' ? ' selected' : '') + '>Chương IV · Quan hệ song song</option>' +
+                    '<option value="other"' + (state.practiceGenCh === 'other' ? ' selected' : '') + '>Các chương khác (CSC, Lim, Log, Đạo hàm)</option>' +
+                  '</select>' +
+                  '<button type="button" class="btn btn-primary btn-sm" id="btn-regen-practice">' + icon('refresh', 16) + '<span>Sinh cụm 5 câu mới</span></button>' +
+                '</div>' +
+                '<span class="text-xs text-muted">Tự động sinh số liệu/bảng mới hoàn toàn bằng JavaScript và tự tính đáp án chính xác.</span>' +
               '</div>'
             : '') +
 
@@ -3661,6 +3855,8 @@
     if (pch) pch.addEventListener('change', function () { state.practiceChapter = pch.value; state.practiceChunkIdx = 0; render(); });
     var pt = document.getElementById('practice-type-sel');
     if (pt) pt.addEventListener('change', function () { state.practiceType = pt.value; state.practiceChunkIdx = 0; render(); });
+    var pgc = document.getElementById('practice-gen-ch');
+    if (pgc) pgc.addEventListener('change', function () { state.practiceGenCh = pgc.value; state.practiceList = []; state.practiceChecked = {}; state.practiceAnswers = {}; render(); });
     var regP = document.getElementById('btn-regen-practice');
     if (regP) regP.addEventListener('click', function () { state.practiceList = []; state.practiceChecked = {}; state.practiceAnswers = {}; render(); });
     var cp = document.getElementById('btn-chunk-prev');

@@ -300,12 +300,67 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
     expect(rat.y).toBeCloseTo(3, 5);
     expect(rat.k).toBeCloseTo(-2, 5);
 
-    // Parametric generator
-    for (const kind of ['csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq', 'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol']) {
-      const q = hooks.generateParametricQuestion(kind);
-      expect(q.isGenerated).toBe(true);
-      expect(typeof q.answer).toBe('number');
-      expect(Number.isFinite(q.answer)).toBe(true);
+    // Chapter III & IV Turn 2 completeness checks
+    const ch3 = data.find((c) => c.id === 'ch3');
+    const ch4 = data.find((c) => c.id === 'ch4');
+    expect(ch3.lessons.map((l: any) => l.lessonNumber)).toEqual([8, 9]);
+    expect(ch3.flashcards.length).toBeGreaterThanOrEqual(10);
+    expect(ch3.questions.length).toBeGreaterThanOrEqual(16);
+    expect(ch3.questions.filter((q: any) => q.type === 'mcq').length).toBeGreaterThanOrEqual(8);
+    expect(ch3.questions.filter((q: any) => q.type === 'true_false').length).toBeGreaterThanOrEqual(2);
+    expect(ch3.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(4);
+    expect(ch3.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
+    expect(ch3.questions.some((q: any) => typeof q.tableHtml === 'string' && q.tableHtml.includes('<table'))).toBe(true);
+
+    expect(ch4.lessons.map((l: any) => l.lessonNumber)).toEqual([10, 11, 12, 13, 14]);
+    for (const l of ch4.lessons) {
+      expect(l.labLink?.tab, `Lesson ${l.id} missing solid3d labLink`).toBe('solid3d');
+    }
+    expect(ch4.flashcards.length).toBeGreaterThanOrEqual(10);
+    expect(ch4.questions.length).toBeGreaterThanOrEqual(18);
+    expect(ch4.questions.filter((q: any) => q.type === 'mcq').length).toBeGreaterThanOrEqual(9);
+    expect(ch4.questions.filter((q: any) => q.type === 'true_false').length).toBeGreaterThanOrEqual(3);
+    expect(ch4.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(4);
+    expect(ch4.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
+
+    // Parametric generator (all 17 templates, including Ch.III & Ch.IV Turn 2 generators)
+    const allGenKinds = [
+      'csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq',
+      'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol',
+      'stats_mean', 'stats_median', 'stats_quantile', 'stats_mode',
+      'geo_thales', 'geo_menelaus', 'geo_section_area',
+    ];
+    for (const kind of allGenKinds) {
+      const runs = kind.startsWith('stats_') || kind.startsWith('geo_') ? 15 : 3;
+      for (let r = 0; r < runs; r++) {
+        const q = hooks.generateParametricQuestion(kind);
+        expect(q.isGenerated).toBe(true);
+        expect(typeof q.answer).toBe('number');
+        expect(Number.isFinite(q.answer)).toBe(true);
+        if (kind.startsWith('stats_')) {
+          expect(q.chapterId).toBe('ch3');
+          expect(q.tableHtml).toContain('<table');
+        }
+        if (kind.startsWith('geo_')) {
+          expect(q.chapterId).toBe('ch4');
+        }
+        if (kind.startsWith('stats_') || kind.startsWith('geo_')) {
+          const ansStr = String(q.answer).replace('.', ',');
+          expect(ansStr.length, `Generated ${kind} answer "${ansStr}" exceeds 4 chars`).toBeLessThanOrEqual(4);
+        }
+        // Strict KaTeX check on generated question strings
+        for (const s of [q.stem, q.hint, q.trap, q.explanation, q.tableHtml || '']) {
+          expect(/[\x08\x0c\r\t]/.test(s), `Control char in generated ${kind}: ${s}`).toBe(false);
+          const stripped = s.replace(/\$\$([\s\S]*?)\$\$/g, (_: string, expr: string) => {
+            katex.renderToString(expr, { displayMode: true, throwOnError: true, strict: false });
+            return '';
+          });
+          stripped.replace(/\$([^$]+)\$/g, (_: string, expr: string) => {
+            katex.renderToString(expr, { displayMode: false, throwOnError: true, strict: false });
+            return '';
+          });
+        }
+      }
     }
   });
 });
