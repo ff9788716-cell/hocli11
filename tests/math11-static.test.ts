@@ -272,13 +272,26 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
     expect(rendered).not.toContain('**');
     expect(rendered).toContain('&lt;script&gt;');
 
-    // Ensure zero leftover ** after renderRichInline on all flashcards
+    // Ensure zero leftover ** and zero literal HTML tags in all renderRichInline fields
+    const htmlTagRe = /<\/?(?:strong|em|b|i|code|kbd|br|span)\b[^>]*>/i;
     for (const ch of data) {
+      for (const l of ch.lessons) {
+        expect(l.trap, `HTML tag in ${l.id}.trap`).not.toMatch(htmlTagRe);
+        expect(hooks.renderRichInline(l.trap), `Leftover ** in ${l.id}.trap`).not.toContain('**');
+      }
       for (const fc of ch.flashcards) {
-        expect(hooks.renderRichInline(fc.front)).not.toContain('**');
-        expect(hooks.renderRichInline(fc.back)).not.toContain('**');
-        expect(hooks.renderRichInline(fc.note)).not.toContain('**');
-        expect(hooks.renderRichInline(fc.trap)).not.toContain('**');
+        for (const k of ['front', 'back', 'note', 'trap']) {
+          expect(fc[k], `HTML tag in ${fc.id}.${k}`).not.toMatch(htmlTagRe);
+          expect(hooks.renderRichInline(fc[k]), `Leftover ** in ${fc.id}.${k}`).not.toContain('**');
+        }
+      }
+      for (const q of ch.questions) {
+        for (const k of ['stem', 'hint', 'trap', 'explanation']) {
+          if (typeof q[k] === 'string') {
+            expect(q[k], `HTML tag in ${q.id}.${k}`).not.toMatch(htmlTagRe);
+            expect(hooks.renderRichInline(q[k]), `Leftover ** in ${q.id}.${k}`).not.toContain('**');
+          }
+        }
       }
     }
 

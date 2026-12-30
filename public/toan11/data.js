@@ -443,7 +443,7 @@
           casioTipsHtml:
             '<p>Nhập xong bảng $(x_i, m_i)$ trong <kbd>MENU</kbd> <kbd>6</kbd> <kbd>1</kbd>, bấm <kbd>AC</kbd> rồi bấm <kbd>OPTN</kbd> <kbd>2</kbd> (<strong>1-Variable Calc</strong>): màn hình đọc ngay <strong>$\\bar{x}$</strong>, tổng <strong>$\\sum x$</strong> và cỡ mẫu <strong>$n$</strong>.</p>' +
             '<p>Mở <strong>Trạm Toán Cụ → Tab A → Mẫu ghép nhóm</strong> để kiểm chứng đầy đủ $\\bar{x}, M_e, Q_1, Q_3, M_o$ từng bước.</p>',
-          trap: 'Bẫy cực nặng: (1) Lấy $C$ cộng luôn cả tần số $n_m$ của chính nhóm chứa $M_e/Q_r$ (đúng ra $C$ chỉ cộng các nhóm <strong>đứng trước</strong>); (2) Khi nhóm đầu tiên có tần số lớn nhất lại bỏ sót hoặc báo không tính được Mốt (phải quy ước $n_0 = 0$!); (3) Viết nhầm tử số Mốt thành $n_m - n_{m+1}$ (phải là $n_m - n_{m-1}$).'
+          trap: 'Bẫy cực nặng: (1) Lấy $C$ cộng luôn cả tần số $n_m$ của chính nhóm chứa $M_e/Q_r$ (đúng ra $C$ chỉ cộng các nhóm **đứng trước**); (2) Khi nhóm đầu tiên có tần số lớn nhất lại bỏ sót hoặc báo không tính được Mốt (phải quy ước $n_0 = 0$!); (3) Viết nhầm tử số Mốt thành $n_m - n_{m+1}$ (phải là $n_m - n_{m-1}$).'
         }
       ],
       flashcards: [
@@ -675,7 +675,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Mở <strong>Phòng Hình Không Gian 3D → Mô hình 1 (Giao tuyến &amp; giao điểm)</strong> để xoay hình chóp $S.ABCD$, đối chiếu nét liền/nét đứt và từng bước nối đường chéo $AC, BD$ cắt nhau tại $O$.</p>',
-          trap: 'Bẫy ngộ nhận đồng phẳng: Trong không gian, tuyệt đối KHÔNG được tùy tiện cho hai đường thẳng cắt nhau khi chưa chứng minh chúng <strong>cùng nằm trong một mặt phẳng</strong>!',
+          trap: 'Bẫy ngộ nhận đồng phẳng: Trong không gian, tuyệt đối KHÔNG được tùy tiện cho hai đường thẳng cắt nhau khi chưa chứng minh chúng **cùng nằm trong một mặt phẳng**!',
           labLink: { tab: 'solid3d', mode: 'intersection', label: 'Mở 3D: Giao tuyến & Giao điểm' }
         },
         {
@@ -698,7 +698,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Trong Phòng 3D, quan sát hình chóp $S.ABCD$ từ nhiều góc để thấy rõ các cặp cạnh <strong>chéo nhau</strong> (như $SA$ và $BC$, $SB$ và $CD$) không bao giờ cắt nhau.</p>',
-          trap: 'Ngộ nhận kinh điển: "Hai đường thẳng không cắt nhau trong không gian thì song song" — <strong>SAI</strong>! Chúng có thể <strong>chéo nhau</strong>.',
+          trap: 'Ngộ nhận kinh điển: "Hai đường thẳng không cắt nhau trong không gian thì song song" — **SAI**! Chúng có thể **chéo nhau**.',
           labLink: { tab: 'solid3d', mode: 'intersection', label: 'Mở 3D: Giao tuyến song song' }
         },
         {
@@ -741,7 +741,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Xoay khối <strong>Lăng trụ đứng</strong> và <strong>Hình hộp</strong> trong Phòng 3D và bật <em>Thiết diện / tâm O</em> để kiểm chứng 2 đáy song song và các cạnh bên song song bằng nhau.</p>',
-          trap: 'Sai lầm cực kì phổ biến: Chỉ thấy 2 đường $a, b \\subset (P)$ cùng song song với $(Q)$ đã kết luận $(P) \\parallel (Q)$ mà <strong>quên kiểm tra $a$ và $b$ phải cắt nhau</strong>! Ngoài ra hay quên bình phương tỉ số $k$ khi tính diện tích thiết diện.',
+          trap: 'Sai lầm cực kì phổ biến: Chỉ thấy 2 đường $a, b \\subset (P)$ cùng song song với $(Q)$ đã kết luận $(P) \\parallel (Q)$ mà **quên kiểm tra** $a$ **và** $b$ **phải cắt nhau**! Ngoài ra hay quên bình phương tỉ số $k$ khi tính diện tích thiết diện.',
           labLink: { tab: 'solid3d', mode: 'section', label: 'Mở 3D: Thiết diện song song đáy' }
         },
         {
@@ -770,7 +770,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Bản thân phép vẽ hình lên màn hình của <strong>Phòng Hình Không Gian 3D</strong> chính là một phép chiếu song song trực giao theo phương vuông góc với màn hình!</p>',
-          trap: 'Ngộ nhận phép chiếu song song biến hình vuông thành hình vuông, biến góc vuông thành góc vuông, hoặc giữ nguyên tỉ số của hai đoạn thẳng <strong>không cùng phương</strong>.',
+          trap: 'Ngộ nhận phép chiếu song song biến hình vuông thành hình vuông, biến góc vuông thành góc vuông, hoặc giữ nguyên tỉ số của hai đoạn thẳng **không cùng phương**.',
           labLink: { tab: 'solid3d', mode: 'intersection', label: 'Xem 3D: Phép chiếu song song' }
         }
       ],
@@ -1059,7 +1059,7 @@
             '</ul>',
           casioTipsHtml:
             '<p><strong>Tìm nhanh cặp mốc đổi dấu:</strong> Vào <strong>TABLE (<kbd>MENU</kbd> <kbd>8</kbd>)</strong>, nhập vế trái $f(x)$, đặt Start/End theo khoảng cần xét và Step $= 0{,}5$. Cứ mỗi lần cột $f(x)$ đổi dấu từ âm sang dương (hoặc ngược lại) là chắc chắn có nghiệm trong khoảng đó.</p>',
-          trap: 'Quên câu bắt buộc "hàm số liên tục trên đoạn $[a; b]$" trước khi dùng $f(a)\\cdot f(b) < 0$ (VD $f(x) = \\frac{1}{x}$ có $f(-1)f(1) < 0$ nhưng vô nghiệm vì gián đoạn tại $0$!). Ngoài ra nhớ ghi nghiệm thuộc khoảng <strong>mở</strong> $(a; b)$.'
+          trap: 'Quên câu bắt buộc "hàm số liên tục trên đoạn $[a; b]$" trước khi dùng $f(a)\\cdot f(b) < 0$ (VD $f(x) = \\frac{1}{x}$ có $f(-1)f(1) < 0$ nhưng vô nghiệm vì gián đoạn tại $0$!). Ngoài ra nhớ ghi nghiệm thuộc khoảng **mở** $(a; b)$.'
         }
       ],
       flashcards: [
@@ -1305,7 +1305,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Trên Casio fx-580VN X, dùng phím <kbd>log□(□)</kbd> để nhập cơ số bất kì. Với bài biểu diễn theo $a = \\log_2 3$, bấm lưu <kbd>STO</kbd> <kbd>A</kbd>, rồi trừ từng đáp án để chọn phương án ra $0$.</p>',
-          trap: 'Hai bẫy kinh điển: (1) Nhầm $\\log_a(x + y) = \\log_a x + \\log_a y$ (<strong>SAI</strong> — phải là phép nhân bên trong!); (2) Viết $\\log_a(x^2) = 2\\log_a x$ khi chưa biết $x > 0$ (đúng phải là $2\\log_a|x|$).'
+          trap: 'Hai bẫy kinh điển: (1) Nhầm $\\log_a(x + y) = \\log_a x + \\log_a y$ (**SAI** — phải là phép nhân bên trong!); (2) Viết $\\log_a(x^2) = 2\\log_a x$ khi chưa biết $x > 0$ (đúng phải là $2\\log_a|x|$).'
         },
         {
           id: 'ch6_l20',
@@ -1359,7 +1359,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Dùng <kbd>SHIFT</kbd> <kbd>CALC</kbd> (SOLVE) để tìm nhanh nghiệm PT mũ, lôgarit và số kì $N$ trong bài toán lãi kép $P(1+r)^x = A$. Với BPT, thử 1 giá trị trong khoảng đáp án để chốt lại chiều dấu.</p>',
-          trap: 'Ba bẫy mất điểm Chương VI: (1) Quên đặt và giao ĐKXĐ biểu thức dưới dấu $\\log$ phải $> 0$; (2) Quên <strong>ĐẢO CHIỀU</strong> BPT khi cơ số $0 < a < 1$; (3) Biến đổi $\\log_a(x^2) = 2\\log_a x$ làm mất nghiệm âm (đúng là $2\\log_a|x|$!).'
+          trap: 'Ba bẫy mất điểm Chương VI: (1) Quên đặt và giao ĐKXĐ biểu thức dưới dấu $\\log$ phải $> 0$; (2) Quên **ĐẢO CHIỀU** BPT khi cơ số $0 < a < 1$; (3) Biến đổi $\\log_a(x^2) = 2\\log_a x$ làm mất nghiệm âm (đúng là $2\\log_a|x|$!).'
         }
       ],
       flashcards: [
@@ -1595,7 +1595,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Nếu định lí cô-sin cho kết quả âm (VD $\\cos\\alpha = -0{,}5$), trên Casio bấm <kbd>SHIFT</kbd> <kbd>cos</kbd> (<code>Abs(-0.5)</code>) để ra thẳng góc nhọn $60^\\circ \\le 90^\\circ$.</p>',
-          trap: 'Bẫy mất điểm kinh điển: kết luận góc giữa hai đường thẳng là góc tù (VD $120^\\circ$)! Góc giữa hai đường thẳng trong không gian <strong>luôn thỏa $0^\\circ \\le (a, b) \\le 90^\\circ$</strong>.',
+          trap: 'Bẫy mất điểm kinh điển: kết luận góc giữa hai đường thẳng là góc tù (VD $120^\\circ$)! Góc giữa hai đường thẳng trong không gian **luôn thỏa** $0^\\circ \\le (a, b) \\le 90^\\circ$.',
           labLink: { tab: 'solid3d', mode: 'angle', label: 'Mở 3D: Quan sát các cạnh vuông góc' }
         },
         {
@@ -1615,7 +1615,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Mở <strong>Phòng Hình 3D</strong> và bật công tắc <em>Đường cao &amp; góc vuông</em> trên khối $S.ABCD$ ($SA \\perp$ đáy) và chóp đều ($SO \\perp$ đáy) để thấy kí hiệu vuông góc ở chân đường cao.</p>',
-          trap: 'Lỗi mất điểm tự luận: chỉ chứng minh $d$ vuông góc 1 đường (hoặc 2 đường song song) trong $(\\alpha)$ đã kết luận $d \\perp (\\alpha)$. Bắt buộc phải là <strong>2 đường thẳng cắt nhau</strong>!',
+          trap: 'Lỗi mất điểm tự luận: chỉ chứng minh $d$ vuông góc 1 đường (hoặc 2 đường song song) trong $(\\alpha)$ đã kết luận $d \\perp (\\alpha)$. Bắt buộc phải là **2 đường thẳng cắt nhau**!',
           labLink: { tab: 'solid3d', mode: 'angle', label: 'Mở 3D: Đường cao vuông góc đáy' }
         },
         {
@@ -1639,7 +1639,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Mở <strong>Phòng Hình 3D → Mô hình 3 (Góc đường – mặt)</strong> để xem từng bước dựng tam giác vuông tô sáng $SAH$.</p>',
-          trap: 'Hay chọn nhầm góc đỉnh $\\widehat{ASH}$ (góc phụ với $\\varphi$) thay vì góc chân đường xiên $\\widehat{SAH}$! Luôn đọc đúng đỉnh ở giữa là **giao điểm chạm đáy $A$**.',
+          trap: 'Hay chọn nhầm góc đỉnh $\\widehat{ASH}$ (góc phụ với $\\varphi$) thay vì góc chân đường xiên $\\widehat{SAH}$! Luôn đọc đúng đỉnh ở giữa là **giao điểm chạm đáy** $A$.',
           labLink: { tab: 'solid3d', mode: 'angle', label: 'Mở 3D: Dựng góc đường – mặt' }
         },
         {
@@ -1698,7 +1698,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Mở <strong>Phòng Hình 3D → Mô hình 5 (Khoảng cách 3 nét kẻ)</strong> để xoay đúng vị trí góc vuông tại $F$ ($OF \\perp SE$). Khi bấm máy tính $d$, gõ thẳng $\\frac{hk}{\\sqrt{h^2+k^2}}$ để tránh quên bước nghịch đảo.</p>',
-          trap: 'Kẻ thẳng từ $H$ tới trung điểm $BC$ khi $\\triangle HBC$ không cân tại $H$ là <strong>SAI</strong>! Phải kiểm tra đúng vị trí chân đường vuông góc $E$. Ngoài ra hay quên lấy căn bậc hai và nghịch đảo khi dùng $\\frac{1}{d^2}$.',
+          trap: 'Kẻ thẳng từ $H$ tới trung điểm $BC$ khi $\\triangle HBC$ không cân tại $H$ là **SAI**! Phải kiểm tra đúng vị trí chân đường vuông góc $E$. Ngoài ra hay quên lấy căn bậc hai và nghịch đảo khi dùng $\\frac{1}{d^2}$.',
           labLink: { tab: 'solid3d', mode: 'distance', label: 'Mở 3D: 3 nét kẻ khoảng cách' }
         },
         {
@@ -1976,7 +1976,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Dùng phím <kbd>nCr</kbd> (<kbd>SHIFT</kbd> <kbd>÷</kbd>) tính nhanh tổ hợp $C_n^k$ khi đếm số phần tử không gian mẫu $\\Omega$.</p>',
-          trap: 'Bẫy tư duy lớn nhất Chương VIII: đánh đồng <strong>Xung khắc</strong> ($AB = \\emptyset \\Rightarrow P(AB) = 0$) với <strong>Độc lập</strong> ($P(AB) = P(A)P(B)$)! Hai biến cố có xác suất dương nếu đã xung khắc thì chắc chắn KHÔNG độc lập.'
+          trap: 'Bẫy tư duy lớn nhất Chương VIII: đánh đồng **Xung khắc** ($AB = \\emptyset \\Rightarrow P(AB) = 0$) với **Độc lập** ($P(AB) = P(A)P(B)$)! Hai biến cố có xác suất dương nếu đã xung khắc thì chắc chắn KHÔNG độc lập.'
         },
         {
           id: 'ch8_l29',
@@ -2222,7 +2222,7 @@
             '</ul>',
           casioTipsHtml:
             '<p>Dùng phím <kbd>SHIFT</kbd> <kbd>∫</kbd> ($\\left.\\frac{d}{dx}\\right|_{x=x_0}$) để bấm thẳng hệ số góc tiếp tuyến $f\'(x_0)$ và đối chiếu trên đồ thị động.</p>',
-          trap: 'Khi viết tiếp tuyến tại $x_0$, nhớ tính $y_0 = f(x_0)$ từ hàm gốc, KHÔNG thay vào $f\'$. Ở dạng "song song đường thẳng $d$", bắt buộc kiểm tra để loại tiếp tuyến bị <strong>trùng</strong> với $d$.',
+          trap: 'Khi viết tiếp tuyến tại $x_0$, nhớ tính $y_0 = f(x_0)$ từ hàm gốc, KHÔNG thay vào $f\'$. Ở dạng "song song đường thẳng $d$", bắt buộc kiểm tra để loại tiếp tuyến bị **trùng** với $d$.',
           labLink: { tab: 'graph2d', mode: 'tangent', label: 'Mở đồ thị Tiếp tuyến Đạo hàm' }
         },
         {
@@ -2447,7 +2447,7 @@
           id: 'q_ch9_e1', type: 'essay', difficulty: 'Vận dụng',
           stem: 'Viết phương trình tiếp tuyến của đồ thị hàm số $y = x^3 - 3x + 1$ biết tiếp tuyến song song với đường thẳng $d: y = 9x + 2$.',
           hint: 'Hệ số góc tiếp tuyến bằng $9$, giải $y\'(x_0) = 9$.',
-          trap: 'Kiểm tra tiếp tuyến tìm được có bị <strong>trùng</strong> với đường thẳng $d$ hay không để loại!',
+          trap: 'Kiểm tra tiếp tuyến tìm được có bị **trùng** với đường thẳng $d$ hay không để loại!',
           rubric: [
             'Tính $y\' = 3x^2 - 3$, giải $3x_0^2 - 3 = 9 \\Leftrightarrow x_0 = 2$ hoặc $x_0 = -2$ (0,4đ)',
             'Tại $x_0 = 2, y_0 = 3$: $y = 9(x-2)+3 = 9x - 15$ (thỏa mãn) (0,3đ)',
