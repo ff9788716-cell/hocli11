@@ -775,7 +775,7 @@
         }
       ],
       flashcards: [
-        { id: 'fc_ch4_1', front: '3 cách xác định duy nhất một mặt phẳng', back: '(1) 3 điểm không thẳng hàng; (2) 1 đường thẳng &amp; 1 điểm ngoài nó; (3) 2 đường thẳng cắt nhau', note: 'Hệ quả: 2 đường thẳng song song cũng xác định 1 mp duy nhất.', trap: '3 điểm thẳng hàng không xác định được mp duy nhất.' },
+        { id: 'fc_ch4_1', front: '3 cách xác định duy nhất một mặt phẳng', back: '(1) 3 điểm không thẳng hàng; (2) 1 đường thẳng & 1 điểm ngoài nó; (3) 2 đường thẳng cắt nhau', note: 'Hệ quả: 2 đường thẳng song song cũng xác định 1 mp duy nhất.', trap: '3 điểm thẳng hàng không xác định được mp duy nhất.' },
         { id: 'fc_ch4_2', front: 'Hai đường thẳng không có điểm chung trong không gian thì?', back: 'Song song hoặc chéo nhau', note: 'Đồng phẳng $\\Rightarrow$ song song; không đồng phẳng $\\Rightarrow$ chéo nhau.', trap: 'Đừng quên trường hợp chéo nhau!' },
         { id: 'fc_ch4_3', front: 'Định lí về giao tuyến của 3 mặt phẳng', back: 'Hoặc **đồng quy**, hoặc **đôi một song song**', note: 'Áp dụng cho 3 giao tuyến phân biệt của 3 mp đôi một cắt nhau.', trap: 'Không thể có 2 giao tuyến cắt nhau mà giao tuyến thứ 3 song song.' },
         { id: 'fc_ch4_4', front: 'Dấu hiệu nhận biết $d \\parallel (\\alpha)$', back: '$d \\not\\subset (\\alpha)$ và $d \\parallel d\'$ với $d\' \\subset (\\alpha)$', note: 'Đủ 3 điều kiện khi trình bày tự luận.', trap: 'Hay quên ghi điều kiện $d \\not\\subset (\\alpha)$.' },
@@ -1066,7 +1066,7 @@
         { id: 'fc_ch5_1', front: 'Hai giới hạn hữu hạn cơ bản của dãy số', back: '$\\lim\\frac{1}{n^k} = 0\\;(k \\in \\mathbb{N}^*)$, $\\lim q^n = 0\\;(|q| < 1)$', note: 'Nếu $q > 1$ thì $\\lim q^n = +\\infty$; nếu $q \\le -1$ thì không tồn tại giới hạn.', trap: 'Đừng nhầm $q = -1$ có giới hạn bằng $0$.' },
         { id: 'fc_ch5_2', front: 'Quy tắc bậc tử $k$ và bậc mẫu $m$ của $\\lim\\frac{a n^k + \\cdots}{b n^m + \\cdots}$', back: '$k < m \\Rightarrow 0$; $k = m \\Rightarrow \\frac{a}{b}$; $k > m \\Rightarrow \\pm\\infty$', note: 'Áp dụng nhanh bằng cách chia cả tử và mẫu cho $n^{\\max(k, m)}$.', trap: 'Cẩn thận khi hệ số cao nhất bị ẩn sau dấu ngoặc hoặc lũy thừa.' },
         { id: 'fc_ch5_3', front: 'Tổng cấp số nhân lùi vô hạn ($|q| < 1$)', back: '$S = \\frac{u_1}{1 - q}$', note: 'Dùng để đổi số thập phân vô hạn tuần hoàn: $0,(3) = \\frac{3/10}{1 - 1/10} = \\frac{1}{3}$.', trap: 'Bắt buộc $|q| < 1$; chú ý dấu trừ kép khi $q < 0$.' },
-        { id: 'fc_ch5_4', front: 'Hai công thức liên hợp căn bậc 2 &amp; bậc 3', back: '$\\sqrt{A}-\\sqrt{B} = \\frac{A-B}{\\sqrt{A}+\\sqrt{B}}$; $\\sqrt[3]{A}-\\sqrt[3]{B} = \\frac{A-B}{\\sqrt[3]{A^2}+\\sqrt[3]{AB}+\\sqrt[3]{B^2}}$', note: 'Dùng khử vô định $\\infty - \\infty$ và $\\frac{0}{0}$ chứa căn.', trap: 'Liên hợp bậc 3 có mẫu là bình phương thiếu (không có số $2$ ở giữa).' },
+        { id: 'fc_ch5_4', front: 'Hai công thức liên hợp căn bậc 2 & bậc 3', back: '$\\sqrt{A}-\\sqrt{B} = \\frac{A-B}{\\sqrt{A}+\\sqrt{B}}$; $\\sqrt[3]{A}-\\sqrt[3]{B} = \\frac{A-B}{\\sqrt[3]{A^2}+\\sqrt[3]{AB}+\\sqrt[3]{B^2}}$', note: 'Dùng khử vô định $\\infty - \\infty$ và $\\frac{0}{0}$ chứa căn.', trap: 'Liên hợp bậc 3 có mẫu là bình phương thiếu (không có số $2$ ở giữa).' },
         { id: 'fc_ch5_5', front: 'Mẹo xử lí dãy chứa $a^n, b^n$', back: 'Chia cả tử và mẫu cho $c^n$ với $|c|$ **lớn nhất**', note: 'VD: gặp $2^n$ và $(-3)^n$ thì chia cả tử và mẫu cho $3^n$.', trap: 'Đừng chọn cơ số theo dấu dương mà phải theo trị tuyệt đối $|c|$.' },
         { id: 'fc_ch5_6', front: '$\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2 + ax}}{x} = ?$', back: '$-1$', note: 'Vì khi $x < 0$, $\\sqrt{x^2 + ax} = |x|\\sqrt{1 + \\frac{a}{x}} = -x\\sqrt{1 + \\frac{a}{x}}$.', trap: 'Bẫy mất điểm nặng nhất Chương V: ra $+1$ vì quên dấu trừ!' },
         { id: 'fc_ch5_7', front: 'Điều kiện để tồn tại $\\lim_{x \\to x_0} f(x) = L$', back: '$\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$', note: 'Hàm từng nhánh luôn phải tách 2 giới hạn một bên.', trap: 'Hai giới hạn một bên khác nhau thì không tồn tại giới hạn tại $x_0$.' },
@@ -1367,12 +1367,12 @@
         { id: 'fc_ch6_2', front: 'Liên hệ căn bậc $n$ và số mũ hữu tỉ ($a > 0$)', back: '$a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$', note: 'Căn bậc chẵn $\\sqrt[2k]{a^{2k}} = |a|$; căn bậc lẻ $\\sqrt[2k+1]{a^{2k+1}} = a$.', trap: 'Bắt buộc có điều kiện $a > 0$ khi viết dạng $a^{m/n}$.' },
         { id: 'fc_ch6_3', front: 'Lôgarit của tích và thương ($x, y > 0$)', back: '$\\log_a(xy) = \\log_a x + \\log_a y$; $\\log_a\\frac{x}{y} = \\log_a x - \\log_a y$', note: 'Tích bên trong = tổng bên ngoài; thương bên trong = hiệu bên ngoài.', trap: 'Không áp dụng cho $\\log_a(x + y)$.' },
         { id: 'fc_ch6_4', front: 'Lôgarit của lũy thừa và bẫy mũ chẵn', back: '$\\log_a(b^\\alpha) = \\alpha\\log_a b$; đặc biệt $\\log_a(x^2) = 2\\log_a|x|$', note: 'Chỉ bỏ trị tuyệt đối khi đã biết $x > 0$.', trap: 'Viết $\\log_a(x^2) = 2\\log_a x$ sẽ làm mất nghiệm âm!' },
-        { id: 'fc_ch6_5', front: 'Công thức đổi cơ số &amp; đưa mũ ra khỏi cơ số', back: '$\\log_a b = \\frac{\\log_c b}{\\log_c a} = \\frac{1}{\\log_b a}$; $\\log_{a^k}(b^m) = \\frac{m}{k}\\log_a b$', note: 'Dây chuyền: $\\log_a b \\cdot \\log_b c = \\log_a c$.', trap: 'Nhớ mũ dưới cơ số ($k$) đưa ra nằm dưới mẫu.' },
-        { id: 'fc_ch6_6', front: 'Tiệm cận &amp; đối xứng đồ thị $y = a^x$ và $y = \\log_a x$', back: '$y = a^x$: TCN $Ox$ ($y=0$); $y = \\log_a x$: TCĐ $Oy$ ($x=0$)', note: 'Đối xứng nhau qua đường phân giác $y = x$; qua $(0;1)$ và $(1;0)$.', trap: 'Đừng nhầm TCN với TCĐ.' },
+        { id: 'fc_ch6_5', front: 'Công thức đổi cơ số & đưa mũ ra khỏi cơ số', back: '$\\log_a b = \\frac{\\log_c b}{\\log_c a} = \\frac{1}{\\log_b a}$; $\\log_{a^k}(b^m) = \\frac{m}{k}\\log_a b$', note: 'Dây chuyền: $\\log_a b \\cdot \\log_b c = \\log_a c$.', trap: 'Nhớ mũ dưới cơ số ($k$) đưa ra nằm dưới mẫu.' },
+        { id: 'fc_ch6_6', front: 'Tiệm cận & đối xứng đồ thị $y = a^x$ và $y = \\log_a x$', back: '$y = a^x$: TCN $Ox$ ($y=0$); $y = \\log_a x$: TCĐ $Oy$ ($x=0$)', note: 'Đối xứng nhau qua đường phân giác $y = x$; qua $(0;1)$ và $(1;0)$.', trap: 'Đừng nhầm TCN với TCĐ.' },
         { id: 'fc_ch6_7', front: 'Mẹo nhận diện thứ tự cơ số trên đồ thị', back: 'Hàm mũ: kẻ dọc $x = 1$. Hàm lôgarit: kẻ ngang $y = 1$.', note: 'Giao điểm càng cao (mũ) hoặc càng xa về phải (log) thì cơ số càng lớn.', trap: 'Cơ số $> 1$ đồng biến, cơ số $\\in (0; 1)$ nghịch biến.' },
         { id: 'fc_ch6_8', front: 'ĐKXĐ của hàm số $y = \\log_a[u(x)]$', back: '$u(x) > 0$ (dương chặt)', note: 'Nếu ẩn nằm ở cơ số thì thêm $0 < a(x) \\neq 1$.', trap: 'Không được lấy dấu $\\ge$!' },
         { id: 'fc_ch6_9', front: 'Quy tắc giải BPT $\\log_{0,5} x > 2$', back: '$0 < x < (0{,}5)^2 = 0{,}25$', note: 'Cơ số $0{,}5 \\in (0; 1)$ nên đổi chiều $>$ thành $<$.', trap: 'Vừa hay quên đảo chiều vừa hay quên chặn dưới $x > 0$!' },
-        { id: 'fc_ch6_10', front: 'Công thức lãi kép định kỳ &amp; lãi kép liên tục', back: 'Định kỳ: $A = P(1+r)^N$; liên tục: $A = P\\cdot e^{rt}$', note: 'Số kì $N = \\frac{\\ln(A/P)}{\\ln(1+r)}$ (luôn làm tròn lên nếu cần vượt mốc).', trap: 'Đừng nhầm lãi kép với lãi đơn $P(1 + Nr)$.' },
+        { id: 'fc_ch6_10', front: 'Công thức lãi kép định kỳ & lãi kép liên tục', back: 'Định kỳ: $A = P(1+r)^N$; liên tục: $A = P\\cdot e^{rt}$', note: 'Số kì $N = \\frac{\\ln(A/P)}{\\ln(1+r)}$ (luôn làm tròn lên nếu cần vượt mốc).', trap: 'Đừng nhầm lãi kép với lãi đơn $P(1 + Nr)$.' },
         { id: 'fc_ch6_11', front: 'Công thức phân rã phóng xạ (chu kì bán rã $T$)', back: '$m(t) = m_0 \\cdot 2^{-t/T}$', note: 'Cứ sau mỗi chu kì $T$, khối lượng chất còn lại giảm đi một nửa.', trap: 'Phải đồng nhất đơn vị thời gian của $t$ và $T$.' },
         { id: 'fc_ch6_12', front: 'Công thức độ pH và mức cường độ âm (dB)', back: '$\\text{pH} = -\\log[\\text{H}^+]$; $L = 10\\log\\frac{I}{I_0}$', note: 'Mức âm tăng thêm $20\\text{ dB}$ thì cường độ âm $I$ gấp $10^2 = 100$ lần.', trap: 'Đây là lôgarit thập phân cơ số $10$, không phải $\\ln$.' }
       ],
@@ -1738,9 +1738,9 @@
         { id: 'fc_ch7_7', front: 'Khoảng cách 3 nét kẻ từ chân đường cao $H$ đến mặt bên', back: '$\\frac{1}{d^2} = \\frac{1}{h^2} + \\frac{1}{k^2} \\implies d = \\frac{h\\cdot k}{\\sqrt{h^2 + k^2}}$', note: '$h = SH$, $k = d(H, \\text{cạnh đáy})$.', trap: 'Đừng kẻ bừa vào trung điểm cạnh đáy nếu tam giác không cân!' },
         { id: 'fc_ch7_8', front: 'Công thức chuyển điểm tính khoảng cách', back: '$MH \\parallel (P) \\Rightarrow d_M = d_H$; $MH \\cap (P) = I \\Rightarrow \\frac{d_M}{d_H} = \\frac{MI}{HI}$', note: 'Luôn chuyển điểm lạ $M$ về chân đường cao $H$.', trap: 'Lấy đúng đoạn từ điểm tới giao điểm $I$.' },
         { id: 'fc_ch7_9', front: 'Hai cách tính khoảng cách 2 đường chéo nhau $a, b$', back: '(1) Đoạn vuông góc chung $MN$; (2) Dựng $(P) \\supset b, (P) \\parallel a$', note: 'Khi đó $d(a, b) = d(A, (P))$ với $A \\in a$.', trap: 'Nhớ phải chứng minh $a \\parallel (P)$ trước.' },
-        { id: 'fc_ch7_10', front: 'Thể tích khối chóp, lăng trụ &amp; hộp chữ nhật', back: '$V_{\\text{chóp}} = \\frac{1}{3}Sh$; $V_{\\text{lăng trụ}} = Sh$; $V_{\\text{hộp CN}} = abc$', note: 'Chung đáy, chung chiều cao thì $V_{\\text{chóp}} = \\frac{1}{3}V_{\\text{lăng trụ}}$.', trap: 'Rất hay quên số $\\frac{1}{3}$ của khối chóp!' },
+        { id: 'fc_ch7_10', front: 'Thể tích khối chóp, lăng trụ & hộp chữ nhật', back: '$V_{\\text{chóp}} = \\frac{1}{3}Sh$; $V_{\\text{lăng trụ}} = Sh$; $V_{\\text{hộp CN}} = abc$', note: 'Chung đáy, chung chiều cao thì $V_{\\text{chóp}} = \\frac{1}{3}V_{\\text{lăng trụ}}$.', trap: 'Rất hay quên số $\\frac{1}{3}$ của khối chóp!' },
         { id: 'fc_ch7_11', front: 'Thể tích khối chóp cụt đều', back: '$V = \\frac{1}{3}h\\left(S + \\sqrt{S\\cdot S\'} + S\'\\right)$', note: '$S, S\'$ là diện tích hai đáy; $h$ là chiều cao.', trap: 'Hay quên số hạng $\\sqrt{S\\cdot S\'}$ ở giữa.' },
-        { id: 'fc_ch7_12', front: 'Bảng nhanh tam giác đều &amp; đường chéo (cạnh $a$)', back: '$h_\\triangle = \\frac{a\\sqrt{3}}{2}$; $S_\\triangle = \\frac{a^2\\sqrt{3}}{4}$; $d_{\\text{vuông}} = a\\sqrt{2}$; $d_{\\text{LP}} = a\\sqrt{3}$', note: 'Xuất hiện trong hầu hết bài tính thể tích/khoảng cách.', trap: 'Đừng nhầm $a\\sqrt{2}$ (đường chéo mặt) với $a\\sqrt{3}$ (đường chéo khối lập phương).' }
+        { id: 'fc_ch7_12', front: 'Bảng nhanh tam giác đều & đường chéo (cạnh $a$)', back: '$h_\\triangle = \\frac{a\\sqrt{3}}{2}$; $S_\\triangle = \\frac{a^2\\sqrt{3}}{4}$; $d_{\\text{vuông}} = a\\sqrt{2}$; $d_{\\text{LP}} = a\\sqrt{3}$', note: 'Xuất hiện trong hầu hết bài tính thể tích/khoảng cách.', trap: 'Đừng nhầm $a\\sqrt{2}$ (đường chéo mặt) với $a\\sqrt{3}$ (đường chéo khối lập phương).' }
       ],
       questions: [
         {
@@ -2023,7 +2023,7 @@
         { id: 'fc_ch8_2', front: 'Phân biệt Xung khắc vs Độc lập', back: 'Xung khắc: $AB = \\emptyset \\Rightarrow P(AB) = 0$. Độc lập: $P(AB) = P(A)P(B)$.', note: 'Nếu $P(A), P(B) > 0$: xung khắc chắc chắn KHÔNG độc lập.', trap: 'Bẫy lý thuyết số 1 của Chương VIII!' },
         { id: 'fc_ch8_3', front: 'Nếu $A, B$ độc lập thì các cặp nào độc lập?', back: '$(A, \\overline{B})$, $(\\overline{A}, B)$ và $(\\overline{A}, \\overline{B})$ đều độc lập', note: 'Dùng nhiều khi tính $P(\\text{cả 2 cùng trượt}) = P(\\overline{A})P(\\overline{B})$.', trap: 'Chỉ đúng khi $A, B$ độc lập.' },
         { id: 'fc_ch8_4', front: 'Công thức cộng khi $A, B$ xung khắc', back: '$P(A \\cup B) = P(A) + P(B)$', note: 'Vì $A \\cap B = \\emptyset$ nên $P(AB) = 0$.', trap: 'Không áp dụng nếu $A, B$ có thể cùng xảy ra.' },
-        { id: 'fc_ch8_5', front: 'Công thức cộng tổng quát &amp; mẹo Venn', back: '$P(A \\cup B) = P(A) + P(B) - P(AB)$', note: 'Sơ đồ Venn: luôn điền số liệu phần giao $A \\cap B$ trước.', trap: 'Quên trừ $P(AB)$ dễ ra kết quả $> 1$.' },
+        { id: 'fc_ch8_5', front: 'Công thức cộng tổng quát & mẹo Venn', back: '$P(A \\cup B) = P(A) + P(B) - P(AB)$', note: 'Sơ đồ Venn: luôn điền số liệu phần giao $A \\cap B$ trước.', trap: 'Quên trừ $P(AB)$ dễ ra kết quả $> 1$.' },
         { id: 'fc_ch8_6', front: 'Công thức biến cố đối $P(\\overline{A})$', back: '$P(\\overline{A}) = 1 - P(A)$', note: 'Tổng xác suất của biến cố và biến cố đối luôn bằng $1$.', trap: 'Xác suất mọi biến cố luôn nằm trong $[0; 1]$.' },
         { id: 'fc_ch8_7', front: 'Công thức nhân khi $A, B$ độc lập', back: '$P(AB) = P(A)\\cdot P(B)$', note: 'Ví dụ 2 đồng xu độc lập: $P(SS) = 0{,}5\\cdot 0{,}5 = 0{,}25$.', trap: 'Không áp dụng khi phép thử không hoàn lại.' },
         { id: 'fc_ch8_8', front: 'Xác suất "ít nhất 1 lần" trong $n$ phép thử độc lập', back: '$1 - P(\\text{không lần nào})$', note: 'Với 2 người bắn: $1 - (1 - p_1)(1 - p_2)$.', trap: 'Tuyệt đối không cộng thẳng $p_1 + p_2$.' },
@@ -2278,14 +2278,14 @@
         { id: 'fc_ch9_1', front: 'Định nghĩa $f\'(x_0)$ và phản ví dụ liên tục $\\nRightarrow$ có đạo hàm', back: '$f\'(x_0) = \\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{x-x_0}$; VD $y = |x|$ tại $0$', note: 'Có đạo hàm tại $x_0 \\Rightarrow$ liên tục tại $x_0$ (đúng).', trap: '$y = |x|$ liên tục tại $0$ nhưng KHÔNG có đạo hàm tại $0$.' },
         { id: 'fc_ch9_2', front: '3 dạng toán viết phương trình tiếp tuyến $y = f\'(x_0)(x - x_0) + y_0$', back: '(1) Tại điểm; (2) Biết hệ số góc $k$; (3) Đi qua điểm $A$', note: 'Song song $y=ax+b$: $f\'(x_0) = a$; vuông góc: $f\'(x_0) = -\\frac{1}{a}$.', trap: 'Nhớ loại tiếp tuyến bị trùng đường thẳng đã cho.' },
         { id: 'fc_ch9_3', front: 'Ý nghĩa vật lí của đạo hàm cấp một', back: 'Vận tốc $v(t) = s\'(t)$; cường độ dòng điện $I(t) = q\'(t)$', note: 'Đạo hàm của đại lượng theo thời gian là tốc độ biến thiên tức thời.', trap: 'Thay $t_0$ vào $s\'$, không phải $s$.' },
-        { id: 'fc_ch9_4', front: 'Đạo hàm tích, thương &amp; phân thức $\\frac{ax+b}{cx+d}$', back: '$(uv)\'=u\'v+uv\'$; $\\left(\\frac{u}{v}\\right)\'=\\frac{u\'v-uv\'}{v^2}$; $\\left(\\frac{ax+b}{cx+d}\\right)\'=\\frac{ad-bc}{(cx+d)^2}$', note: 'Tự sắp xếp $x$ trước hằng số rồi mới tính $ad - bc$.', trap: 'Đừng viết $ad + bc$ hoặc quên bình phương mẫu.' },
+        { id: 'fc_ch9_4', front: 'Đạo hàm tích, thương & phân thức $\\frac{ax+b}{cx+d}$', back: '$(uv)\'=u\'v+uv\'$; $\\left(\\frac{u}{v}\\right)\'=\\frac{u\'v-uv\'}{v^2}$; $\\left(\\frac{ax+b}{cx+d}\\right)\'=\\frac{ad-bc}{(cx+d)^2}$', note: 'Tự sắp xếp $x$ trước hằng số rồi mới tính $ad - bc$.', trap: 'Đừng viết $ad + bc$ hoặc quên bình phương mẫu.' },
         { id: 'fc_ch9_5', front: 'Đạo hàm hàm hợp $u^\\alpha$, $\\sqrt{u}$, $\\frac{1}{u}$', back: '$\\alpha u^{\\alpha-1}u\'$; $\\frac{u\'}{2\\sqrt{u}}$; $-\\frac{u\'}{u^2}$', note: 'Mọi hàm hợp đều kết thúc bằng nhân $u\'$.', trap: 'Hay quên dấu trừ của $\\left(\\frac{1}{u}\\right)\'$.' },
         { id: 'fc_ch9_6', front: 'Đạo hàm $\\sin u$ và $\\cos u$', back: '$(\\sin u)\' = u\'\\cos u$; $(\\cos u)\' = -u\'\\sin u$', note: 'VD: $(\\cos 3x)\' = -3\\sin 3x$.', trap: 'Cực kì hay quên dấu trừ của $(\\cos u)\'$.' },
         { id: 'fc_ch9_7', front: 'Đạo hàm $\\tan u$ và $\\cot u$', back: '$(\\tan u)\' = \\frac{u\'}{\\cos^2 u}$; $(\\cot u)\' = -\\frac{u\'}{\\sin^2 u}$', note: 'Tất cả hàm có chữ "co" ($\\cos, \\cot$) đều có dấu trừ!', trap: 'Đừng nhầm mẫu $\\sin^2 u$ với $\\cos^2 u$.' },
         { id: 'fc_ch9_8', front: 'Đạo hàm $e^u$ và $a^u$ ($0 < a \\neq 1$)', back: '$(e^u)\' = u\'\\cdot e^u$; $(a^u)\' = u\'\\cdot a^u\\ln a$', note: 'Vì $\\ln e = 1$ nên $(e^u)\'$ không có hệ số $\\ln$.', trap: 'Quên nhân $\\ln a$ khi cơ số khác $e$.' },
         { id: 'fc_ch9_9', front: 'Đạo hàm $\\ln u$ và $\\log_a u$ ($u > 0$)', back: '$(\\ln u)\' = \\frac{u\'}{u}$; $(\\log_a u)\' = \\frac{u\'}{u\\ln a}$', note: 'VD: $(\\ln(2x+1))\' = \\frac{2}{2x+1}$.', trap: 'Nhầm $\\ln a$ nằm trên tử thay vì dưới mẫu.' },
         { id: 'fc_ch9_10', front: 'Phân biệt $(a^x)\'$ và $(x^a)\'$', back: '$(a^x)\' = a^x\\ln a$ (ẩn ở mũ); $(x^a)\' = a\\cdot x^{a-1}$ (ẩn ở cơ số)', note: 'So sánh nhanh $(2^x)\' = 2^x\\ln 2$ và $(x^2)\' = 2x$.', trap: 'Rất hay lấy nhầm $(2^x)\' = x\\cdot 2^{x-1}$!' },
-        { id: 'fc_ch9_11', front: 'Đạo hàm cấp hai &amp; ý nghĩa cơ học', back: '$f\'\'(x) = [f\'(x)]\'$; gia tốc $a(t) = v\'(t) = s\'\'(t)$', note: 'Tính xong $f\'(x)$ rồi mới lấy đạo hàm tiếp lần nữa.', trap: 'Đừng dừng lại ở $s\'(t_0)$ khi đề hỏi gia tốc.' },
+        { id: 'fc_ch9_11', front: 'Đạo hàm cấp hai & ý nghĩa cơ học', back: '$f\'\'(x) = [f\'(x)]\'$; gia tốc $a(t) = v\'(t) = s\'\'(t)$', note: 'Tính xong $f\'(x)$ rồi mới lấy đạo hàm tiếp lần nữa.', trap: 'Đừng dừng lại ở $s\'(t_0)$ khi đề hỏi gia tốc.' },
         { id: 'fc_ch9_12', front: 'Gia tốc dao động điều hòa $s(t) = A\\cos(\\omega t + \\varphi)$', back: '$a(t) = -\\omega^2 A\\cos(\\omega t + \\varphi) = -\\omega^2 s(t)$', note: 'Liên kết trực tiếp với Vật lí 11 (Dao động điều hòa).', trap: 'Quên bình phương $\\omega$ hoặc quên dấu trừ.' }
       ],
       questions: [
@@ -2552,4 +2552,331 @@
   global.MATH11_DATA = MATH11_DATA;
   global.MATH11_DIAGNOSTIC = MATH11_DIAGNOSTIC;
   global.MATH11_CASIO_GUIDES = MATH11_CASIO_GUIDES;
+
+  /* =========================================================
+     BỘ 4 ĐỀ THI CHÍNH THỨC 90 PHÚT CHUẨN MA TRẬN BỘ GD&ĐT (2025)
+     Mỗi đề: 12 MCQ (3,0đ) + 4 Đúng/Sai (4,0đ) + 6 TLN (3,0đ) = 22 câu · 10,0đ
+     ========================================================= */
+  var MATH11_EXAMS_90 = [
+    {
+      id: 'exam90_1',
+      number: 'Đề số 1',
+      title: 'Đề Thi Giữa Học Kỳ 1 (90 phút)',
+      scope: 'Chương I (Lượng giác) · Chương II (Dãy số, CSC, CSN) · Bài 10–11 (Ch.IV)',
+      minutes: 90,
+      questions: [
+        /* Phần I: 12 MCQ */
+        { id: 'ex1_m1', chapterId: 'ch1', type: 'mcq', difficulty: 'Nhận biết', stem: 'Số đo góc $150^\\circ$ đổi sang đơn vị radian bằng:', options: ['$\\frac{3\\pi}{4}$', '$\\frac{5\\pi}{6}$', '$\\frac{2\\pi}{3}$', '$\\frac{7\\pi}{6}$'], answer: 1, hint: 'Nhân $150$ với $\\frac{\\pi}{180}$.', trap: 'Rút gọn phân số $\\frac{150}{180}$ cẩn thận.', explanation: '$150 \\cdot \\frac{\\pi}{180} = \\frac{5\\pi}{6}$. Chọn **B**.' },
+        { id: 'ex1_m2', chapterId: 'ch1', type: 'mcq', difficulty: 'Nhận biết', stem: 'Khẳng định nào sau đây là **ĐÚNG** với mọi góc $a, b$?', options: ['$\\cos(a - b) = \\cos a\\cos b + \\sin a\\sin b$', '$\\cos(a - b) = \\cos a\\cos b - \\sin a\\sin b$', '$\\sin(a - b) = \\sin a\\cos b + \\cos a\\sin b$', '$\\cos(a + b) = \\cos a\\cos b + \\sin a\\sin b$'], answer: 0, hint: 'Nhớ mẹo: cos thì cos cos sin sin và đổi dấu.', trap: 'Không đổi dấu sai ở công thức $\\cos(a - b)$.', explanation: 'Theo công thức cộng: $\\cos(a - b) = \\cos a\\cos b + \\sin a\\sin b$. Chọn **A**.' },
+        { id: 'ex1_m3', chapterId: 'ch1', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Tập giá trị của hàm số $y = 3\\sin x - 1$ là:', options: ['$[-3; 3]$', '$[-2; 4]$', '$[-4; 2]$', '$[-1; 3]$'], answer: 2, hint: 'Bắt đầu từ $-1 \\le \\sin x \\le 1$.', trap: 'Quên trừ $1$ ở cả hai đầu mút.', explanation: '$-1 \\le \\sin x \\le 1 \\Leftrightarrow -3 \\le 3\\sin x \\le 3 \\Leftrightarrow -4 \\le y \\le 2$. Chọn **C**.' },
+        { id: 'ex1_m4', chapterId: 'ch1', type: 'mcq', difficulty: 'Nhận biết', stem: 'Chu kì tuần hoàn của hàm số $y = \\cos 2x$ là:', options: ['$2\\pi$', '$\\pi$', '$\\frac{\\pi}{2}$', '$4\\pi$'], answer: 1, hint: 'Dùng $T = \\frac{2\\pi}{|\\omega|}$.', trap: 'Đừng nhân đôi $2\\pi$ thành $4\\pi$.', explanation: '$T = \\frac{2\\pi}{2} = \\pi$. Chọn **B**.' },
+        { id: 'ex1_m5', chapterId: 'ch1', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Tất cả các nghiệm của phương trình $\\sin x = 1$ là:', options: ['$x = \\frac{\\pi}{2} + k\\pi$', '$x = k\\pi$', '$x = -\\frac{\\pi}{2} + k2\\pi$', '$x = \\frac{\\pi}{2} + k2\\pi$'], answer: 3, hint: 'Trên đường tròn lượng giác, $\\sin x = 1$ tại duy nhất 1 điểm trên cùng.', trap: 'Điểm đặc biệt $1$ và $-1$ luôn cộng $k2\\pi$ (không phải $k\\pi$).', explanation: '$\\sin x = 1 \\Leftrightarrow x = \\frac{\\pi}{2} + k2\\pi$ ($k \\in \\mathbb{Z}$). Chọn **D**.' },
+        { id: 'ex1_m6', chapterId: 'ch2', type: 'mcq', difficulty: 'Nhận biết', stem: 'Cho dãy số $(u_n)$ với $u_n = 2n + 1$. Số hạng thứ $5$ của dãy bằng:', options: ['$11$', '$10$', '$9$', '$12$'], answer: 0, hint: 'Thay $n = 5$.', trap: 'Không lấy $u_4 = 9$.', explanation: '$u_5 = 2\\cdot 5 + 1 = 11$. Chọn **A**.' },
+        { id: 'ex1_m7', chapterId: 'ch2', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Cho cấp số cộng $(u_n)$ có $u_1 = -2$ và công sai $d = 3$. Giá trị $u_6$ bằng:', options: ['$16$', '$10$', '$13$', '$15$'], answer: 2, hint: 'Dùng $u_6 = u_1 + 5d$.', trap: 'Hệ số của $d$ là $5$, không phải $6$.', explanation: '$u_6 = -2 + 5\\cdot 3 = 13$. Chọn **C**.' },
+        { id: 'ex1_m8', chapterId: 'ch2', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và công bội $q = -2$. Giá trị $u_4$ bằng:', options: ['$24$', '$-24$', '$-48$', '$12$'], answer: 1, hint: 'Dùng $u_4 = u_1\\cdot q^3$.', trap: 'Lũy thừa bậc lẻ $(-2)^3 = -8$ giữ nguyên dấu âm.', explanation: '$u_4 = 3\\cdot (-2)^3 = 3\\cdot (-8) = -24$. Chọn **B**.' },
+        { id: 'ex1_m9', chapterId: 'ch2', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Tổng $5$ số hạng đầu tiên của cấp số cộng có $u_1 = 1, d = 2$ bằng:', options: ['$15$', '$20$', '$30$', '$25$'], answer: 3, hint: 'Dãy là $1, 3, 5, 7, 9$.', trap: 'Đừng quên chia $2$ trong công thức $S_n = \\frac{n(u_1+u_n)}{2}$.', explanation: '$u_5 = 9 \\Rightarrow S_5 = \\frac{5(1 + 9)}{2} = 25$. Chọn **D**.' },
+        { id: 'ex1_m10', chapterId: 'ch4', type: 'mcq', difficulty: 'Nhận biết', stem: 'Trong không gian, có bao nhiêu mặt phẳng đi qua $3$ điểm phân biệt không thẳng hàng?', options: ['$1$', '$0$', '$2$', 'Vô số'], answer: 0, hint: 'Tính chất thừa nhận cơ bản.', trap: 'Chỉ khi 3 điểm thẳng hàng mới có vô số mặt phẳng.', explanation: 'Qua 3 điểm không thẳng hàng xác định duy nhất $1$ mặt phẳng. Chọn **A**.' },
+        { id: 'ex1_m11', chapterId: 'ch4', type: 'mcq', difficulty: 'Nhận biết', stem: 'Trong không gian, hai đường thẳng không có điểm chung thì:', options: ['Chắc chắn song song', 'Chắc chắn chéo nhau', 'Song song hoặc chéo nhau', 'Cắt nhau tại vô cực'], answer: 2, hint: 'Xét hai trường hợp đồng phẳng và không đồng phẳng.', trap: 'Hay quên trường hợp hai đường thẳng chéo nhau.', explanation: 'Nếu đồng phẳng thì song song; nếu không đồng phẳng thì chéo nhau. Chọn **C**.' },
+        { id: 'ex1_m12', chapterId: 'ch4', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Cho hình chóp $S.ABCD$ đáy hình bình hành. Giao tuyến của $(SAD)$ và $(SBC)$ là đường thẳng:', options: ['Đi qua $S$ và song song $AB$', 'Đi qua $S$ và song song $AD$', 'Là đường thẳng $SO$', 'Là đường thẳng $BD$'], answer: 1, hint: '$S$ chung và $AD \\parallel BC$.', trap: 'Đừng nhầm với giao tuyến $(SAB)\\cap(SCD)$ song song $AB$.', explanation: 'Theo hệ quả định lí giao tuyến 3 mặt phẳng: giao tuyến đi qua $S$ và song song với $AD, BC$. Chọn **B**.' },
+        /* Phần II: 4 Đúng/Sai (4,0đ) */
+        {
+          id: 'ex1_tf1', chapterId: 'ch1', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Xét phương trình lượng giác $2\\cos x - 1 = 0$ trên đoạn $[0; 2\\pi]$. Xét tính đúng sai của các mệnh đề sau:',
+          statements: [
+            { label: 'a', text: 'Phương trình đã cho tương đương $\\cos x = \\frac{1}{2}$.', answer: true, explain: 'Chuyển vế và chia cho $2$.' },
+            { label: 'b', text: '$x = \\frac{\\pi}{3}$ là một nghiệm của phương trình trên $[0; 2\\pi]$.', answer: true, explain: '$\\cos\\frac{\\pi}{3} = \\frac{1}{2}$.' },
+            { label: 'c', text: 'Phương trình có đúng $2$ nghiệm trên đoạn $[0; 2\\pi]$.', answer: true, explain: 'Hai nghiệm là $x = \\frac{\\pi}{3}$ và $x = \\frac{5\\pi}{3}$.' },
+            { label: 'd', text: 'Tổng tất cả các nghiệm trên đoạn $[0; 2\\pi]$ bằng $\\pi$.', answer: false, explain: 'Tổng hai nghiệm là $\\frac{\\pi}{3} + \\frac{5\\pi}{3} = 2\\pi$, không phải $\\pi$.' }
+          ],
+          trap: 'Đừng quên nghiệm đối xứng $x = -\\frac{\\pi}{3} + 2\\pi = \\frac{5\\pi}{3}$ thuộc $[0; 2\\pi]$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex1_tf2', chapterId: 'ch1', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Độ cao $h$ (mét) của một cabin vòng quay so với mặt đất tại thời điểm $t$ (giây) được cho bởi $h(t) = 15 - 12\\cos\\left(\\frac{\\pi}{15}t\\right)$ ($t \\ge 0$). Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Tại thời điểm $t = 0$, cabin ở vị trí thấp nhất cách mặt đất $3\\text{ m}$.', answer: true, explain: '$h(0) = 15 - 12\\cos 0 = 15 - 12 = 3\\text{ m}$.' },
+            { label: 'b', text: 'Chu kì của một vòng quay đầy đủ là $T = 30$ giây.', answer: true, explain: '$T = \\frac{2\\pi}{\\pi/15} = 30$ giây.' },
+            { label: 'c', text: 'Độ cao lớn nhất cabin đạt được là $27\\text{ m}$.', answer: true, explain: 'Khi $\\cos = -1$: $h_{\\max} = 15 + 12 = 27\\text{ m}$.' },
+            { label: 'd', text: 'Thời điểm đầu tiên cabin đạt độ cao $15\\text{ m}$ là $t = 10$ giây.', answer: false, explain: '$h(t) = 15 \\Leftrightarrow \\cos\\left(\\frac{\\pi}{15}t\\right) = 0 \\Leftrightarrow \\frac{\\pi}{15}t = \\frac{\\pi}{2} \\Leftrightarrow t = 7{,}5$ giây.' }
+          ],
+          trap: 'Chú ý $h_{\\min} = 15 - 12 = 3$ và giải chính xác $\\cos = 0$ tại $\\frac{\\pi}{2}$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex1_tf3', chapterId: 'ch2', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Một rạp hát có $12$ hàng ghế xếp theo cấp số cộng: hàng đầu tiên có $16$ ghế, mỗi hàng sau nhiều hơn hàng ngay trước nó $3$ ghế. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Số ghế các hàng tạo thành cấp số cộng có $u_1 = 16, d = 3$.', answer: true, explain: 'Mỗi hàng sau tăng đều $3$ ghế.' },
+            { label: 'b', text: 'Hàng ghế thứ $5$ có $28$ ghế.', answer: true, explain: '$u_5 = 16 + 4\\cdot 3 = 28$.' },
+            { label: 'c', text: 'Hàng ghế cuối cùng (hàng thứ $12$) có $49$ ghế.', answer: true, explain: '$u_{12} = 16 + 11\\cdot 3 = 49$.' },
+            { label: 'd', text: 'Tổng số ghế của cả rạp hát là $400$ ghế.', answer: false, explain: '$S_{12} = \\frac{12(16 + 49)}{2} = 6\\cdot 65 = 390$ ghế.' }
+          ],
+          trap: 'Kiểm tra kỹ $u_{12} = u_1 + 11d$ trước khi tính tổng $S_{12}$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex1_tf4', chapterId: 'ch4', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình bình hành tâm $O$. Gọi $M$ là trung điểm của cạnh $SC$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Giao tuyến của hai mặt phẳng $(SAC)$ và $(SBD)$ là đường thẳng $SO$.', answer: true, explain: '$S$ và $O = AC \\cap BD$ là hai điểm chung phân biệt.' },
+            { label: 'b', text: 'Đường thẳng $AM$ nằm trong mặt phẳng $(SAC)$.', answer: true, explain: 'Vì $A \\in (SAC)$ và $M \\in SC \\subset (SAC)$.' },
+            { label: 'c', text: 'Giao điểm $I$ của $AM$ và $(SBD)$ chính là giao điểm của $AM$ và $SO$.', answer: true, explain: 'Chọn mp phụ $(SAC) \\supset AM$, có $(SAC)\\cap(SBD) = SO$.' },
+            { label: 'd', text: 'Hai đường thẳng $SA$ và $BC$ cắt nhau.', answer: false, explain: '$SA$ và $BC$ không đồng phẳng nên chúng **chéo nhau**.' }
+          ],
+          trap: 'Không bao giờ cho hai đường chéo nhau cắt nhau khi chưa có mặt phẳng chứa cả hai.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        /* Phần III: 6 Trả lời ngắn (3,0đ) */
+        { id: 'ex1_s1', chapterId: 'ch1', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Cho $\\sin\\alpha = \\frac{3}{5}$ và $\\frac{\\pi}{2} < \\alpha < \\pi$. Tính giá trị $\\cos\\alpha$ (dạng số thập phân).', answer: -0.8, tolerance: 0.01, hint: 'Góc phần tư II nên $\\cos\\alpha < 0$.', trap: 'Rất hay quên dấu trừ khi khai căn $\\cos\\alpha = -\\sqrt{1 - \\sin^2\\alpha}$!', explanation: '$\\cos\\alpha = -\\sqrt{1 - \\frac{9}{25}} = -\\frac{4}{5} = -0{,}8$. Khi thi thật tô **-0,8**.' },
+        { id: 'ex1_s2', chapterId: 'ch1', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Phương trình $\\sin 2x = \\frac{1}{2}$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\\pi]$?', answer: 4, tolerance: 0.01, hint: 'Đặt $t = 2x \\in [0; 4\\pi]$ rồi đếm giao điểm của $y = \\sin t$ với $y = \\frac{1}{2}$.', trap: 'Mỗi chu kì $2\\pi$ có $2$ nghiệm nên $2$ chu kì $[0; 4\\pi]$ có $4$ nghiệm.', explanation: 'Trên $[0; 4\\pi]$, đường $y = \\frac{1}{2}$ cắt $y = \\sin t$ tại $4$ điểm phân biệt. Đáp số: **4**.' },
+        { id: 'ex1_s3', chapterId: 'ch2', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Cho cấp số cộng $(u_n)$ thỏa $u_2 = 5$ và $u_5 = 14$. Tính tổng $10$ số hạng đầu $S_{10}$.', answer: 155, tolerance: 0.01, hint: 'Tìm $d = \\frac{u_5 - u_2}{3} = 3$, suy ra $u_1 = 2$.', trap: 'Tính đúng $u_1 = u_2 - d = 2$ trước khi tính $S_{10}$.', explanation: '$d = 3, u_1 = 2, u_{10} = 2 + 9\\cdot 3 = 29 \\Rightarrow S_{10} = \\frac{10(2 + 29)}{2} = 155$. Đáp số: **155**.' },
+        { id: 'ex1_s4', chapterId: 'ch2', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Hằng ngày An bỏ ống heo tiết kiệm theo cấp số cộng: ngày đầu bỏ $10$ nghìn đồng, mỗi ngày sau tăng thêm $2$ nghìn đồng. Hỏi tổng số tiền An tiết kiệm sau $15$ ngày là bao nhiêu nghìn đồng?', answer: 360, tolerance: 0.01, hint: '$u_1 = 10, d = 2, n = 15$.', trap: 'Tính $u_{15} = 10 + 14\\cdot 2 = 38$, không phải $10 + 15\\cdot 2$.', explanation: '$S_{15} = \\frac{15(10 + 38)}{2} = 15\\cdot 24 = 360$ nghìn đồng. Đáp số: **360**.' },
+        { id: 'ex1_s5', chapterId: 'ch4', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Trong $\\triangle SAB$, lấy trung điểm $M$ của $SA$ và điểm $N$ trên $SB$ sao cho $\\frac{SN}{SB} = \\frac{1}{3}$. Gọi $I = MN \\cap AB$. Tính tỉ số $\\frac{IA}{IB}$ (dạng số thập phân).', answer: 0.5, tolerance: 0.01, hint: 'Áp dụng Menelaus: $\\frac{MS}{MA}\\cdot\\frac{IA}{IB}\\cdot\\frac{NB}{NS} = 1$.', trap: 'Nhớ $\\frac{NB}{NS} = 2$, không phải $\\frac{1}{2}$.', explanation: '$1 \\cdot \\frac{IA}{IB} \\cdot 2 = 1 \\Rightarrow \\frac{IA}{IB} = \\frac{1}{2} = 0{,}5$. Khi thi thật tô **0,5**.' },
+        { id: 'ex1_s6', chapterId: 'ch4', type: 'short_answer', difficulty: 'Vận dụng cao', stem: 'Cho hình chóp $S.ABCD$ đáy hình bình hành tâm $O$, $M$ trung điểm $SC$. Gọi $I = AM \\cap (SBD)$. Tính tỉ số $\\frac{SI}{SO}$ (làm tròn $2$ chữ số thập phân).', answer: 0.67, tolerance: 0.01, hint: 'Trong $\\triangle SAC$, $SO$ và $AM$ là hai đường trung tuyến nên $I$ là trọng tâm!', trap: 'Tính từ đỉnh $S$: $\\frac{SI}{SO} = \\frac{2}{3}$, không phải $\\frac{1}{3}$.', explanation: 'Vì $I$ là trọng tâm $\\triangle SAC$ nên $\\frac{SI}{SO} = \\frac{2}{3} \\approx 0{,}67$. Khi thi thật tô **0,67**.' }
+      ]
+    },
+    {
+      id: 'exam90_2',
+      number: 'Đề số 2',
+      title: 'Đề Thi Cuối Học Kỳ 1 (90 phút)',
+      scope: 'Toàn bộ Tập 1: Chương I → Chương V (Bài 1 → Bài 17)',
+      minutes: 90,
+      questions: [
+        /* Phần I: 12 MCQ */
+        { id: 'ex2_m1', chapterId: 'ch1', type: 'mcq', difficulty: 'Nhận biết', stem: 'Công thức nhân đôi nào sau đây là **ĐÚNG**?', options: ['$\\cos 2a = 2\\sin^2 a - 1$', '$\\cos 2a = 1 + 2\\sin^2 a$', '$\\cos 2a = 1 - 2\\sin^2 a$', '$\\cos 2a = \\sin^2 a - \\cos^2 a$'], answer: 2, hint: 'Nhớ $\\cos 2a = \\cos^2 a - \\sin^2 a$ và thay $\\cos^2 a = 1 - \\sin^2 a$.', trap: 'Chú ý dấu trừ đứng trước $2\\sin^2 a$.', explanation: '$\\cos 2a = 1 - 2\\sin^2 a$. Chọn **C**.' },
+        { id: 'ex2_m2', chapterId: 'ch1', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Nghiệm của phương trình $\\tan x = 1$ là:', options: ['$x = \\frac{\\pi}{4} + k2\\pi$', '$x = \\frac{\\pi}{4} + k\\pi$', '$x = -\\frac{\\pi}{4} + k\\pi$', '$x = \\frac{\\pi}{2} + k\\pi$'], answer: 1, hint: 'Hàm $\\tan x$ có chu kì $\\pi$.', trap: 'Họ nghiệm của $\\tan, \\cot$ luôn cộng $k\\pi$, không phải $k2\\pi$.', explanation: '$\\tan x = 1 \\Leftrightarrow x = \\frac{\\pi}{4} + k\\pi$ ($k \\in \\mathbb{Z}$). Chọn **B**.' },
+        { id: 'ex2_m3', chapterId: 'ch2', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Cho cấp số nhân $(u_n)$ có các số hạng dương, $u_1 = 2$ và $u_3 = 18$. Công bội $q$ bằng:', options: ['$3$', '$9$', '$-3$', '$6$'], answer: 0, hint: '$u_3 = u_1\\cdot q^2$.', trap: 'Đề cho các số hạng dương nên loại $q = -3$.', explanation: '$q^2 = \\frac{18}{2} = 9 \\Rightarrow q = 3$ (do $q > 0$). Chọn **A**.' },
+        { id: 'ex2_m4', chapterId: 'ch2', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Dãy số $(u_n)$ với $u_n = \\frac{1}{2^n}$ ($n \\ge 1$) có tính chất:', options: ['Tăng và không bị chặn', 'Tăng và bị chặn trên', 'Giảm và không bị chặn', 'Giảm và bị chặn'], answer: 3, hint: 'Ta luôn có $0 < \\frac{1}{2^n} \\le \\frac{1}{2}$.', trap: 'Phân số có mẫu tăng dần thì dãy giảm.', explanation: 'Với mọi $n \\ge 1$, $u_{n+1} < u_n$ và $0 < u_n \\le \\frac{1}{2}$ nên dãy giảm và bị chặn. Chọn **D**.' },
+        { id: 'ex2_m5', chapterId: 'ch3', type: 'mcq', difficulty: 'Nhận biết', stem: 'Giá trị đại diện của nhóm số liệu $[20; 30)$ là:', options: ['$10$', '$25$', '$20$', '$30$'], answer: 1, hint: 'Lấy trung bình cộng hai đầu mút.', trap: 'Đừng nhầm với độ dài nhóm $h = 10$.', explanation: '$x_i = \\frac{20 + 30}{2} = 25$. Chọn **B**.' },
+        { id: 'ex2_m6', chapterId: 'ch3', type: 'mcq', difficulty: 'Nhận biết', stem: 'Khi tính mốt $M_o$ của mẫu số liệu ghép nhóm, nếu nhóm **đầu tiên** có tần số lớn nhất thì ta quy ước:', options: ['$n_0 = 0$', '$n_0 = 1$', '$n_0 = n_1$', 'Không có mốt'], answer: 0, hint: 'Không có nhóm nào đứng trước nhóm 1.', trap: 'Đừng bỏ qua quy ước $n_0 = 0$.', explanation: 'Theo SGK Toán 11 KNTT, quy ước $n_0 = 0$ khi nhóm đầu tiên chứa mốt. Chọn **A**.' },
+        { id: 'ex2_m7', chapterId: 'ch4', type: 'mcq', difficulty: 'Nhận biết', stem: 'Đường thẳng $d$ song song với mặt phẳng $(\\alpha)$ khi:', options: ['$d$ cắt $(\\alpha)$ tại $1$ điểm', '$d \\subset (\\alpha)$', '$d \\not\\subset (\\alpha)$ và $d \\parallel d\' \\subset (\\alpha)$', '$d$ không cắt đường $a \\subset (\\alpha)$'], answer: 2, hint: 'Nhớ đủ 3 điều kiện dấu hiệu nhận biết $d \\parallel (\\alpha)$.', trap: 'Hay quên điều kiện $d \\not\\subset (\\alpha)$.', explanation: 'Nếu $d \\not\\subset (\\alpha)$ và $d \\parallel d\' \\subset (\\alpha)$ thì $d \\parallel (\\alpha)$. Chọn **C**.' },
+        { id: 'ex2_m8', chapterId: 'ch4', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Điều kiện đủ để hai mặt phẳng phân biệt $(P)$ và $(Q)$ song song với nhau là:', options: ['$(P)$ chứa $1$ đường song song $(Q)$', '$(P)$ chứa $2$ đường song song cùng song song $(Q)$', 'Mọi đường trong $(P)$ song song với $1$ đường trong $(Q)$', '$(P)$ chứa $2$ đường thẳng cắt nhau cùng song song $(Q)$'], answer: 3, hint: 'Hai đường thẳng phải cắt nhau.', trap: 'Hai đường song song cùng song song $(Q)$ là chưa đủ.', explanation: 'Theo định lí dấu hiệu nhận biết $(P) \\parallel (Q)$. Chọn **D**.' },
+        { id: 'ex2_m9', chapterId: 'ch4', type: 'mcq', difficulty: 'Nhận biết', stem: 'Qua phép chiếu song song, hình biểu diễn chuẩn của một **hình vuông** trong không gian nói chung là:', options: ['Hình vuông', 'Hình bình hành', 'Hình thang cân', 'Hình tròn'], answer: 1, hint: 'Phép chiếu song song bảo toàn song song nhưng không bảo toàn góc vuông.', trap: 'Không nhất thiết vẽ thành hình vuông.', explanation: 'Hình vuông chiếu song song nói chung thành hình bình hành. Chọn **B**.' },
+        { id: 'ex2_m10', chapterId: 'ch5', type: 'mcq', difficulty: 'Nhận biết', stem: 'Giá trị của $\\lim\\frac{4n^2 - 1}{2n^2 + 3}$ bằng:', options: ['$2$', '$0$', '$-\\frac{1}{3}$', '$+\\infty$'], answer: 0, hint: 'Bậc tử bằng bậc mẫu ($n^2$).', trap: 'Lấy tỉ số hệ số cao nhất, bỏ qua hằng số.', explanation: '$\\lim\\frac{4 - 1/n^2}{2 + 3/n^2} = \\frac{4}{2} = 2$. Chọn **A**.' },
+        { id: 'ex2_m11', chapterId: 'ch5', type: 'mcq', difficulty: 'Nhận biết', stem: 'Giá trị của $\\lim\\left(\\frac{3}{4}\\right)^n$ bằng:', options: ['$+\\infty$', '$0$', '$1$', '$\\frac{3}{4}$'], answer: 1, hint: 'Kiểm tra $|q| = \\frac{3}{4} < 1$.', trap: 'Giới hạn của $q^n$ với $|q| < 1$ luôn bằng $0$.', explanation: 'Vì $\\left|\\frac{3}{4}\\right| < 1$ nên $\\lim\\left(\\frac{3}{4}\\right)^n = 0$. Chọn **B**.' },
+        { id: 'ex2_m12', chapterId: 'ch5', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Giá trị của $\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$ bằng:', options: ['$0$', '$3$', '$6$', '$9$'], answer: 2, hint: 'Phân tích $x^2 - 9 = (x - 3)(x + 3)$.', trap: 'Khử nhân tử chung $(x - 3)$ trước khi thay $x = 3$.', explanation: '$\\lim_{x\\to 3}(x + 3) = 6$. Chọn **C**.' },
+        /* Phần II: 4 Đúng/Sai (4,0đ) */
+        {
+          id: 'ex2_tf1', chapterId: 'ch3', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Khảo sát thời gian tự học mỗi ngày (giờ) của $40$ học sinh lớp 11 thu được bảng tần số ghép nhóm sau. Xét tính đúng sai:',
+          tableHtml: '<table class="stats-table"><thead><tr><th>Thời gian (giờ)</th><th>$[0; 2)$</th><th>$[2; 4)$</th><th>$[4; 6)$</th><th>$[6; 8)$</th><th>$[8; 10)$</th></tr></thead><tbody><tr><td class="row-head">Số học sinh</td><td>$4$</td><td>$6$</td><td>$12$</td><td>$10$</td><td>$8$</td></tr></tbody></table>',
+          statements: [
+            { label: 'a', text: 'Cỡ mẫu là $n = 40$ và giá trị đại diện các nhóm lần lượt là $1, 3, 5, 7, 9$.', answer: true, explain: '$4 + 6 + 12 + 10 + 8 = 40$.' },
+            { label: 'b', text: 'Số trung bình cộng $\\bar{x} = 5{,}6$ giờ.', answer: true, explain: '$\\bar{x} = \\frac{4\\cdot 1 + 6\\cdot 3 + 12\\cdot 5 + 10\\cdot 7 + 8\\cdot 9}{40} = \\frac{224}{40} = 5{,}6$.' },
+            { label: 'c', text: 'Tứ phân vị thứ nhất $Q_1 = 4$ và thứ ba $Q_3 = 7{,}6$.', answer: true, explain: '$n/4 = 10 \\Rightarrow Q_1 = 2 + \\frac{10-4}{6}\\cdot 2 = 4$; $3n/4 = 30 \\Rightarrow Q_3 = 6 + \\frac{30-22}{10}\\cdot 2 = 7{,}6$.' },
+            { label: 'd', text: 'Mốt của mẫu số liệu bằng $M_o = 5{,}2$.', answer: false, explain: 'Nhóm mốt $[4; 6)$: $M_o = 4 + \\frac{12 - 6}{(12 - 6) + (12 - 10)}\\cdot 2 = 4 + \\frac{6}{8}\\cdot 2 = 5{,}5$.' }
+          ],
+          trap: 'Nhớ tần số tích lũy $C$ chỉ cộng các nhóm đứng **trước** nhóm chứa tứ phân vị.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai ($M_o = 5{,}5$).'
+        },
+        {
+          id: 'ex2_tf2', chapterId: 'ch4', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $6$. Mặt phẳng $(\\alpha) \\parallel (ABCD)$ cắt cạnh $SA$ tại $M$ sao cho $\\frac{SM}{SA} = \\frac{1}{3}$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Thiết diện tạo bởi $(\\alpha)$ và hình chóp là một hình vuông.', answer: true, explain: 'Các giao tuyến song song với từng cạnh đáy tương ứng.' },
+            { label: 'b', text: 'Độ dài mỗi cạnh của thiết diện bằng $2$.', answer: true, explain: 'Theo định lí Thalès: $a_{\\text{td}} = \\frac{1}{3}\\cdot 6 = 2$.' },
+            { label: 'c', text: 'Diện tích thiết diện bằng $12$.', answer: false, explain: 'Diện tích tỉ lệ với $k^2 = \\frac{1}{9}$: $S_{\\text{td}} = \\frac{1}{9}\\cdot 36 = 4$ (không phải $\\frac{1}{3}\\cdot 36$).' },
+            { label: 'd', text: 'Tỉ số chu vi thiết diện và chu vi đáy bằng $\\frac{1}{3}$.', answer: true, explain: 'Chu vi tỉ lệ bậc nhất theo đúng tỉ số $k = \\frac{1}{3}$.' }
+          ],
+          trap: 'Chu vi tỉ lệ với $k$, còn **diện tích** phải tỉ lệ với $k^2$!',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Sai, d Đúng.'
+        },
+        {
+          id: 'ex2_tf3', chapterId: 'ch2', type: 'true_false', difficulty: 'Vận dụng cao',
+          stem: 'Cho hình vuông $C_1$ có cạnh $a_1 = 4$. Nối các trung điểm của $C_1$ ta được hình vuông $C_2$, lặp lại vô hạn để có dãy $C_1, C_2, C_3, \\dots$ Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Diện tích hình vuông đầu tiên là $S_1 = 16$.', answer: true, explain: '$S_1 = 4^2 = 16$.' },
+            { label: 'b', text: 'Diện tích hình vuông thứ hai là $S_2 = 8$.', answer: true, explain: 'Cạnh $a_2 = 2\\sqrt{2} \\Rightarrow S_2 = 8$.' },
+            { label: 'c', text: 'Dãy diện tích $(S_n)$ là một cấp số nhân lùi vô hạn có $q = \\frac{1}{2}$.', answer: true, explain: 'Mỗi bước diện tích giảm đúng một nửa.' },
+            { label: 'd', text: 'Tổng diện tích tất cả các hình vuông bằng $24$.', answer: false, explain: '$S = \\frac{S_1}{1 - q} = \\frac{16}{1 - 1/2} = 32$, không phải $24$.' }
+          ],
+          trap: 'Đừng quên chia cho $(1 - q) = \\frac{1}{2}$ (nhân đôi lên $32$).',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex2_tf4', chapterId: 'ch5', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hàm số $f(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2} & \\text{khi } x \\neq 2 \\\\ 2m & \\text{khi } x = 2 \\end{cases}$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Giá trị của hàm số tại $x = 2$ là $f(2) = 2m$.', answer: true, explain: 'Thay $x = 2$ vào nhánh thứ hai.' },
+            { label: 'b', text: 'Giới hạn $\\lim_{x \\to 2} f(x) = 4$.', answer: true, explain: '$\\lim_{x\\to 2}(x + 2) = 4$.' },
+            { label: 'c', text: 'Hàm số liên tục tại $x = 2$ khi $m = 2$.', answer: true, explain: '$2m = 4 \\Leftrightarrow m = 2$.' },
+            { label: 'd', text: 'Với $m = 0$, hàm số bị gián đoạn tại $x = 5$.', answer: false, explain: 'Tại $x = 5 \\neq 2$, hàm phân thức có mẫu khác $0$ nên luôn liên tục.' }
+          ],
+          trap: 'Tham số $m$ chỉ ảnh hưởng tính liên tục tại điểm chuyển nhánh $x = 2$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        /* Phần III: 6 Trả lời ngắn (3,0đ) */
+        { id: 'ex2_s1', chapterId: 'ch1', type: 'short_answer', difficulty: 'Thông hiểu', stem: 'Tìm giá trị lớn nhất của hàm số $y = 2\\sin x + 5$ trên $\\mathbb{R}$.', answer: 7, tolerance: 0.01, hint: '$\\sin x \\le 1$.', trap: 'Đừng quên cộng thêm $5$.', explanation: '$y_{\\max} = 2\\cdot 1 + 5 = 7$. Đáp số: **7**.' },
+        { id: 'ex2_s2', chapterId: 'ch5', type: 'short_answer', difficulty: 'Thông hiểu', stem: 'Tính tổng cấp số nhân lùi vô hạn $S = 5 + \\frac{5}{2} + \\frac{5}{4} + \\frac{5}{8} + \\cdots$.', answer: 10, tolerance: 0.01, hint: '$S = \\frac{u_1}{1 - q}$ với $u_1 = 5, q = \\frac{1}{2}$.', trap: 'Đừng dừng lại ở $5 + 2{,}5 + 1{,}25$.', explanation: '$S = \\frac{5}{1 - 1/2} = 10$. Đáp số: **10**.' },
+        {
+          id: 'ex2_s3', chapterId: 'ch3', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Tính trung vị $M_e$ của mẫu số liệu ghép nhóm sau:',
+          tableHtml: '<table class="stats-table"><thead><tr><th>Nhóm</th><th>$[0; 10)$</th><th>$[10; 20)$</th><th>$[20; 30)$</th></tr></thead><tbody><tr><td class="row-head">Tần số</td><td>$4$</td><td>$10$</td><td>$6$</td></tr></tbody></table>',
+          answer: 16, tolerance: 0.01, hint: '$n = 20 \\Rightarrow \\frac{n}{2} = 10$, nhóm $[10; 20)$ có $C = 4, n_m = 10$.', trap: 'Cộng $C = 4$ (không cộng $10$!).', explanation: '$M_e = 10 + \\frac{10 - 4}{10}\\cdot 10 = 16$. Đáp số: **16**.'
+        },
+        { id: 'ex2_s4', chapterId: 'ch4', type: 'short_answer', difficulty: 'Thông hiểu', stem: 'Ba mặt phẳng đôi một song song chắn trên cát tuyến $d_1$ các đoạn $AB = 2, BC = 6$, và trên cát tuyến $d_2$ đoạn $A\'B\' = 3$. Tính độ dài $B\'C\'$.', answer: 9, tolerance: 0.01, hint: 'Thalès trong không gian: $\\frac{AB}{A\'B\'} = \\frac{BC}{B\'C\'}$.', trap: 'Ghép đúng đoạn tương ứng giữa cùng hai mặt phẳng.', explanation: '$B\'C\' = 6\\cdot \\frac{3}{2} = 9$. Đáp số: **9**.' },
+        { id: 'ex2_s5', chapterId: 'ch5', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Tính giới hạn $\\lim_{x \\to -\\infty} \\frac{\\sqrt{9x^2 + 2x}}{2x + 1}$ (dạng số thập phân).', answer: -1.5, tolerance: 0.01, hint: 'Khi $x \\to -\\infty$, $\\sqrt{x^2} = -x$.', trap: 'Đáp án là **âm** $-1{,}5$, không phải $+1{,}5$!', explanation: '$\\frac{-x\\sqrt{9 + 2/x}}{x(2 + 1/x)} \\to -\\frac{3}{2} = -1{,}5$. Khi thi thật tô **-1,5**.' },
+        { id: 'ex2_s6', chapterId: 'ch5', type: 'short_answer', difficulty: 'Vận dụng cao', stem: 'Tìm tham số $m$ để hàm số $f(x) = \\begin{cases} \\frac{\\sqrt{x + 3} - 2}{x - 1} & \\text{khi } x > 1 \\\\ m - \\frac{3}{4} & \\text{khi } x \\le 1 \\end{cases}$ liên tục tại $x = 1$.', answer: 1, tolerance: 0.01, hint: 'Liên hợp tìm $\\lim_{x\\to 1^+} f(x) = \\frac{1}{4}$.', trap: 'Cộng $\\frac{3}{4}$ vào $\\frac{1}{4}$ cẩn thận.', explanation: '$\\lim_{x\\to 1^+}\\frac{1}{\\sqrt{x+3}+2} = \\frac{1}{4}$. Cho $m - \\frac{3}{4} = \\frac{1}{4} \\Leftrightarrow m = 1$. Đáp số: **1**.' }
+      ]
+    },
+    {
+      id: 'exam90_3',
+      number: 'Đề số 3',
+      title: 'Đề Thi Giữa Học Kỳ 2 (90 phút)',
+      scope: 'Chương VI (Mũ & Lôgarit) · Chương VII Bài 22–25 (Vuông góc & Nhị diện)',
+      minutes: 90,
+      questions: [
+        /* Phần I: 12 MCQ */
+        { id: 'ex3_m1', chapterId: 'ch6', type: 'mcq', difficulty: 'Nhận biết', stem: 'Với $a > 0$, biểu thức $a^{\\frac{1}{2}}\\cdot a^{\\frac{1}{3}}$ bằng:', options: ['$a^{\\frac{5}{6}}$', '$a^{\\frac{1}{6}}$', '$a^{\\frac{2}{5}}$', '$a^{\\frac{1}{5}}$'], answer: 0, hint: 'Cộng hai số mũ cùng cơ số.', trap: 'Không nhân hai số mũ.', explanation: '$a^{\\frac{1}{2}+\\frac{1}{3}} = a^{\\frac{5}{6}}$. Chọn **A**.' },
+        { id: 'ex3_m2', chapterId: 'ch6', type: 'mcq', difficulty: 'Nhận biết', stem: 'Giá trị của $\\log_3 27$ bằng:', options: ['$9$', '$3$', '$4$', '$2$'], answer: 1, hint: '$27 = 3^3$.', trap: 'Không lấy $27/3 = 9$.', explanation: '$\\log_3(3^3) = 3$. Chọn **B**.' },
+        { id: 'ex3_m3', chapterId: 'ch6', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Tập xác định của hàm số $y = \\log_2(x - 5)$ là:', options: ['$[5; +\\infty)$', '$\\mathbb{R} \\setminus \\{5\\}$', '$(5; +\\infty)$', '$(-\\infty; 5)$'], answer: 2, hint: 'Biểu thức dưới dấu $\\log$ phải dương chặt.', trap: 'Không lấy dấu ngoặc vuông $[5; +\\infty)$.', explanation: '$x - 5 > 0 \\Leftrightarrow x > 5$. Chọn **C**.' },
+        { id: 'ex3_m4', chapterId: 'ch6', type: 'mcq', difficulty: 'Nhận biết', stem: 'Hàm số nào sau đây **nghịch biến** trên $\\mathbb{R}$?', options: ['$y = 2^x$', '$y = e^x$', '$y = (1{,}5)^x$', '$y = (0{,}8)^x$'], answer: 3, hint: 'Kiểm tra cơ số $0 < a < 1$.', trap: 'Chỉ cơ số nhỏ hơn $1$ mới nghịch biến.', explanation: 'Vì $0 < 0{,}8 < 1$ nên $y = (0{,}8)^x$ nghịch biến trên $\\mathbb{R}$. Chọn **D**.' },
+        { id: 'ex3_m5', chapterId: 'ch6', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Nghiệm của phương trình $3^{x+1} = 27$ là:', options: ['$x = 2$', '$x = 3$', '$x = 4$', '$x = 1$'], answer: 0, hint: 'Viết $27 = 3^3$.', trap: 'Đừng quên trừ $1$ khi chuyển vế.', explanation: '$x + 1 = 3 \\Leftrightarrow x = 2$. Chọn **A**.' },
+        { id: 'ex3_m6', chapterId: 'ch6', type: 'mcq', difficulty: 'Nhận biết', stem: 'Đường tiệm cận ngang của đồ thị hàm số $y = 2^x$ là:', options: ['$x = 0$', '$y = 0$', '$y = 1$', '$x = 1$'], answer: 1, hint: 'Khi $x \\to -\\infty$, $2^x \\to 0$.', trap: 'Đừng nhầm với tiệm cận đứng $x = 0$ của $y = \\log_2 x$.', explanation: 'Hàm mũ $y = a^x$ nhận trục $Ox$ ($y = 0$) làm tiệm cận ngang. Chọn **B**.' },
+        { id: 'ex3_m7', chapterId: 'ch7', type: 'mcq', difficulty: 'Nhận biết', stem: 'Góc giữa hai đường thẳng bất kì trong không gian luôn thuộc đoạn:', options: ['$[0^\\circ; 180^\\circ]$', '$(0^\\circ; 90^\\circ)$', '$[0^\\circ; 90^\\circ]$', '$[0^\\circ; 360^\\circ]$'], answer: 2, hint: 'Góc hai đường không bao giờ tù.', trap: 'Chỉ góc nhị diện mới có thể tới $180^\\circ$.', explanation: '$0^\\circ \\le (a, b) \\le 90^\\circ$. Chọn **C**.' },
+        { id: 'ex3_m8', chapterId: 'ch7', type: 'mcq', difficulty: 'Nhận biết', stem: 'Đường thẳng $d$ vuông góc với mặt phẳng $(\\alpha)$ nếu $d$ vuông góc với:', options: ['Một đường bất kì trong $(\\alpha)$', 'Hai đường song song trong $(\\alpha)$', 'Ba đường song song trong $(\\alpha)$', 'Hai đường cắt nhau trong $(\\alpha)$'], answer: 3, hint: 'Định lí dấu hiệu $d \\perp (\\alpha)$.', trap: 'Hai đường phải cắt nhau.', explanation: 'Cần $d$ vuông góc với 2 đường thẳng **cắt nhau** nằm trong $(\\alpha)$. Chọn **D**.' },
+        { id: 'ex3_m9', chapterId: 'ch7', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Trong hình lập phương $ABCD.A\'B\'C\'D\'$, góc giữa hai đường thẳng $AB$ và $C\'D\'$ bằng:', options: ['$0^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'], answer: 0, hint: 'Hai cạnh $AB$ và $C\'D\'$ song song nhau.', trap: 'Hai đường song song có góc bằng $0^\\circ$.', explanation: 'Vì $AB \\parallel C\'D\'$ nên $(AB, C\'D\') = 0^\\circ$. Chọn **A**.' },
+        { id: 'ex3_m10', chapterId: 'ch7', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông và $SA \\perp (ABCD)$. Đường thẳng $CD$ vuông góc với mặt phẳng nào?', options: ['$(SAB)$', '$(SAD)$', '$(SBC)$', '$(SAC)$'], answer: 1, hint: '$CD \\perp AD$ và $CD \\perp SA$.', trap: 'Tìm mặt phẳng chứa 2 đường cắt nhau cùng vuông góc $CD$.', explanation: 'Vì $CD \\perp AD, CD \\perp SA \\Rightarrow CD \\perp (SAD)$. Chọn **B**.' },
+        { id: 'ex3_m11', chapterId: 'ch7', type: 'mcq', difficulty: 'Nhận biết', stem: 'Số đo của góc nhị diện $[P, d, Q]$ luôn nằm trong đoạn:', options: ['$[0^\\circ; 90^\\circ]$', '$(0^\\circ; 180^\\circ)$', '$[0^\\circ; 180^\\circ]$', '$[90^\\circ; 180^\\circ]$'], answer: 2, hint: 'Góc phẳng nhị diện có thể nhọn, vuông hoặc tù.', trap: 'Phân biệt với góc giữa 2 mặt phẳng $[0^\\circ; 90^\\circ]$.', explanation: '$0^\\circ \\le [P, d, Q] \\le 180^\\circ$. Chọn **C**.' },
+        { id: 'ex3_m12', chapterId: 'ch7', type: 'mcq', difficulty: 'Nhận biết', stem: 'Trong một hình chóp đều, chân đường cao hạ từ đỉnh trùng với:', options: ['Một đỉnh của đáy', 'Trung điểm một cạnh đáy', 'Điểm bất kì trên cạnh bên', 'Tâm của đa giác đáy'], answer: 3, hint: 'Các cạnh bên của hình chóp đều bằng nhau.', trap: 'Trùng tâm đường tròn ngoại tiếp (tâm đáy).', explanation: 'Hình chóp đều luôn có chân đường cao trùng tâm đáy $O$. Chọn **D**.' },
+        /* Phần II: 4 Đúng/Sai (4,0đ) */
+        {
+          id: 'ex3_tf1', chapterId: 'ch6', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Xét bất phương trình $\\log_{0,5}(x - 1) > -2$. Các khẳng định sau đúng hay sai?',
+          statements: [
+            { label: 'a', text: 'Điều kiện xác định là $x > 1$.', answer: true, explain: '$x - 1 > 0 \\Leftrightarrow x > 1$.' },
+            { label: 'b', text: 'Khi mũ hóa với cơ số $0{,}5$, bất phương trình trở thành $x - 1 < (0{,}5)^{-2} = 4$.', answer: true, explain: 'Cơ số $0{,}5 \\in (0; 1)$ nên đổi chiều $>$ thành $<$.' },
+            { label: 'c', text: 'Bất phương trình có đúng $3$ nghiệm nguyên ($2, 3, 4$).', answer: true, explain: 'Kết hợp được $1 < x < 5 \\Rightarrow x \\in \\{2; 3; 4\\}$.' },
+            { label: 'd', text: 'Tập nghiệm của bất phương trình là $(-\\infty; 5)$.', answer: false, explain: 'Thiếu chặn dưới ĐKXĐ $x > 1$; đúng là $(1; 5)$.' }
+          ],
+          trap: 'BPT lôgarit cơ số $0 < a < 1$ luôn có **hai đầu**: $0 < f(x) < a^b$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex3_tf2', chapterId: 'ch6', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Xét các công thức lôgarit trong Vật lí & Hóa học: $\\text{pH} = -\\log[\\text{H}^+]$ và $L = 10\\log\\frac{I}{I_0}$ (dB, với $I_0 = 10^{-12}\\text{ W/m}^2$). Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Dung dịch có $[\\text{H}^+] = 10^{-3}\\text{ mol/L}$ thì có $\\text{pH} = 3$.', answer: true, explain: '$-\\log(10^{-3}) = 3$.' },
+            { label: 'b', text: 'Âm có cường độ $I = 10^{-5}\\text{ W/m}^2$ có mức cường độ âm $L = 70\\text{ dB}$.', answer: true, explain: '$L = 10\\log(10^7) = 70\\text{ dB}$.' },
+            { label: 'c', text: 'Khi $L$ tăng thêm $10\\text{ dB}$ thì cường độ âm $I$ tăng gấp $10$ lần.', answer: true, explain: '$10\\log(I_2/I_1) = 10 \\Rightarrow I_2/I_1 = 10$.' },
+            { label: 'd', text: 'Dung dịch có $\\text{pH} = 2$ có nồng độ $[\\text{H}^+]$ gấp $2$ lần dung dịch có $\\text{pH} = 4$.', answer: false, explain: 'Thang pH là lôgarit cơ số $10$, nên gấp $10^{4-2} = 100$ lần.' }
+          ],
+          trap: 'Độ lệch $k$ đơn vị trên thang pH tương ứng tỉ lệ $10^k$ lần.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex3_tf3', chapterId: 'ch7', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: '$BC \\perp (SAB)$.', answer: true, explain: '$BC \\perp AB$ và $BC \\perp SA$.' },
+            { label: 'b', text: 'Góc giữa $SB$ và mặt đáy $(ABCD)$ bằng $45^\\circ$.', answer: true, explain: '$\\tan\\widehat{SBA} = \\frac{SA}{AB} = 1 \\Rightarrow 45^\\circ$.' },
+            { label: 'c', text: 'Góc phẳng nhị diện $[S, BC, A]$ bằng $\\widehat{SBA} = 45^\\circ$.', answer: true, explain: '$AB \\perp BC$ và $SB \\perp BC$ (vì $BC \\perp (SAB)$).' },
+            { label: 'd', text: 'Góc giữa $SC$ và mặt đáy $(ABCD)$ cũng bằng $45^\\circ$.', answer: false, explain: '$\\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{a}{a\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\neq 1$.' }
+          ],
+          trap: 'Hình chiếu của $SC$ là đường chéo $AC = a\\sqrt{2}$, không phải cạnh $a$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex3_tf4', chapterId: 'ch7', type: 'true_false', difficulty: 'Vận dụng cao',
+          stem: 'Cho lăng trụ tam giác đều $ABC.A\'B\'C\'$ có cạnh đáy bằng $a$ và cạnh bên $AA\' = \\frac{a\\sqrt{3}}{2}$. Gọi $M$ là trung điểm $BC$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Đường thẳng $AA\'$ vuông góc với mặt phẳng đáy $(ABC)$.', answer: true, explain: 'Tính chất lăng trụ đều (lăng trụ đứng).' },
+            { label: 'b', text: 'Độ dài đường cao $AM$ của tam giác đều $ABC$ bằng $\\frac{a\\sqrt{3}}{2}$.', answer: true, explain: 'Công thức đường cao tam giác đều cạnh $a$.' },
+            { label: 'c', text: 'Góc phẳng nhị diện $[A\', BC, A]$ là $\\widehat{A\'MA} = 45^\\circ$.', answer: true, explain: '$AM \\perp BC, A\'M \\perp BC$ và $\\tan\\widehat{A\'MA} = \\frac{AA\'}{AM} = 1$.' },
+            { label: 'd', text: 'Góc giữa đường thẳng $A\'B$ và mặt phẳng $(ABC)$ bằng $60^\\circ$.', answer: false, explain: '$\\tan\\widehat{A\'BA} = \\frac{AA\'}{AB} = \\frac{\\sqrt{3}}{2} \\neq \\sqrt{3}$.' }
+          ],
+          trap: 'Phân biệt khoảng cách $AM = \\frac{a\\sqrt{3}}{2}$ và cạnh đáy $AB = a$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        /* Phần III: 6 Trả lời ngắn (3,0đ) */
+        { id: 'ex3_s1', chapterId: 'ch6', type: 'short_answer', difficulty: 'Thông hiểu', stem: 'Tìm nghiệm **dương** của phương trình $\\log_2(x^2) = 6$.', answer: 8, tolerance: 0.01, hint: '$x^2 = 2^6 = 64$.', trap: 'Phương trình có 2 nghiệm $\\pm 8$, đề hỏi nghiệm dương.', explanation: '$x^2 = 64 \\Leftrightarrow x = \\pm 8$. Nghiệm dương là $x = 8$. Đáp số: **8**.' },
+        { id: 'ex3_s2', chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Có bao nhiêu nghiệm nguyên của bất phương trình $\\log_{\\frac{1}{2}}(x - 2) > -3$?', answer: 7, tolerance: 0.01, hint: 'Đổi chiều: $0 < x - 2 < 2^3 = 8$.', trap: 'Khoảng mở $(2; 10)$ có $7$ số nguyên: $3, 4, 5, 6, 7, 8, 9$.', explanation: '$2 < x < 10 \\Rightarrow$ có $9 - 3 + 1 = 7$ nghiệm nguyên. Đáp số: **7**.' },
+        { id: 'ex3_s3', chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Một người gửi $100$ triệu đồng lãi kép định kỳ $10\\%$/năm. Sau đúng $2$ năm, tổng số tiền nhận được là bao nhiêu triệu đồng?', answer: 121, tolerance: 0.01, hint: '$A = 100(1 + 0{,}1)^2$.', trap: 'Không phải lãi đơn $120$ triệu.', explanation: '$A = 100\\cdot (1{,}1)^2 = 121$ triệu đồng. Đáp số: **121**.' },
+        { id: 'ex3_s4', chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Một nguồn âm có cường độ $I = 10^{-5}\\text{ W/m}^2$ (với $I_0 = 10^{-12}\\text{ W/m}^2$). Tính mức cường độ âm $L = 10\\log\\frac{I}{I_0}$ (đơn vị dB).', answer: 70, tolerance: 0.01, hint: '$\\frac{I}{I_0} = 10^7$.', trap: 'Nhớ nhân hệ số $10$ phía trước $\\log$.', explanation: '$L = 10\\log(10^7) = 10\\cdot 7 = 70\\text{ dB}$. Đáp số: **70**.' },
+        { id: 'ex3_s5', chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a\\sqrt{3}$. Tính số đo góc phẳng nhị diện $[S, BC, A]$ (đơn vị độ).', answer: 60, tolerance: 0.01, hint: 'Góc là $\\widehat{SBA}$ với $\\tan\\widehat{SBA} = \\frac{SA}{AB}$.', trap: 'Kiểm tra đúng giao tuyến $BC$ và hai tia vuông góc $BA, BS$.', explanation: '$\\tan\\widehat{SBA} = \\frac{a\\sqrt{3}}{a} = \\sqrt{3} \\Rightarrow \\widehat{SBA} = 60^\\circ$. Đáp số: **60**.' },
+        { id: 'ex3_s6', chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $2$, $SA \\perp (ABCD)$ và $SA = 2\\sqrt{2}$. Tính góc giữa $SC$ và $(ABCD)$ (đơn vị độ).', answer: 45, tolerance: 0.01, hint: 'Tính đường chéo $AC = 2\\sqrt{2}$.', trap: 'Hình chiếu là $AC$, không phải $AB$.', explanation: '$\\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{2\\sqrt{2}}{2\\sqrt{2}} = 1 \\Rightarrow 45^\\circ$. Đáp số: **45**.' }
+      ]
+    },
+    {
+      id: 'exam90_4',
+      number: 'Đề số 4',
+      title: 'Đề Thi Cuối Học Kỳ 2 / Tổng Ôn Cả Năm (90 phút)',
+      scope: 'Trọng tâm Tập 2 (Ch.VI–IX: ~82%) + nền tảng Tập 1 (Ch.I, III, V)',
+      minutes: 90,
+      questions: [
+        /* Phần I: 12 MCQ */
+        { id: 'ex4_m1', chapterId: 'ch1', type: 'mcq', difficulty: 'Nhận biết', stem: 'Với mọi góc lượng giác $x$, đẳng thức nào sau đây luôn đúng?', options: ['$\\sin^2 x - \\cos^2 x = 1$', '$\\sin^2 x + \\cos^2 x = 0$', '$\\sin^2 x + \\cos^2 x = 1$', '$\\sin x + \\cos x = 1$'], answer: 2, hint: 'Hệ thức lượng giác cơ bản nhất.', trap: 'Không nhầm với $\\cos 2x = \\cos^2 x - \\sin^2 x$.', explanation: 'Ta luôn có $\\sin^2 x + \\cos^2 x = 1$. Chọn **C**.' },
+        { id: 'ex4_m2', chapterId: 'ch3', type: 'mcq', difficulty: 'Nhận biết', stem: 'Trong mẫu số liệu ghép nhóm, cỡ mẫu $n$ được tính bằng:', options: ['Số lượng các nhóm', 'Tổng tất cả các tần số $\\sum n_i$', 'Độ dài mỗi nhóm', 'Trung bình các giá trị đại diện'], answer: 1, hint: 'Cộng cột tần số.', trap: 'Cỡ mẫu là tổng tần số, không phải số nhóm.', explanation: '$n = n_1 + n_2 + \\cdots + n_k$. Chọn **B**.' },
+        { id: 'ex4_m3', chapterId: 'ch5', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Giá trị của $\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2 + 1}}{x}$ bằng:', options: ['$-1$', '$1$', '$0$', '$-\\infty$'], answer: 0, hint: 'Khi $x \\to -\\infty$, $\\sqrt{x^2} = -x$.', trap: 'Bẫy dấu âm khi rút $x$ ra khỏi căn.', explanation: '$\\frac{-x\\sqrt{1 + 1/x^2}}{x} \\to -1$. Chọn **A**.' },
+        { id: 'ex4_m4', chapterId: 'ch6', type: 'mcq', difficulty: 'Nhận biết', stem: 'Giá trị của $\\log_4 16$ bằng:', options: ['$4$', '$2$', '$\\frac{1}{2}$', '$8$'], answer: 1, hint: '$16 = 4^2$.', trap: 'Không chia $16/4 = 4$.', explanation: '$\\log_4(4^2) = 2$. Chọn **B**.' },
+        { id: 'ex4_m5', chapterId: 'ch6', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Tập nghiệm của bất phương trình $\\left(\\frac{1}{3}\\right)^x > \\frac{1}{9}$ là:', options: ['$(2; +\\infty)$', '$[2; +\\infty)$', '$(0; 2)$', '$(-\\infty; 2)$'], answer: 3, hint: 'Cơ số $\\frac{1}{3} < 1$ nên đổi chiều.', trap: 'Bất phương trình mũ không yêu cầu $x > 0$.', explanation: '$\\left(\\frac{1}{3}\\right)^x > \\left(\\frac{1}{3}\\right)^2 \\Leftrightarrow x < 2$. Chọn **D**.' },
+        { id: 'ex4_m6', chapterId: 'ch7', type: 'mcq', difficulty: 'Nhận biết', stem: 'Khối chóp có diện tích đáy $S$ và chiều cao $h$ có thể tích bằng:', options: ['$\\frac{1}{3}Sh$', '$Sh$', '$\\frac{1}{2}Sh$', '$3Sh$'], answer: 0, hint: 'Nhớ hệ số $\\frac{1}{3}$.', trap: 'Đừng nhầm với thể tích khối lăng trụ $Sh$.', explanation: '$V_{\\text{chóp}} = \\frac{1}{3}Sh$. Chọn **A**.' },
+        { id: 'ex4_m7', chapterId: 'ch7', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Độ dài đường chéo của hình hộp chữ nhật có ba kích thước $3, 4, 12$ là:', options: ['$19$', '$5$', '$13$', '$15$'], answer: 2, hint: '$d = \\sqrt{a^2 + b^2 + c^2}$.', trap: 'Dùng Pi-ta-go 3 chiều.', explanation: '$d = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$. Chọn **C**.' },
+        { id: 'ex4_m8', chapterId: 'ch8', type: 'mcq', difficulty: 'Nhận biết', stem: 'Cho hai biến cố **xung khắc** $A, B$ với $P(A) = 0{,}3$ và $P(B) = 0{,}4$. Xác suất $P(A \\cup B)$ bằng:', options: ['$0{,}12$', '$0{,}7$', '$0{,}58$', '$0{,}1$'], answer: 1, hint: 'Xung khắc nên $P(AB) = 0$.', trap: 'Đừng trừ $0{,}12$.', explanation: '$P(A \\cup B) = 0{,}3 + 0{,}4 = 0{,}7$. Chọn **B**.' },
+        { id: 'ex4_m9', chapterId: 'ch8', type: 'mcq', difficulty: 'Nhận biết', stem: 'Cho hai biến cố **độc lập** $A, B$ với $P(A) = 0{,}5$ và $P(B) = 0{,}6$. Xác suất $P(AB)$ bằng:', options: ['$0{,}3$', '$1{,}1$', '$0{,}8$', '$0{,}1$'], answer: 0, hint: 'Công thức nhân $P(AB) = P(A)P(B)$.', trap: 'Không cộng hai xác suất.', explanation: '$P(AB) = 0{,}5 \\cdot 0{,}6 = 0{,}3$. Chọn **A**.' },
+        { id: 'ex4_m10', chapterId: 'ch9', type: 'mcq', difficulty: 'Nhận biết', stem: 'Đạo hàm của hàm số $y = e^{2x}$ là:', options: ['$e^{2x}$', '$2x e^{2x-1}$', '$2e^{2x}$', '$\\frac{1}{2}e^{2x}$'], answer: 2, hint: '$(e^u)\' = u\'e^u$.', trap: 'Quên nhân $u\' = 2$.', explanation: '$y\' = 2e^{2x}$. Chọn **C**.' },
+        { id: 'ex4_m11', chapterId: 'ch9', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Đạo hàm của hàm số $y = \\cos 3x$ là:', options: ['$3\\sin 3x$', '$-\\sin 3x$', '$3\\cos 3x$', '$-3\\sin 3x$'], answer: 3, hint: '$(\\cos u)\' = -u\'\\sin u$.', trap: 'Nhớ cả dấu trừ và hệ số $3$.', explanation: '$y\' = -3\\sin 3x$. Chọn **D**.' },
+        { id: 'ex4_m12', chapterId: 'ch9', type: 'mcq', difficulty: 'Thông hiểu', stem: 'Đạo hàm của hàm số $y = \\frac{3x + 1}{x - 1}$ là:', options: ['$\\frac{4}{(x-1)^2}$', '$\\frac{-4}{(x-1)^2}$', '$\\frac{-2}{(x-1)^2}$', '$\\frac{2}{(x-1)^2}$'], answer: 1, hint: '$ad - bc = 3(-1) - 1(1) = -4$.', trap: 'Cẩn thận dấu âm của $ad - bc$.', explanation: '$y\' = \\frac{-4}{(x-1)^2}$. Chọn **B**.' },
+        /* Phần II: 4 Đúng/Sai (4,0đ) */
+        {
+          id: 'ex4_tf1', chapterId: 'ch7', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a\\sqrt{3}$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Khoảng cách từ $B$ đến mặt phẳng $(SAD)$ bằng $a$.', answer: true, explain: '$BA \\perp (SAD)$ nên $d(B, (SAD)) = BA = a$.' },
+            { label: 'b', text: 'Khoảng cách giữa hai đường thẳng chéo nhau $SA$ và $CD$ bằng $a$.', answer: true, explain: '$AD$ là đoạn vuông góc chung nên $d(SA, CD) = AD = a$.' },
+            { label: 'c', text: 'Thể tích khối chóp $S.ABCD$ bằng $\\frac{a^3\\sqrt{3}}{3}$.', answer: true, explain: '$V = \\frac{1}{3}a^2\\cdot a\\sqrt{3} = \\frac{a^3\\sqrt{3}}{3}$.' },
+            { label: 'd', text: 'Khoảng cách từ $A$ đến $(SBD)$ bằng $a$.', answer: false, explain: '$\\frac{1}{d^2} = \\frac{1}{3a^2} + \\frac{2}{a^2} = \\frac{7}{3a^2} \\Rightarrow d = \\frac{a\\sqrt{21}}{7} \\neq a$.' }
+          ],
+          trap: 'Khoảng cách từ $A$ tới $(SBD)$ phải dùng $AO = \\frac{a\\sqrt{2}}{2}$, không phải $AB = a$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex4_tf2', chapterId: 'ch8', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Một hệ thống gồm $3$ động cơ hoạt động độc lập nhau. Xác suất bị hỏng trong một ca làm việc của từng động cơ lần lượt là $0{,}1$; $0{,}2$ và $0{,}3$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Xác suất cả $3$ động cơ đều hoạt động tốt là $0{,}504$.', answer: true, explain: '$0{,}9 \\cdot 0{,}8 \\cdot 0{,}7 = 0{,}504$.' },
+            { label: 'b', text: 'Xác suất cả $3$ động cơ đều bị hỏng là $0{,}006$.', answer: true, explain: '$0{,}1 \\cdot 0{,}2 \\cdot 0{,}3 = 0{,}006$.' },
+            { label: 'c', text: 'Xác suất có ít nhất $1$ động cơ hoạt động tốt là $0{,}994$.', answer: true, explain: '$1 - 0{,}006 = 0{,}994$.' },
+            { label: 'd', text: 'Xác suất chỉ có đúng động cơ thứ nhất bị hỏng là $0{,}1$.', answer: false, explain: 'Phải nhân thêm xác suất 2 động cơ kia hoạt động tốt: $0{,}1\\cdot 0{,}8\\cdot 0{,}7 = 0{,}056$.' }
+          ],
+          trap: 'Bài nhiều giai đoạn: mỗi kết quả cụ thể phải nhân xác suất của **tất cả** các nhánh.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex4_tf3', chapterId: 'ch9', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hàm số $y = x^3 - 3x^2 + 2$ có đồ thị $(C)$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Đạo hàm cấp một là $y\' = 3x^2 - 6x$.', answer: true, explain: 'Lấy đạo hàm từng hạng tử đa thức.' },
+            { label: 'b', text: 'Đạo hàm cấp hai là $y\'\' = 6x - 6$.', answer: true, explain: '$y\'\' = (3x^2 - 6x)\' = 6x - 6$.' },
+            { label: 'c', text: 'Phương trình tiếp tuyến của $(C)$ tại điểm có hoành độ $x_0 = 2$ là $y = -2$.', answer: true, explain: '$y(2) = -2$ và $y\'(2) = 0 \\Rightarrow y = 0(x - 2) - 2 = -2$.' },
+            { label: 'd', text: 'Hệ số góc nhỏ nhất của mọi tiếp tuyến của $(C)$ bằng $0$.', answer: false, explain: '$y\' = 3(x - 1)^2 - 3 \\ge -3$, nhỏ nhất bằng $-3$ tại $x = 1$.' }
+          ],
+          trap: 'Hệ số góc nhỏ nhất tìm từ GTNN của $y\'(x)$, có thể âm.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'ex4_tf4', chapterId: 'ch6', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Khối lượng một chất phóng xạ còn lại sau $t$ ngày là $m(t) = 160\\cdot 2^{-t/4}$ (gam). Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Khối lượng ban đầu ($t = 0$) của chất phóng xạ là $160\\text{ g}$.', answer: true, explain: '$m(0) = 160\\cdot 2^0 = 160\\text{ g}$.' },
+            { label: 'b', text: 'Chu kì bán rã của chất này là $T = 4$ ngày.', answer: true, explain: 'Cứ sau $4$ ngày số mũ giảm $1$ nên khối lượng chia đôi.' },
+            { label: 'c', text: 'Sau $8$ ngày, khối lượng chất còn lại là $40\\text{ g}$.', answer: true, explain: '$m(8) = 160\\cdot 2^{-2} = 40\\text{ g}$.' },
+            { label: 'd', text: 'Sau $12$ ngày, khối lượng chất còn lại là $10\\text{ g}$.', answer: false, explain: '$m(12) = 160\\cdot 2^{-3} = \\frac{160}{8} = 20\\text{ g}$, không phải $10\\text{ g}$.' }
+          ],
+          trap: 'Chú ý $2^{-3} = \\frac{1}{8}$ (3 lần chia đôi: $160 \\to 80 \\to 40 \\to 20$).',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        /* Phần III: 6 Trả lời ngắn (3,0đ) */
+        { id: 'ex4_s1', chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng cao', stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $4$, $SA \\perp (ABCD)$ và $SA = 3$. Tính khoảng cách giữa hai đường thẳng chéo nhau $AB$ và $SC$ (dạng số thập phân).', answer: 2.4, tolerance: 0.01, hint: 'Vì $AB \\parallel CD \\subset (SCD)$ nên $d(AB, SC) = d(A, (SCD))$.', trap: 'Chuyển khoảng cách 2 đường chéo nhau về bài toán 3 nét kẻ từ $A$ đến $(SCD)$.', explanation: 'Ta có $AB \\parallel (SCD) \\supset SC$ nên $d(AB, SC) = d(A, (SCD)) = \\frac{SA\\cdot AD}{\\sqrt{SA^2 + AD^2}} = \\frac{3\\cdot 4}{5} = 2{,}4$. Khi thi thật tô **2,4**.' },
+        { id: 'ex4_s2', chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Tính thể tích khối chóp cụt tứ giác đều có cạnh đáy lớn $a = 6$, cạnh đáy nhỏ $b = 2$ và chiều cao $h = 6$.', answer: 104, tolerance: 0.01, hint: '$S = 36, S\' = 4$, dùng $V = \\frac{1}{3}h(S + \\sqrt{SS\'} + S\')$.', trap: 'Đừng quên $\\sqrt{36\\cdot 4} = 12$ ở giữa.', explanation: '$V = \\frac{6}{3}(36 + 12 + 4) = 2\\cdot 52 = 104$. Đáp số: **104**.' },
+        { id: 'ex4_s3', chapterId: 'ch8', type: 'short_answer', difficulty: 'Thông hiểu', stem: 'Hai xạ thủ độc lập bắn vào bia với xác suất trúng lần lượt $0{,}8$ và $0{,}9$. Tính xác suất có ít nhất một người bắn trúng.', answer: 0.98, tolerance: 0.005, hint: '$1 - (1 - 0{,}8)(1 - 0{,}9)$.', trap: 'Không cộng $0{,}8 + 0{,}9$.', explanation: '$P = 1 - 0{,}2\\cdot 0{,}1 = 1 - 0{,}02 = 0{,}98$. Khi thi thật tô **0,98**.' },
+        { id: 'ex4_s4', chapterId: 'ch8', type: 'short_answer', difficulty: 'Thông hiểu', stem: 'Cho hai biến cố $A, B$ có $P(A) = 0{,}4$, $P(B) = 0{,}5$ và $P(AB) = 0{,}25$. Tính $P(A \\cup B)$.', answer: 0.65, tolerance: 0.005, hint: 'Dùng $P(A \\cup B) = P(A) + P(B) - P(AB)$.', trap: 'Hai biến cố này không độc lập nên không dùng $P(A)P(B)$.', explanation: '$P(A \\cup B) = 0{,}4 + 0{,}5 - 0{,}25 = 0{,}65$. Khi thi thật tô **0,65**.' },
+        { id: 'ex4_s5', chapterId: 'ch9', type: 'short_answer', difficulty: 'Vận dụng', stem: 'Tiếp tuyến của đồ thị hàm số $y = x^3 - 3x^2 + 1$ tại điểm có hoành độ $x_0 = 1$ có phương trình $y = kx + b$. Tính $k + b$.', answer: -1, tolerance: 0.01, hint: 'Tính $y_0 = y(1) = -1$ và $k = y\'(1) = -3$.', trap: 'Nhớ viết dạng thu gọn $y = kx + b$ rồi mới cộng $k + b$.', explanation: '$y = -3(x - 1) - 1 = -3x + 2 \\Rightarrow k = -3, b = 2 \\Rightarrow k + b = -1$. Đáp số: **-1**.' },
+        { id: 'ex4_s6', chapterId: 'ch9', type: 'short_answer', difficulty: 'Vận dụng cao', stem: 'Một chất điểm chuyển động theo phương trình $s(t) = -t^3 + 9t^2 + 5t + 2$ ($s$: m, $t$: s). Tính vận tốc lớn nhất của chất điểm (tại thời điểm gia tốc $a(t) = 0$).', answer: 32, tolerance: 0.01, hint: 'Tính $v(t) = s\'(t)$, giải $a(t) = v\'(t) = 0$ tìm $t$ rồi thay vào $v(t)$.', trap: 'Phải thay $t = 3$ vào **vận tốc** $v(t)$, không phải quãng đường $s(t)$!', explanation: '$v(t) = -3t^2 + 18t + 5$, $a(t) = -6t + 18 = 0 \\Leftrightarrow t = 3$. Vậy $v_{\\max} = v(3) = -27 + 54 + 5 = 32\\text{ m/s}$. Đáp số: **32**.' }
+      ]
+    }
+  ];
+
+  global.MATH11_EXAMS_90 = MATH11_EXAMS_90;
 })(typeof window !== 'undefined' ? window : globalThis);

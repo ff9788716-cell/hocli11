@@ -535,10 +535,246 @@
       'exp_log_expr', 'explog_ineq', 'compound_interest',
       'geo_dist_3lines', 'geo_frustum_vol',
       'prob_union', 'prob_exact_one',
-      'deriv_frac', 'deriv_accel'
+      'deriv_frac', 'deriv_accel',
+      'trig_deg_rad_val', 'trig_count_roots', 'seq_system',
+      'stats_5groups', 'lim_inf_conj', 'log_xy_expr',
+      'pyr_rect_suite', 'deriv_tangent_kb', 'deriv_vmax'
     ];
     var pick = kind && types.indexOf(kind) !== -1 ? kind : types[randInt(0, types.length - 1)];
     var id = 'gen_' + pick + '_' + Date.now().toString(36) + randInt(10, 99);
+
+    if (pick === 'trig_deg_rad_val') {
+      var trigSet = [
+        { deg: 30, radTex: '\\frac{\\pi}{6}', expr: '2\\sin^2\\alpha + 4\\cos^2\\alpha', ans: 3.5, explain: '$\\sin 30^\\circ = \\frac{1}{2}, \\cos 30^\\circ = \\frac{\\sqrt{3}}{2} \\Rightarrow 2\\cdot\\frac{1}{4} + 4\\cdot\\frac{3}{4} = 0{,}5 + 3 = 3{,}5$.' },
+        { deg: 45, radTex: '\\frac{\\pi}{4}', expr: '4\\sin^2\\alpha + 2\\cos^2\\alpha', ans: 3, explain: '$\\sin^2 45^\\circ = \\cos^2 45^\\circ = \\frac{1}{2} \\Rightarrow 4\\cdot\\frac{1}{2} + 2\\cdot\\frac{1}{2} = 3$.' },
+        { deg: 60, radTex: '\\frac{\\pi}{3}', expr: '4\\cos^2\\alpha + 3\\tan^2\\alpha', ans: 10, explain: '$\\cos 60^\\circ = \\frac{1}{2}, \\tan 60^\\circ = \\sqrt{3} \\Rightarrow 4\\cdot\\frac{1}{4} + 3\\cdot 3 = 10$.' },
+        { deg: 120, radTex: '\\frac{2\\pi}{3}', expr: '4\\cos^2\\alpha + 2\\cos\\alpha', ans: 0, explain: '$\\cos 120^\\circ = -\\frac{1}{2} \\Rightarrow 4\\cdot\\frac{1}{4} + 2\\left(-\\frac{1}{2}\\right) = 1 - 1 = 0$.' },
+        { deg: 150, radTex: '\\frac{5\\pi}{6}', expr: '6\\sin\\alpha + 4\\cos^2\\alpha', ans: 6, explain: '$\\sin 150^\\circ = \\frac{1}{2}, \\cos^2 150^\\circ = \\frac{3}{4} \\Rightarrow 3 + 3 = 6$.' },
+        { deg: 135, radTex: '\\frac{3\\pi}{4}', expr: '2\\sin^2\\alpha - 3\\tan\\alpha', ans: 4, explain: '$\\sin^2 135^\\circ = \\frac{1}{2}, \\tan 135^\\circ = -1 \\Rightarrow 1 - (-3) = 4$.' }
+      ];
+      var ts = trigSet[randInt(0, trigSet.length - 1)];
+      return {
+        id: id, chapterId: 'ch1', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Đổi góc $\\alpha = ' + ts.deg + '^\\circ$ sang radian (được $' + ts.radTex + '$) rồi tính giá trị biểu thức $P = ' + ts.expr + '$.',
+        answer: ts.ans, tolerance: 0.01,
+        hint: 'Xác định đúng dấu $\\sin, \\cos, \\tan$ tại góc $\\alpha = ' + ts.deg + '^\\circ = ' + ts.radTex + '$.',
+        trap: 'Nếu góc thuộc góc phần tư II ($90^\\circ < \\alpha < 180^\\circ$) thì $\\cos\\alpha < 0$ và $\\tan\\alpha < 0$!',
+        explanation: ts.explain
+      };
+    }
+    if (pick === 'trig_count_roots') {
+      var tk = randInt(1, 3);
+      var mList = [
+        { tex: '\\frac{1}{2}', val: 0.5 },
+        { tex: '-\\frac{1}{2}', val: -0.5 },
+        { tex: '0', val: 0 },
+        { tex: '\\frac{\\sqrt{2}}{2}', val: 0.707 },
+        { tex: '-\\frac{3}{5}', val: -0.6 }
+      ];
+      var tm = mList[randInt(0, mList.length - 1)];
+      var rootCnt = tm.val === 0 ? 2 * tk + 1 : 2 * tk;
+      var kxTex = tk === 1 ? 'x' : tk + 'x';
+      return {
+        id: id, chapterId: 'ch1', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Phương trình $\\sin(' + kxTex + ') = ' + tm.tex + '$ có bao nhiêu nghiệm thuộc đoạn $[0; 2\\pi]$?',
+        answer: rootCnt, tolerance: 0.01,
+        hint: 'Đặt $t = ' + kxTex + ' \\in [0; ' + (2 * tk) + '\\pi]$ rồi đếm số giao điểm của $y = \\sin t$ với $y = ' + tm.tex + '$.',
+        trap: tm.val === 0
+          ? 'Đoạn **đóng** $[0; ' + (2 * tk) + '\\pi]$ lấy cả hai đầu mút $0$ và $' + (2 * tk) + '\\pi$ nên có $' + rootCnt + '$ nghiệm!'
+          : 'Mỗi chu kì $2\\pi$ có $2$ nghiệm nên $' + tk + '$ chu kì có $' + rootCnt + '$ nghiệm.',
+        explanation: 'Với $t = ' + kxTex + ' \\in [0; ' + (2 * tk) + '\\pi]$, đường ngang $y = ' + tm.tex + '$ cắt đồ thị $y = \\sin t$ tại đúng $' + rootCnt + '$ điểm phân biệt.'
+      };
+    }
+    if (pick === 'seq_system') {
+      if (randInt(0, 1) === 0) {
+        var sqU1 = randInt(1, 6);
+        var sqD = randInt(2, 5);
+        var sqP = randInt(2, 4);
+        var sqQ = sqP + randInt(2, 4);
+        var sqUp = sqU1 + (sqP - 1) * sqD;
+        var sqUq = sqU1 + (sqQ - 1) * sqD;
+        var sqN = randInt(6, 10);
+        var sqUn = sqU1 + (sqN - 1) * sqD;
+        var sqSn = (sqN * (sqU1 + sqUn)) / 2;
+        return {
+          id: id, chapterId: 'ch2', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+          stem: 'Cho cấp số cộng $(u_n)$ thỏa $u_{' + sqP + '} = ' + sqUp + '$ và $u_{' + sqQ + '} = ' + sqUq + '$. Tính tổng $S_{' + sqN + '}$.',
+          answer: sqSn, tolerance: 0.01,
+          hint: 'Giải hệ tìm $d = \\frac{u_{' + sqQ + '} - u_{' + sqP + '}}{' + (sqQ - sqP) + '} = ' + sqD + '$ và $u_1 = u_{' + sqP + '} - ' + (sqP - 1) + 'd$.',
+          trap: 'Đừng quên tìm đúng $u_1$ trước khi thế vào $S_{' + sqN + '} = \\frac{' + sqN + '(u_1 + u_{' + sqN + '})}{2}$.',
+          explanation: 'Ta có $d = ' + sqD + ', u_1 = ' + sqU1 + ', u_{' + sqN + '} = ' + sqUn + ' \\Rightarrow S_{' + sqN + '} = \\frac{' + sqN + '(' + sqU1 + ' + ' + sqUn + ')}{2} = ' + sqSn + '$.'
+        };
+      }
+      var gpU1 = randInt(1, 4);
+      var gpQ = randInt(2, 3);
+      var gpK = randInt(4, 5);
+      var gpU3 = gpU1 * gpQ * gpQ;
+      var gpUk = gpU1 * Math.pow(gpQ, gpK - 1);
+      return {
+        id: id, chapterId: 'ch2', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Cho cấp số nhân $(u_n)$ có các số hạng dương thỏa $u_1 = ' + gpU1 + '$ và $u_3 = ' + gpU3 + '$. Tính $u_{' + gpK + '}$.',
+        answer: gpUk, tolerance: 0.01,
+        hint: 'Dùng $q^2 = \\frac{u_3}{u_1}$ (chọn $q > 0$ do các số hạng dương).',
+        trap: 'Số mũ trong $u_{' + gpK + '} = u_1\\cdot q^{' + (gpK - 1) + '}$ là $' + (gpK - 1) + '$, không phải $' + gpK + '$.',
+        explanation: '$q^2 = \\frac{' + gpU3 + '}{' + gpU1 + '} = ' + (gpQ * gpQ) + ' \\Rightarrow q = ' + gpQ + ' \\Rightarrow u_{' + gpK + '} = ' + gpU1 + '\\cdot ' + gpQ + '^{' + (gpK - 1) + '} = ' + gpUk + '$.'
+      };
+    }
+    if (pick === 'stats_5groups') {
+      var st5A0 = randInt(0, 3) * 2;
+      var st5H = 2;
+      var st5Sets = [
+        [4, 6, 12, 10, 8],
+        [2, 4, 8, 4, 2],
+        [2, 6, 8, 2, 2],
+        [4, 8, 12, 8, 8],
+        [1, 3, 8, 5, 3]
+      ];
+      var st5F = st5Sets[randInt(0, st5Sets.length - 1)];
+      var st5Groups = [];
+      for (var si = 0; si < 5; si++) {
+        st5Groups.push({ a: st5A0 + si * st5H, b: st5A0 + (si + 1) * st5H, n: st5F[si] });
+      }
+      var st5Res = solveGroupedStats(st5Groups);
+      var st5Modes = ['mean', 'median', 'q1', 'q3', 'mode'];
+      var st5Ask = st5Modes[randInt(0, st5Modes.length - 1)];
+      var st5Label = st5Ask === 'mean' ? 'số trung bình $\\bar{x}$'
+        : st5Ask === 'median' ? 'trung vị $M_e$'
+        : st5Ask === 'q1' ? 'tứ phân vị thứ nhất $Q_1$'
+        : st5Ask === 'q3' ? 'tứ phân vị thứ ba $Q_3$'
+        : 'mốt $M_o$';
+      var st5Raw = st5Ask === 'mean' ? st5Res.mean : st5Res[st5Ask].value;
+      var st5Ans = roundNum(st5Raw, 2);
+      if (String(st5Ans).replace('.', ',').length > 4) st5Ans = roundNum(st5Raw, 1);
+      var st5Exp = st5Ask === 'mean'
+        ? '$\\bar{x} = \\frac{' + st5Res.groups.map(function (g) { return g.n + '\\cdot ' + g.x; }).join(' + ') + '}{' + st5Res.n + '} = ' + fmtVi(st5Res.mean, 2) + '$.'
+        : st5Ask === 'mode'
+          ? 'Nhóm mốt $[' + st5Res.mode.group.a + '; ' + st5Res.mode.group.b + ')$: $M_o = ' + st5Res.mode.group.a + ' + \\frac{' + (st5Res.mode.group.n - st5Res.mode.nPrev) + '}{' + ((st5Res.mode.group.n - st5Res.mode.nPrev) + (st5Res.mode.group.n - st5Res.mode.nNext)) + '}\\cdot ' + st5Res.mode.group.h + ' = ' + fmtVi(st5Res.mode.value, 2) + '$.'
+          : 'Nhóm chứa: $[' + st5Res[st5Ask].group.a + '; ' + st5Res[st5Ask].group.b + ')$ ($C = ' + st5Res[st5Ask].C + ', n_m = ' + st5Res[st5Ask].group.n + '$) $\\Rightarrow$ giá trị $\\approx ' + fmtVi(st5Ans, 2) + '$.';
+      return {
+        id: id, chapterId: 'ch3', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Cho mẫu số liệu ghép nhóm gồm $5$ nhóm sau. Tính ' + st5Label + ' (làm tròn tối đa $2$ chữ số thập phân):',
+        tableHtml: buildFreqTableHtml(st5Groups),
+        answer: st5Ans, tolerance: 0.06,
+        hint: 'Cỡ mẫu $n = ' + st5Res.n + '$, độ dài mỗi nhóm $h = ' + st5H + '$.',
+        trap: 'Kiểm tra kĩ tần số tích lũy $C$ chỉ cộng các nhóm **đứng trước** nhóm đang xét.',
+        explanation: st5Exp
+      };
+    }
+    if (pick === 'lim_inf_conj') {
+      var lcPairs = [-10, -8, -6, -4, -2, 2, 4, 6, 8, 10];
+      var lcA = lcPairs[randInt(0, lcPairs.length - 1)];
+      var lcB = randInt(1, 5);
+      var lcAns = -lcA / 2;
+      var lcRad = 'x^2' + (lcA > 0 ? ' + ' + lcA + 'x' : ' - ' + (-lcA) + 'x') + ' + ' + lcB;
+      var lcTerm = lcA > 0 ? ' + ' + lcA + '/x' : ' - ' + (-lcA) + '/x';
+      return {
+        id: id, chapterId: 'ch5', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính giới hạn $\\lim_{x \\to -\\infty} \\left(\\sqrt{' + lcRad + '} + x\\right)$.',
+        answer: lcAns, tolerance: 0.01,
+        hint: 'Nhân lượng liên hợp $\\sqrt{' + lcRad + '} - x$, chú ý khi $x \\to -\\infty$ thì $\\sqrt{x^2} = -x$.',
+        trap: 'Mẫu liên hợp khi rút $x$ là $-x\\sqrt{1 + \\cdots} - x = -2x$, không phải $+2x$!',
+        explanation: '$\\lim_{x\\to -\\infty}\\frac{' + lcA + 'x + ' + lcB + '}{-x\\sqrt{1' + lcTerm + ' + ' + lcB + '/x^2} - x} = \\frac{' + lcA + '}{-2} = ' + lcAns + '$.'
+      };
+    }
+    if (pick === 'log_xy_expr') {
+      var lxU = randInt(1, 5);
+      var lxV = randInt(-2, 4);
+      var lxM = randInt(2, 4);
+      var lxN = randInt(1, 3);
+      var lxBase = randInt(0, 1) === 0 ? 2 : 3;
+      var lxAns = lxM * lxU + lxN * lxV;
+      return {
+        id: id, chapterId: 'ch6', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Với $x, y > 0$ thỏa $\\log_{' + lxBase + '} x = ' + lxU + '$ và $\\log_{' + lxBase + '} y = ' + lxV + '$. Tính $P = \\log_{' + lxBase + '}(x^{' + lxM + '}\\cdot y^{' + lxN + '})$.',
+        answer: lxAns, tolerance: 0.01,
+        hint: 'Tách tích thành tổng và đưa số mũ ra ngoài: $' + lxM + '\\log_{' + lxBase + '} x + ' + lxN + '\\log_{' + lxBase + '} y$.',
+        trap: 'Không nhân hai giá trị lôgarit với nhau.',
+        explanation: '$P = ' + lxM + '\\cdot (' + lxU + ') + ' + lxN + '\\cdot (' + lxV + ') = ' + lxAns + '$.'
+      };
+    }
+    if (pick === 'pyr_rect_suite') {
+      var prMode = randInt(0, 3);
+      if (prMode === 0) {
+        var is60 = randInt(0, 1) === 0;
+        var sqSide = randInt(1, 4);
+        var hTex = is60 ? sqSide + '\\sqrt{3}' : sqSide;
+        return {
+          id: id, chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a = ' + sqSide + '$, $SA \\perp (ABCD)$ và $SA = ' + hTex + '$. Tính số đo góc phẳng nhị diện $[S, BC, A]$ (độ).',
+          answer: is60 ? 60 : 45, tolerance: 0.01,
+          hint: 'Góc phẳng nhị diện $[S, BC, A]$ là $\\widehat{SBA}$ vì $AB \\perp BC$ và $SB \\perp BC$.',
+          trap: 'Đừng nhầm với góc $\\widehat{SCA}$ (dùng đường chéo $AC$).',
+          explanation: '$\\tan\\widehat{SBA} = \\frac{SA}{AB} = ' + (is60 ? '\\sqrt{3}' : '1') + ' \\Rightarrow \\widehat{SBA} = ' + (is60 ? '60' : '45') + '^\\circ$.'
+        };
+      }
+      if (prMode === 1) {
+        return {
+          id: id, chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình chữ nhật $AB = 3, AD = 4$, $SA \\perp (ABCD)$ và $SA = 5$. Tính góc giữa $SC$ và mặt phẳng $(ABCD)$ (độ).',
+          answer: 45, tolerance: 0.01,
+          hint: 'Đường chéo đáy $AC = \\sqrt{3^2 + 4^2} = 5$.',
+          trap: 'Hình chiếu của $SC$ là $AC = 5$, không phải $AB = 3$.',
+          explanation: '$\\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{5}{5} = 1 \\Rightarrow 45^\\circ$.'
+        };
+      }
+      if (prMode === 2) {
+        var pSets = [[3, 4, 2.4], [6, 8, 4.8], [9, 12, 7.2]];
+        var ps = pSets[randInt(0, pSets.length - 1)];
+        return {
+          id: id, chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng cao', isGenerated: true,
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình chữ nhật $AB = ' + ps[0] + ', AD = ' + ps[1] + '$, $SA \\perp (ABCD)$ và $SA = ' + ps[0] + '$. Tính khoảng cách $d(AB, SC)$ (dạng số thập phân).',
+          answer: ps[2], tolerance: 0.01,
+          hint: 'Vì $AB \\parallel (SCD) \\supset SC$ nên $d(AB, SC) = d(A, (SCD)) = \\frac{SA\\cdot AD}{\\sqrt{SA^2 + AD^2}}$.',
+          trap: 'Chuyển khoảng cách 2 đường chéo nhau về bài 3 nét kẻ từ $A$ tới $(SCD)$.',
+          explanation: '$d = \\frac{' + ps[0] + '\\cdot ' + ps[1] + '}{\\sqrt{' + ps[0] + '^2 + ' + ps[1] + '^2}} = ' + fmtVi(ps[2], 2) + '$.'
+        };
+      }
+      var ra = randInt(2, 6), rb = randInt(2, 5), rh = randInt(1, 3) * 3;
+      var rv = (ra * rb * rh) / 3;
+      return {
+        id: id, chapterId: 'ch7', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Cho hình chóp $S.ABCD$ đáy hình chữ nhật $AB = ' + ra + ', AD = ' + rb + '$, $SA \\perp (ABCD)$ và $SA = ' + rh + '$. Tính thể tích $V_{S.ABCD}$.',
+        answer: rv, tolerance: 0.01,
+        hint: '$V = \\frac{1}{3}AB\\cdot AD\\cdot SA$.',
+        trap: 'Nhớ nhân hệ số $\\frac{1}{3}$ cho khối chóp.',
+        explanation: '$V = \\frac{1}{3}\\cdot ' + ra + '\\cdot ' + rb + '\\cdot ' + rh + ' = ' + rv + '$.'
+      };
+    }
+    if (pick === 'deriv_tangent_kb') {
+      var tkX0 = randInt(0, 2);
+      var tkA = randInt(1, 2);
+      var tkC = randInt(-3, 2);
+      var tkD = randInt(-2, 4);
+      var tkY0 = tkA * tkX0 * tkX0 * tkX0 + tkC * tkX0 + tkD;
+      var tkK = 3 * tkA * tkX0 * tkX0 + tkC;
+      var tkB = tkY0 - tkK * tkX0;
+      var tkAns = tkK + tkB;
+      var tkFn = (tkA === 1 ? '' : tkA) + 'x^3' + (tkC === 0 ? '' : (tkC > 0 ? ' + ' + (tkC === 1 ? '' : tkC) + 'x' : ' - ' + (tkC === -1 ? '' : -tkC) + 'x')) + (tkD === 0 ? '' : (tkD > 0 ? ' + ' + tkD : ' - ' + (-tkD)));
+      return {
+        id: id, chapterId: 'ch9', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tiếp tuyến của đồ thị hàm số $y = ' + tkFn + '$ tại điểm có hoành độ $x_0 = ' + tkX0 + '$ có phương trình $y = kx + b$. Tính $k + b$.',
+        answer: tkAns, tolerance: 0.01,
+        hint: 'Tính $y_0 = f(' + tkX0 + ') = ' + tkY0 + '$ và $k = f\'(' + tkX0 + ') = ' + tkK + '$.',
+        trap: 'Nhớ rút gọn $y = k(x - x_0) + y_0$ thành $y = kx + b$ rồi mới cộng $k + b$.',
+        explanation: 'Ta có $y_0 = ' + tkY0 + ', k = ' + tkK + ' \\Rightarrow b = y_0 - k x_0 = ' + tkB + ' \\Rightarrow k + b = ' + tkAns + '$.'
+      };
+    }
+    if (pick === 'deriv_vmax') {
+      var vmT0 = randInt(1, 4);
+      var vmB = randInt(2, 12);
+      var vmC = randInt(0, 8);
+      var vmP = 3 * vmT0;
+      var vmAns = 3 * vmT0 * vmT0 + vmB;
+      var vmSTex = '-t^3 + ' + vmP + 't^2 + ' + vmB + 't' + (vmC > 0 ? ' + ' + vmC : '');
+      return {
+        id: id, chapterId: 'ch9', type: 'short_answer', difficulty: 'Vận dụng cao', isGenerated: true,
+        stem: 'Một chất điểm chuyển động theo phương trình $s(t) = ' + vmSTex + '$ ($s$: m, $t$: s). Tính vận tốc lớn nhất của chất điểm (tại thời điểm gia tốc $a(t) = 0$).',
+        answer: vmAns, tolerance: 0.01,
+        hint: 'Giải $a(t) = s\'\'(t) = -6t + ' + (2 * vmP) + ' = 0 \\Leftrightarrow t = ' + vmT0 + '$ rồi thay vào $v(t) = s\'(t)$.',
+        trap: 'Phải thay $t = ' + vmT0 + '$ vào **vận tốc** $v(t)$, không thay vào quãng đường $s(t)$!',
+        explanation: '$v(t) = -3t^2 + ' + (2 * vmP) + 't + ' + vmB + '$, $a(t) = 0 \\Leftrightarrow t = ' + vmT0 + ' \\Rightarrow v_{\\max} = v(' + vmT0 + ') = ' + vmAns + '\\text{ m/s}$.'
+      };
+    }
 
     if (pick === 'geo_dist_3lines') {
       var hkPool = [
@@ -1363,7 +1599,7 @@
     practiceChapter: 'all',
     practiceType: 'all',    // all | mcq | true_false | short_answer | essay | generated
     practiceMode: 'chunk',  // chunk | mistakes | generated
-    practiceGenCh: 'all',   // all | ch12 | ch3 | ch4 | ch5 | ch6 | ch7 | ch8 | ch9
+    practiceGenCh: 'all',   // all | ch1 | ch2 | ch3 | ch4 | ch5 | ch6 | ch7 | ch8 | ch9
     practiceChunkIdx: 0,
     practiceList: [],
     practiceAnswers: {},    // qId -> value
@@ -1458,6 +1694,10 @@
     return global.MATH11_DATA || [];
   }
 
+  function getAllExams90() {
+    return global.MATH11_EXAMS_90 || [];
+  }
+
   function getAllQuestions() {
     var out = [];
     var chs = getAllChapters();
@@ -1465,6 +1705,21 @@
       var qs = chs[i].questions || [];
       for (var j = 0; j < qs.length; j++) {
         out.push(Object.assign({ chapterId: chs[i].id, chapterNumber: chs[i].number, semester: chs[i].semester }, qs[j]));
+      }
+    }
+    return out;
+  }
+
+  function getAllMistakePool() {
+    var out = getAllQuestions();
+    var exs = getAllExams90();
+    var chMap = {};
+    getAllChapters().forEach(function (c) { chMap[c.id] = c; });
+    for (var i = 0; i < exs.length; i++) {
+      var qs = exs[i].questions || [];
+      for (var j = 0; j < qs.length; j++) {
+        var ch = chMap[qs[j].chapterId];
+        out.push(Object.assign({ chapterNumber: ch ? ch.number : '', semester: ch ? ch.semester : '' }, qs[j]));
       }
     }
     return out;
@@ -1736,7 +1991,8 @@
 
   function navigate(tab, subView) {
     if (state.tab === 'exam' && state.examSession && !state.examSession.submitted && tab !== 'exam') {
-      if (!global.confirm('Đang trong giờ làm bài thi. Rời trang sẽ tạm dừng bài thi này?')) return;
+      if (!global.confirm('Đang trong giờ làm bài thi. Rời trang sẽ lưu nháp để em tiếp tục sau?')) return;
+      saveExamDraft();
       stopExamTimer();
       state.examSession = null;
     }
@@ -2017,13 +2273,29 @@
   function buildPracticeList() {
     if (state.practiceMode === 'generated') {
       if (state.practiceList.length === 0 || !state.practiceList[0].isGenerated) {
-        if (state.practiceGenCh === 'ch3') {
+        if (state.practiceGenCh === 'ch1') {
+          state.practiceList = [
+            generateParametricQuestion('trig_deg_rad_val'),
+            generateParametricQuestion('trig_count_roots'),
+            generateParametricQuestion('trig_deg_rad_val'),
+            generateParametricQuestion('trig_count_roots'),
+            generateParametricQuestion('trig_deg_rad_val')
+          ];
+        } else if (state.practiceGenCh === 'ch2') {
+          state.practiceList = [
+            generateParametricQuestion('csc_un'),
+            generateParametricQuestion('csc_sn'),
+            generateParametricQuestion('csn_un'),
+            generateParametricQuestion('seq_system'),
+            generateParametricQuestion('seq_system')
+          ];
+        } else if (state.practiceGenCh === 'ch3') {
           state.practiceList = [
             generateParametricQuestion('stats_mean'),
             generateParametricQuestion('stats_median'),
             generateParametricQuestion('stats_quantile'),
             generateParametricQuestion('stats_mode'),
-            generateParametricQuestion('stats_median')
+            generateParametricQuestion('stats_5groups')
           ];
         } else if (state.practiceGenCh === 'ch4') {
           state.practiceList = [
@@ -2038,13 +2310,13 @@
             generateParametricQuestion('lim_frac'),
             generateParametricQuestion('lim_csn_inf'),
             generateParametricQuestion('lim_zero_over_zero'),
-            generateParametricQuestion('lim_inf_sqrt'),
+            generateParametricQuestion('lim_inf_conj'),
             generateParametricQuestion('cont_param')
           ];
         } else if (state.practiceGenCh === 'ch6') {
           state.practiceList = [
             generateParametricQuestion('exp_log_expr'),
-            generateParametricQuestion('exp_eq'),
+            generateParametricQuestion('log_xy_expr'),
             generateParametricQuestion('log_eq'),
             generateParametricQuestion('explog_ineq'),
             generateParametricQuestion('compound_interest')
@@ -2052,10 +2324,10 @@
         } else if (state.practiceGenCh === 'ch7') {
           state.practiceList = [
             generateParametricQuestion('geo_dist_3lines'),
-            generateParametricQuestion('pyr_vol'),
+            generateParametricQuestion('pyr_rect_suite'),
             generateParametricQuestion('geo_frustum_vol'),
-            generateParametricQuestion('geo_dist_3lines'),
-            generateParametricQuestion('geo_frustum_vol')
+            generateParametricQuestion('pyr_rect_suite'),
+            generateParametricQuestion('pyr_vol')
           ];
         } else if (state.practiceGenCh === 'ch8') {
           state.practiceList = [
@@ -2067,36 +2339,28 @@
           ];
         } else if (state.practiceGenCh === 'ch9') {
           state.practiceList = [
-            generateParametricQuestion('deriv_at'),
+            generateParametricQuestion('deriv_tangent_kb'),
             generateParametricQuestion('deriv_frac'),
+            generateParametricQuestion('deriv_vmax'),
             generateParametricQuestion('deriv_accel'),
-            generateParametricQuestion('deriv_frac'),
-            generateParametricQuestion('deriv_accel')
-          ];
-        } else if (state.practiceGenCh === 'ch12' || state.practiceGenCh === 'other') {
-          state.practiceList = [
-            generateParametricQuestion('csc_un'),
-            generateParametricQuestion('csc_sn'),
-            generateParametricQuestion('csn_un'),
-            generateParametricQuestion('csc_un'),
-            generateParametricQuestion('csn_un')
+            generateParametricQuestion('deriv_at')
           ];
         } else {
           state.practiceList = [
-            generateParametricQuestion('stats_median'),
-            generateParametricQuestion('lim_inf_sqrt'),
-            generateParametricQuestion('compound_interest'),
-            generateParametricQuestion('geo_frustum_vol'),
-            generateParametricQuestion('deriv_frac')
+            generateParametricQuestion('trig_count_roots'),
+            generateParametricQuestion('stats_5groups'),
+            generateParametricQuestion('lim_inf_conj'),
+            generateParametricQuestion('pyr_rect_suite'),
+            generateParametricQuestion('deriv_vmax')
           ];
         }
       }
       return state.practiceList;
     }
-    var all = getAllQuestions();
     if (state.practiceMode === 'mistakes') {
-      return all.filter(function (q) { return !!state.mistakes[q.id]; });
+      return getAllMistakePool().filter(function (q) { return !!state.mistakes[q.id]; });
     }
+    var all = getAllQuestions();
     return all.filter(function (q) {
       if (state.practiceChapter !== 'all' && q.chapterId !== state.practiceChapter) return false;
       if (state.practiceType !== 'all' && q.type !== state.practiceType) return false;
@@ -2265,14 +2529,15 @@
                 '<div class="row-wrap">' +
                   '<select id="practice-gen-ch" class="select" style="flex:1; min-width:170px;">' +
                     '<option value="all"' + (state.practiceGenCh === 'all' ? ' selected' : '') + '>Trộn cả năm (9 chương)</option>' +
-                    '<option value="ch12"' + (state.practiceGenCh === 'ch12' ? ' selected' : '') + '>Chương I–II · Dãy số, CSC &amp; CSN</option>' +
-                    '<option value="ch3"' + (state.practiceGenCh === 'ch3' ? ' selected' : '') + '>Chương III · Thống kê ghép nhóm</option>' +
+                    '<option value="ch1"' + (state.practiceGenCh === 'ch1' ? ' selected' : '') + '>Chương I · Lượng giác &amp; đếm nghiệm</option>' +
+                    '<option value="ch2"' + (state.practiceGenCh === 'ch2' ? ' selected' : '') + '>Chương II · Dãy số, CSC &amp; CSN</option>' +
+                    '<option value="ch3"' + (state.practiceGenCh === 'ch3' ? ' selected' : '') + '>Chương III · Thống kê ghép nhóm (5 nhóm)</option>' +
                     '<option value="ch4"' + (state.practiceGenCh === 'ch4' ? ' selected' : '') + '>Chương IV · Quan hệ song song</option>' +
                     '<option value="ch5"' + (state.practiceGenCh === 'ch5' ? ' selected' : '') + '>Chương V · Giới hạn &amp; Hàm số liên tục</option>' +
-                    '<option value="ch6"' + (state.practiceGenCh === 'ch6' ? ' selected' : '') + '>Chương VI · Hàm số mũ &amp; Lôgarit</option>' +
-                    '<option value="ch7"' + (state.practiceGenCh === 'ch7' ? ' selected' : '') + '>Chương VII · Quan hệ vuông góc &amp; Thể tích</option>' +
+                    '<option value="ch6"' + (state.practiceGenCh === 'ch6' ? ' selected' : '') + '>Chương VI · Hàm số mũ, Lôgarit &amp; Lãi kép</option>' +
+                    '<option value="ch7"' + (state.practiceGenCh === 'ch7' ? ' selected' : '') + '>Chương VII · Vuông góc, Khoảng cách &amp; Thể tích</option>' +
                     '<option value="ch8"' + (state.practiceGenCh === 'ch8' ? ' selected' : '') + '>Chương VIII · Quy tắc tính xác suất</option>' +
-                    '<option value="ch9"' + (state.practiceGenCh === 'ch9' ? ' selected' : '') + '>Chương IX · Đạo hàm &amp; Gia tốc</option>' +
+                    '<option value="ch9"' + (state.practiceGenCh === 'ch9' ? ' selected' : '') + '>Chương IX · Đạo hàm, Tiếp tuyến &amp; Vmax</option>' +
                   '</select>' +
                   '<button type="button" class="btn btn-primary btn-sm" id="btn-regen-practice">' + icon('refresh', 16) + '<span>Sinh cụm 5 câu mới</span></button>' +
                 '</div>' +
@@ -2316,22 +2581,46 @@
     }
   }
 
-  function startExamSession(title, minutes, questions) {
+  function saveExamDraft() {
+    var ex = state.examSession;
+    if (!ex || ex.submitted) return;
+    writeJson('exam_draft', {
+      title: ex.title,
+      minutes: ex.minutes,
+      examId: ex.examId || null,
+      questions: ex.questions,
+      answers: ex.answers,
+      flags: ex.flags,
+      currentIdx: ex.currentIdx,
+      remainingSec: ex.remainingSec,
+      savedAt: Date.now()
+    });
+  }
+
+  function clearExamDraft() {
+    try { localStorage.removeItem(STORAGE_PREFIX + 'exam_draft'); } catch (e) {}
+  }
+
+  function startExamSession(title, minutes, questions, opts) {
+    opts = opts || {};
     stopExamTimer();
     state.examSession = {
       title: title,
       minutes: minutes,
+      examId: opts.examId || null,
       questions: questions,
-      answers: {},
-      flags: {},
-      currentIdx: 0,
-      remainingSec: minutes * 60,
+      answers: opts.answers ? Object.assign({}, opts.answers) : {},
+      flags: opts.flags ? Object.assign({}, opts.flags) : {},
+      currentIdx: typeof opts.currentIdx === 'number' ? opts.currentIdx : 0,
+      remainingSec: typeof opts.remainingSec === 'number' ? opts.remainingSec : minutes * 60,
       submitted: false,
       result: null
     };
+    saveExamDraft();
     state.examTimerId = setInterval(function () {
       if (!state.examSession || state.examSession.submitted) return;
       state.examSession.remainingSec -= 1;
+      if (state.examSession.remainingSec % 5 === 0) saveExamDraft();
       var tEl = document.getElementById('exam-timer-val');
       if (tEl) {
         tEl.textContent = fmtClock(state.examSession.remainingSec);
@@ -2375,30 +2664,40 @@
     var rawScore = 0;
     var p1Score = 0, p2Score = 0, p3Score = 0;
     var checkedMap = {};
+    var chStats = {};
 
     for (var i = 0; i < ex.questions.length; i++) {
       var q = ex.questions[i];
       var a = ex.answers[q.id];
+      var cId = q.chapterId || 'other';
+      if (!chStats[cId]) chStats[cId] = { total: 0, earned: 0, maxPts: 0 };
+      chStats[cId].total += 1;
+
       if (q.type === 'mcq') {
         var ok = a === q.answer;
         checkedMap[q.id] = { ok: ok };
-        if (ok) { rawScore += p1Weight; p1Score += p1Weight; }
+        chStats[cId].maxPts += p1Weight;
+        if (ok) { rawScore += p1Weight; p1Score += p1Weight; chStats[cId].earned += p1Weight; }
         recordQuestionAttempt(q, ok);
       } else if (q.type === 'true_false') {
         var res = scoreTrueFalse(q.statements, a || {});
         checkedMap[q.id] = { ok: res.matched === 4, matched: res.matched, points: res.points };
         rawScore += res.points; p2Score += res.points;
+        chStats[cId].maxPts += 1.0;
+        chStats[cId].earned += res.points;
         recordQuestionAttempt(q, res.matched === 4);
       } else if (q.type === 'short_answer') {
         var saRes = checkShortAnswer(a || '', q.answer, q.tolerance, false);
         checkedMap[q.id] = { ok: saRes.ok, message: saRes.ok ? '' : 'Đáp số chuẩn: ' + fmtExam4(q.answer) };
-        if (saRes.ok) { rawScore += p3Weight; p3Score += p3Weight; }
+        chStats[cId].maxPts += p3Weight;
+        if (saRes.ok) { rawScore += p3Weight; p3Score += p3Weight; chStats[cId].earned += p3Weight; }
         recordQuestionAttempt(q, saRes.ok);
       } else {
         checkedMap[q.id] = { ok: true };
       }
     }
 
+    clearExamDraft();
     var finalScore = rawMax > 0 ? roundNum((rawScore / rawMax) * 10, 2) : 0;
     ex.submitted = true;
     ex.result = {
@@ -2412,7 +2711,8 @@
       p3Score: roundNum(p3Score, 2),
       p3Max: roundNum(saCount * p3Weight, 2),
       elapsedSec: ex.minutes * 60 - Math.max(0, ex.remainingSec),
-      checkedMap: checkedMap
+      checkedMap: checkedMap,
+      chStats: chStats
     };
 
     state.examHistory.unshift({
@@ -2431,16 +2731,51 @@
     var ex = state.examSession;
     if (!ex) {
       var chapters = getAllChapters();
+      var officialExams = getAllExams90();
+      var draft = readJson('exam_draft', null);
+      var hasDraft = draft && Array.isArray(draft.questions) && draft.questions.length > 0 && draft.remainingSec > 0;
+      var draftAnswered = hasDraft ? draft.questions.filter(function (it) {
+        var av = (draft.answers || {})[it.id];
+        return it.type === 'true_false' ? (av && Object.keys(av).length > 0) : (av !== undefined && av !== '');
+      }).length : 0;
       return (
         '<div class="stack-md">' +
           '<div><h1 class="page-title">Thi thử chuẩn cấu trúc 2025</h1>' +
           '<p class="text-sm text-muted" style="margin:4px 0 0;">Phần II Đúng/Sai chấm lũy tiến chuẩn Bộ GD&amp;ĐT: 1 ý = 0,1đ · 2 ý = 0,25đ · 3 ý = 0,5đ · 4 ý = 1,0đ.</p></div>' +
 
+          (hasDraft
+            ? '<div class="card stack-xs" style="border-color:var(--color-warn); background:var(--color-warn-soft);">' +
+                '<div class="row-between"><span class="badge badge-warn">Đang làm dở</span><span class="text-xs font-semibold tabular-nums">Còn ' + fmtClock(draft.remainingSec) + '</span></div>' +
+                '<strong class="text-sm">' + escapeHtml(draft.title) + '</strong>' +
+                '<span class="text-xs text-muted tabular-nums">Đã làm ' + draftAnswered + '/' + draft.questions.length + ' câu · Đã tự lưu nháp</span>' +
+                '<div class="row-wrap" style="margin-top:4px;">' +
+                  '<button type="button" class="btn btn-primary btn-sm" id="btn-resume-draft">Tiếp tục làm bài</button>' +
+                  '<button type="button" class="btn btn-subtle btn-sm" id="btn-discard-draft">Hủy nháp</button>' +
+                '</div>' +
+              '</div>'
+            : '') +
+
+          '<div class="stack-sm">' +
+            '<div class="row-between"><h2 class="section-title">Bộ 4 Đề Chính Thức 90 Phút</h2><span class="badge badge-brand">Chuẩn 2025 · 22 câu</span></div>' +
+            '<div class="bento-grid">' +
+              officialExams.map(function (oe) {
+                return (
+                  '<div class="card stack-xs">' +
+                    '<div class="row-between"><span class="badge badge-brand">' + escapeHtml(oe.number) + '</span><span class="badge tabular-nums">90p · 10đ</span></div>' +
+                    '<strong class="text-sm" style="line-height:1.35;">' + escapeHtml(oe.title.replace(/\s*\(90 phút\)$/, '')) + '</strong>' +
+                    '<span class="text-xs text-muted">' + escapeHtml(oe.scope) + '</span>' +
+                    '<button type="button" class="btn btn-primary btn-sm" data-official-exam="' + oe.id + '" style="margin-top:6px;">Bắt đầu thi</button>' +
+                  '</div>'
+                );
+              }).join('') +
+            '</div>' +
+          '</div>' +
+
           '<div class="card stack-sm">' +
-            '<div class="row-between"><span class="badge badge-brand">Chuẩn cấu trúc 2025</span><span class="badge tabular-nums">90 phút · Thang 10</span></div>' +
-            '<h2 class="section-title">Thi thử tổng hợp cả năm (90 phút)</h2>' +
+            '<div class="row-between"><span class="badge">Trộn ngẫu nhiên</span><span class="badge tabular-nums">90 phút · Thang 10</span></div>' +
+            '<h2 class="section-title">Thi thử tổng hợp cả năm (ngẫu nhiên)</h2>' +
             '<p class="text-sm text-muted" style="margin:0;">Tự động rút ngẫu nhiên: <strong>12 câu Phần I</strong> (3đ) + <strong>4 câu Phần II</strong> (4đ) + <strong>6 câu Phần III</strong> (3đ).</p>' +
-            '<button type="button" class="btn btn-primary btn-full" id="btn-start-full90">Bắt đầu thi thử 90 phút</button>' +
+            '<button type="button" class="btn btn-secondary btn-full" id="btn-start-full90">Tạo đề 90 phút ngẫu nhiên</button>' +
           '</div>' +
 
           '<div class="bento-grid">' +
@@ -2505,6 +2840,24 @@
 
     if (ex.submitted && ex.result) {
       var r = ex.result;
+      var chLookup = {};
+      getAllChapters().forEach(function (c) { chLookup[c.id] = c; });
+      var chRows = Object.keys(r.chStats || {}).sort().map(function (cid) {
+        var st = r.chStats[cid];
+        var pct = st.maxPts > 0 ? Math.round((st.earned / st.maxPts) * 100) : 0;
+        var ch = chLookup[cid];
+        var weak = pct < 60;
+        return (
+          '<div class="row-between card-subtle">' +
+            '<div class="stack-xs" style="flex:1; min-width:0;">' +
+              '<div class="row-between"><strong class="text-xs">' + escapeHtml(ch ? ch.number : cid) + '</strong><span class="badge ' + (weak ? 'badge-error' : 'badge-success') + ' tabular-nums">' + pct + '%</span></div>' +
+              '<div class="progress-track"><div class="progress-fill ' + (weak ? '' : 'progress-fill-success') + '" style="width:' + pct + '%;' + (weak ? ' background:var(--color-error);' : '') + '"></div></div>' +
+              '<span class="text-xs text-muted tabular-nums">' + fmtVi(st.earned, 2) + '/' + fmtVi(st.maxPts, 2) + 'đ · ' + st.total + ' câu</span>' +
+            '</div>' +
+            (weak && ch ? '<button type="button" class="btn btn-subtle btn-sm" data-practice-ch="' + cid + '">Luyện ngay</button>' : '') +
+          '</div>'
+        );
+      }).join('');
       return (
         '<div class="stack-md">' +
           '<div class="card stack-sm" style="text-align:center;">' +
@@ -2519,6 +2872,7 @@
             '</div>' +
             '<button type="button" class="btn btn-primary" id="btn-exit-exam" style="margin-top:8px;">Quay lại chọn đề</button>' +
           '</div>' +
+          (chRows ? '<div class="card stack-xs"><h2 class="section-title">Phân tích theo Chương (câu sai đã lưu vào Giỏ sai)</h2>' + chRows + '</div>' : '') +
           '<h2 class="section-title">Xem lại lời giải chi tiết</h2>' +
           ex.questions.map(function (q, i) {
             return renderQuestionCard(q, i, 'Câu ' + (i + 1), {
@@ -2534,16 +2888,31 @@
     // Active Exam Runner
     var q = ex.questions[ex.currentIdx];
     var isFlagged = !!ex.flags[q.id];
-    var paletteHtml = ex.questions.map(function (item, idx) {
-      var a = ex.answers[item.id];
-      var answered = item.type === 'true_false'
-        ? (a && Object.keys(a).length > 0)
-        : (a !== undefined && a !== '');
-      return '<button type="button" class="palette-btn ' +
-        (idx === ex.currentIdx ? 'is-current ' : '') +
-        (answered ? 'is-answered ' : '') +
-        (ex.flags[item.id] ? 'is-flagged' : '') +
-        '" data-pal-idx="' + idx + '">' + (idx + 1) + '</button>';
+    var partGroups = [
+      { label: 'Phần I · Trắc nghiệm (0,25đ/câu)', type: 'mcq' },
+      { label: 'Phần II · Đúng / Sai (1,0đ/câu)', type: 'true_false' },
+      { label: 'Phần III · Trả lời ngắn (0,5đ/câu)', type: 'short_answer' }
+    ];
+    var answeredTotal = 0;
+    var flaggedTotal = Object.keys(ex.flags).filter(function (k) { return !!ex.flags[k]; }).length;
+    var paletteSectionsHtml = partGroups.map(function (pg) {
+      var btns = [];
+      for (var pi = 0; pi < ex.questions.length; pi++) {
+        var item = ex.questions[pi];
+        if (item.type !== pg.type) continue;
+        var a = ex.answers[item.id];
+        var answered = item.type === 'true_false'
+          ? (a && Object.keys(a).length > 0)
+          : (a !== undefined && a !== '');
+        if (answered) answeredTotal++;
+        btns.push('<button type="button" class="palette-btn ' +
+          (pi === ex.currentIdx ? 'is-current ' : '') +
+          (answered ? 'is-answered ' : '') +
+          (ex.flags[item.id] ? 'is-flagged' : '') +
+          '" data-pal-idx="' + pi + '">' + (pi + 1) + '</button>');
+      }
+      if (btns.length === 0) return '';
+      return '<div class="stack-xs"><span class="text-xs font-semibold text-muted">' + escapeHtml(pg.label) + '</span><div class="palette-grid">' + btns.join('') + '</div></div>';
     }).join('');
 
     return (
@@ -2570,9 +2939,9 @@
           '<button type="button" class="btn btn-secondary" id="btn-exam-next"' + (ex.currentIdx >= ex.questions.length - 1 ? ' disabled' : '') + '>Câu tiếp</button>' +
         '</div>' +
 
-        '<div class="card stack-xs">' +
-          '<span class="text-xs font-bold text-muted">Bảng câu hỏi (xanh: đã làm · chấm vàng: phân vân)</span>' +
-          '<div class="palette-grid">' + paletteHtml + '</div>' +
+        '<div class="card stack-sm">' +
+          '<div class="row-between"><span class="text-xs font-bold text-muted">Bảng câu hỏi (xanh: đã làm · chấm vàng: phân vân)</span><span class="text-xs font-semibold tabular-nums">' + answeredTotal + '/' + ex.questions.length + ' đã làm' + (flaggedTotal > 0 ? ' · ' + flaggedTotal + ' cờ' : '') + '</span></div>' +
+          paletteSectionsHtml +
         '</div>' +
       '</div>'
     );
@@ -3974,7 +4343,11 @@
     fab.addEventListener('click', function () {
       ov.classList.remove('hidden');
       var lbl = document.getElementById('scratchpad-label');
-      if (lbl) lbl.textContent = 'Nháp tay';
+      if (lbl) {
+        lbl.textContent = (state.tab === 'exam' && state.examSession)
+          ? 'Nháp tay · Câu ' + (state.examSession.currentIdx + 1) + '/' + state.examSession.questions.length
+          : 'Nháp tay';
+      }
       redrawScratchpad();
     });
     document.getElementById('scratchpad-close').addEventListener('click', function () { ov.classList.add('hidden'); });
@@ -4307,7 +4680,7 @@
         var ctx = getActiveQ(b.getAttribute('data-q-mcq'));
         if (!ctx) return;
         var opt = Number(b.getAttribute('data-opt'));
-        if (ctx.target === 'exam') state.examSession.answers[ctx.q.id] = opt;
+        if (ctx.target === 'exam') { state.examSession.answers[ctx.q.id] = opt; saveExamDraft(); }
         else state.practiceAnswers[ctx.q.id] = opt;
         render();
       });
@@ -4321,6 +4694,7 @@
         var store = ctx.target === 'exam' ? state.examSession.answers : state.practiceAnswers;
         if (!store[ctx.q.id] || typeof store[ctx.q.id] !== 'object') store[ctx.q.id] = {};
         store[ctx.q.id][lbl] = val;
+        if (ctx.target === 'exam') saveExamDraft();
         render();
       });
     });
@@ -4332,6 +4706,7 @@
           var filtered = inp.value.replace(/[^0-9,.-]/g, '').slice(0, 4);
           if (filtered !== inp.value) inp.value = filtered;
           state.examSession.answers[ctx.q.id] = filtered;
+          saveExamDraft();
         } else if (ctx.target === 'fcDyn') {
           state.fcDynamicAns = inp.value;
         } else {
@@ -4397,6 +4772,28 @@
     });
 
     // Exam bindings
+    var resDraft = document.getElementById('btn-resume-draft');
+    if (resDraft) resDraft.addEventListener('click', function () {
+      var dr = readJson('exam_draft', null);
+      if (!dr || !Array.isArray(dr.questions)) return;
+      startExamSession(dr.title, dr.minutes, dr.questions, {
+        examId: dr.examId,
+        answers: dr.answers,
+        flags: dr.flags,
+        currentIdx: dr.currentIdx,
+        remainingSec: dr.remainingSec
+      });
+    });
+    var discDraft = document.getElementById('btn-discard-draft');
+    if (discDraft) discDraft.addEventListener('click', function () { clearExamDraft(); render(); });
+    main.querySelectorAll('[data-official-exam]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var oeId = b.getAttribute('data-official-exam');
+        var oe = getAllExams90().find(function (x) { return x.id === oeId; });
+        if (!oe) return;
+        startExamSession(oe.number + ' · ' + oe.title, oe.minutes, oe.questions, { examId: oe.id });
+      });
+    });
     var b90 = document.getElementById('btn-start-full90');
     if (b90) b90.addEventListener('click', function () { var d = buildStandardExam('full90'); startExamSession(d.title, d.minutes, d.questions); });
     var bg1 = document.getElementById('btn-start-gk1');
@@ -4424,17 +4821,18 @@
     var esg = document.getElementById('btn-exam-sg');
     if (esg) esg.addEventListener('click', function () { navigate('home', 'study_guide'); });
     var ep = document.getElementById('btn-exam-prev');
-    if (ep) ep.addEventListener('click', function () { state.examSession.currentIdx = Math.max(0, state.examSession.currentIdx - 1); render(); });
+    if (ep) ep.addEventListener('click', function () { state.examSession.currentIdx = Math.max(0, state.examSession.currentIdx - 1); saveExamDraft(); render(); });
     var en = document.getElementById('btn-exam-next');
-    if (en) en.addEventListener('click', function () { state.examSession.currentIdx = Math.min(state.examSession.questions.length - 1, state.examSession.currentIdx + 1); render(); });
+    if (en) en.addEventListener('click', function () { state.examSession.currentIdx = Math.min(state.examSession.questions.length - 1, state.examSession.currentIdx + 1); saveExamDraft(); render(); });
     var fq = document.getElementById('btn-flag-q');
     if (fq) fq.addEventListener('click', function () {
       var curQ = state.examSession.questions[state.examSession.currentIdx];
       state.examSession.flags[curQ.id] = !state.examSession.flags[curQ.id];
+      saveExamDraft();
       render();
     });
     main.querySelectorAll('[data-pal-idx]').forEach(function (b) {
-      b.addEventListener('click', function () { state.examSession.currentIdx = Number(b.getAttribute('data-pal-idx')); render(); });
+      b.addEventListener('click', function () { state.examSession.currentIdx = Number(b.getAttribute('data-pal-idx')); saveExamDraft(); render(); });
     });
     var subEx = document.getElementById('btn-submit-exam');
     if (subEx) subEx.addEventListener('click', function () { if (global.confirm('Nộp bài và chấm điểm ngay?')) submitExam(); });
@@ -4480,7 +4878,7 @@
     var fcsh = document.getElementById('btn-fc-shuffle');
     if (fcsh) fcsh.addEventListener('click', function () { state.fcQueue = shuffle(state.fcQueue); state.fcIndex = 0; state.fcFlipped = false; render(); });
     var cardEl = document.getElementById('fc-card-el');
-    if (cardEl) cardEl.addEventListener('click', function () { state.fcFlipped = !state.fcFlipped; cardEl.classList.toggle('is-flipped', state.fcFlipped); });
+    if (cardEl) cardEl.addEventListener('click', function () { state.fcFlipped = !state.fcFlipped; cardEl.classList.toggle('is-flipped', state.fcFlipped); renderMath(cardEl); });
     var markF = document.getElementById('btn-fc-mark-forgot');
     if (markF) markF.addEventListener('click', function () {
       var cur = state.fcQueue[state.fcIndex];
@@ -4820,7 +5218,7 @@
           e.preventDefault();
           state.fcFlipped = !state.fcFlipped;
           var cEl = document.getElementById('fc-card-el');
-          if (cEl) cEl.classList.toggle('is-flipped', state.fcFlipped);
+          if (cEl) { cEl.classList.toggle('is-flipped', state.fcFlipped); renderMath(cEl); }
         } else if (e.key === 'ArrowRight' && state.fcQueue.length > 0) {
           state.fcIndex = (state.fcIndex + 1) % state.fcQueue.length; state.fcFlipped = false; render();
         } else if (e.key === 'ArrowLeft' && state.fcQueue.length > 0) {

@@ -413,22 +413,88 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
       }
     }
 
-    // Parametric generator (all 30 templates, including Ch.III–IX generators)
-    const ch5NewKinds = ['lim_csn_inf', 'lim_zero_over_zero', 'lim_inf_sqrt', 'cont_param'];
-    const ch6NewKinds = ['exp_log_expr', 'explog_ineq', 'compound_interest'];
-    const ch7NewKinds = ['geo_dist_3lines', 'geo_frustum_vol'];
+    // 4 Official 90-minute exams (MATH11_EXAMS_90) + global zero-duplicate ID audit
+    const exams90 = (g.MATH11_EXAMS_90 || []) as any[];
+    expect(exams90).toHaveLength(4);
+    expect(exams90.map((e) => e.id)).toEqual(['exam90_1', 'exam90_2', 'exam90_3', 'exam90_4']);
+
+    const exam90Scopes: Record<string, string[]> = {
+      exam90_1: ['ch1', 'ch2', 'ch4'],
+      exam90_2: ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'],
+      exam90_3: ['ch6', 'ch7'],
+      exam90_4: ['ch1', 'ch3', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'],
+    };
+
+    for (const ex of exams90) {
+      expect(ex.minutes).toBe(90);
+      expect(ex.questions).toHaveLength(22);
+      const mcqs = ex.questions.filter((q: any) => q.type === 'mcq');
+      const tfs = ex.questions.filter((q: any) => q.type === 'true_false');
+      const sas = ex.questions.filter((q: any) => q.type === 'short_answer');
+      expect(mcqs, `${ex.id} MCQ count`).toHaveLength(12);
+      expect(tfs, `${ex.id} TF count`).toHaveLength(4);
+      expect(sas, `${ex.id} SA count`).toHaveLength(6);
+
+      for (const tf of tfs) {
+        expect(tf.statements).toHaveLength(4);
+        expect(tf.statements.map((s: any) => s.label)).toEqual(['a', 'b', 'c', 'd']);
+      }
+      for (const sa of sas) {
+        const s = String(sa.answer).replace('.', ',');
+        expect(s.length, `${ex.id} SA ${sa.id} "${s}" > 4 chars`).toBeLessThanOrEqual(4);
+      }
+      for (const q of ex.questions) {
+        expect(exam90Scopes[ex.id], `${ex.id} ${q.id} chapter ${q.chapterId}`).toContain(q.chapterId);
+        for (const k of ['stem', 'hint', 'trap', 'explanation']) {
+          if (typeof q[k] === 'string') {
+            expect(q[k], `HTML tag in ${q.id}.${k}`).not.toMatch(htmlTagRe);
+            expect(hooks.renderRichInline(q[k]), `Leftover ** in ${q.id}.${k}`).not.toContain('**');
+            expect(/[\x08\x0c\r\t]/.test(q[k]), `Control char in ${q.id}.${k}`).toBe(false);
+            expect(q[k], `Emoji in ${q.id}.${k}`).not.toMatch(/[🚀✨🔥💡🎉🤖⚠️✏️🚩]/u);
+            const stripped = q[k].replace(/\$\$([\s\S]*?)\$\$/g, (_: string, expr: string) => {
+              katex.renderToString(expr, { displayMode: true, throwOnError: true, strict: false });
+              return '';
+            });
+            stripped.replace(/\$([^$]+)\$/g, (_: string, expr: string) => {
+              katex.renderToString(expr, { displayMode: false, throwOnError: true, strict: false });
+              return '';
+            });
+          }
+        }
+      }
+    }
+    expect(exams90[1].questions.some((q: any) => typeof q.tableHtml === 'string' && q.tableHtml.includes('<table'))).toBe(true);
+
+    // Zero duplicate question IDs across entire repository (33 lessons + 18 diagnostic + 4 official 90p exams)
+    const allRepoIds = [
+      ...data.flatMap((c) => c.questions.map((q: any) => q.id)),
+      ...diagnostic.map((d) => d.id),
+      ...exams90.flatMap((e) => e.questions.map((q: any) => q.id)),
+    ];
+    expect(new Set(allRepoIds).size, 'Duplicate question ID detected across repo').toBe(allRepoIds.length);
+
+    // Parametric generator (all 39 templates, including Turn 5 additions)
+    const ch5NewKinds = ['lim_csn_inf', 'lim_zero_over_zero', 'lim_inf_sqrt', 'cont_param', 'lim_inf_conj'];
+    const ch6NewKinds = ['exp_log_expr', 'explog_ineq', 'compound_interest', 'log_xy_expr'];
+    const ch7NewKinds = ['geo_dist_3lines', 'geo_frustum_vol', 'pyr_rect_suite'];
     const ch8NewKinds = ['prob_union', 'prob_exact_one'];
-    const ch9NewKinds = ['deriv_frac', 'deriv_accel'];
+    const ch9NewKinds = ['deriv_frac', 'deriv_accel', 'deriv_tangent_kb', 'deriv_vmax'];
+    const turn5NewKinds = [
+      'trig_deg_rad_val', 'trig_count_roots', 'seq_system',
+      'stats_5groups', 'lim_inf_conj', 'log_xy_expr',
+      'pyr_rect_suite', 'deriv_tangent_kb', 'deriv_vmax',
+    ];
     const allGenKinds = [
       'csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq',
       'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol',
       'stats_mean', 'stats_median', 'stats_quantile', 'stats_mode',
       'geo_thales', 'geo_menelaus', 'geo_section_area',
-      ...ch5NewKinds,
-      ...ch6NewKinds,
-      ...ch7NewKinds,
-      ...ch8NewKinds,
-      ...ch9NewKinds,
+      'geo_dist_3lines', 'geo_frustum_vol',
+      'prob_union', 'prob_exact_one',
+      'deriv_frac', 'deriv_accel',
+      'lim_csn_inf', 'lim_zero_over_zero', 'lim_inf_sqrt', 'cont_param',
+      'exp_log_expr', 'explog_ineq', 'compound_interest',
+      ...turn5NewKinds,
     ];
     for (const kind of allGenKinds) {
       const isFuzz =
@@ -438,7 +504,8 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
         ch6NewKinds.includes(kind) ||
         ch7NewKinds.includes(kind) ||
         ch8NewKinds.includes(kind) ||
-        ch9NewKinds.includes(kind);
+        ch9NewKinds.includes(kind) ||
+        turn5NewKinds.includes(kind);
       const runs = isFuzz ? 15 : 3;
       for (let r = 0; r < runs; r++) {
         const q = hooks.generateParametricQuestion(kind);
