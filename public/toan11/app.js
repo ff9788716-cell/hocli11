@@ -510,15 +510,242 @@
     return '<table class="stats-table"><thead><tr>' + head + '</tr></thead><tbody><tr>' + row + '</tr></tbody></table>';
   }
 
+  function fmtPolyQuad(x0, r) {
+    var b = -(x0 + r);
+    var c = x0 * r;
+    var s = 'x^2';
+    if (b !== 0) s += b > 0 ? ' + ' + (b === 1 ? '' : b) + 'x' : ' - ' + (b === -1 ? '' : -b) + 'x';
+    if (c !== 0) s += c > 0 ? ' + ' + c : ' - ' + (-c);
+    return s;
+  }
+
+  function fmtLin(k, v, b) {
+    var s = (k === 1 ? '' : k === -1 ? '-' : k) + v;
+    if (b !== 0) s += b > 0 ? ' + ' + b : ' - ' + (-b);
+    return s;
+  }
+
   function generateParametricQuestion(kind) {
     var types = [
       'csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq',
       'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol',
       'stats_mean', 'stats_median', 'stats_quantile', 'stats_mode',
-      'geo_thales', 'geo_menelaus', 'geo_section_area'
+      'geo_thales', 'geo_menelaus', 'geo_section_area',
+      'lim_csn_inf', 'lim_zero_over_zero', 'lim_inf_sqrt', 'cont_param',
+      'exp_log_expr', 'explog_ineq', 'compound_interest'
     ];
     var pick = kind && types.indexOf(kind) !== -1 ? kind : types[randInt(0, types.length - 1)];
     var id = 'gen_' + pick + '_' + Date.now().toString(36) + randInt(10, 99);
+
+    if (pick === 'lim_csn_inf') {
+      var csnPool = [
+        { u1: 3, p: 1, d: 2 },
+        { u1: 6, p: -1, d: 2 },
+        { u1: 4, p: 1, d: 3 },
+        { u1: 8, p: -1, d: 3 },
+        { u1: 4, p: 1, d: 5 },
+        { u1: 3, p: -1, d: 5 },
+        { u1: 1, p: 1, d: 2 },
+        { u1: 1, p: -1, d: 3 },
+        { u1: 2, p: 1, d: 5 }
+      ];
+      var cs = csnPool[randInt(0, csnPool.length - 1)];
+      var qVal = cs.p / cs.d;
+      var sAns = roundNum(cs.u1 / (1 - qVal), 2);
+      var qTex = cs.p < 0 ? '-\\frac{1}{' + cs.d + '}' : '\\frac{1}{' + cs.d + '}';
+      var oneMinusQ = cs.p < 0 ? '\\frac{' + (cs.d + 1) + '}{' + cs.d + '}' : '\\frac{' + (cs.d - 1) + '}{' + cs.d + '}';
+      return {
+        id: id, chapterId: 'ch5', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Tính tổng $S$ của cấp số nhân lùi vô hạn có $u_1 = ' + cs.u1 + '$ và công bội $q = ' + qTex + '$ (dạng số thập phân).',
+        answer: sAns, tolerance: 0.01,
+        hint: 'Áp dụng công thức $S = \\frac{u_1}{1 - q}$ (kiểm tra $|q| < 1$).',
+        trap: cs.p < 0 ? 'Chú ý dấu trừ kép: $1 - \\left(-\\frac{1}{' + cs.d + '}\\right) = ' + oneMinusQ + '$.' : 'Đừng quên chia cho $1 - q = ' + oneMinusQ + '$, không phải nhân với $q$.',
+        explanation: 'Vì $|q| < 1$, ta có $S = \\frac{' + cs.u1 + '}{1 - \\left(' + qTex + '\\right)} = \\frac{' + cs.u1 + '}{' + oneMinusQ + '} = ' + fmtVi(sAns, 2) + '$.'
+      };
+    }
+    if (pick === 'lim_zero_over_zero') {
+      if (randInt(0, 1) === 0) {
+        var zx0 = randInt(1, 5);
+        var zr = randInt(-3, 4);
+        if (zr === zx0) zr = zx0 - 2;
+        var zAns = zx0 - zr;
+        var zNum = fmtPolyQuad(zx0, zr);
+        var zDen = fmtLin(1, 'x', -zx0);
+        var zFac = zr === 0 ? 'x' : '(' + fmtLin(1, 'x', -zr) + ')';
+        return {
+          id: id, chapterId: 'ch5', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+          stem: 'Tính giới hạn $\\lim_{x \\to ' + zx0 + '} \\frac{' + zNum + '}{' + zDen + '}$.',
+          answer: zAns, tolerance: 0.01,
+          hint: 'Dạng $\\frac{0}{0}$: phân tích tử số thành nhân tử $(' + zDen + ')' + zFac + '$.',
+          trap: 'Không thay trực tiếp $x = ' + zx0 + '$ khi mẫu số còn bằng $0$.',
+          explanation: '$\\lim_{x \\to ' + zx0 + '} \\frac{(' + zDen + ')' + zFac + '}{' + zDen + '} = \\lim_{x \\to ' + zx0 + '} ' + (zr === 0 ? 'x' : fmtLin(1, 'x', -zr)) + ' = ' + zAns + '$.'
+        };
+      }
+      var rc = randInt(1, 2);
+      var rm = randInt(1, 3);
+      var rx0 = randInt(1, 5);
+      var rs = rc * rc - rx0;
+      var radTex = fmtLin(1, 'x', rs);
+      var rDen = fmtLin(1, 'x', -rx0);
+      var rAns = roundNum(rm / (2 * rc), 2);
+      var mPrefix = rm === 1 ? '' : rm;
+      return {
+        id: id, chapterId: 'ch5', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính giới hạn $\\lim_{x \\to ' + rx0 + '} \\frac{' + (rm === 1 ? '\\sqrt{' + radTex + '} - ' + rc : rm + '(\\sqrt{' + radTex + '} - ' + rc + ')') + '}{' + rDen + '}$ (dạng số thập phân).',
+        answer: rAns, tolerance: 0.005,
+        hint: 'Nhân cả tử và mẫu với lượng liên hợp $\\sqrt{' + radTex + '} + ' + rc + '$.',
+        trap: 'Nhớ giữ biểu thức liên hợp ở mẫu số (khi $x \\to ' + rx0 + '$ mẫu liên hợp tiến về $' + (2 * rc) + '$).',
+        explanation: '$\\lim_{x \\to ' + rx0 + '} \\frac{' + mPrefix + '(' + rDen + ')}{(' + rDen + ')(\\sqrt{' + radTex + '} + ' + rc + ')} = \\frac{' + rm + '}{' + (2 * rc) + '} = ' + fmtVi(rAns, 2) + '$.'
+      };
+    }
+    if (pick === 'lim_inf_sqrt') {
+      var abPairs = [[2, 1], [3, 1], [4, 1], [3, 2], [5, 2], [6, 2], [9, 2]];
+      var ab = abPairs[randInt(0, abPairs.length - 1)];
+      var sa = ab[0], sb = ab[1];
+      var sc = randInt(1, 5);
+      var sbShift = randInt(1, 4);
+      var sInfAns = roundNum(-sa / sb, 2);
+      var sDenTex = fmtLin(sb, 'x', -sbShift);
+      return {
+        id: id, chapterId: 'ch5', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính giới hạn $\\lim_{x \\to -\\infty} \\frac{\\sqrt{' + (sa * sa) + 'x^2 + ' + (sc === 1 ? '' : sc) + 'x}}{' + sDenTex + '}$.',
+        answer: sInfAns, tolerance: 0.01,
+        hint: 'Khi $x \\to -\\infty$, đưa $x^2$ ra khỏi căn bắt buộc dùng $\\sqrt{x^2} = |x| = -x$.',
+        trap: 'Bẫy mất điểm hàng đầu: đáp số phải **âm** ($' + fmtVi(sInfAns, 2) + '$), không phải dương!',
+        explanation: '$\\lim_{x \\to -\\infty} \\frac{-x\\sqrt{' + (sa * sa) + ' + ' + sc + '/x}}{x(' + sb + ' - ' + sbShift + '/x)} = -\\frac{' + sa + '}{' + sb + '} = ' + fmtVi(sInfAns, 2) + '$.'
+      };
+    }
+    if (pick === 'cont_param') {
+      var cpAns = randInt(-4, 6);
+      var cpK = randInt(1, 2);
+      var cpB = randInt(-3, 5);
+      var cpX0 = randInt(1, 4);
+      var cpL = cpK * cpAns + cpB;
+      var cpR = cpX0 - cpL;
+      var cpNum = fmtPolyQuad(cpX0, cpR);
+      var cpDen = fmtLin(1, 'x', -cpX0);
+      var cpBranch2 = fmtLin(cpK, 'm', cpB);
+      return {
+        id: id, chapterId: 'ch5', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tìm tham số $m$ để hàm số $f(x) = \\begin{cases} \\frac{' + cpNum + '}{' + cpDen + '} & \\text{khi } x \\neq ' + cpX0 + ' \\\\ ' + cpBranch2 + ' & \\text{khi } x = ' + cpX0 + ' \\end{cases}$ liên tục tại $x = ' + cpX0 + '$.',
+        answer: cpAns, tolerance: 0.01,
+        hint: 'Giải $\\lim_{x \\to ' + cpX0 + '} f(x) = f(' + cpX0 + ') = ' + cpBranch2 + '$.',
+        trap: 'Phải khử nhân tử $(' + cpDen + ')$ trước khi thay $x = ' + cpX0 + '$.',
+        explanation: 'Ta có $\\lim_{x \\to ' + cpX0 + '} f(x) = \\lim_{x \\to ' + cpX0 + '} (' + (cpR === 0 ? 'x' : fmtLin(1, 'x', -cpR)) + ') = ' + cpL + '$. Cho $' + cpBranch2 + ' = ' + cpL + ' \\Leftrightarrow m = ' + cpAns + '$.'
+      };
+    }
+    if (pick === 'exp_log_expr') {
+      if (randInt(0, 1) === 0) {
+        var expTuples = [
+          { n: 2, p: 1, m: 2, q: 1 },
+          { n: 2, p: 2, m: 2, q: 1 },
+          { n: 2, p: 3, m: 2, q: 1 },
+          { n: 2, p: 4, m: 2, q: 1 },
+          { n: 3, p: 1, m: 2, q: 1 },
+          { n: 4, p: 1, m: 2, q: 2 },
+          { n: 2, p: 1, m: 3, q: 3 }
+        ];
+        var et = expTuples[randInt(0, expTuples.length - 1)];
+        var eAns = roundNum((et.p + et.q / et.m) / et.n, 2);
+        var innerRoot = et.m === 2
+          ? (et.q === 1 ? '\\sqrt{a}' : '\\sqrt{a^{' + et.q + '}}')
+          : '\\sqrt[' + et.m + ']{a^{' + et.q + '}}';
+        var aPow = et.p === 1 ? 'a' : 'a^{' + et.p + '}';
+        var outerRoot = et.n === 2
+          ? '\\sqrt{' + aPow + '\\cdot ' + innerRoot + '}'
+          : '\\sqrt[' + et.n + ']{' + aPow + '\\cdot ' + innerRoot + '}';
+        return {
+          id: id, chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+          stem: 'Với $a > 0$, viết biểu thức $P = ' + outerRoot + '$ dưới dạng $P = a^\\alpha$. Tính $\\alpha$ (dạng số thập phân).',
+          answer: eAns, tolerance: 0.005,
+          hint: 'Chuyển từ căn trong ra ngoài: $\\sqrt[n]{a^m} = a^{\\frac{m}{n}}$ ($a > 0$).',
+          trap: 'Khi nhân lũy thừa cùng cơ số thì **cộng** số mũ, không nhân số mũ.',
+          explanation: 'Ta có $P = \\left(a^{' + et.p + '}\\cdot a^{\\frac{' + et.q + '}{' + et.m + '}}\\right)^{\\frac{1}{' + et.n + '}} = a^{\\frac{' + et.p + ' + ' + fmtVi(et.q / et.m, 2) + '}{' + et.n + '}} = a^{' + fmtVi(eAns, 2) + '} \\Rightarrow \\alpha = ' + fmtVi(eAns, 2) + '$.'
+        };
+      }
+      var bases = [2, 3, 5];
+      var b1 = bases[randInt(0, 2)];
+      var b2 = bases[(bases.indexOf(b1) + randInt(1, 2)) % 3];
+      var k1 = randInt(0, 1) === 0 ? 2 : 4;
+      var k2 = 4;
+      var m1 = randInt(1, k1 === 2 ? 3 : 5);
+      var m2 = randInt(1, 5);
+      var lAns = roundNum(m1 / k1 + m2 / k2, 2);
+      return {
+        id: id, chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính giá trị $A = \\log_{' + Math.pow(b1, k1) + '} ' + Math.pow(b1, m1) + ' + \\log_{' + Math.pow(b2, k2) + '} ' + Math.pow(b2, m2) + '$ (dạng số thập phân).',
+        answer: lAns, tolerance: 0.005,
+        hint: 'Dùng công thức $\\log_{a^k}(b^m) = \\frac{m}{k}\\log_a b$.',
+        trap: 'Số mũ của cơ số ($k$) đưa ra ngoài nằm ở **mẫu số**, không phải tử số.',
+        explanation: '$A = \\log_{' + b1 + '^{' + k1 + '}}(' + b1 + '^{' + m1 + '}) + \\log_{' + b2 + '^{' + k2 + '}}(' + b2 + '^{' + m2 + '}) = \\frac{' + m1 + '}{' + k1 + '} + \\frac{' + m2 + '}{' + k2 + '} = ' + fmtVi(lAns, 2) + '$.'
+      };
+    }
+    if (pick === 'explog_ineq') {
+      if (randInt(0, 1) === 0) {
+        var ib = randInt(0, 1) === 0 ? 2 : 3;
+        var ip = ib === 3 ? 2 : randInt(2, 3);
+        var isShift = randInt(0, 5);
+        var upper = isShift + Math.pow(ib, ip);
+        var cnt = Math.pow(ib, ip) - 1;
+        var argTex = fmtLin(1, 'x', -isShift);
+        return {
+          id: id, chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+          stem: 'Có bao nhiêu nghiệm nguyên $x$ thỏa mãn bất phương trình $\\log_{\\frac{1}{' + ib + '}}(' + argTex + ') > -' + ip + '$?',
+          answer: cnt, tolerance: 0.01,
+          hint: 'Đặt ĐKXĐ $' + argTex + ' > 0$, sau đó **đảo chiều** BPT vì cơ số $0 < \\frac{1}{' + ib + '} < 1$.',
+          trap: 'Bắt buộc kết hợp cả 2 đầu: $' + isShift + ' < x < ' + upper + '$ (khoảng mở, không lấy 2 đầu mút!).',
+          explanation: 'Vì $0 < \\frac{1}{' + ib + '} < 1$ nên $0 < ' + argTex + ' < \\left(\\frac{1}{' + ib + '}\\right)^{-' + ip + '} = ' + Math.pow(ib, ip) + ' \\Leftrightarrow ' + isShift + ' < x < ' + upper + '$. Số nghiệm nguyên là $' + cnt + '$.'
+        };
+      }
+      var ebPool = [2, 3, 5];
+      var eb2 = ebPool[randInt(0, 2)];
+      var ep2 = randInt(2, 5);
+      var es2 = randInt(1, 4);
+      var eMax = ep2 + es2;
+      var arg2 = fmtLin(1, 'x', -es2);
+      return {
+        id: id, chapterId: 'ch6', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Tìm nghiệm nguyên lớn nhất của bất phương trình $\\left(\\frac{1}{' + eb2 + '}\\right)^{' + arg2 + '} \\ge \\frac{1}{' + Math.pow(eb2, ep2) + '}$.',
+        answer: eMax, tolerance: 0.01,
+        hint: 'Đưa vế phải về $\\left(\\frac{1}{' + eb2 + '}\\right)^{' + ep2 + '}$ và nhớ **đảo chiều** dấu $\\ge$ thành $\\le$.',
+        trap: 'Quên đảo chiều bất phương trình khi cơ số $\\frac{1}{' + eb2 + '} \\in (0; 1)$!',
+        explanation: 'Ta có $' + arg2 + ' \\le ' + ep2 + ' \\Leftrightarrow x \\le ' + eMax + '$. Vậy nghiệm nguyên lớn nhất là $' + eMax + '$.'
+      };
+    }
+    if (pick === 'compound_interest') {
+      if (randInt(0, 1) === 0) {
+        var ciP = [50, 80, 100, 120, 150, 200][randInt(0, 5)];
+        var ciR = [5, 6, 7, 8, 9, 10][randInt(0, 5)];
+        var ciN = randInt(2, 5);
+        var ciRaw = ciP * Math.pow(1 + ciR / 100, ciN);
+        var ciAns = Math.round(ciRaw);
+        return {
+          id: id, chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+          stem: 'Gửi $' + ciP + '$ triệu đồng theo thể thức lãi kép định kỳ lãi suất $' + ciR + '\\%$/năm. Hỏi sau $' + ciN + '$ năm nhận được bao nhiêu triệu đồng (làm tròn đến hàng đơn vị)?',
+          answer: ciAns, tolerance: 0.5,
+          hint: 'Áp dụng công thức lãi kép $A = P(1 + r)^N$ với $r = ' + fmtVi(ciR / 100, 2) + '$.',
+          trap: 'Đừng nhầm lãi kép với lãi đơn $P(1 + Nr) = ' + fmtVi(ciP * (1 + (ciR * ciN) / 100), 1) + '$ triệu.',
+          explanation: '$A = ' + ciP + '\\cdot (1 + ' + fmtVi(ciR / 100, 2) + ')^{' + ciN + '} \\approx ' + fmtVi(ciRaw, 2) + ' \\approx ' + ciAns + '$ triệu đồng.'
+        };
+      }
+      var ciP2 = [50, 100, 150, 200][randInt(0, 3)];
+      var ciR2 = [6, 7, 8, 9, 10, 12][randInt(0, 5)];
+      var mult = randInt(0, 1) === 0 ? 1.5 : 2;
+      var target = ciP2 * mult;
+      var rate = ciR2 / 100;
+      var nMin = Math.ceil(Math.log(mult) / Math.log(1 + rate));
+      while (ciP2 * Math.pow(1 + rate, nMin) <= target) nMin++;
+      while (nMin > 1 && ciP2 * Math.pow(1 + rate, nMin - 1) > target) nMin--;
+      var exactN = Math.log(mult) / Math.log(1 + rate);
+      return {
+        id: id, chapterId: 'ch6', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Gửi $' + ciP2 + '$ triệu đồng lãi kép định kỳ $' + ciR2 + '\\%$/năm. Sau ít nhất bao nhiêu năm thì số tiền **vượt mốc** $' + target + '$ triệu đồng?',
+        answer: nMin, tolerance: 0.01,
+        hint: 'Giải bất phương trình $' + ciP2 + '\\cdot (1 + ' + fmtVi(rate, 2) + ')^N > ' + target + ' \\Leftrightarrow N > \\log_{' + fmtVi(1 + rate, 2) + '}(' + fmtVi(mult, 1) + ')$.',
+        trap: 'Bắt buộc làm tròn **lên** số nguyên (năm thứ $' + (nMin - 1) + '$ chưa vượt mốc $' + target + '$ triệu!).',
+        explanation: 'Ta có $N > \\log_{' + fmtVi(1 + rate, 2) + '}(' + fmtVi(mult, 1) + ') \\approx ' + fmtVi(exactN, 2) + '$. Vậy cần ít nhất $' + nMin + '$ năm.'
+      };
+    }
 
     if (pick === 'stats_mean') {
       var smA0 = randInt(0, 4) * 5;
@@ -965,7 +1192,7 @@
     practiceChapter: 'all',
     practiceType: 'all',    // all | mcq | true_false | short_answer | essay | generated
     practiceMode: 'chunk',  // chunk | mistakes | generated
-    practiceGenCh: 'all',   // all | ch3 | ch4 | other
+    practiceGenCh: 'all',   // all | ch3 | ch4 | ch5 | ch6 | other
     practiceChunkIdx: 0,
     practiceList: [],
     practiceAnswers: {},    // qId -> value
@@ -1635,21 +1862,37 @@
             generateParametricQuestion('geo_thales'),
             generateParametricQuestion('geo_section_area')
           ];
+        } else if (state.practiceGenCh === 'ch5') {
+          state.practiceList = [
+            generateParametricQuestion('lim_frac'),
+            generateParametricQuestion('lim_csn_inf'),
+            generateParametricQuestion('lim_zero_over_zero'),
+            generateParametricQuestion('lim_inf_sqrt'),
+            generateParametricQuestion('cont_param')
+          ];
+        } else if (state.practiceGenCh === 'ch6') {
+          state.practiceList = [
+            generateParametricQuestion('exp_log_expr'),
+            generateParametricQuestion('exp_eq'),
+            generateParametricQuestion('log_eq'),
+            generateParametricQuestion('explog_ineq'),
+            generateParametricQuestion('compound_interest')
+          ];
         } else if (state.practiceGenCh === 'other') {
           state.practiceList = [
             generateParametricQuestion('csc_un'),
             generateParametricQuestion('csn_un'),
-            generateParametricQuestion('lim_frac'),
-            generateParametricQuestion('log_eq'),
+            generateParametricQuestion('prob_both'),
+            generateParametricQuestion('prob_atleast'),
             generateParametricQuestion('deriv_at')
           ];
         } else {
           state.practiceList = [
+            generateParametricQuestion('lim_inf_sqrt'),
+            generateParametricQuestion('cont_param'),
+            generateParametricQuestion('compound_interest'),
             generateParametricQuestion('stats_median'),
-            generateParametricQuestion('stats_mode'),
-            generateParametricQuestion('geo_section_area'),
-            generateParametricQuestion('geo_menelaus'),
-            generateParametricQuestion('log_eq')
+            generateParametricQuestion('geo_section_area')
           ];
         }
       }
@@ -1826,10 +2069,12 @@
             ? '<div class="card stack-xs" style="padding:0.875rem;">' +
                 '<div class="row-wrap">' +
                   '<select id="practice-gen-ch" class="select" style="flex:1; min-width:170px;">' +
-                    '<option value="all"' + (state.practiceGenCh === 'all' ? ' selected' : '') + '>Trộn nhiều chương (có Ch.III &amp; IV)</option>' +
+                    '<option value="all"' + (state.practiceGenCh === 'all' ? ' selected' : '') + '>Trộn nhiều chương (Ch.III–VI)</option>' +
                     '<option value="ch3"' + (state.practiceGenCh === 'ch3' ? ' selected' : '') + '>Chương III · Thống kê ghép nhóm</option>' +
                     '<option value="ch4"' + (state.practiceGenCh === 'ch4' ? ' selected' : '') + '>Chương IV · Quan hệ song song</option>' +
-                    '<option value="other"' + (state.practiceGenCh === 'other' ? ' selected' : '') + '>Các chương khác (CSC, Lim, Log, Đạo hàm)</option>' +
+                    '<option value="ch5"' + (state.practiceGenCh === 'ch5' ? ' selected' : '') + '>Chương V · Giới hạn &amp; Hàm số liên tục</option>' +
+                    '<option value="ch6"' + (state.practiceGenCh === 'ch6' ? ' selected' : '') + '>Chương VI · Hàm số mũ &amp; Lôgarit</option>' +
+                    '<option value="other"' + (state.practiceGenCh === 'other' ? ' selected' : '') + '>Các chương khác (CSC, Xác suất, Đạo hàm)</option>' +
                   '</select>' +
                   '<button type="button" class="btn btn-primary btn-sm" id="btn-regen-practice">' + icon('refresh', 16) + '<span>Sinh cụm 5 câu mới</span></button>' +
                 '</div>' +

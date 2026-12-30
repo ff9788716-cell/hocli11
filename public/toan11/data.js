@@ -1,7 +1,7 @@
 /* =========================================================
    Toán 11 · Kết nối tri thức với cuộc sống (GDPT 2018)
    Cơ sở dữ liệu chuẩn: 9 chương · 33 bài (Bài 1 → Bài 33)
-   45 Flashcard · 75 Câu hỏi (36 MCQ, 12 Đ/S, 18 TLN, 9 TL)
+   Chương III–VI đã nạp đầy đủ 100% chi tiết + bảng HTML + bài thực tế
    18 Câu Kiểm tra nền tảng · Bí kíp Casio fx-580VN X / 880BTG
    Lưu ý: Mọi lệnh LaTeX trong chuỗi JS đều escape 2 dấu \\
    ========================================================= */
@@ -986,67 +986,95 @@
       semester: 'HK I',
       title: 'Giới hạn. Hàm số liên tục',
       category: 'Đại số & Giải tích',
-      subtitle: 'Giới hạn dãy số, giới hạn hàm số, dạng vô định và tính liên tục',
+      subtitle: 'Giới hạn dãy số, CSN lùi vô hạn, giới hạn hàm số, 4 dạng vô định và hàm liên tục',
       lessons: [
         {
           id: 'ch5_l15',
           lessonNumber: 15,
           title: 'Bài 15: Giới hạn của dãy số',
           theoryHtml:
-            '<div class="formula-block">$$\\lim\\frac{1}{n^k} = 0\\;(k \\in \\mathbb{N}^*),\\qquad \\lim q^n = 0\\;(|q| < 1),\\qquad \\lim\\frac{a n^k + \\cdots}{b n^m + \\cdots}$$</div>' +
-            '<ul>' +
-            '<li>Nếu $k < m$: giới hạn bằng $0$.</li>' +
-            '<li>Nếu $k = m$: giới hạn bằng $\\frac{a}{b}$.</li>' +
-            '<li>Nếu $k > m$: giới hạn là $+\\infty$ hoặc $-\\infty$ (tùy dấu $\\frac{a}{b}$).</li>' +
-            '</ul>',
+            '<p><strong>Giới hạn hữu hạn cơ bản:</strong></p>' +
+            '<div class="formula-block">$$\\lim\\frac{1}{n^k} = 0\\;(k \\in \\mathbb{N}^*),\\qquad \\lim q^n = 0\\;(|q| < 1),\\qquad \\lim c = c$$</div>' +
+            '<p><strong>Các phép toán trên giới hạn hữu hạn:</strong> Nếu $\\lim u_n = a$ và $\\lim v_n = b$ thì $\\lim(u_n \\pm v_n) = a \\pm b$; $\\lim(u_n \\cdot v_n) = a\\cdot b$; $\\lim\\frac{u_n}{v_n} = \\frac{a}{b}$ ($b \\neq 0$); và $\\lim\\sqrt{u_n} = \\sqrt{a}$ ($u_n \\ge 0, a \\ge 0$).</p>' +
+            '<p><strong>Tổng của cấp số nhân lùi vô hạn ($|q| < 1$):</strong></p>' +
+            '<div class="formula-block">$$S = u_1 + u_1 q + u_1 q^2 + \\cdots = \\frac{u_1}{1 - q}\\qquad (|q| < 1)$$</div>' +
+            '<p><em>Ứng dụng đổi số thập phân vô hạn tuần hoàn ra phân số:</em> $0,(3) = \\frac{3}{10} + \\frac{3}{100} + \\cdots = \\frac{3/10}{1 - 1/10} = \\frac{1}{3}$; $0,(12) = \\frac{12}{100} + \\frac{12}{10000} + \\cdots = \\frac{12/100}{1 - 1/100} = \\frac{12}{99} = \\frac{4}{33}$.</p>' +
+            '<p><strong>Giới hạn vô cực:</strong> $\\lim n^k = +\\infty$ ($k \\in \\mathbb{N}^*$); $\\lim q^n = +\\infty$ ($q > 1$). Nếu $\\lim u_n = a \\neq 0$ và $\\lim v_n = \\pm\\infty$ thì $\\lim\\frac{u_n}{v_n} = 0$; nếu $\\lim u_n = a > 0, \\lim v_n = 0, v_n > 0$ thì $\\lim\\frac{u_n}{v_n} = +\\infty$.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Dạng $\\frac{\\infty}{\\infty}$: chia cả tử và mẫu cho $n$ lũy thừa cao nhất.</li>' +
-            '<li>Dạng $\\infty - \\infty$ chứa căn: nhân và chia với biểu thức liên hợp.</li>' +
+              '<li><strong>Phân thức đa thức (chia cho $n^k$ bậc cao nhất):</strong> Với $\\lim\\frac{a n^k + \\cdots}{b n^m + \\cdots}$ ($a, b \\neq 0$): nếu $k < m$ ra $0$; nếu $k = m$ ra $\\frac{a}{b}$; nếu $k > m$ ra $\\pm\\infty$ (tùy dấu $\\frac{a}{b}$).</li>' +
+              '<li><strong>Dãy chứa lũy thừa mũ $n$ (chia cho $c^n$ cơ số lớn nhất):</strong> Chia cả tử và mẫu cho $c^n$ với $|c|$ lớn nhất (VD: gặp $2^n, (-3)^n, 5^n$ thì chia cho $5^n$).</li>' +
+              '<li><strong>Dạng $\\infty - \\infty$ chứa căn (nhân lượng liên hợp):</strong>' +
+                '<div class="formula-block">$$\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}},\\qquad \\sqrt[3]{A} - \\sqrt[3]{B} = \\frac{A - B}{\\sqrt[3]{A^2} + \\sqrt[3]{AB} + \\sqrt[3]{B^2}}$$</div>' +
+              '</li>' +
+              '<li><strong>Đổi số thập phân tuần hoàn:</strong> Tách phần nguyên và phần chu kì đầu tiên làm $u_1$, công bội $q = 10^{-p}$ ($p$ là độ dài chu kì), rồi thay vào $S = \\frac{u_1}{1 - q}$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Nhập biểu thức theo $x$, nhấn <kbd>CALC</kbd>, gán <code>x = 10^6</code> (hoặc <code>1000</code> nếu có $q^n$) để kiểm tra kết quả giới hạn.</p>',
-          trap: 'Với dãy chứa $a^n, b^n$, chia cả tử và mẫu cho cơ số lớn nhất (tuyệt đối $|q|$ lớn nhất).'
+            '<p><strong>Dò nhanh giới hạn dãy số:</strong> Nhập biểu thức theo biến $x$, bấm <kbd>CALC</kbd>, gán <code>10^10</code> đối với phân thức đa thức. Với dãy chứa lũy thừa $a^n$, chỉ nên gán <code>x = 100</code> để tránh lỗi tràn số (Math ERROR).</p>' +
+            '<p><strong>Đổi số thập phân vô hạn tuần hoàn trên fx-580VN X:</strong> Bấm <kbd>ALPHA</kbd> <kbd>√</kbd> để nhập dấu ngoặc chu kì (VD: <code>0.(12)</code>) rồi bấm <kbd>=</kbd> được ngay $\\frac{4}{33}$.</p>',
+          trap: 'Hai bẫy hay mất điểm: (1) Quên kiểm tra điều kiện $|q| < 1$ hoặc nhầm dấu $1 - (-q) = 1 + q$ khi tính tổng CSN lùi vô hạn; (2) Chọn sai cơ số lớn nhất khi có dấu âm (VD giữa $(-3)^n$ và $2^n$ phải chia cho $3^n$, không phải $2^n$!).'
         },
         {
           id: 'ch5_l16',
           lessonNumber: 16,
           title: 'Bài 16: Giới hạn của hàm số',
           theoryHtml:
-            '<p>Các dạng vô định thường gặp: $\\frac{0}{0}, \\frac{\\infty}{\\infty}, \\infty - \\infty, 0\\cdot\\infty$.</p>' +
-            '<div class="formula-block">$$\\sqrt{x^2} = |x| = \\begin{cases} x & \\text{khi } x \\to +\\infty \\\\ -x & \\text{khi } x \\to -\\infty \\end{cases}$$</div>' +
-            '<p>Giới hạn tồn tại tại $x_0$ khi và chỉ khi $\\lim_{x\\to x_0^+} f(x) = \\lim_{x\\to x_0^-} f(x)$.</p>',
+            '<p><strong>Giới hạn hữu hạn tại điểm $x_0$ &amp; giới hạn một bên:</strong> Hàm số $f(x)$ có giới hạn $L$ tại $x_0$ khi và chỉ khi hai giới hạn một bên cùng tồn tại và bằng nhau:</p>' +
+            '<div class="formula-block">$$\\lim_{x \\to x_0} f(x) = L \\iff \\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$$</div>' +
+            '<p><strong>Giới hạn tại vô cực &amp; căn bậc chẵn (CỰC KÌ QUAN TRỌNG):</strong></p>' +
+            '<div class="formula-block">$$\\sqrt{x^2 + ax + b} = |x|\\sqrt{1 + \\frac{a}{x} + \\frac{b}{x^2}} = \\begin{cases} x\\sqrt{1 + \\frac{a}{x} + \\frac{b}{x^2}} & \\text{khi } x \\to +\\infty \\\\ -x\\sqrt{1 + \\frac{a}{x} + \\frac{b}{x^2}} & \\text{khi } x \\to -\\infty \\end{cases}$$</div>' +
+            '<p>Trong khi đó, căn bậc lẻ <strong>giữ nguyên dấu</strong>: $\\sqrt[3]{x^3 + ax^2} = x\\sqrt[3]{1 + \\frac{a}{x}}$ với mọi $x \\to \\pm\\infty$.</p>' +
+            '<p><strong>Giới hạn vô cực (quy tắc $\\frac{L}{0^\\pm}$):</strong> Khi tử tiến về $L \\neq 0$ và mẫu tiến về $0$, kết quả là $+\\infty$ nếu tử và mẫu <em>cùng dấu</em>, là $-\\infty$ nếu tử và mẫu <em>trái dấu</em> ($\\frac{L}{0^\\pm} = \\pm\\infty$ tùy dấu $L$).</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Dạng $\\frac{0}{0}$: phân tích đa thức thành nhân tử $(x - x_0)$ hoặc nhân liên hợp rồi rút gọn.</li>' +
-            '<li>Dạng $\\frac{\\infty}{\\infty}$ khi $x \\to -\\infty$: rút $x$ ra khỏi căn PHẢI thêm dấu trừ ($\\sqrt{x^2} = -x$).</li>' +
+              '<li><strong>Dạng $\\frac{0}{0}$:</strong> Đa thức $\\to$ phân tích nhân tử chung $(x - x_0)$ (hoặc sơ đồ Horner) rồi rút gọn. Chứa căn bậc 2 / bậc 3 $\\to$ nhân cả tử và mẫu với lượng liên hợp tương ứng rồi khử $(x - x_0)$.</li>' +
+              '<li><strong>Dạng $\\frac{\\infty}{\\infty}$:</strong> Chia cả tử và mẫu cho $x^k$ bậc cao nhất. Khi $x \\to -\\infty$, <strong>luôn viết bước trung gian $|x| = -x$</strong> khi rút $x^2$ ra ngoài căn bậc hai.</li>' +
+              '<li><strong>Dạng $\\infty - \\infty$:</strong> Nếu chứa căn (như $\\sqrt{x^2 + ax} - x$ khi $x \\to +\\infty$ hoặc $\\sqrt{x^2 + ax} + x$ khi $x \\to -\\infty$), nhân lượng liên hợp để đưa về $\\frac{\\infty}{\\infty}$.</li>' +
+              '<li><strong>Dạng $0 \\cdot \\infty$:</strong> Quy đồng hoặc đưa về $\\frac{0}{0}$ / $\\frac{\\infty}{\\infty}$ trước khi khử vô định.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Dùng <kbd>CALC</kbd>: khi $x \\to 2^+$ nhập <code>2 + 10^-6</code>; khi $x \\to 2^-$ nhập <code>2 - 10^-6</code>; khi $x \\to -\\infty$ nhập <code>-10^6</code>.</p>',
-          trap: 'Cực kì hay sai: đưa $x$ ra ngoài căn khi $x \\to -\\infty$ mà quên dấu trừ $\\sqrt{x^2} = -x$!'
+            '<p><strong>Phím <kbd>CALC</kbd> dò đủ 4 tình huống giới hạn:</strong></p>' +
+            '<ul>' +
+              '<li>$x \\to +\\infty$: gán <code>10^10</code> (với dạng $\\infty - \\infty$ chứa căn nên dùng <code>10^6</code> để tránh mất chữ số có nghĩa).</li>' +
+              '<li>$x \\to -\\infty$: gán <code>-10^10</code> (hoặc <code>-10^6</code> nếu có hiệu hai căn).</li>' +
+              '<li>$x \\to x_0^+$: gán <code>x0 + 10^-7</code>.</li>' +
+              '<li>$x \\to x_0^-$: gán <code>x0 - 10^-7</code>.</li>' +
+            '</ul>',
+          trap: 'Hai bẫy lớn nhất Bài 16: (1) Quên dấu trừ trong $\\sqrt{x^2 + ax} = |x|\\sqrt{1 + \\frac{a}{x}} = -x\\sqrt{1 + \\frac{a}{x}}$ khi $x \\to -\\infty$; (2) Xét nhầm dấu mẫu số $0^+$ và $0^-$ trong giới hạn một bên $\\frac{L}{0^\\pm}$ (VD khi $x \\to 2^-$ thì $x - 2 < 0$, tức mẫu là $0^-$!).'
         },
         {
           id: 'ch5_l17',
           lessonNumber: 17,
           title: 'Bài 17: Hàm số liên tục',
           theoryHtml:
-            '<p>Hàm số $f(x)$ liên tục tại $x_0$ khi và chỉ khi: (1) $f(x)$ xác định tại $x_0$; (2) $\\lim_{x\\to x_0} f(x)$ tồn tại; (3) $\\lim_{x\\to x_0} f(x) = f(x_0)$.</p>' +
-            '<p><strong>Định lí giá trị trung gian:</strong> Nếu $f$ liên tục trên $[a; b]$ và $f(a)\\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có <strong>ít nhất một nghiệm</strong> trong khoảng $(a; b)$.</p>',
+            '<p><strong>Điều kiện liên tục tại một điểm $x_0$:</strong> Hàm số $f(x)$ xác định trên khoảng chứa $x_0$ được gọi là liên tục tại $x_0$ khi và chỉ khi:</p>' +
+            '<div class="formula-block">$$\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$$</div>' +
+            '<p><strong>Liên tục trên khoảng / đoạn:</strong> Liên tục trên $(a; b)$ nếu liên tục tại mọi điểm thuộc $(a; b)$. Liên tục trên $[a; b]$ nếu liên tục trên $(a; b)$ và $\\lim_{x\\to a^+} f(x) = f(a)$, $\\lim_{x\\to b^-} f(x) = f(b)$.</p>' +
+            '<p><strong>Tính liên tục của hàm sơ cấp:</strong> Các hàm đa thức, phân thức hữu tỉ, lượng giác ($\\sin, \\cos, \\tan, \\cot$), hàm mũ, hàm lôgarit đều <strong>liên tục trên từng khoảng xác định</strong> của chúng.</p>' +
+            '<p><strong>Định lí giá trị trung gian (chứng minh có nghiệm):</strong> Nếu hàm $f(x)$ liên tục trên $[a; b]$ và $f(a)\\cdot f(b) < 0$ thì phương trình $f(x) = 0$ có <strong>ít nhất một nghiệm</strong> $c \\in (a; b)$. Mở rộng: nếu tìm được $k$ khoảng mở rời nhau mà tại hai đầu mỗi khoảng $f$ trái dấu thì phương trình có <strong>ít nhất $k$ nghiệm phân biệt</strong>.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Tìm tham số $m$ để hàm từng nhánh liên tục tại $x_0$: cho $\\lim_{x\\to x_0^+} f(x) = \\lim_{x\\to x_0^-} f(x) = f(x_0)$.</li>' +
+              '<li><strong>Tìm tham số $m$ để hàm 2 nhánh liên tục tại $x_0$:</strong> (B1) Tính $f(x_0)$ theo nhánh có dấu $=\\,$; (B2) Tính $\\lim_{x \\to x_0^+} f(x)$ và $\\lim_{x \\to x_0^-} f(x)$ (hoặc $\\lim_{x\\to x_0} f(x)$); (B3) Giải phương trình cho ba giá trị đó bằng nhau.</li>' +
+              '<li><strong>Chứng minh phương trình $f(x) = 0$ có ít nhất $k$ nghiệm:</strong> (B1) Nêu rõ $f(x)$ liên tục trên $[a; b]$; (B2) Chọn các mốc $x_1 < x_2 < \\cdots < x_{k+1}$ sao cho $f(x_i)\\cdot f(x_{i+1}) < 0$ (nếu có tham số $m$, chọn mốc triệt tiêu $m$ hoặc xét dấu theo $m$); (B3) Kết luận mỗi khoảng mở $(x_i; x_{i+1})$ có ít nhất 1 nghiệm, vì rời nhau nên có ít nhất $k$ nghiệm phân biệt.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Chứng minh PT có nghiệm trong $(a;b)$: dùng <strong>TABLE</strong> quét tìm hai giá trị $f(c)$ và $f(d)$ trái dấu.</p>',
-          trap: 'Quên kiểm tra hàm số có xác định tại $x_0$ trước khi xét giới hạn, hoặc ghi sai dấu ngoặc (nghiêm nằm trong khoảng mở $(a; b)$).'
+            '<p><strong>Tìm nhanh cặp mốc đổi dấu:</strong> Vào <strong>TABLE (<kbd>MENU</kbd> <kbd>8</kbd>)</strong>, nhập vế trái $f(x)$, đặt Start/End theo khoảng cần xét và Step $= 0{,}5$. Cứ mỗi lần cột $f(x)$ đổi dấu từ âm sang dương (hoặc ngược lại) là chắc chắn có nghiệm trong khoảng đó.</p>',
+          trap: 'Quên câu bắt buộc "hàm số liên tục trên đoạn $[a; b]$" trước khi dùng $f(a)\\cdot f(b) < 0$ (VD $f(x) = \\frac{1}{x}$ có $f(-1)f(1) < 0$ nhưng vô nghiệm vì gián đoạn tại $0$!). Ngoài ra nhớ ghi nghiệm thuộc khoảng <strong>mở</strong> $(a; b)$.'
         }
       ],
       flashcards: [
-        { id: 'fc_ch5_1', front: '$\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2 + 1}}{x} = ?$', back: '$-1$', note: 'Vì $x < 0$ nên $\\sqrt{x^2} = |x| = -x$.', trap: 'Rất nhiều bạn nhầm ra $+1$!' },
-        { id: 'fc_ch5_2', front: 'Điều kiện $f(x)$ liên tục tại $x_0$', back: '$\\lim_{x\\to x_0} f(x) = f(x_0)$', note: 'Nếu hàm 2 nhánh thì cần giới hạn trái = phải = $f(x_0)$.', trap: 'Đủ 3 bước: xác định, giới hạn, bằng nhau.' },
-        { id: 'fc_ch5_3', front: '$\\lim_{n\\to\\infty} \\frac{a n^k + \\cdots}{b n^k + \\cdots}$', back: '$\\frac{a}{b}$', note: 'Bậc tử bằng bậc mẫu: lấy tỉ số hệ số cao nhất.', trap: 'Chỉ áp dụng khi cùng bậc cao nhất.' },
-        { id: 'fc_ch5_4', front: '$\\lim q^n$ khi $|q| < 1$', back: '$0$', note: 'VD: $\\lim (0{,}5)^n = 0$, $\\lim (-\\frac{2}{3})^n = 0$.', trap: 'Nếu $q = -1$ thì dãy không có giới hạn.' },
-        { id: 'fc_ch5_5', front: 'Định lí chứng minh PT $f(x)=0$ có nghiệm trong $(a;b)$', back: '$f(x)$ liên tục trên $[a;b]$ và $f(a)\\cdot f(b) < 0$', note: 'Khi đó tồn tại ít nhất 1 nghiệm $c \\in (a;b)$.', trap: 'Phải nêu rõ câu "hàm số liên tục trên $[a;b]$".' }
+        { id: 'fc_ch5_1', front: 'Hai giới hạn hữu hạn cơ bản của dãy số', back: '$\\lim\\frac{1}{n^k} = 0\\;(k \\in \\mathbb{N}^*)$, $\\lim q^n = 0\\;(|q| < 1)$', note: 'Nếu $q > 1$ thì $\\lim q^n = +\\infty$; nếu $q \\le -1$ thì không tồn tại giới hạn.', trap: 'Đừng nhầm $q = -1$ có giới hạn bằng $0$.' },
+        { id: 'fc_ch5_2', front: 'Quy tắc bậc tử $k$ và bậc mẫu $m$ của $\\lim\\frac{a n^k + \\cdots}{b n^m + \\cdots}$', back: '$k < m \\Rightarrow 0$; $k = m \\Rightarrow \\frac{a}{b}$; $k > m \\Rightarrow \\pm\\infty$', note: 'Áp dụng nhanh bằng cách chia cả tử và mẫu cho $n^{\\max(k, m)}$.', trap: 'Cẩn thận khi hệ số cao nhất bị ẩn sau dấu ngoặc hoặc lũy thừa.' },
+        { id: 'fc_ch5_3', front: 'Tổng cấp số nhân lùi vô hạn ($|q| < 1$)', back: '$S = \\frac{u_1}{1 - q}$', note: 'Dùng để đổi số thập phân vô hạn tuần hoàn: $0,(3) = \\frac{3/10}{1 - 1/10} = \\frac{1}{3}$.', trap: 'Bắt buộc $|q| < 1$; chú ý dấu trừ kép khi $q < 0$.' },
+        { id: 'fc_ch5_4', front: 'Hai công thức liên hợp căn bậc 2 &amp; bậc 3', back: '$\\sqrt{A}-\\sqrt{B} = \\frac{A-B}{\\sqrt{A}+\\sqrt{B}}$; $\\sqrt[3]{A}-\\sqrt[3]{B} = \\frac{A-B}{\\sqrt[3]{A^2}+\\sqrt[3]{AB}+\\sqrt[3]{B^2}}$', note: 'Dùng khử vô định $\\infty - \\infty$ và $\\frac{0}{0}$ chứa căn.', trap: 'Liên hợp bậc 3 có mẫu là bình phương thiếu (không có số $2$ ở giữa).' },
+        { id: 'fc_ch5_5', front: 'Mẹo xử lí dãy chứa $a^n, b^n$', back: 'Chia cả tử và mẫu cho $c^n$ với $|c|$ **lớn nhất**', note: 'VD: gặp $2^n$ và $(-3)^n$ thì chia cả tử và mẫu cho $3^n$.', trap: 'Đừng chọn cơ số theo dấu dương mà phải theo trị tuyệt đối $|c|$.' },
+        { id: 'fc_ch5_6', front: '$\\lim_{x \\to -\\infty} \\frac{\\sqrt{x^2 + ax}}{x} = ?$', back: '$-1$', note: 'Vì khi $x < 0$, $\\sqrt{x^2 + ax} = |x|\\sqrt{1 + \\frac{a}{x}} = -x\\sqrt{1 + \\frac{a}{x}}$.', trap: 'Bẫy mất điểm nặng nhất Chương V: ra $+1$ vì quên dấu trừ!' },
+        { id: 'fc_ch5_7', front: 'Điều kiện để tồn tại $\\lim_{x \\to x_0} f(x) = L$', back: '$\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = L$', note: 'Hàm từng nhánh luôn phải tách 2 giới hạn một bên.', trap: 'Hai giới hạn một bên khác nhau thì không tồn tại giới hạn tại $x_0$.' },
+        { id: 'fc_ch5_8', front: 'Quy tắc dấu giới hạn dạng $\\frac{L}{0^\\pm}$ ($L \\neq 0$)', back: 'Cùng dấu $\\Rightarrow +\\infty$; trái dấu $\\Rightarrow -\\infty$', note: 'VD: $x \\to 2^-$ thì $x - 2 \\to 0^-$ (âm), $\\frac{5}{0^-} = -\\infty$.', trap: 'Xét sai dấu mẫu $0^+$ và $0^-$ là sai ngược dấu vô cực.' },
+        { id: 'fc_ch5_9', front: 'Cách khử dạng vô định $\\frac{0}{0}$', back: 'Phân tích nhân tử chung $(x - x_0)$ hoặc nhân lượng liên hợp', note: 'Sau khi rút gọn $(x - x_0)$, thế trực tiếp $x = x_0$.', trap: 'Không được thế $x = x_0$ ngay khi mẫu còn bằng $0$.' },
+        { id: 'fc_ch5_10', front: '3 điều kiện để $f(x)$ liên tục tại $x_0$', back: 'Xác định tại $x_0$ và $\\lim_{x \\to x_0^+} f(x) = \\lim_{x \\to x_0^-} f(x) = f(x_0)$', note: 'Chỉ cần một trong ba yếu tố không thỏa là hàm gián đoạn tại $x_0$.', trap: 'Quên kiểm tra hàm xác định tại $x_0$ trước khi kết luận.' },
+        { id: 'fc_ch5_11', front: 'Tính liên tục của các hàm sơ cấp cơ bản', back: 'Liên tục trên **từng khoảng xác định** của chúng', note: 'Đa thức liên tục trên $\\mathbb{R}$; phân thức hữu tỉ liên tục nơi mẫu $\\neq 0$.', trap: 'Đừng nhầm hàm $\\frac{1}{x}$ liên tục trên $\\mathbb{R}$ (nó gián đoạn tại $0$).' },
+        { id: 'fc_ch5_12', front: 'Định lí giá trị trung gian (chứng minh $k$ nghiệm)', back: '$f$ liên tục trên $[a; b]$ và $f(a)\\cdot f(b) < 0 \\Rightarrow$ ít nhất 1 nghiệm $c \\in (a; b)$', note: 'Chọn $k$ khoảng mở rời nhau đan dấu $\\Rightarrow$ ít nhất $k$ nghiệm phân biệt.', trap: 'Phải nêu liên tục trên $[a; b]$ và kết luận trong khoảng mở $(a; b)$.' }
       ],
       questions: [
         {
@@ -1054,76 +1082,173 @@
           stem: 'Giá trị của $\\lim\\frac{3n^2 - n + 1}{2n^2 + 5}$ bằng:',
           options: ['$\\frac{3}{2}$', '$0$', '$\\frac{1}{5}$', '$+\\infty$'],
           answer: 0,
-          hint: 'Bậc tử bằng bậc mẫu ($n^2$).',
+          hint: 'Bậc tử bằng bậc mẫu ($n^2$), chia cả tử và mẫu cho $n^2$.',
           trap: 'Không nhìn vào hệ số tự do $\\frac{1}{5}$.',
-          explanation: 'Chia cả tử và mẫu cho $n^2$, được $\\frac{3 - 1/n + 1/n^2}{2 + 5/n^2} \\to \\frac{3}{2}$. Chọn **A**.'
+          explanation: 'Chia cả tử và mẫu cho $n^2$, được $\\lim\\frac{3 - 1/n + 1/n^2}{2 + 5/n^2} = \\frac{3}{2}$. Chọn **A**.'
         },
         {
           id: 'q_ch5_m2', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Giá trị của $\\lim\\frac{2\\cdot 3^n - 5^n}{2\\cdot 5^n + 3^n}$ bằng:',
+          options: ['$1$', '$-\\frac{1}{2}$', '$\\frac{1}{2}$', '$-1$'],
+          answer: 1,
+          hint: 'Chia cả tử và mẫu cho $5^n$ (cơ số lớn nhất).',
+          trap: 'Quên dấu trừ đứng trước $5^n$ trên tử số.',
+          explanation: 'Chia cả tử và mẫu cho $5^n$: $\\lim\\frac{2(3/5)^n - 1}{2 + (3/5)^n} = \\frac{0 - 1}{2 + 0} = -\\frac{1}{2}$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch5_m3', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Tổng của cấp số nhân lùi vô hạn $1 - \\frac{1}{3} + \\frac{1}{9} - \\frac{1}{27} + \\cdots$ bằng:',
+          options: ['$\\frac{3}{2}$', '$\\frac{2}{3}$', '$\\frac{3}{4}$', '$\\frac{4}{3}$'],
+          answer: 2,
+          hint: 'Xác định đúng $u_1 = 1$ và $q = -\\frac{1}{3}$ rồi dùng $S = \\frac{u_1}{1 - q}$.',
+          trap: 'Bẫy dấu âm: mẫu là $1 - (-\\frac{1}{3}) = \\frac{4}{3}$, không phải $1 - \\frac{1}{3}$.',
+          explanation: '$S = \\frac{1}{1 - (-1/3)} = \\frac{1}{4/3} = \\frac{3}{4}$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch5_m4', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Giá trị của $\\lim(\\sqrt{n^2 + 4n} - n)$ bằng:',
+          options: ['$0$', '$2$', '$4$', '$+\\infty$'],
+          answer: 1,
+          hint: 'Dạng $\\infty - \\infty$: nhân và chia với lượng liên hợp $\\sqrt{n^2 + 4n} + n$.',
+          trap: 'Đừng kết luận vội $\\sqrt{n^2} - n = 0$ vì còn hạng tử $4n$!',
+          explanation: '$\\lim\\frac{(n^2 + 4n) - n^2}{\\sqrt{n^2 + 4n} + n} = \\lim\\frac{4n}{n(\\sqrt{1 + 4/n} + 1)} = \\frac{4}{1 + 1} = 2$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch5_m5', type: 'mcq', difficulty: 'Thông hiểu',
           stem: 'Giá trị của $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$ bằng:',
           options: ['$0$', '$2$', '$4$', '$+\\infty$'],
           answer: 2,
           hint: 'Phân tích $x^2 - 4 = (x - 2)(x + 2)$.',
           trap: 'Dạng $\\frac{0}{0}$ phải khử nhân tử chung trước khi thay số.',
-          explanation: '$\\lim_{x\\to 2}(x + 2) = 4$. Chọn **C**.'
+          explanation: '$\\lim_{x\\to 2}\\frac{(x-2)(x+2)}{x-2} = \\lim_{x\\to 2}(x + 2) = 4$. Chọn **C**.'
         },
         {
-          id: 'q_ch5_m3', type: 'mcq', difficulty: 'Vận dụng',
+          id: 'q_ch5_m6', type: 'mcq', difficulty: 'Vận dụng',
           stem: 'Giá trị của $\\lim_{x \\to -\\infty} \\frac{\\sqrt{4x^2 + 1}}{x - 3}$ bằng:',
           options: ['$2$', '$-2$', '$4$', '$-4$'],
           answer: 1,
-          hint: 'Khi $x \\to -\\infty$, $\\sqrt{x^2} = -x$.',
-          trap: 'Bẫy cực nặng: quên dấu âm khi rút $x$ ra khỏi căn!',
+          hint: 'Khi $x \\to -\\infty$, $\\sqrt{x^2} = |x| = -x$.',
+          trap: 'Bẫy cực nặng: quên dấu âm khi rút $x$ ra khỏi căn bậc hai!',
           explanation: '$\\frac{|x|\\sqrt{4 + 1/x^2}}{x(1 - 3/x)} = \\frac{-x\\sqrt{4 + 1/x^2}}{x(1 - 3/x)} \\to -2$. Chọn **B**.'
         },
         {
-          id: 'q_ch5_m4', type: 'mcq', difficulty: 'Thông hiểu',
+          id: 'q_ch5_m7', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Giới hạn một bên $\\lim_{x \\to 2^-} \\frac{3x - 1}{x - 2}$ bằng:',
+          options: ['$+\\infty$', '$-\\infty$', '$3$', '$0$'],
+          answer: 1,
+          hint: 'Tử số tiến về $5 > 0$; khi $x \\to 2^-$ thì $x < 2$ nên $x - 2 \\to 0^-$.',
+          trap: 'Đừng nhầm $0^-$ thành $0^+$ dẫn đến sai dấu $+\\infty$.',
+          explanation: 'Ta có $\\lim_{x\\to 2^-}(3x - 1) = 5 > 0$ và $x - 2 \\to 0^-$ (âm). Áp dụng $\\frac{L}{0^-}$ với $L > 0$ được $-\\infty$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch5_m8', type: 'mcq', difficulty: 'Thông hiểu',
           stem: 'Tìm $m$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 1}{x - 1} & \\text{khi } x \\neq 1 \\\\ m & \\text{khi } x = 1 \\end{cases}$ liên tục tại $x = 1$.',
           options: ['$m = 0$', '$m = 1$', '$m = 2$', '$m = -1$'],
           answer: 2,
-          hint: 'Cho $m = \\lim_{x\\to 1} f(x)$.',
-          trap: 'Đừng thay trực tiếp $x=1$ vào $\\frac{x^2-1}{x-1}$.',
+          hint: 'Cho $m = f(1) = \\lim_{x\\to 1} f(x)$.',
+          trap: 'Đừng thay trực tiếp $x = 1$ vào $\\frac{x^2-1}{x-1}$.',
           explanation: '$\\lim_{x\\to 1} \\frac{(x-1)(x+1)}{x-1} = \\lim_{x\\to 1}(x+1) = 2 \\Rightarrow m = 2$. Chọn **C**.'
         },
         {
+          id: 'q_ch5_m9', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Cho $f(x) = x^3 - 3x + 1$. Áp dụng định lí giá trị trung gian, phương trình $f(x) = 0$ chắc chắn có ít nhất một nghiệm thuộc khoảng nào sau đây?',
+          options: ['$(0; 1)$', '$(2; 3)$', '$(-3; -2)$', '$(3; 4)$'],
+          answer: 0,
+          hint: 'Tính giá trị $f$ tại hai đầu mút từng khoảng để tìm cặp trái dấu.',
+          trap: 'Chỉ cần $f(a)\\cdot f(b) < 0$ (cùng dấu thì chưa kết luận được).',
+          explanation: '$f(x)$ là đa thức nên liên tục trên $\\mathbb{R}$. Ta có $f(0) = 1 > 0$ và $f(1) = -1 < 0 \\Rightarrow f(0)\\cdot f(1) < 0$, nên có ít nhất 1 nghiệm thuộc $(0; 1)$. Chọn **A**.'
+        },
+        {
           id: 'q_ch5_tf1', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Xét hai dãy số và chuỗi vô hạn sau. Các mệnh đề sau đúng hay sai?',
+          statements: [
+            { label: 'a', text: 'Dãy số $u_n = \\left(-\\frac{2}{3}\\right)^n$ có giới hạn bằng $0$.', answer: true, explain: 'Vì $\\left|-\\frac{2}{3}\\right| = \\frac{2}{3} < 1$ nên $\\lim u_n = 0$.' },
+            { label: 'b', text: 'Dãy số $v_n = \\frac{4n^2 - 1}{2n^3 + n}$ có giới hạn bằng $2$.', answer: false, explain: 'Bậc tử ($2$) nhỏ hơn bậc mẫu ($3$) nên $\\lim v_n = 0$, không phải $2$.' },
+            { label: 'c', text: 'Số thập phân vô hạn tuần hoàn $0,(3)$ đổi ra phân số bằng $\\frac{1}{3}$.', answer: true, explain: '$0,(3) = \\frac{3/10}{1 - 1/10} = \\frac{3}{9} = \\frac{1}{3}$.' },
+            { label: 'd', text: 'Cấp số nhân có $u_1 = 2, q = \\frac{3}{2}$ có tổng lùi vô hạn bằng $-4$.', answer: false, explain: 'Vì $|q| = \\frac{3}{2} > 1$ nên cấp số nhân KHÔNG lùi vô hạn, không áp dụng được $S = \\frac{u_1}{1-q}$!' }
+          ],
+          trap: 'Luôn kiểm tra $|q| < 1$ trước khi thế công thức tổng CSN lùi vô hạn.',
+          explanation: 'Kết quả: a Đúng, b Sai, c Đúng, d Sai.'
+        },
+        {
+          id: 'q_ch5_tf2', type: 'true_false', difficulty: 'Vận dụng',
           stem: 'Cho hàm số $f(x) = \\frac{x^2 - 3x + 2}{x - 1}$. Xét tính đúng sai:',
           statements: [
             { label: 'a', text: 'Hàm số xác định tại $x = 1$.', answer: false, explain: 'Mẫu số bằng $0$ tại $x = 1$.' },
             { label: 'b', text: '$\\lim_{x \\to 1} f(x) = -1$.', answer: true, explain: '$\\frac{(x-1)(x-2)}{x-1} = x - 2 \\to 1 - 2 = -1$.' },
             { label: 'c', text: 'Hàm số liên tục trên khoảng $(1; +\\infty)$.', answer: true, explain: 'Trên $(1; +\\infty)$ hàm là phân thức có mẫu khác $0$ nên liên tục.' },
-            { label: 'd', text: '$\\lim_{x \\to +\\infty} f(x) = 1$.', answer: false, explain: 'Bậc tử lớn hơn bậc mẫu ($x-2$) nên $\\lim_{x\\to+\\infty} f(x) = +\\infty$.' }
+            { label: 'd', text: '$\\lim_{x \\to +\\infty} f(x) = 1$.', answer: false, explain: 'Bậc tử lớn hơn bậc mẫu ($x - 2$) nên $\\lim_{x\\to+\\infty} f(x) = +\\infty$.' }
           ],
-          trap: 'Hàm rút gọn thành $x-2$ chỉ đúng khi $x \\neq 1$.',
+          trap: 'Hàm rút gọn thành $x - 2$ chỉ đúng khi $x \\neq 1$.',
           explanation: 'Kết quả: a Sai, b Đúng, c Đúng, d Sai.'
         },
         {
+          id: 'q_ch5_tf3', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hàm số $g(x) = \\begin{cases} \\frac{\\sqrt{x + 3} - 2}{x - 1} & \\text{khi } x > 1 \\\\ ax + \\frac{3}{4} & \\text{khi } x \\le 1 \\end{cases}$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Giá trị $g(1) = a + \\frac{3}{4}$.', answer: true, explain: 'Thay $x = 1$ vào nhánh có điều kiện $x \\le 1$.' },
+            { label: 'b', text: 'Giới hạn phải $\\lim_{x \\to 1^+} g(x) = \\frac{1}{4}$.', answer: true, explain: 'Liên hợp: $\\frac{x - 1}{(x-1)(\\sqrt{x+3}+2)} = \\frac{1}{\\sqrt{x+3}+2} \\to \\frac{1}{4}$.' },
+            { label: 'c', text: 'Hàm số liên tục tại $x = 1$ khi $a = -\\frac{1}{2}$.', answer: true, explain: 'Cho $a + \\frac{3}{4} = \\frac{1}{4} \\Leftrightarrow a = -\\frac{1}{2}$.' },
+            { label: 'd', text: 'Với mọi $a$, hàm số gián đoạn tại $x = 6$.', answer: false, explain: 'Tại $x = 6 > 1$, hàm sơ cấp xác định và liên tục.' }
+          ],
+          trap: 'Với hàm 2 nhánh, bắt buộc tính riêng giới hạn phải, giới hạn trái và giá trị $g(1)$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
           id: 'q_ch5_s1', type: 'short_answer', difficulty: 'Thông hiểu',
-          stem: 'Tính $\\lim\\frac{6n - 5}{2n + 3}$.',
-          answer: 3, tolerance: 0.01,
-          hint: 'Lấy tỉ số hệ số của $n$.',
-          trap: 'Bỏ qua hằng số $-5$ và $+3$.',
-          explanation: '$\\lim\\frac{6 - 5/n}{2 + 3/n} = \\frac{6}{2} = 3$. Đáp số: **3**.'
+          stem: 'Tính tổng của cấp số nhân lùi vô hạn $S = 3 + \\frac{3}{2} + \\frac{3}{4} + \\frac{3}{8} + \\cdots$.',
+          answer: 6, tolerance: 0.01,
+          hint: 'Dùng $S = \\frac{u_1}{1 - q}$ với $u_1 = 3, q = \\frac{1}{2}$.',
+          trap: 'Đừng quên chia cho $(1 - q) = \\frac{1}{2}$ (tức nhân đôi lên $6$).',
+          explanation: '$S = \\frac{3}{1 - 1/2} = \\frac{3}{1/2} = 6$. Đáp số: **6**.'
         },
         {
           id: 'q_ch5_s2', type: 'short_answer', difficulty: 'Vận dụng',
           stem: 'Tính $\\lim_{x \\to -\\infty} \\frac{\\sqrt{9x^2 + x}}{2x}$.',
           answer: -1.5, tolerance: 0.01,
-          hint: 'Chú ý dấu âm khi $x \\to -\\infty$.',
+          hint: 'Chú ý dấu âm $\\sqrt{x^2} = -x$ khi $x \\to -\\infty$.',
           trap: 'Đáp án là $-1{,}5$, KHÔNG phải $+1{,}5$.',
           explanation: '$\\frac{-x\\sqrt{9 + 1/x}}{2x} \\to -\\frac{3}{2} = -1{,}5$. Khi thi thật tô **-1,5**.'
         },
         {
+          id: 'q_ch5_s3', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Tính giới hạn $\\lim_{x \\to 1} \\frac{\\sqrt{x + 3} - 2}{x - 1}$ (dạng số thập phân).',
+          answer: 0.25, tolerance: 0.005,
+          hint: 'Nhân cả tử và mẫu với lượng liên hợp $\\sqrt{x + 3} + 2$.',
+          trap: 'Đừng quên giữ nguyên mẫu liên hợp $\\sqrt{x + 3} + 2 \\to 4$.',
+          explanation: '$\\lim_{x\\to 1}\\frac{(x+3) - 4}{(x-1)(\\sqrt{x+3}+2)} = \\lim_{x\\to 1}\\frac{1}{\\sqrt{x+3}+2} = \\frac{1}{4} = 0{,}25$. Khi thi thật tô **0,25**.'
+        },
+        {
+          id: 'q_ch5_s4', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Tìm tham số $m$ để hàm số $f(x) = \\begin{cases} \\frac{x^2 - 5x + 6}{x - 2} & \\text{khi } x \\neq 2 \\\\ 2m + 1 & \\text{khi } x = 2 \\end{cases}$ liên tục tại $x = 2$.',
+          answer: -1, tolerance: 0.01,
+          hint: 'Phân tích $x^2 - 5x + 6 = (x - 2)(x - 3)$ rồi cho $\\lim_{x\\to 2} f(x) = 2m + 1$.',
+          trap: 'Kiểm tra cẩn thận dấu âm khi thay $x = 2$ vào $x - 3$.',
+          explanation: '$\\lim_{x\\to 2}\\frac{(x-2)(x-3)}{x-2} = 2 - 3 = -1$. Cho $2m + 1 = -1 \\Leftrightarrow 2m = -2 \\Leftrightarrow m = -1$. Đáp số: **-1**.'
+        },
+        {
           id: 'q_ch5_e1', type: 'essay', difficulty: 'Vận dụng',
-          stem: 'Chứng minh phương trình $x^3 + x - 1 = 0$ có ít nhất một nghiệm thuộc khoảng $(0; 1)$.',
-          hint: 'Đặt $f(x) = x^3 + x - 1$, tính $f(0)$ và $f(1)$.',
-          trap: 'Phải khẳng định $f(x)$ là hàm đa thức nên liên tục trên $[0; 1]$.',
+          stem: 'Tính hai giới hạn sau: (a) $L_1 = \\lim_{x \\to 2} \\frac{\\sqrt{2x + 5} - 3}{x - 2}$; (b) $L_2 = \\lim_{x \\to -\\infty} \\left(\\sqrt{x^2 - 4x + 1} + x\\right)$.',
+          hint: 'Ý (a) nhân liên hợp khử $(x-2)$; ý (b) nhân liên hợp $\\sqrt{x^2 - 4x + 1} - x$ rồi rút $|x| = -x$.',
+          trap: 'Ở ý (b), khi $x \\to -\\infty$ thì $\\sqrt{x^2 - 4x + 1} = -x\\sqrt{1 - \\frac{4}{x} + \\frac{1}{x^2}}$ nên mẫu là $-2x$.',
           rubric: [
-            'Nêu $f(x)$ liên tục trên $[0; 1]$ (0,25đ)',
-            'Tính $f(0) = -1 < 0$ và $f(1) = 1 > 0$ (0,5đ)',
-            'Kết luận $f(0)\\cdot f(1) < 0 \\Rightarrow$ PT có ít nhất 1 nghiệm trong $(0; 1)$ (0,25đ)'
+            'Ý (a): Nhân liên hợp đúng ra $\\frac{2(x-2)}{(x-2)(\\sqrt{2x+5}+3)}$ và kết luận $L_1 = \\frac{1}{3}$ (0,5đ)',
+            'Ý (b): Nhân liên hợp đúng ra $\\frac{-4x + 1}{\\sqrt{x^2 - 4x + 1} - x}$ (0,25đ)',
+            'Ý (b): Chia tử mẫu cho $x$ với lưu ý $\\sqrt{x^2} = -x$ và kết luận $L_2 = 2$ (0,25đ)'
           ],
-          explanation: 'Vì $f(x) = x^3 + x - 1$ là hàm đa thức nên liên tục trên $[0; 1]$. Ta có $f(0) = -1$, $f(1) = 1 \\Rightarrow f(0)\\cdot f(1) = -1 < 0$. Theo định lí giá trị trung gian, phương trình có ít nhất 1 nghiệm trong $(0; 1)$.'
+          explanation: '(a) $L_1 = \\lim_{x\\to 2}\\frac{2x + 5 - 9}{(x-2)(\\sqrt{2x+5}+3)} = \\lim_{x\\to 2}\\frac{2}{\\sqrt{2x+5}+3} = \\frac{2}{6} = \\frac{1}{3}$. (b) $L_2 = \\lim_{x\\to -\\infty}\\frac{-4x + 1}{-x\\sqrt{1 - 4/x + 1/x^2} - x} = \\lim_{x\\to -\\infty}\\frac{-4 + 1/x}{-\\sqrt{1 - 4/x + 1/x^2} - 1} = \\frac{-4}{-2} = 2$.'
+        },
+        {
+          id: 'q_ch5_e2', type: 'essay', difficulty: 'Vận dụng',
+          stem: 'Chứng minh phương trình $x^3 - 3x + 1 = 0$ có ít nhất $3$ nghiệm phân biệt thuộc khoảng $(-2; 2)$.',
+          hint: 'Đặt $f(x) = x^3 - 3x + 1$ và tính giá trị tại 4 mốc $-2, 0, 1, 2$.',
+          trap: 'Phải nêu rõ $f(x)$ liên tục trên $\\mathbb{R}$ và ba khoảng $(-2; 0), (0; 1), (1; 2)$ là đôi một rời nhau.',
+          rubric: [
+            'Nêu $f(x)$ là đa thức nên liên tục trên $\\mathbb{R}$ (0,2đ)',
+            'Tính đúng $f(-2) = -1, f(0) = 1, f(1) = -1, f(2) = 3$ (0,4đ)',
+            'Áp dụng định lí giá trị trung gian cho 3 khoảng rời nhau $(-2; 0), (0; 1), (1; 2) \\subset (-2; 2)$ kết luận có ít nhất 3 nghiệm phân biệt (0,4đ)'
+          ],
+          explanation: 'Vì $f(x) = x^3 - 3x + 1$ là hàm đa thức nên liên tục trên $\\mathbb{R}$. Ta có $f(-2) = -1 < 0$, $f(0) = 1 > 0$, $f(1) = -1 < 0$, $f(2) = 3 > 0$. Do đó $f(-2)f(0) < 0$, $f(0)f(1) < 0$, $f(1)f(2) < 0$. Phương trình có ít nhất 1 nghiệm trên mỗi khoảng $(-2; 0)$, $(0; 1)$, $(1; 2)$. Ba khoảng này rời nhau và nằm trong $(-2; 2)$ nên phương trình có ít nhất 3 nghiệm phân biệt.'
         }
       ]
     },
@@ -1135,59 +1260,77 @@
       semester: 'HK II',
       title: 'Hàm số mũ và hàm số lôgarit',
       category: 'Đại số & Giải tích',
-      subtitle: 'Lũy thừa thực, lôgarit, đồ thị đối xứng y = x và phương trình/BPT',
+      subtitle: 'Lũy thừa thực, lôgarit, đồ thị đối xứng y = x, PT/BPT và toán lãi kép thực tế',
       lessons: [
         {
           id: 'ch6_l18',
           lessonNumber: 18,
           title: 'Bài 18: Lũy thừa với số mũ thực',
           theoryHtml:
-            '<div class="formula-block">$$a^m \\cdot a^n = a^{m+n},\\qquad \\frac{a^m}{a^n} = a^{m-n},\\qquad (a^m)^n = a^{m\\cdot n},\\qquad \\sqrt[n]{a^m} = a^{\\frac{m}{n}}\\;(a > 0)$$</div>' +
-            '<p>Điều kiện cơ số: mũ nguyên dương ($a \\in \\mathbb{R}$); mũ $0$ hoặc nguyên âm ($a \\neq 0$); mũ không nguyên ($a > 0$).</p>',
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Loại số mũ $\\alpha$</th><th>Ví dụ</th><th>Điều kiện cơ số $a$</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td>Nguyên dương ($n \\in \\mathbb{N}^*$)</td><td>$a^3, (x - 1)^2$</td><td>$a \\in \\mathbb{R}$ (mọi số thực)</td></tr>' +
+                '<tr><td>Bằng $0$ hoặc nguyên âm</td><td>$a^0, a^{-2} = \\frac{1}{a^2}$</td><td>$a \\neq 0$</td></tr>' +
+                '<tr><td>Không nguyên (hữu tỉ / thực)</td><td>$a^{\\frac{1}{2}}, a^{\\sqrt{2}}$</td><td><strong>$a > 0$</strong> (dương chặt)</td></tr>' +
+              '</tbody>' +
+            '</table></div>' +
+            '<p><strong>Căn bậc $n$ &amp; số mũ hữu tỉ:</strong> Với $a > 0, m \\in \\mathbb{Z}, n \\in \\mathbb{N}^*$ ($n \\ge 2$): $a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$. Lưu ý riêng với căn bậc chẵn: $\\sqrt[2k]{a^{2k}} = |a|$, còn căn bậc lẻ $\\sqrt[2k+1]{a^{2k+1}} = a$.</p>' +
+            '<div class="formula-block">$$a^\\alpha \\cdot a^\\beta = a^{\\alpha+\\beta},\\quad \\frac{a^\\alpha}{a^\\beta} = a^{\\alpha-\\beta},\\quad (a^\\alpha)^\\beta = a^{\\alpha\\beta},\\quad (ab)^\\alpha = a^\\alpha b^\\alpha,\\quad \\left(\\frac{a}{b}\\right)^\\alpha = \\frac{a^\\alpha}{b^\\alpha}$$</div>' +
+            '<p><strong>So sánh hai lũy thừa cùng cơ số:</strong> Nếu $a > 1$ thì $a^\\alpha > a^\\beta \\Leftrightarrow \\alpha > \\beta$ (<em>cùng chiều</em>). Nếu $0 < a < 1$ thì $a^\\alpha > a^\\beta \\Leftrightarrow \\alpha < \\beta$ (<strong>ngược chiều</strong>).</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Đưa các căn thức về dạng lũy thừa số mũ hữu tỉ rồi cộng/trừ số mũ cùng cơ số.</li>' +
+              '<li><strong>Rút gọn căn lồng nhau:</strong> Chuyển dần từ trong ra ngoài về dạng $a^{m/n}$ rồi cộng/trừ số mũ cùng cơ số (VD: $\\sqrt{a\\sqrt{a}} = (a\\cdot a^{1/2})^{1/2} = (a^{3/2})^{1/2} = a^{3/4}$).</li>' +
+              '<li><strong>Xác định khoảng cơ số $a$:</strong> Nếu đề cho $a^{\\alpha} > a^{\\beta}$ mà $\\alpha < \\beta$ thì kết luận ngay $0 < a < 1$; nếu cùng chiều thì $a > 1$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Kiểm tra nhanh rút gọn biểu thức chứa $a$ bằng cách gán $a = 2$ (hoặc $3$) rồi bấm $(\\text{Đề}) - (\\text{Đáp án})$.</p>',
-          trap: 'Quên điều kiện $a > 0$ khi viết căn bậc $n$ thành lũy thừa $a^{m/n}$.'
+            '<p><strong>Kiểm tra rút gọn siêu nhanh:</strong> Nhập $(\\text{Biểu thức đề}) - (\\text{Đáp án})$, bấm <kbd>CALC</kbd> và gán <code>a = 2.5</code> (hoặc <code>3</code>). Kết quả bằng $0$ là rút gọn chính xác.</p>',
+          trap: 'Phân biệt rõ: hàm $y = (x - 1)^{\\frac{1}{2}}$ có ĐKXĐ là $x > 1$ (do số mũ không nguyên), còn $y = \\sqrt{x - 1}$ có ĐKXĐ là $x \\ge 1$! Và đừng quên đảo chiều so sánh khi $0 < a < 1$.'
         },
         {
           id: 'ch6_l19',
           lessonNumber: 19,
           title: 'Bài 19: Lôgarit',
           theoryHtml:
-            '<p>Với $a > 0, a \\neq 1, b > 0$: $\\log_a b = c \\Leftrightarrow a^c = b$.</p>' +
-            '<div class="formula-block">$$\\log_a(xy) = \\log_a x + \\log_a y,\\qquad \\log_a\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y,\\qquad \\log_a(b^\\alpha) = \\alpha\\log_a b$$</div>' +
-            '<div class="formula-block">$$\\log_{a^\\beta} b = \\frac{1}{\\beta}\\log_a b,\\qquad \\log_a b = \\frac{\\log_c b}{\\log_c a}$$</div>',
+            '<p><strong>Định nghĩa:</strong> Với $0 < a \\neq 1$ và $b > 0$: $\\log_a b = \\alpha \\Leftrightarrow a^\\alpha = b$.</p>' +
+            '<p><strong>4 tính chất cơ bản:</strong> $\\log_a 1 = 0$; $\\log_a a = 1$; $\\log_a(a^\\alpha) = \\alpha$; $a^{\\log_a b} = b$.</p>' +
+            '<div class="formula-block">$$\\log_a(bc) = \\log_a b + \\log_a c,\\qquad \\log_a\\left(\\frac{b}{c}\\right) = \\log_a b - \\log_a c,\\qquad \\log_a(b^\\alpha) = \\alpha\\log_a b$$</div>' +
+            '<div class="formula-block">$$\\log_a b = \\frac{\\log_c b}{\\log_c a} = \\frac{1}{\\log_b a},\\qquad \\log_{a^k}(b^m) = \\frac{m}{k}\\log_a b,\\qquad \\log_a b \\cdot \\log_b c = \\log_a c$$</div>' +
+            '<p><strong>Hai lôgarit đặc biệt:</strong> Lôgarit thập phân $\\log b = \\log_{10} b$ (còn ghi $\\lg b$); lôgarit tự nhiên $\\ln b = \\log_e b$ ($e \\approx 2{,}71828$).</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Chuyển mọi lôgarit về cùng một cơ số chung bằng công thức đổi cơ số.</li>' +
-            '<li>Nhớ: $\\ln x = \\log_e x$ và $\\lg x = \\log_{10} x$.</li>' +
+              '<li><strong>Biểu diễn $\\log_p q$ theo tham số $a, b$:</strong> Đưa cả tử và mẫu về cơ số chung của đề bài rồi phân tích ra thừa số nguyên tố.</li>' +
+              '<li><strong>Rút gọn tích dây chuyền:</strong> Sử dụng $\\log_a b \\cdot \\log_b c = \\log_a c$ để triệt tiêu các cơ số trung gian liên tiếp.</li>' +
+              '<li><strong>Hạ số mũ chẵn:</strong> Khi chưa biết dấu của $x$ (chỉ biết $x \\neq 0$), bắt buộc viết $\\log_a(x^2) = 2\\log_a|x|$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Phím <kbd>log</kbd> cơ số bất kì trên Casio fx-580VN X tính trực tiếp $\\log_a b$. Có thể kiểm tra biểu thức bằng <kbd>CALC</kbd> với số dương bất kì.</p>',
-          trap: 'Nhầm $\\log_a(x + y) = \\log_a x + \\log_a y$ — <strong>SAI NGHIÊM TRỌNG</strong>! Phép cộng bên ngoài là phép <strong>nhân</strong> bên trong.'
+            '<p>Trên Casio fx-580VN X, dùng phím <kbd>log□(□)</kbd> để nhập cơ số bất kì. Với bài biểu diễn theo $a = \\log_2 3$, bấm lưu <kbd>STO</kbd> <kbd>A</kbd>, rồi trừ từng đáp án để chọn phương án ra $0$.</p>',
+          trap: 'Hai bẫy kinh điển: (1) Nhầm $\\log_a(x + y) = \\log_a x + \\log_a y$ (<strong>SAI</strong> — phải là phép nhân bên trong!); (2) Viết $\\log_a(x^2) = 2\\log_a x$ khi chưa biết $x > 0$ (đúng phải là $2\\log_a|x|$).'
         },
         {
           id: 'ch6_l20',
           lessonNumber: 20,
           title: 'Bài 20: Hàm số mũ và hàm số lôgarit',
           theoryHtml:
-            '<ul>' +
-            '<li>$y = a^x$: TXĐ $\\mathbb{R}$, TGT $(0; +\\infty)$, đi qua $(0; 1)$.</li>' +
-            '<li>$y = \\log_a x$: TXĐ $(0; +\\infty)$, TGT $\\mathbb{R}$, đi qua $(1; 0)$.</li>' +
-            '<li>Nếu $a > 1$: cả hai hàm <strong>đồng biến</strong>. Nếu $0 < a < 1$: cả hai hàm <strong>nghịch biến</strong>.</li>' +
-            '<li>Đồ thị $y = a^x$ và $y = \\log_a x$ đối xứng nhau qua đường phân giác $y = x$.</li>' +
-            '</ul>',
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Tính chất</th><th>Hàm số mũ $y = a^x$</th><th>Hàm số lôgarit $y = \\log_a x$</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td class="row-head">Tập xác định</td><td>$\\mathbb{R}$</td><td>$(0; +\\infty)$</td></tr>' +
+                '<tr><td class="row-head">Tập giá trị</td><td>$(0; +\\infty)$</td><td>$\\mathbb{R}$</td></tr>' +
+                '<tr><td class="row-head">Điểm cố định</td><td>$(0; 1)$ và $(1; a)$</td><td>$(1; 0)$ và $(a; 1)$</td></tr>' +
+                '<tr><td class="row-head">Tiệm cận</td><td>Tiệm cận <strong>ngang $Ox$</strong> ($y = 0$)</td><td>Tiệm cận <strong>đứng $Oy$</strong> ($x = 0$)</td></tr>' +
+                '<tr><td class="row-head">Đơn điệu</td><td colspan="2">$a > 1$: <strong>đồng biến</strong> · $0 < a < 1$: <strong>nghịch biến</strong></td></tr>' +
+              '</tbody>' +
+            '</table></div>' +
+            '<p>Đồ thị hai hàm số $y = a^x$ và $y = \\log_a x$ (cùng cơ số $a$) <strong>đối xứng nhau qua đường phân giác $y = x$</strong>.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Tìm TXĐ của $y = \\log_a[u(x)]$: giải $u(x) > 0$.</li>' +
-            '<li>So sánh cơ số trên đồ thị: vẽ đường ngang $y = 1$ (cho $\\log$) hoặc đường dọc $x = 1$ (cho mũ).</li>' +
+              '<li><strong>Tìm TXĐ hàm lôgarit $y = \\log_a[u(x)]$:</strong> Chỉ cần giải điều kiện $u(x) > 0$ (dương chặt, không lấy dấu $=$).</li>' +
+              '<li><strong>Nhận diện thứ tự cơ số trên đồ thị:</strong> Với họ đồ thị mũ $y = a^x, b^x, c^x$, kẻ đường dọc $x = 1$ (đồ thị nào cao hơn có cơ số lớn hơn). Với họ đồ thị lôgarit $y = \\log_a x, \\log_b x$, kẻ đường ngang $y = 1$ (giao điểm bên phải hơn có cơ số lớn hơn).</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Kéo thanh trượt cơ số $a$ trong <strong>Xưởng Đồ Thị 2D</strong> để thấy ngay sự đảo chiều khi $a$ vượt qua mốc $1$.</p>',
-          trap: 'Nhầm cơ số $0 < a < 1$ vẫn đồng biến như $a > 1$.',
+            '<p>Mở <strong>Xưởng Đồ Thị 2D → Mũ &amp; Lôgarit</strong>, kéo thanh trượt cơ số $a$ vượt qua mốc $1$ để thấy rõ sự đảo chiều đồng biến $\\leftrightarrow$ nghịch biến và tính đối xứng qua $y = x$.</p>',
+          trap: 'Nhầm đường tiệm cận ngang $Ox$ (của $y = a^x$) với tiệm cận đứng $Oy$ (của $y = \\log_a x$), hoặc kẻ nhầm đường $x=1$/$y=1$ khi so sánh cơ số trên đồ thị.',
           labLink: { tab: 'graph2d', mode: 'explog', label: 'Mở đồ thị đối xứng Mũ & Lôgarit' }
         },
         {
@@ -1196,27 +1339,64 @@
           title: 'Bài 21: Phương trình, bất phương trình mũ và lôgarit',
           theoryHtml:
             '<div class="formula-block">$$a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x),\\qquad \\log_a f(x) = \\log_a g(x) \\Leftrightarrow \\begin{cases} f(x) > 0 \\\\ f(x) = g(x) \\end{cases}$$</div>' +
-            '<p><strong>Bất phương trình:</strong> Khi $a > 1$: <em>giữ nguyên chiều</em> bất đẳng thức. Khi $0 < a < 1$: <strong>đảo chiều</strong> bất đẳng thức!</p>',
+            '<p><strong>Quy tắc bất phương trình ($0 < a \\neq 1$):</strong></p>' +
+            '<ul>' +
+              '<li>Khi $a > 1$ (<strong>giữ chiều</strong>): $a^{f(x)} > a^{g(x)} \\Leftrightarrow f(x) > g(x)$; $\\log_a f(x) > b \\Leftrightarrow f(x) > a^b$.</li>' +
+              '<li>Khi $0 < a < 1$ (<strong>ĐẢO chiều</strong>): $a^{f(x)} > a^{g(x)} \\Leftrightarrow f(x) < g(x)$; $\\log_a f(x) > b \\Leftrightarrow 0 < f(x) < a^b$.</li>' +
+            '</ul>' +
+            '<p><strong>5 công thức toán thực tế trọng tâm:</strong></p>' +
+            '<ul>' +
+              '<li><strong>Lãi kép định kỳ:</strong> $A = P(1 + r)^N$ ($P$: gốc, $r$: lãi suất/kì, $N$: số kì).</li>' +
+              '<li><strong>Lãi kép liên tục &amp; tăng trưởng dân số:</strong> $A = P \\cdot e^{rt}$.</li>' +
+              '<li><strong>Phân rã phóng xạ:</strong> $m(t) = m_0 \\cdot 2^{-t/T}$ ($T$: chu kì bán rã).</li>' +
+              '<li><strong>Độ pH dung dịch:</strong> $\\text{pH} = -\\log[\\text{H}^+]$.</li>' +
+              '<li><strong>Mức cường độ âm (dB):</strong> $L = 10\\log\\frac{I}{I_0}$ ($I_0 = 10^{-12}\\text{ W/m}^2$).</li>' +
+            '</ul>',
           methodsHtml:
             '<ul>' +
-            '<li>Đưa về cùng cơ số hoặc đặt ẩn phụ $t = a^x$ ($t > 0$), $t = \\log_a x$ ($t \\in \\mathbb{R}$).</li>' +
-            '<li>Luôn đặt ĐKXĐ <strong>TRƯỚC</strong> khi bỏ $\\log_a$ và đối chiếu lại khi kết luận tập nghiệm!</li>' +
+              '<li><strong>4 phương pháp giải:</strong> (1) Đưa về cùng cơ số; (2) Mũ hóa / Lôgarit hóa hai vế (VD: $a^x = b \\Leftrightarrow x = \\log_a b$); (3) Đặt ẩn phụ $t = a^x$ ($t > 0$) hoặc $t = \\log_a x$ ($t \\in \\mathbb{R}$); (4) Đánh giá bằng tính đơn điệu.</li>' +
+              '<li><strong>Quy trình an toàn cho PT/BPT lôgarit:</strong> Đặt ĐKXĐ $u(x) > 0$ ngay dòng đầu $\\to$ Giải biến đổi $\\to$ <strong>Giao lại với ĐKXĐ</strong> trước khi kết luận tập nghiệm.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Dùng <kbd>SHIFT</kbd> <kbd>CALC</kbd> (SOLVE) để thử nhanh nghiệm PT mũ/lôgarit, nhưng luôn kiểm tra lại ĐKXĐ.</p>',
-          trap: 'Hai bẫy kinh điển: (1) Quên ĐKXĐ biểu thức trong $\\log$ phải $> 0$; (2) Quên <strong>đảo chiều</strong> BPT khi cơ số $0 < a < 1$ (như $\\frac{1}{2}, \\frac{1}{3}, 0{,}5$).'
+            '<p>Dùng <kbd>SHIFT</kbd> <kbd>CALC</kbd> (SOLVE) để tìm nhanh nghiệm PT mũ, lôgarit và số kì $N$ trong bài toán lãi kép $P(1+r)^x = A$. Với BPT, thử 1 giá trị trong khoảng đáp án để chốt lại chiều dấu.</p>',
+          trap: 'Ba bẫy mất điểm Chương VI: (1) Quên đặt và giao ĐKXĐ biểu thức dưới dấu $\\log$ phải $> 0$; (2) Quên <strong>ĐẢO CHIỀU</strong> BPT khi cơ số $0 < a < 1$; (3) Biến đổi $\\log_a(x^2) = 2\\log_a x$ làm mất nghiệm âm (đúng là $2\\log_a|x|$!).'
         }
       ],
       flashcards: [
-        { id: 'fc_ch6_1', front: '$\\log_a(x\\cdot y) = ?$ ($x, y > 0$)', back: '$\\log_a x + \\log_a y$', note: 'Tích bên trong = tổng bên ngoài.', trap: 'Không áp dụng cho $\\log_a(x + y)$.' },
-        { id: 'fc_ch6_2', front: 'Đổi cơ số $\\log_a b$ sang cơ số $c$', back: '$\\log_a b = \\frac{\\log_c b}{\\log_c a}$', note: 'VD: $\\log_4 8 = \\frac{\\log_2 8}{\\log_2 4} = \\frac{3}{2}$.', trap: 'Nhớ $b$ trên tử, $a$ dưới mẫu.' },
-        { id: 'fc_ch6_3', front: 'Quy tắc chiều BPT $\\log_{0,5} x > 2$', back: '$0 < x < (0{,}5)^2 = 0{,}25$', note: 'Cơ số $0{,}5 \\in (0;1)$ nên đổi chiều $>$ thành $<$.', trap: 'Đừng quên kèm $x > 0$!' },
-        { id: 'fc_ch6_4', front: 'Tính đối xứng đồ thị $y = a^x$ và $y = \\log_a x$', back: 'Đối xứng qua đường thẳng $y = x$', note: 'Điểm $(0;1)$ đối xứng với $(1;0)$.', trap: 'Không đối xứng qua trục $Oy$.' },
-        { id: 'fc_ch6_5', front: 'ĐKXĐ của $y = \\log_a(x - 3)$', back: '$x - 3 > 0 \\Leftrightarrow x > 3$', note: 'Biểu thức lấy lôgarit phải dương chặt.', trap: 'Không được lấy dấu $\\ge$!' }
+        { id: 'fc_ch6_1', front: 'Điều kiện cơ số $a$ của lũy thừa $a^\\alpha$', back: '$\\alpha \\in \\mathbb{N}^*$: $a \\in \\mathbb{R}$; $\\alpha \\le 0$ nguyên: $a \\neq 0$; $\\alpha$ không nguyên: $a > 0$', note: 'Ví dụ $(x - 1)^{1/2}$ cần $x > 1$ (chặt).', trap: 'Phân biệt với $\\sqrt{x - 1}$ chỉ cần $x \\ge 1$.' },
+        { id: 'fc_ch6_2', front: 'Liên hệ căn bậc $n$ và số mũ hữu tỉ ($a > 0$)', back: '$a^{\\frac{m}{n}} = \\sqrt[n]{a^m}$', note: 'Căn bậc chẵn $\\sqrt[2k]{a^{2k}} = |a|$; căn bậc lẻ $\\sqrt[2k+1]{a^{2k+1}} = a$.', trap: 'Bắt buộc có điều kiện $a > 0$ khi viết dạng $a^{m/n}$.' },
+        { id: 'fc_ch6_3', front: 'Lôgarit của tích và thương ($x, y > 0$)', back: '$\\log_a(xy) = \\log_a x + \\log_a y$; $\\log_a\\frac{x}{y} = \\log_a x - \\log_a y$', note: 'Tích bên trong = tổng bên ngoài; thương bên trong = hiệu bên ngoài.', trap: 'Không áp dụng cho $\\log_a(x + y)$.' },
+        { id: 'fc_ch6_4', front: 'Lôgarit của lũy thừa và bẫy mũ chẵn', back: '$\\log_a(b^\\alpha) = \\alpha\\log_a b$; đặc biệt $\\log_a(x^2) = 2\\log_a|x|$', note: 'Chỉ bỏ trị tuyệt đối khi đã biết $x > 0$.', trap: 'Viết $\\log_a(x^2) = 2\\log_a x$ sẽ làm mất nghiệm âm!' },
+        { id: 'fc_ch6_5', front: 'Công thức đổi cơ số &amp; đưa mũ ra khỏi cơ số', back: '$\\log_a b = \\frac{\\log_c b}{\\log_c a} = \\frac{1}{\\log_b a}$; $\\log_{a^k}(b^m) = \\frac{m}{k}\\log_a b$', note: 'Dây chuyền: $\\log_a b \\cdot \\log_b c = \\log_a c$.', trap: 'Nhớ mũ dưới cơ số ($k$) đưa ra nằm dưới mẫu.' },
+        { id: 'fc_ch6_6', front: 'Tiệm cận &amp; đối xứng đồ thị $y = a^x$ và $y = \\log_a x$', back: '$y = a^x$: TCN $Ox$ ($y=0$); $y = \\log_a x$: TCĐ $Oy$ ($x=0$)', note: 'Đối xứng nhau qua đường phân giác $y = x$; qua $(0;1)$ và $(1;0)$.', trap: 'Đừng nhầm TCN với TCĐ.' },
+        { id: 'fc_ch6_7', front: 'Mẹo nhận diện thứ tự cơ số trên đồ thị', back: 'Hàm mũ: kẻ dọc $x = 1$. Hàm lôgarit: kẻ ngang $y = 1$.', note: 'Giao điểm càng cao (mũ) hoặc càng xa về phải (log) thì cơ số càng lớn.', trap: 'Cơ số $> 1$ đồng biến, cơ số $\\in (0; 1)$ nghịch biến.' },
+        { id: 'fc_ch6_8', front: 'ĐKXĐ của hàm số $y = \\log_a[u(x)]$', back: '$u(x) > 0$ (dương chặt)', note: 'Nếu ẩn nằm ở cơ số thì thêm $0 < a(x) \\neq 1$.', trap: 'Không được lấy dấu $\\ge$!' },
+        { id: 'fc_ch6_9', front: 'Quy tắc giải BPT $\\log_{0,5} x > 2$', back: '$0 < x < (0{,}5)^2 = 0{,}25$', note: 'Cơ số $0{,}5 \\in (0; 1)$ nên đổi chiều $>$ thành $<$.', trap: 'Vừa hay quên đảo chiều vừa hay quên chặn dưới $x > 0$!' },
+        { id: 'fc_ch6_10', front: 'Công thức lãi kép định kỳ &amp; lãi kép liên tục', back: 'Định kỳ: $A = P(1+r)^N$; liên tục: $A = P\\cdot e^{rt}$', note: 'Số kì $N = \\frac{\\ln(A/P)}{\\ln(1+r)}$ (luôn làm tròn lên nếu cần vượt mốc).', trap: 'Đừng nhầm lãi kép với lãi đơn $P(1 + Nr)$.' },
+        { id: 'fc_ch6_11', front: 'Công thức phân rã phóng xạ (chu kì bán rã $T$)', back: '$m(t) = m_0 \\cdot 2^{-t/T}$', note: 'Cứ sau mỗi chu kì $T$, khối lượng chất còn lại giảm đi một nửa.', trap: 'Phải đồng nhất đơn vị thời gian của $t$ và $T$.' },
+        { id: 'fc_ch6_12', front: 'Công thức độ pH và mức cường độ âm (dB)', back: '$\\text{pH} = -\\log[\\text{H}^+]$; $L = 10\\log\\frac{I}{I_0}$', note: 'Mức âm tăng thêm $20\\text{ dB}$ thì cường độ âm $I$ gấp $10^2 = 100$ lần.', trap: 'Đây là lôgarit thập phân cơ số $10$, không phải $\\ln$.' }
       ],
       questions: [
         {
           id: 'q_ch6_m1', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Với $a > 0$, rút gọn biểu thức $P = a^{\\frac{1}{3}}\\cdot\\sqrt{a}$ ta được:',
+          options: ['$a^{\\frac{5}{6}}$', '$a^{\\frac{1}{6}}$', '$a^{\\frac{2}{3}}$', '$a^{\\frac{1}{2}}$'],
+          answer: 0,
+          hint: 'Viết $\\sqrt{a} = a^{\\frac{1}{2}}$ rồi cộng hai số mũ.',
+          trap: 'Không nhân hai số mũ $\\frac{1}{3}\\cdot\\frac{1}{2}$.',
+          explanation: '$P = a^{\\frac{1}{3}} \\cdot a^{\\frac{1}{2}} = a^{\\frac{1}{3}+\\frac{1}{2}} = a^{\\frac{5}{6}}$. Chọn **A**.'
+        },
+        {
+          id: 'q_ch6_m2', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Cho số thực $a > 0$ thỏa mãn $a^{\\frac{1}{2}} > a^{\\frac{2}{3}}$. Khẳng định nào sau đây đúng?',
+          options: ['$a > 1$', '$a = 1$', '$0 < a < 1$', '$a > 2$'],
+          answer: 2,
+          hint: 'So sánh $\\frac{1}{2}$ với $\\frac{2}{3}$ rồi đối chiếu chiều bất đẳng thức.',
+          trap: 'Vì $\\frac{1}{2} < \\frac{2}{3}$ mà chiều ngược lại nên cơ số nằm trong $(0; 1)$.',
+          explanation: 'Vì $\\frac{1}{2} < \\frac{2}{3}$ nhưng $a^{\\frac{1}{2}} > a^{\\frac{2}{3}}$ nên hàm $y = a^x$ nghịch biến, suy ra $0 < a < 1$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch6_m3', type: 'mcq', difficulty: 'Nhận biết',
           stem: 'Với $a > 0, a \\neq 1$, giá trị của $\\log_a(a^3)$ bằng:',
           options: ['$3$', '$\\frac{1}{3}$', '$a^3$', '$1$'],
           answer: 0,
@@ -1225,7 +1405,16 @@
           explanation: '$\\log_a(a^3) = 3\\log_a a = 3$. Chọn **A**.'
         },
         {
-          id: 'q_ch6_m2', type: 'mcq', difficulty: 'Thông hiểu',
+          id: 'q_ch6_m4', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Đặt $a = \\log_2 3$. Khi đó $\\log_6 12$ được biểu diễn theo $a$ là:',
+          options: ['$\\frac{1 + a}{2 + a}$', '$\\frac{2 + a}{1 + a}$', '$\\frac{2a}{1 + a}$', '$2 + \\frac{1}{a}$'],
+          answer: 1,
+          hint: 'Đổi về cơ số $2$: $\\log_6 12 = \\frac{\\log_2 12}{\\log_2 6}$.',
+          trap: 'Nhớ tách $12 = 2^2 \\cdot 3$ (không phải $2\\cdot 3$).',
+          explanation: '$\\log_6 12 = \\frac{\\log_2(2^2\\cdot 3)}{\\log_2(2\\cdot 3)} = \\frac{2 + \\log_2 3}{1 + \\log_2 3} = \\frac{2 + a}{1 + a}$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch6_m5', type: 'mcq', difficulty: 'Thông hiểu',
           stem: 'Tập xác định của hàm số $y = \\log_2(3 - x)$ là:',
           options: ['$(-\\infty; 3)$', '$(-\\infty; 3]$', '$(3; +\\infty)$', '$\\mathbb{R} \\setminus \\{3\\}$'],
           answer: 0,
@@ -1234,7 +1423,16 @@
           explanation: '$3 - x > 0 \\Leftrightarrow x < 3 \\Rightarrow D = (-\\infty; 3)$. Chọn **A**.'
         },
         {
-          id: 'q_ch6_m3', type: 'mcq', difficulty: 'Thông hiểu',
+          id: 'q_ch6_m6', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Hàm số nào sau đây **đồng biến** trên khoảng $(0; +\\infty)$?',
+          options: ['$y = \\log_{0,5} x$', '$y = \\log_{\\frac{1}{3}} x$', '$y = \\log_{\\sqrt{2}} x$', '$y = \\log_{\\frac{e}{3}} x$'],
+          answer: 2,
+          hint: 'Kiểm tra cơ số nào lớn hơn $1$ (nhớ $e \\approx 2{,}72$).',
+          trap: '$\\frac{e}{3} \\approx 0{,}91 < 1$ nên vẫn nghịch biến!',
+          explanation: 'Vì $\\sqrt{2} \\approx 1{,}41 > 1$ nên $y = \\log_{\\sqrt{2}} x$ đồng biến trên $(0; +\\infty)$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch6_m7', type: 'mcq', difficulty: 'Thông hiểu',
           stem: 'Nghiệm của phương trình $2^{x-1} = 8$ là:',
           options: ['$x = 2$', '$x = 3$', '$x = 4$', '$x = 5$'],
           answer: 2,
@@ -1243,13 +1441,31 @@
           explanation: '$2^{x-1} = 2^3 \\Leftrightarrow x - 1 = 3 \\Leftrightarrow x = 4$. Chọn **C**.'
         },
         {
-          id: 'q_ch6_m4', type: 'mcq', difficulty: 'Vận dụng',
+          id: 'q_ch6_m8', type: 'mcq', difficulty: 'Vận dụng',
           stem: 'Tập nghiệm của bất phương trình $\\left(\\frac{1}{2}\\right)^x \\ge \\frac{1}{8}$ là:',
           options: ['$[3; +\\infty)$', '$(-\\infty; 3]$', '$(0; 3]$', '$(-\\infty; 3)$'],
           answer: 1,
           hint: 'Cơ số $\\frac{1}{2} \\in (0; 1)$ nên BPT ĐẢO chiều!',
           trap: 'Bẫy mất điểm hàng đầu: quên đảo chiều khi $0 < a < 1$.',
           explanation: '$\\left(\\frac{1}{2}\\right)^x \\ge \\left(\\frac{1}{2}\\right)^3 \\Leftrightarrow x \\le 3$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch6_m9', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Tập nghiệm của phương trình $\\log_2(x^2) = 4$ là:',
+          options: ['$\\{4\\}$', '$\\{2\\}$', '$\\{-2; 2\\}$', '$\\{-4; 4\\}$'],
+          answer: 3,
+          hint: 'Dùng $\\log_2(x^2) = 2\\log_2|x|$ hoặc mũ hóa $x^2 = 2^4 = 16$.',
+          trap: 'Nếu viết sai thành $2\\log_2 x = 4$ sẽ làm mất nghiệm âm $x = -4$!',
+          explanation: 'ĐKXĐ: $x \\neq 0$. Ta có $x^2 = 2^4 = 16 \\Leftrightarrow x = \\pm 4$. Chọn **D**.'
+        },
+        {
+          id: 'q_ch6_m10', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Mức cường độ âm tính theo công thức $L = 10\\log\\frac{I}{I_0}$ (dB). Nếu mức cường độ âm tăng thêm $20\\text{ dB}$ thì cường độ âm $I$ tăng lên gấp bao nhiêu lần?',
+          options: ['$2$ lần', '$20$ lần', '$100$ lần', '$1000$ lần'],
+          answer: 2,
+          hint: 'Tính $L_2 - L_1 = 10\\log\\frac{I_2}{I_1} = 20$.',
+          trap: 'Lôgarit cơ số $10$, không phải nhân $2$ hay $20$.',
+          explanation: '$10\\log\\frac{I_2}{I_1} = 20 \\Leftrightarrow \\log\\frac{I_2}{I_1} = 2 \\Leftrightarrow \\frac{I_2}{I_1} = 10^2 = 100$ lần. Chọn **C**.'
         },
         {
           id: 'q_ch6_tf1', type: 'true_false', difficulty: 'Vận dụng',
@@ -1276,6 +1492,18 @@
           explanation: 'Kết quả: a Đúng, b Đúng, c Sai, d Đúng.'
         },
         {
+          id: 'q_ch6_tf3', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Một người gửi tiết kiệm $100$ triệu đồng theo thể thức lãi kép định kỳ với lãi suất $6\\%$/năm (không rút gốc và lãi). Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Sau $2$ năm, tổng số tiền cả gốc lẫn lãi là $112{,}36$ triệu đồng.', answer: true, explain: '$A = 100(1 + 0{,}06)^2 = 100 \\cdot 1{,}1236 = 112{,}36$ triệu.' },
+            { label: 'b', text: 'Sau $2$ năm, số tiền nhận được bằng đúng $112$ triệu đồng.', answer: false, explain: '$112$ triệu là lãi đơn, còn lãi kép có tính thêm lãi trên tiền lãi ($0{,}36$ triệu).' },
+            { label: 'c', text: 'Cần ít nhất $12$ năm để số tiền tăng lên ít nhất gấp đôi ($\\ge 200$ triệu).', answer: true, explain: '$1{,}06^{11} \\approx 1{,}898 < 2$ và $1{,}06^{12} \\approx 2{,}012 \\ge 2$.' },
+            { label: 'd', text: 'Nếu tính theo lãi kép liên tục cùng lãi suất $6\\%$/năm thì sau $t$ năm số tiền là $A = 100\\cdot e^{0,06t}$.', answer: true, explain: 'Đúng công thức lãi kép liên tục $A = P\\cdot e^{rt}$.' }
+          ],
+          trap: 'Số năm $N$ cần đạt/vượt mốc phải làm tròn **lên** số nguyên gần nhất.',
+          explanation: 'Kết quả: a Đúng, b Sai, c Đúng, d Đúng.'
+        },
+        {
           id: 'q_ch6_s1', type: 'short_answer', difficulty: 'Thông hiểu',
           stem: 'Tính giá trị $A = \\log_2 8 + \\log_3 9$.',
           answer: 5, tolerance: 0.01,
@@ -1285,11 +1513,35 @@
         },
         {
           id: 'q_ch6_s2', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Tính giá trị biểu thức $B = \\log_4 32 + \\log_{16} 8$ (nhập số thập phân).',
+          answer: 3.25, tolerance: 0.01,
+          hint: 'Đưa $4, 32, 16, 8$ về lũy thừa của cơ số $2$ rồi dùng $\\log_{a^k}(b^m) = \\frac{m}{k}\\log_a b$.',
+          trap: 'Cẩn thận khi hạ mũ dưới cơ số: $k$ luôn nằm ở mẫu số.',
+          explanation: '$B = \\log_{2^2}(2^5) + \\log_{2^4}(2^3) = \\frac{5}{2} + \\frac{3}{4} = 2{,}5 + 0{,}75 = 3{,}25$. Khi thi thật tô **3,25**.'
+        },
+        {
+          id: 'q_ch6_s3', type: 'short_answer', difficulty: 'Vận dụng',
           stem: 'Giải phương trình $\\log_3(2x - 1) = 2$. Nhập nghiệm $x$.',
           answer: 5, tolerance: 0.01,
           hint: '$2x - 1 = 3^2 = 9$.',
           trap: 'Đừng viết $2x - 1 = 2\\cdot 3 = 6$!',
           explanation: '$2x - 1 = 9 \\Leftrightarrow 2x = 10 \\Leftrightarrow x = 5$ (thỏa $x > \\frac{1}{2}$). Đáp số: **5**.'
+        },
+        {
+          id: 'q_ch6_s4', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Tính tổng tất cả các nghiệm của phương trình $4^x - 5\\cdot 2^x + 4 = 0$.',
+          answer: 2, tolerance: 0.01,
+          hint: 'Đặt ẩn phụ $t = 2^x > 0$ thu được $t^2 - 5t + 4 = 0$.',
+          trap: 'Đừng cộng hai giá trị $t_1 + t_2 = 5$ mà phải giải ra $x_1, x_2$ rồi mới cộng!',
+          explanation: 'Ta có $t = 1$ hoặc $t = 4$, suy ra $2^x = 1 \\Leftrightarrow x = 0$ và $2^x = 4 \\Leftrightarrow x = 2$. Tổng nghiệm là $0 + 2 = 2$. Đáp số: **2**.'
+        },
+        {
+          id: 'q_ch6_s5', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Một chất phóng xạ có khối lượng ban đầu $m_0 = 80\\text{ g}$ và chu kì bán rã $T = 5$ ngày. Hỏi sau $t = 15$ ngày còn lại bao nhiêu gam chất phóng xạ đó?',
+          answer: 10, tolerance: 0.01,
+          hint: 'Áp dụng $m(t) = m_0 \\cdot 2^{-t/T}$.',
+          trap: 'Lũy thừa là $2^{-15/5} = 2^{-3} = \\frac{1}{8}$, không phải chia cho $3$.',
+          explanation: '$m(15) = 80 \\cdot 2^{-15/5} = 80 \\cdot 2^{-3} = \\frac{80}{8} = 10\\text{ g}$. Đáp số: **10**.'
         },
         {
           id: 'q_ch6_e1', type: 'essay', difficulty: 'Vận dụng',
@@ -1302,6 +1554,18 @@
             'Kết hợp ĐKXĐ kết luận $S = \\left(\\frac{1}{2}; 5\\right)$ (0,25đ)'
           ],
           explanation: 'ĐKXĐ: $x > \\frac{1}{2}$. Vì $0 < \\frac{1}{3} < 1$, ta có $2x - 1 < \\left(\\frac{1}{3}\\right)^{-2} = 9 \\Leftrightarrow x < 5$. Kết hợp ĐKXĐ được $S = \\left(\\frac{1}{2}; 5\\right)$.'
+        },
+        {
+          id: 'q_ch6_e2', type: 'essay', difficulty: 'Vận dụng',
+          stem: 'Một người gửi $100$ triệu đồng vào ngân hàng với lãi suất $8\\%$/năm theo hình thức lãi kép hằng năm. (a) Tính số tiền người đó nhận được sau $5$ năm (làm tròn $2$ chữ số thập phân); (b) Hỏi sau ít nhất bao nhiêu năm thì số tiền vượt mốc $150$ triệu đồng?',
+          hint: 'Dùng $A = P(1+r)^N$ cho ý (a) và giải bất phương trình $1{,}08^N > 1{,}5$ bằng lôgarit cho ý (b).',
+          trap: 'Ở ý (b), $N \\approx 5{,}27$ năm phải làm tròn **lên** $6$ năm (5 năm mới có $\\approx 146{,}93$ triệu).',
+          rubric: [
+            'Ý (a): Lập đúng $A = 100\\cdot (1 + 0{,}08)^5 \\approx 146{,}93$ triệu đồng (0,4đ)',
+            'Ý (b): Giải $1{,}08^N > 1{,}5 \\Leftrightarrow N > \\log_{1,08}(1{,}5) \\approx 5{,}27$ (0,4đ)',
+            'Kết luận đúng: sau ít nhất $6$ năm (0,2đ)'
+          ],
+          explanation: '(a) $A = 100\\cdot 1{,}08^5 \\approx 146{,}93$ triệu đồng. (b) Ta có $100\\cdot 1{,}08^N > 150 \\Leftrightarrow 1{,}08^N > 1{,}5 \\Leftrightarrow N > \\log_{1,08}(1{,}5) \\approx 5{,}27$. Vậy sau ít nhất $6$ năm số tiền vượt mốc $150$ triệu đồng.'
         }
       ]
     },
@@ -1854,12 +2118,12 @@
       id: 'casio_calc_lim',
       title: '2. CALC — Dò giới hạn lim tại điểm, một bên và ±∞',
       chapter: 'Chương V',
-      keys: ['Nhập f(x)', 'CALC', 'x = x0 + 10^-6'],
+      keys: ['Nhập f(x)', 'CALC', 'x = x0 ± 10^-7'],
       steps: [
-        'Khi $x \\to x_0^+$: bấm <kbd>CALC</kbd>, nhập <code>x0 + 0.00001</code> (hoặc <code>x0 + 10^-6</code>).',
-        'Khi $x \\to x_0^-$: nhập <code>x0 - 0.00001</code>. Nếu 2 kết quả khác nhau thì không tồn tại giới hạn tại $x_0$.',
-        'Khi $x \\to +\\infty$: nhập <code>10^6</code>. Khi $x \\to -\\infty$: nhập <code>-10^6</code> (lưu ý bẫy $\\sqrt{x^2} = -x$).',
-        'Với bài toán có tham số $m$: thử từng giá trị $m$ ở đáp án A, B, C, D.'
+        'Khi $x \\to x_0^+$: bấm <kbd>CALC</kbd>, nhập <code>x0 + 10^-7</code>.',
+        'Khi $x \\to x_0^-$: nhập <code>x0 - 10^-7</code>. Nếu 2 kết quả khác nhau thì không tồn tại giới hạn tại $x_0$.',
+        'Khi $x \\to +\\infty$: nhập <code>10^10</code>. Khi $x \\to -\\infty$: nhập <code>-10^10</code> (lưu ý bẫy $\\sqrt{x^2} = -x$).',
+        'Với dạng $\\infty - \\infty$ chứa căn: nên dùng <code>10^6</code> hoặc <code>-10^6</code> để tránh mất chữ số có nghĩa của máy.'
       ],
       tip: 'Đừng nhập số quá lớn (như $10^{20}$) kẻo máy bị tràn số hoặc triệt tiêu sai ở dạng $\\infty - \\infty$ chứa căn.'
     },
@@ -1878,16 +2142,16 @@
     },
     {
       id: 'casio_roots',
-      title: '4. Kiểm tra nghiệm PT Lượng giác, Mũ & Lôgarit',
+      title: '4. Kiểm tra nghiệm PT Lượng giác, Mũ, Lôgarit & Lãi kép',
       chapter: 'Chương I & VI',
-      keys: ['Nhập VT − VP', 'CALC', 'Thử nghiệm'],
+      keys: ['Nhập VT − VP', 'SHIFT', 'CALC', 'SOLVE'],
       steps: [
-        'Chuyển hết sang vế trái: nhập $(\\text{VT}) - (\\text{VP})$.',
-        'Bấm <kbd>CALC</kbd> và thay các nghiệm từ phương án trắc nghiệm (chú ý PT $\\log$ phải thử cả điều kiện xác định dương chặt).',
+        'Chuyển hết sang vế trái: nhập $(\\text{VT}) - (\\text{VP})$, rồi dùng <kbd>CALC</kbd> thử nghiệm (chú ý PT $\\log$ phải thử cả điều kiện xác định dương chặt).',
+        'Với PT mũ, lôgarit và bài toán lãi kép $P(1+r)^x = A$: bấm <kbd>SHIFT</kbd> <kbd>CALC</kbd> (SOLVE) để tìm nhanh số kì $x$ (nếu hỏi vượt mốc thì làm tròn lên).',
         'Với họ nghiệm lượng giác $x = \\alpha + k\\pi$: thử với $k = 0$ và $k = 1$ để chắc chắn chu kì đúng (tránh nhầm $+k\\pi$ với $+k2\\pi$).',
-        'Với bất phương trình mũ/log: thay giá trị thử nằm trong và ngoài khoảng đáp án để chốt nhanh.'
+        'Với bất phương trình mũ/log: thay giá trị thử nằm trong và ngoài khoảng đáp án để chốt nhanh chiều dấu.'
       ],
-      tip: 'Luôn dùng phím <kbd>OPTN</kbd> kiểm tra đúng đơn vị độ/radian trước khi chốt.'
+      tip: 'Luôn dùng phím <kbd>OPTN</kbd> kiểm tra đúng đơn vị độ/radian và kiểm tra lại ĐKXĐ biểu thức trong $\\log$ phải $> 0$.'
     }
   ];
 

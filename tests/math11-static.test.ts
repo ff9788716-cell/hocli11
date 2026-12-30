@@ -323,15 +323,46 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
     expect(ch4.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(4);
     expect(ch4.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
 
-    // Parametric generator (all 17 templates, including Ch.III & Ch.IV Turn 2 generators)
+    // Chapter V & VI completeness checks
+    const ch5 = data.find((c) => c.id === 'ch5');
+    const ch6 = data.find((c) => c.id === 'ch6');
+    expect(ch5.lessons.map((l: any) => l.lessonNumber)).toEqual([15, 16, 17]);
+    expect(ch5.flashcards.length).toBeGreaterThanOrEqual(12);
+    expect(ch5.questions.length).toBeGreaterThanOrEqual(18);
+    expect(ch5.questions.filter((q: any) => q.type === 'mcq').length).toBeGreaterThanOrEqual(9);
+    expect(ch5.questions.filter((q: any) => q.type === 'true_false').length).toBeGreaterThanOrEqual(3);
+    expect(ch5.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(4);
+    expect(ch5.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
+
+    expect(ch6.lessons.map((l: any) => l.lessonNumber)).toEqual([18, 19, 20, 21]);
+    const ch6l20 = ch6.lessons.find((l: any) => l.id === 'ch6_l20');
+    expect(ch6l20.labLink?.tab).toBe('graph2d');
+    expect(ch6l20.labLink?.mode).toBe('explog');
+    expect(ch6.flashcards.length).toBeGreaterThanOrEqual(12);
+    expect(ch6.questions.length).toBeGreaterThanOrEqual(20);
+    expect(ch6.questions.filter((q: any) => q.type === 'mcq').length).toBeGreaterThanOrEqual(10);
+    expect(ch6.questions.filter((q: any) => q.type === 'true_false').length).toBeGreaterThanOrEqual(3);
+    expect(ch6.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(5);
+    expect(ch6.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
+
+    // Parametric generator (all 24 templates, including Ch.III–VI generators)
+    const ch5NewKinds = ['lim_csn_inf', 'lim_zero_over_zero', 'lim_inf_sqrt', 'cont_param'];
+    const ch6NewKinds = ['exp_log_expr', 'explog_ineq', 'compound_interest'];
     const allGenKinds = [
       'csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq',
       'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol',
       'stats_mean', 'stats_median', 'stats_quantile', 'stats_mode',
       'geo_thales', 'geo_menelaus', 'geo_section_area',
+      ...ch5NewKinds,
+      ...ch6NewKinds,
     ];
     for (const kind of allGenKinds) {
-      const runs = kind.startsWith('stats_') || kind.startsWith('geo_') ? 15 : 3;
+      const isFuzz =
+        kind.startsWith('stats_') ||
+        kind.startsWith('geo_') ||
+        ch5NewKinds.includes(kind) ||
+        ch6NewKinds.includes(kind);
+      const runs = isFuzz ? 15 : 3;
       for (let r = 0; r < runs; r++) {
         const q = hooks.generateParametricQuestion(kind);
         expect(q.isGenerated).toBe(true);
@@ -344,13 +375,23 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
         if (kind.startsWith('geo_')) {
           expect(q.chapterId).toBe('ch4');
         }
-        if (kind.startsWith('stats_') || kind.startsWith('geo_')) {
+        if (ch5NewKinds.includes(kind)) {
+          expect(q.chapterId).toBe('ch5');
+        }
+        if (ch6NewKinds.includes(kind)) {
+          expect(q.chapterId).toBe('ch6');
+        }
+        if (isFuzz) {
           const ansStr = String(q.answer).replace('.', ',');
           expect(ansStr.length, `Generated ${kind} answer "${ansStr}" exceeds 4 chars`).toBeLessThanOrEqual(4);
         }
-        // Strict KaTeX check on generated question strings
+        // Strict KaTeX + clean formatting check on generated question strings
         for (const s of [q.stem, q.hint, q.trap, q.explanation, q.tableHtml || '']) {
           expect(/[\x08\x0c\r\t]/.test(s), `Control char in generated ${kind}: ${s}`).toBe(false);
+          expect(s.includes('+ -'), `Malformed "+ -" in generated ${kind}: ${s}`).toBe(false);
+          if (s) {
+            expect(hooks.renderRichInline(s)).not.toContain('**');
+          }
           const stripped = s.replace(/\$\$([\s\S]*?)\$\$/g, (_: string, expr: string) => {
             katex.renderToString(expr, { displayMode: true, throwOnError: true, strict: false });
             return '';
