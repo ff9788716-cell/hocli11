@@ -345,9 +345,67 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
     expect(ch6.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(5);
     expect(ch6.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
 
-    // Parametric generator (all 24 templates, including Ch.III–VI generators)
+    // Chapter VII, VIII & IX completeness checks
+    const ch7 = data.find((c) => c.id === 'ch7');
+    const ch8 = data.find((c) => c.id === 'ch8');
+    const ch9 = data.find((c) => c.id === 'ch9');
+
+    expect(ch7.lessons.map((l: any) => l.lessonNumber)).toEqual([22, 23, 24, 25, 26, 27]);
+    for (const l of ch7.lessons) {
+      expect(l.labLink?.tab, `Lesson ${l.id} missing solid3d labLink`).toBe('solid3d');
+    }
+    expect(ch7.flashcards.length).toBeGreaterThanOrEqual(12);
+    expect(ch7.questions.length).toBeGreaterThanOrEqual(20);
+    expect(ch7.questions.filter((q: any) => q.type === 'mcq').length).toBeGreaterThanOrEqual(10);
+    expect(ch7.questions.filter((q: any) => q.type === 'true_false').length).toBeGreaterThanOrEqual(3);
+    expect(ch7.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(5);
+    expect(ch7.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
+
+    expect(ch8.lessons.map((l: any) => l.lessonNumber)).toEqual([28, 29, 30]);
+    expect(ch8.flashcards.length).toBeGreaterThanOrEqual(10);
+    expect(ch8.questions.length).toBeGreaterThanOrEqual(16);
+    expect(ch8.questions.filter((q: any) => q.type === 'mcq').length).toBeGreaterThanOrEqual(8);
+    expect(ch8.questions.filter((q: any) => q.type === 'true_false').length).toBeGreaterThanOrEqual(2);
+    expect(ch8.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(4);
+    expect(ch8.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
+
+    expect(ch9.lessons.map((l: any) => l.lessonNumber)).toEqual([31, 32, 33]);
+    const ch9l31 = ch9.lessons.find((l: any) => l.id === 'ch9_l31');
+    expect(ch9l31.labLink?.tab).toBe('graph2d');
+    expect(ch9l31.labLink?.mode).toBe('tangent');
+    expect(ch9.flashcards.length).toBeGreaterThanOrEqual(12);
+    expect(ch9.questions.length).toBeGreaterThanOrEqual(18);
+    expect(ch9.questions.filter((q: any) => q.type === 'mcq').length).toBeGreaterThanOrEqual(9);
+    expect(ch9.questions.filter((q: any) => q.type === 'true_false').length).toBeGreaterThanOrEqual(3);
+    expect(ch9.questions.filter((q: any) => q.type === 'short_answer').length).toBeGreaterThanOrEqual(4);
+    expect(ch9.questions.filter((q: any) => q.type === 'essay').length).toBeGreaterThanOrEqual(2);
+
+    // All 5 standard exam presets draw exact counts, right chapters, and zero duplicate IDs
+    const examExpectations = [
+      { preset: 'gk1', allowed: ['ch1', 'ch2', 'ch3'], mcq: 8, tf: 2, sa: 4 },
+      { preset: 'hk1', allowed: ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'], mcq: 8, tf: 2, sa: 4 },
+      { preset: 'gk2', allowed: ['ch6', 'ch7'], mcq: 8, tf: 2, sa: 4 },
+      { preset: 'hk2', allowed: ['ch6', 'ch7', 'ch8', 'ch9'], mcq: 8, tf: 2, sa: 4 },
+      { preset: 'full90', allowed: ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'], mcq: 12, tf: 4, sa: 6 },
+    ];
+    for (const exSpec of examExpectations) {
+      const built = hooks.buildStandardExamFromData(data, exSpec.preset);
+      const qs = built.questions as any[];
+      expect(qs.filter((q) => q.type === 'mcq')).toHaveLength(exSpec.mcq);
+      expect(qs.filter((q) => q.type === 'true_false')).toHaveLength(exSpec.tf);
+      expect(qs.filter((q) => q.type === 'short_answer')).toHaveLength(exSpec.sa);
+      expect(new Set(qs.map((q) => q.id)).size, `Duplicate question in ${exSpec.preset}`).toBe(qs.length);
+      for (const q of qs) {
+        expect(exSpec.allowed, `Out-of-scope chapter ${q.chapterId} in ${exSpec.preset}`).toContain(q.chapterId);
+      }
+    }
+
+    // Parametric generator (all 30 templates, including Ch.III–IX generators)
     const ch5NewKinds = ['lim_csn_inf', 'lim_zero_over_zero', 'lim_inf_sqrt', 'cont_param'];
     const ch6NewKinds = ['exp_log_expr', 'explog_ineq', 'compound_interest'];
+    const ch7NewKinds = ['geo_dist_3lines', 'geo_frustum_vol'];
+    const ch8NewKinds = ['prob_union', 'prob_exact_one'];
+    const ch9NewKinds = ['deriv_frac', 'deriv_accel'];
     const allGenKinds = [
       'csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq',
       'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol',
@@ -355,13 +413,19 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
       'geo_thales', 'geo_menelaus', 'geo_section_area',
       ...ch5NewKinds,
       ...ch6NewKinds,
+      ...ch7NewKinds,
+      ...ch8NewKinds,
+      ...ch9NewKinds,
     ];
     for (const kind of allGenKinds) {
       const isFuzz =
         kind.startsWith('stats_') ||
         kind.startsWith('geo_') ||
         ch5NewKinds.includes(kind) ||
-        ch6NewKinds.includes(kind);
+        ch6NewKinds.includes(kind) ||
+        ch7NewKinds.includes(kind) ||
+        ch8NewKinds.includes(kind) ||
+        ch9NewKinds.includes(kind);
       const runs = isFuzz ? 15 : 3;
       for (let r = 0; r < runs; r++) {
         const q = hooks.generateParametricQuestion(kind);
@@ -372,7 +436,7 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
           expect(q.chapterId).toBe('ch3');
           expect(q.tableHtml).toContain('<table');
         }
-        if (kind.startsWith('geo_')) {
+        if (kind === 'geo_thales' || kind === 'geo_menelaus' || kind === 'geo_section_area') {
           expect(q.chapterId).toBe('ch4');
         }
         if (ch5NewKinds.includes(kind)) {
@@ -380,6 +444,15 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
         }
         if (ch6NewKinds.includes(kind)) {
           expect(q.chapterId).toBe('ch6');
+        }
+        if (ch7NewKinds.includes(kind)) {
+          expect(q.chapterId).toBe('ch7');
+        }
+        if (ch8NewKinds.includes(kind)) {
+          expect(q.chapterId).toBe('ch8');
+        }
+        if (ch9NewKinds.includes(kind)) {
+          expect(q.chapterId).toBe('ch9');
         }
         if (isFuzz) {
           const ansStr = String(q.answer).replace('.', ',');

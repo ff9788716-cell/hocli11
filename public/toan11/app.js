@@ -532,10 +532,119 @@
       'stats_mean', 'stats_median', 'stats_quantile', 'stats_mode',
       'geo_thales', 'geo_menelaus', 'geo_section_area',
       'lim_csn_inf', 'lim_zero_over_zero', 'lim_inf_sqrt', 'cont_param',
-      'exp_log_expr', 'explog_ineq', 'compound_interest'
+      'exp_log_expr', 'explog_ineq', 'compound_interest',
+      'geo_dist_3lines', 'geo_frustum_vol',
+      'prob_union', 'prob_exact_one',
+      'deriv_frac', 'deriv_accel'
     ];
     var pick = kind && types.indexOf(kind) !== -1 ? kind : types[randInt(0, types.length - 1)];
     var id = 'gen_' + pick + '_' + Date.now().toString(36) + randInt(10, 99);
+
+    if (pick === 'geo_dist_3lines') {
+      var hkPool = [
+        [3, 4, 2.4], [4, 3, 2.4], [6, 8, 4.8], [8, 6, 4.8],
+        [9, 12, 7.2], [12, 9, 7.2], [15, 20, 12], [20, 15, 12]
+      ];
+      var hk = hkPool[randInt(0, hkPool.length - 1)];
+      return {
+        id: id, chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, $SA = ' + hk[0] + '$ và khoảng cách từ $A$ đến $BC$ bằng $' + hk[1] + '$. Tính khoảng cách $d(A, (SBC))$ (dạng số thập phân).',
+        answer: hk[2], tolerance: 0.01,
+        hint: 'Áp dụng quy tắc 3 nét kẻ: $\\frac{1}{d^2} = \\frac{1}{h^2} + \\frac{1}{k^2} \\Rightarrow d = \\frac{h\\cdot k}{\\sqrt{h^2 + k^2}}$.',
+        trap: 'Nhớ nghịch đảo và khai căn; không lấy $d = h$ hay cộng $h + k$.',
+        explanation: '$d = \\frac{' + hk[0] + '\\cdot ' + hk[1] + '}{\\sqrt{' + hk[0] + '^2 + ' + hk[1] + '^2}} = ' + fmtVi(hk[2], 2) + '$.'
+      };
+    }
+    if (pick === 'geo_frustum_vol') {
+      var fb = randInt(1, 3);
+      var fa = fb + randInt(1, 3);
+      var fh = randInt(1, 3) * 3;
+      var fS1 = fa * fa;
+      var fS2 = fb * fb;
+      var fVol = (fh / 3) * (fS1 + fa * fb + fS2);
+      return {
+        id: id, chapterId: 'ch7', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Tính thể tích khối chóp cụt tứ giác đều có cạnh đáy lớn $a = ' + fa + '$, cạnh đáy nhỏ $b = ' + fb + '$ và chiều cao $h = ' + fh + '$.',
+        answer: fVol, tolerance: 0.01,
+        hint: 'Dùng $V = \\frac{1}{3}h(S + \\sqrt{S\\cdot S\'} + S\')$ với $S = ' + fS1 + ',\\; S\' = ' + fS2 + '$.',
+        trap: 'Đừng quên số hạng ở giữa $\\sqrt{S\\cdot S\'} = ' + (fa * fb) + '$.',
+        explanation: '$V = \\frac{1}{3}\\cdot ' + fh + '\\cdot (' + fS1 + ' + ' + (fa * fb) + ' + ' + fS2 + ') = ' + fVol + '$.'
+      };
+    }
+    if (pick === 'prob_union') {
+      var pA = randInt(3, 7) / 10;
+      var pB = randInt(3, 6) / 10;
+      var minAB = Math.max(1, Math.round((pA + pB - 0.9) * 10));
+      var maxAB = Math.max(minAB, Math.round((Math.min(pA, pB) - 0.1) * 10));
+      var pAB = randInt(minAB, maxAB) / 10;
+      var pUnion = roundNum(pA + pB - pAB, 2);
+      return {
+        id: id, chapterId: 'ch8', type: 'short_answer', difficulty: 'Thông hiểu', isGenerated: true,
+        stem: 'Cho hai biến cố $A, B$ có $P(A) = ' + fmtVi(pA, 1) + '$, $P(B) = ' + fmtVi(pB, 1) + '$ và $P(AB) = ' + fmtVi(pAB, 1) + '$. Tính $P(A \\cup B)$.',
+        answer: pUnion, tolerance: 0.005,
+        hint: 'Áp dụng công thức cộng tổng quát: $P(A \\cup B) = P(A) + P(B) - P(AB)$.',
+        trap: 'Không cộng thẳng $P(A) + P(B)$ mà quên trừ phần giao $P(AB)$.',
+        explanation: '$P(A \\cup B) = ' + fmtVi(pA, 1) + ' + ' + fmtVi(pB, 1) + ' - ' + fmtVi(pAB, 1) + ' = ' + fmtVi(pUnion, 2) + '$.'
+      };
+    }
+    if (pick === 'prob_exact_one') {
+      var e1 = randInt(2, 8) / 10;
+      var e2 = randInt(2, 8) / 10;
+      var eAns = roundNum(e1 * (1 - e2) + (1 - e1) * e2, 2);
+      return {
+        id: id, chapterId: 'ch8', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Hai xạ thủ độc lập có xác suất bắn trúng là $' + fmtVi(e1, 1) + '$ và $' + fmtVi(e2, 1) + '$. Tính xác suất có **đúng một** người bắn trúng.',
+        answer: eAns, tolerance: 0.005,
+        hint: 'Cộng 2 nhánh rời nhau: $p_1(1 - p_2) + (1 - p_1)p_2$.',
+        trap: 'Đừng chỉ tính một trường hợp mà quên cộng nhánh thứ hai!',
+        explanation: '$P = ' + fmtVi(e1, 1) + '\\cdot ' + fmtVi(1 - e2, 1) + ' + ' + fmtVi(1 - e1, 1) + '\\cdot ' + fmtVi(e2, 1) + ' = ' + fmtVi(eAns, 2) + '$.'
+      };
+    }
+    if (pick === 'deriv_frac') {
+      var dfX0 = randInt(0, 3);
+      var dfK = randInt(1, 2);
+      var dfSign = randInt(0, 1) === 0 ? 1 : -1;
+      var dfD = dfSign * dfK - dfX0;
+      var dfA = randInt(1, 4);
+      var dfB = randInt(-3, 4);
+      var dfDet = dfA * dfD - dfB;
+      if (dfDet === 0) { dfB -= 1; dfDet = dfA * dfD - dfB; }
+      if (dfK === 2) {
+        if (dfDet < 0) dfDet = -dfDet;
+        if (dfDet > 12) dfDet = 5;
+        dfB = dfA * dfD - dfDet;
+      }
+      var dfDenSq = dfK * dfK;
+      var dfAns = roundNum(dfDet / dfDenSq, 2);
+      var dfNumTex = fmtLin(dfA, 'x', dfB);
+      var dfDenTex = fmtLin(1, 'x', dfD);
+      return {
+        id: id, chapterId: 'ch9', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Cho hàm số $f(x) = \\frac{' + dfNumTex + '}{' + dfDenTex + '}$. Tính $f\'(' + dfX0 + ')$' + (dfK === 2 ? ' (dạng số thập phân)' : '') + '.',
+        answer: dfAns, tolerance: 0.005,
+        hint: 'Dùng công thức nhanh $\\left(\\frac{ax + b}{cx + d}\\right)\' = \\frac{ad - bc}{(cx + d)^2}$.',
+        trap: 'Cẩn thận dấu trừ ở tử $ad - bc = ' + dfA + '\\cdot (' + dfD + ') - (' + dfB + ') = ' + dfDet + '$.',
+        explanation: '$f\'(x) = \\frac{' + dfDet + '}{(' + dfDenTex + ')^2} \\Rightarrow f\'(' + dfX0 + ') = \\frac{' + dfDet + '}{' + dfDenSq + '} = ' + fmtVi(dfAns, 2) + '$.'
+      };
+    }
+    if (pick === 'deriv_accel') {
+      var daA = randInt(1, 3);
+      var daB = randInt(-4, 5);
+      var daC = randInt(1, 6);
+      var daT = randInt(1, 4);
+      var daS = (daA === 1 ? '' : daA) + 't^3' + (daB === 0 ? '' : (daB > 0 ? ' + ' + (daB === 1 ? '' : daB) + 't^2' : ' - ' + (daB === -1 ? '' : -daB) + 't^2')) + ' + ' + (daC === 1 ? '' : daC) + 't';
+      var daV = (3 * daA) + 't^2' + (daB === 0 ? '' : (daB > 0 ? ' + ' + (2 * daB) + 't' : ' - ' + (-2 * daB) + 't')) + ' + ' + daC;
+      var daAccTex = fmtLin(6 * daA, 't', 2 * daB);
+      var daAns = 6 * daA * daT + 2 * daB;
+      return {
+        id: id, chapterId: 'ch9', type: 'short_answer', difficulty: 'Vận dụng', isGenerated: true,
+        stem: 'Một chất điểm chuyển động có phương trình $s(t) = ' + daS + '$ ($s$: mét, $t$: giây). Tính gia tốc tức thời $a(' + daT + ')$ ($\\text{m/s}^2$).',
+        answer: daAns, tolerance: 0.01,
+        hint: 'Tính $v(t) = s\'(t)$, sau đó tính $a(t) = v\'(t) = s\'\'(t)$ rồi mới thay $t = ' + daT + '$.',
+        trap: 'Đừng thay $t = ' + daT + '$ vào vận tốc $v(t)$ khi đề hỏi **gia tốc**!',
+        explanation: '$v(t) = ' + daV + ' \\Rightarrow a(t) = ' + daAccTex + ' \\Rightarrow a(' + daT + ') = ' + daAns + '\\text{ m/s}^2$.'
+      };
+    }
 
     if (pick === 'lim_csn_inf') {
       var csnPool = [
@@ -1031,6 +1140,67 @@
     };
   }
 
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+    }
+    return copy;
+  }
+
+  function buildStandardExamFromData(chaptersData, preset) {
+    var presetMap = {
+      gk1: {
+        title: 'Đề ôn tập 45 phút Giữa kì I (Ch.I–III)',
+        minutes: 45,
+        chapters: ['ch1', 'ch2', 'ch3'],
+        mcq: 8, tf: 2, sa: 4
+      },
+      hk1: {
+        title: 'Đề ôn tập 45 phút Cuối kì I (Ch.I–V)',
+        minutes: 45,
+        chapters: ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'],
+        mcq: 8, tf: 2, sa: 4
+      },
+      gk2: {
+        title: 'Đề ôn tập 45 phút Giữa kì II (Ch.VI–VII)',
+        minutes: 45,
+        chapters: ['ch6', 'ch7'],
+        mcq: 8, tf: 2, sa: 4
+      },
+      hk2: {
+        title: 'Đề ôn tập 45 phút Cuối kì II (Ch.VI–IX)',
+        minutes: 45,
+        chapters: ['ch6', 'ch7', 'ch8', 'ch9'],
+        mcq: 8, tf: 2, sa: 4
+      },
+      full90: {
+        title: 'Đề thi thử tổng hợp 90 phút (Chuẩn 2025)',
+        minutes: 90,
+        chapters: null,
+        mcq: 12, tf: 4, sa: 6
+      }
+    };
+    var cfg = presetMap[preset] || presetMap.full90;
+    var pool = [];
+    for (var i = 0; i < (chaptersData || []).length; i++) {
+      var ch = chaptersData[i];
+      if (cfg.chapters && cfg.chapters.indexOf(ch.id) === -1) continue;
+      for (var j = 0; j < ch.questions.length; j++) {
+        pool.push(Object.assign({}, ch.questions[j], { chapterId: ch.id, semester: ch.semester }));
+      }
+    }
+    var mcqs = shuffle(pool.filter(function (q) { return q.type === 'mcq'; }));
+    var tfs = shuffle(pool.filter(function (q) { return q.type === 'true_false'; }));
+    var sas = shuffle(pool.filter(function (q) { return q.type === 'short_answer'; }));
+    return {
+      title: cfg.title,
+      minutes: cfg.minutes,
+      questions: mcqs.slice(0, cfg.mcq).concat(tfs.slice(0, cfg.tf)).concat(sas.slice(0, cfg.sa))
+    };
+  }
+
   /* Export pure helpers early so Vitest can import/verify without DOM */
   global.MATH11_TEST_HOOKS = {
     STORAGE_PREFIX: STORAGE_PREFIX,
@@ -1044,6 +1214,7 @@
     convertAngle: convertAngle,
     computeFaceNormal: computeFaceNormal,
     generateParametricQuestion: generateParametricQuestion,
+    buildStandardExamFromData: buildStandardExamFromData,
     renderRichInline: renderRichInline,
     evalTangentFn: evalTangentFn
   };
@@ -1192,7 +1363,7 @@
     practiceChapter: 'all',
     practiceType: 'all',    // all | mcq | true_false | short_answer | essay | generated
     practiceMode: 'chunk',  // chunk | mistakes | generated
-    practiceGenCh: 'all',   // all | ch3 | ch4 | ch5 | ch6 | other
+    practiceGenCh: 'all',   // all | ch12 | ch3 | ch4 | ch5 | ch6 | ch7 | ch8 | ch9
     practiceChunkIdx: 0,
     practiceList: [],
     practiceAnswers: {},    // qId -> value
@@ -1716,8 +1887,8 @@
         /* Full-year Syllabus (9 chapters · 33 lessons) */
         '<section class="stack-sm">' +
           '<div class="row-between">' +
-            '<h2 class="section-title">Chương trình cả năm (9 chương · 33 bài)</h2>' +
-            '<button type="button" class="btn btn-subtle btn-sm" id="btn-view-all-lessons" style="color:var(--accent-ch1);">Xem 33 bài</button>' +
+            '<h2 class="section-title">Chương trình cả năm (' + chapters.length + ' chương · ' + getAllLessons().length + ' bài)</h2>' +
+            '<button type="button" class="btn btn-subtle btn-sm" id="btn-view-all-lessons" style="color:var(--accent-ch1);">Xem ' + getAllLessons().length + ' bài</button>' +
           '</div>' +
           '<div class="syllabus-grid">' +
             chapters.map(function (ch) {
@@ -1878,21 +2049,45 @@
             generateParametricQuestion('explog_ineq'),
             generateParametricQuestion('compound_interest')
           ];
-        } else if (state.practiceGenCh === 'other') {
+        } else if (state.practiceGenCh === 'ch7') {
           state.practiceList = [
-            generateParametricQuestion('csc_un'),
-            generateParametricQuestion('csn_un'),
+            generateParametricQuestion('geo_dist_3lines'),
+            generateParametricQuestion('pyr_vol'),
+            generateParametricQuestion('geo_frustum_vol'),
+            generateParametricQuestion('geo_dist_3lines'),
+            generateParametricQuestion('geo_frustum_vol')
+          ];
+        } else if (state.practiceGenCh === 'ch8') {
+          state.practiceList = [
             generateParametricQuestion('prob_both'),
             generateParametricQuestion('prob_atleast'),
-            generateParametricQuestion('deriv_at')
+            generateParametricQuestion('prob_union'),
+            generateParametricQuestion('prob_exact_one'),
+            generateParametricQuestion('prob_union')
+          ];
+        } else if (state.practiceGenCh === 'ch9') {
+          state.practiceList = [
+            generateParametricQuestion('deriv_at'),
+            generateParametricQuestion('deriv_frac'),
+            generateParametricQuestion('deriv_accel'),
+            generateParametricQuestion('deriv_frac'),
+            generateParametricQuestion('deriv_accel')
+          ];
+        } else if (state.practiceGenCh === 'ch12' || state.practiceGenCh === 'other') {
+          state.practiceList = [
+            generateParametricQuestion('csc_un'),
+            generateParametricQuestion('csc_sn'),
+            generateParametricQuestion('csn_un'),
+            generateParametricQuestion('csc_un'),
+            generateParametricQuestion('csn_un')
           ];
         } else {
           state.practiceList = [
-            generateParametricQuestion('lim_inf_sqrt'),
-            generateParametricQuestion('cont_param'),
-            generateParametricQuestion('compound_interest'),
             generateParametricQuestion('stats_median'),
-            generateParametricQuestion('geo_section_area')
+            generateParametricQuestion('lim_inf_sqrt'),
+            generateParametricQuestion('compound_interest'),
+            generateParametricQuestion('geo_frustum_vol'),
+            generateParametricQuestion('deriv_frac')
           ];
         }
       }
@@ -2069,12 +2264,15 @@
             ? '<div class="card stack-xs" style="padding:0.875rem;">' +
                 '<div class="row-wrap">' +
                   '<select id="practice-gen-ch" class="select" style="flex:1; min-width:170px;">' +
-                    '<option value="all"' + (state.practiceGenCh === 'all' ? ' selected' : '') + '>Trộn nhiều chương (Ch.III–VI)</option>' +
+                    '<option value="all"' + (state.practiceGenCh === 'all' ? ' selected' : '') + '>Trộn cả năm (9 chương)</option>' +
+                    '<option value="ch12"' + (state.practiceGenCh === 'ch12' ? ' selected' : '') + '>Chương I–II · Dãy số, CSC &amp; CSN</option>' +
                     '<option value="ch3"' + (state.practiceGenCh === 'ch3' ? ' selected' : '') + '>Chương III · Thống kê ghép nhóm</option>' +
                     '<option value="ch4"' + (state.practiceGenCh === 'ch4' ? ' selected' : '') + '>Chương IV · Quan hệ song song</option>' +
                     '<option value="ch5"' + (state.practiceGenCh === 'ch5' ? ' selected' : '') + '>Chương V · Giới hạn &amp; Hàm số liên tục</option>' +
                     '<option value="ch6"' + (state.practiceGenCh === 'ch6' ? ' selected' : '') + '>Chương VI · Hàm số mũ &amp; Lôgarit</option>' +
-                    '<option value="other"' + (state.practiceGenCh === 'other' ? ' selected' : '') + '>Các chương khác (CSC, Xác suất, Đạo hàm)</option>' +
+                    '<option value="ch7"' + (state.practiceGenCh === 'ch7' ? ' selected' : '') + '>Chương VII · Quan hệ vuông góc &amp; Thể tích</option>' +
+                    '<option value="ch8"' + (state.practiceGenCh === 'ch8' ? ' selected' : '') + '>Chương VIII · Quy tắc tính xác suất</option>' +
+                    '<option value="ch9"' + (state.practiceGenCh === 'ch9' ? ' selected' : '') + '>Chương IX · Đạo hàm &amp; Gia tốc</option>' +
                   '</select>' +
                   '<button type="button" class="btn btn-primary btn-sm" id="btn-regen-practice">' + icon('refresh', 16) + '<span>Sinh cụm 5 câu mới</span></button>' +
                 '</div>' +
@@ -2109,17 +2307,8 @@
   }
 
   /* =========================================================
-     VIEW 4: THI (90p chuẩn 2025 · 45p HK I/II · Tự tạo đề)
+     VIEW 4: THI (90p chuẩn 2025 · 45p GK1/CK1/GK2/CK2 · Tự tạo đề)
      ========================================================= */
-  function shuffle(arr) {
-    var copy = arr.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
-    }
-    return copy;
-  }
-
   function stopExamTimer() {
     if (state.examTimerId) {
       clearInterval(state.examTimerId);
@@ -2167,29 +2356,7 @@
   }
 
   function buildStandardExam(preset) {
-    var all = getAllQuestions();
-    var pool = preset === 'hk1'
-      ? all.filter(function (q) { return q.semester === 'HK I'; })
-      : preset === 'hk2'
-        ? all.filter(function (q) { return q.semester === 'HK II'; })
-        : all;
-
-    var mcqs = shuffle(pool.filter(function (q) { return q.type === 'mcq'; }));
-    var tfs = shuffle(pool.filter(function (q) { return q.type === 'true_false'; }));
-    var sas = shuffle(pool.filter(function (q) { return q.type === 'short_answer'; }));
-
-    if (preset === 'full90') {
-      return {
-        title: 'Đề thi thử tổng hợp 90 phút (Chuẩn 2025)',
-        minutes: 90,
-        questions: mcqs.slice(0, 12).concat(tfs.slice(0, 4)).concat(sas.slice(0, 6))
-      };
-    }
-    return {
-      title: preset === 'hk1' ? 'Đề ôn tập 45 phút Học kì I (Ch.I–V)' : 'Đề ôn tập 45 phút Học kì II (Ch.VI–IX)',
-      minutes: 45,
-      questions: mcqs.slice(0, 8).concat(tfs.slice(0, 2)).concat(sas.slice(0, 4))
-    };
+    return buildStandardExamFromData(getAllChapters(), preset);
   }
 
   function submitExam() {
@@ -2278,16 +2445,28 @@
 
           '<div class="bento-grid">' +
             '<div class="card stack-xs">' +
-              '<span class="badge">HK I · 45 phút</span>' +
-              '<strong>Đề ôn tập Chương I–V</strong>' +
+              '<span class="badge">Giữa kì I · 45p</span>' +
+              '<strong>Chương I–III</strong>' +
               '<span class="text-xs text-muted">8 MCQ + 2 Đ/S + 4 TLN</span>' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="btn-start-hk1" style="margin-top:6px;">Làm đề HK I</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-start-gk1" style="margin-top:6px;">Làm đề GK I</button>' +
             '</div>' +
             '<div class="card stack-xs">' +
-              '<span class="badge">HK II · 45 phút</span>' +
-              '<strong>Đề ôn tập Chương VI–IX</strong>' +
+              '<span class="badge">Cuối kì I · 45p</span>' +
+              '<strong>Chương I–V</strong>' +
               '<span class="text-xs text-muted">8 MCQ + 2 Đ/S + 4 TLN</span>' +
-              '<button type="button" class="btn btn-secondary btn-sm" id="btn-start-hk2" style="margin-top:6px;">Làm đề HK II</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-start-hk1" style="margin-top:6px;">Làm đề CK I</button>' +
+            '</div>' +
+            '<div class="card stack-xs">' +
+              '<span class="badge">Giữa kì II · 45p</span>' +
+              '<strong>Chương VI–VII</strong>' +
+              '<span class="text-xs text-muted">8 MCQ + 2 Đ/S + 4 TLN</span>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-start-gk2" style="margin-top:6px;">Làm đề GK II</button>' +
+            '</div>' +
+            '<div class="card stack-xs">' +
+              '<span class="badge">Cuối kì II · 45p</span>' +
+              '<strong>Chương VI–IX</strong>' +
+              '<span class="text-xs text-muted">8 MCQ + 2 Đ/S + 4 TLN</span>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-start-hk2" style="margin-top:6px;">Làm đề CK II</button>' +
             '</div>' +
           '</div>' +
 
@@ -2720,10 +2899,10 @@
         '<div class="card stack-sm">' +
           '<span class="badge badge-warn" style="align-self:flex-start;">' + escapeHtml(q.chapterLabel) + '</span>' +
           '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
-          '<div class="text-body" style="font-weight:600;">' + q.prompt + '</div>' +
+          '<div class="text-body" style="font-weight:600;">' + renderRichInline(q.prompt) + '</div>' +
           '<div class="stack-xs">' +
             q.options.map(function (opt, i) {
-              return '<button type="button" class="option-btn" data-dg-opt="' + i + '"><span class="option-key">' + ['A', 'B', 'C', 'D'][i] + '</span><span>' + opt + '</span></button>';
+              return '<button type="button" class="option-btn" data-dg-opt="' + i + '"><span class="option-key">' + ['A', 'B', 'C', 'D'][i] + '</span><span>' + renderRichInline(opt) + '</span></button>';
             }).join('') +
           '</div>' +
           '<div class="row-between" style="border-top:1px solid var(--border-subtle); padding-top:0.75rem;">' +
@@ -3901,7 +4080,7 @@
     var ql3 = document.getElementById('btn-quick-lab3d');
     if (ql3) ql3.addEventListener('click', function () { state.learnSubTab = 'solid3d'; navigate('learn', null); });
     var viewAll = document.getElementById('btn-view-all-lessons');
-    if (viewAll) viewAll.addEventListener('click', function () { state.learnSubTab = 'lessons'; state.learnChapter = 'all'; navigate('learn', null); });
+    if (viewAll) viewAll.addEventListener('click', function () { state.learnSubTab = 'lessons'; state.learnChapter = 'all'; state.learnQuery = ''; navigate('learn', null); });
     main.querySelectorAll('[data-open-chapter]').forEach(function (b) {
       b.addEventListener('click', function () {
         var chId = b.getAttribute('data-open-chapter');
@@ -4220,8 +4399,12 @@
     // Exam bindings
     var b90 = document.getElementById('btn-start-full90');
     if (b90) b90.addEventListener('click', function () { var d = buildStandardExam('full90'); startExamSession(d.title, d.minutes, d.questions); });
+    var bg1 = document.getElementById('btn-start-gk1');
+    if (bg1) bg1.addEventListener('click', function () { var d = buildStandardExam('gk1'); startExamSession(d.title, d.minutes, d.questions); });
     var bh1 = document.getElementById('btn-start-hk1');
     if (bh1) bh1.addEventListener('click', function () { var d = buildStandardExam('hk1'); startExamSession(d.title, d.minutes, d.questions); });
+    var bg2 = document.getElementById('btn-start-gk2');
+    if (bg2) bg2.addEventListener('click', function () { var d = buildStandardExam('gk2'); startExamSession(d.title, d.minutes, d.questions); });
     var bh2 = document.getElementById('btn-start-hk2');
     if (bh2) bh2.addEventListener('click', function () { var d = buildStandardExam('hk2'); startExamSession(d.title, d.minutes, d.questions); });
     var bc = document.getElementById('btn-start-custom');
@@ -4360,7 +4543,7 @@
       render();
     });
     var dgL = document.getElementById('btn-diag-learn');
-    if (dgL) dgL.addEventListener('click', function () { state.learnSubTab = 'lessons'; navigate('learn', null); });
+    if (dgL) dgL.addEventListener('click', function () { state.learnSubTab = 'lessons'; state.learnChapter = 'all'; state.learnQuery = ''; navigate('learn', null); });
     var dgR = document.getElementById('btn-diag-retry');
     if (dgR) dgR.addEventListener('click', function () { state.diagIdx = 0; state.diagAnswers = {}; state.diagDone = false; render(); });
 

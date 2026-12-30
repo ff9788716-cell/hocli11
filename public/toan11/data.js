@@ -1,7 +1,7 @@
 /* =========================================================
    Toán 11 · Kết nối tri thức với cuộc sống (GDPT 2018)
-   Cơ sở dữ liệu chuẩn: 9 chương · 33 bài (Bài 1 → Bài 33)
-   Chương III–VI đã nạp đầy đủ 100% chi tiết + bảng HTML + bài thực tế
+   Cơ sở dữ liệu trọn bộ: 9 chương · 33 bài (Bài 1 → Bài 33)
+   Chương III–IX đã nạp đầy đủ 100% chi tiết + bảng HTML + 3D/2D links
    18 Câu Kiểm tra nền tảng · Bí kíp Casio fx-580VN X / 880BTG
    Lưu ý: Mọi lệnh LaTeX trong chuỗi JS đều escape 2 dấu \\
    ========================================================= */
@@ -1577,113 +1577,170 @@
       semester: 'HK II',
       title: 'Quan hệ vuông góc trong không gian',
       category: 'Hình học & Đo lường',
-      subtitle: 'Vuông góc, góc đường-mặt, nhị diện, khoảng cách và thể tích khối chóp/lăng trụ',
+      subtitle: 'Góc 2 đường, góc đường-mặt, nhị diện, khoảng cách 3 nét kẻ và thể tích 4 khối',
       lessons: [
         {
           id: 'ch7_l22',
           lessonNumber: 22,
           title: 'Bài 22: Hai đường thẳng vuông góc',
           theoryHtml:
-            '<p>Góc giữa hai đường thẳng $a, b$ trong không gian luôn thỏa mãn $0^\\circ \\le (a, b) \\le 90^\\circ$.</p>' +
-            '<p>Muốn tính $(a, b)$, lấy điểm $O$ bất kì, kẻ $a\' \\parallel a, b\' \\parallel b$ cùng qua $O$; khi đó $(a, b) = (a\', b\')$. Nếu góc nhọn/vuông thì lấy chính nó; nếu góc tù thì lấy $180^\\circ$ trừ đi.</p>',
+            '<p><strong>Vectơ chỉ phương &amp; góc giữa hai đường thẳng:</strong> Góc giữa hai đường thẳng $a, b$ bất kì trong không gian (kể cả chéo nhau) luôn thỏa mãn:</p>' +
+            '<div class="formula-block">$$0^\\circ \\le (a, b) \\le 90^\\circ,\\qquad \\cos(a, b) = \\frac{|\\vec{u}_a \\cdot \\vec{u}_b|}{|\\vec{u}_a|\\cdot|\\vec{u}_b|}$$</div>' +
+            '<p>Hai đường thẳng $a, b$ gọi là <strong>vuông góc</strong> ($a \\perp b$) nếu $(a, b) = 90^\\circ \\Leftrightarrow \\vec{u}_a \\cdot \\vec{u}_b = 0$. Hai đường vuông góc có thể cắt nhau hoặc chéo nhau.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Định lí cô-sin trong tam giác phụ thường dùng khi góc không vuông.</li>' +
+              '<li><strong>Tính góc $(a, b)$ bằng tịnh tiến:</strong> Chọn điểm $O$ thuận lợi (thường là đỉnh hoặc trung điểm), dựng $a\' \\parallel a, b\' \\parallel b$ qua $O$ rồi tính góc trong tam giác chứa $(a\', b\')$ bằng định lí cô-sin. Nếu $\\cos\\alpha < 0$ (góc tù) thì lấy $180^\\circ - \\alpha$.</li>' +
+              '<li><strong>Tính góc bằng tích vô hướng:</strong> Biểu diễn $\\vec{u}_a, \\vec{u}_b$ qua 3 vectơ không đồng phẳng có độ dài và góc đã biết, rồi lấy trị tuyệt đối ở tử số.</li>' +
+              '<li><strong>Chứng minh $a \\perp b$:</strong> Dùng tính chất đường trung bình song song, hoặc chứng minh $a$ vuông góc với mặt phẳng chứa $b$ (Bài 23).</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Gặp góc tù $\\cos\\alpha < 0$, góc giữa 2 đường thẳng là $\\arccos|\\cos\\alpha| \\le 90^\\circ$.</p>',
-          trap: 'Bẫy mất điểm: kết luận góc giữa hai đường thẳng là góc tù (VD $120^\\circ$)! Góc giữa 2 đường thẳng <strong>luôn $\\le 90^\\circ$</strong>.'
+            '<p>Nếu định lí cô-sin cho kết quả âm (VD $\\cos\\alpha = -0{,}5$), trên Casio bấm <kbd>SHIFT</kbd> <kbd>cos</kbd> (<code>Abs(-0.5)</code>) để ra thẳng góc nhọn $60^\\circ \\le 90^\\circ$.</p>',
+          trap: 'Bẫy mất điểm kinh điển: kết luận góc giữa hai đường thẳng là góc tù (VD $120^\\circ$)! Góc giữa hai đường thẳng trong không gian <strong>luôn thỏa $0^\\circ \\le (a, b) \\le 90^\\circ$</strong>.',
+          labLink: { tab: 'solid3d', mode: 'angle', label: 'Mở 3D: Quan sát các cạnh vuông góc' }
         },
         {
           id: 'ch7_l23',
           lessonNumber: 23,
           title: 'Bài 23: Đường thẳng vuông góc với mặt phẳng',
           theoryHtml:
-            '<p><strong>Định lí dấu hiệu:</strong> Nếu $d$ vuông góc với <strong>hai đường thẳng cắt nhau</strong> $a, b$ cùng nằm trong $(P)$ thì $d \\perp (P)$.</p>' +
-            '<p><strong>Định lí ba đường vuông góc:</strong> Cho $a \\subset (P)$, $b \\not\\subset (P)$ có hình chiếu $b\'$ trên $(P)$: $a \\perp b \\Leftrightarrow a \\perp b\'$.</p>',
+            '<p><strong>Định nghĩa:</strong> $d \\perp (\\alpha)$ khi và chỉ khi $d$ vuông góc với <strong>mọi</strong> đường thẳng nằm trong $(\\alpha)$.</p>' +
+            '<div class="formula-block">$$\\text{Dấu hiệu: } \\begin{cases} d \\perp a,\\; d \\perp b \\\\ a, b \\subset (\\alpha),\\; a \\cap b = \\{I\\} \\end{cases} \\implies d \\perp (\\alpha)$$</div>' +
+            '<p><strong>Liên hệ giữa song song và vuông góc:</strong> (1) Nếu $a \\parallel b$ và $a \\perp (\\alpha)$ thì $b \\perp (\\alpha)$; (2) Nếu $a \\perp (\\alpha)$ và $b \\perp (\\alpha)$ thì $a \\parallel b$ (hoặc trùng); (3) Nếu $(\\alpha) \\parallel (\\beta)$ và $d \\perp (\\alpha)$ thì $d \\perp (\\beta)$.</p>' +
+            '<p><strong>Định lí ba đường vuông góc:</strong> Cho đường thẳng $a \\subset (\\alpha)$ và đường thẳng $b \\not\\subset (\\alpha)$ có hình chiếu vuông góc $b\'$ lên $(\\alpha)$:</p>' +
+            '<div class="formula-block">$$a \\perp b \\iff a \\perp b\'$$</div>',
           methodsHtml:
             '<ul>' +
-            '<li>Để chứng minh $d \\perp c$, thường chứng minh $d \\perp (P)$ chứa $c$.</li>' +
+              '<li><strong>Chứng minh $d \\perp c$:</strong> Chọn mặt phẳng $(\\alpha) \\supset c$ sao cho dễ chứng minh $d \\perp (\\alpha)$ (tìm 2 đường cắt nhau $a, b \\subset (\\alpha)$ cùng vuông góc $d$).</li>' +
+              '<li><strong>Xác định chân đường cao hình chóp:</strong> Nếu các cạnh bên bằng nhau ($SA = SB = SC$) thì chân đường cao trùng tâm đường tròn ngoại tiếp đáy; nếu là hình chóp đều thì trùng tâm đáy.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Mở <strong>Phòng Hình 3D</strong> và bật công tắc <em>Đường cao &amp; góc vuông</em> để quan sát trực quan $SA \\perp (ABCD)$ và $SO \\perp (ABCD)$.</p>',
-          trap: 'Chỉ chứng minh $d$ vuông góc 1 đường trong $(P)$ là không đủ; bắt buộc phải là <strong>2 đường thẳng cắt nhau</strong>.',
-          labLink: { tab: 'solid3d', mode: 'angle', label: 'Mở mô hình 3D Góc & đường cao' }
+            '<p>Mở <strong>Phòng Hình 3D</strong> và bật công tắc <em>Đường cao &amp; góc vuông</em> trên khối $S.ABCD$ ($SA \\perp$ đáy) và chóp đều ($SO \\perp$ đáy) để thấy kí hiệu vuông góc ở chân đường cao.</p>',
+          trap: 'Lỗi mất điểm tự luận: chỉ chứng minh $d$ vuông góc 1 đường (hoặc 2 đường song song) trong $(\\alpha)$ đã kết luận $d \\perp (\\alpha)$. Bắt buộc phải là <strong>2 đường thẳng cắt nhau</strong>!',
+          labLink: { tab: 'solid3d', mode: 'angle', label: 'Mở 3D: Đường cao vuông góc đáy' }
         },
         {
           id: 'ch7_l24',
           lessonNumber: 24,
           title: 'Bài 24: Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng',
           theoryHtml:
-            '<p>Nếu $d$ không vuông góc với $(P)$, góc giữa $d$ và $(P)$ là góc giữa $d$ và hình chiếu vuông góc $d\'$ của nó lên $(P)$: $0^\\circ \\le (d, (P)) \\le 90^\\circ$.</p>' +
-            '<div class="formula-block">$$\\sin(d, (P)) = \\frac{h}{l},\\qquad \\tan(d, (P)) = \\frac{h}{r}$$</div>',
+            '<p>Phép chiếu vuông góc lên mặt phẳng $(P)$ là trường hợp đặc biệt của phép chiếu song song khi phương chiếu vuông góc với $(P)$.</p>' +
+            '<p><strong>Góc $\\varphi$ giữa đường thẳng $d$ và mặt phẳng $(P)$:</strong> Nếu $d \\perp (P)$ thì $\\varphi = 90^\\circ$; nếu $d \\subset (P)$ hoặc $d \\parallel (P)$ thì $\\varphi = 0^\\circ$; trường hợp đường xiên, $\\varphi = (d, d\')$ với $d\'$ là hình chiếu vuông góc của $d$ lên $(P)$.</p>' +
+            '<div class="formula-block">$$0^\\circ \\le \\varphi \\le 90^\\circ,\\qquad \\sin\\varphi = \\frac{h}{l},\\qquad \\tan\\varphi = \\frac{h}{r}$$</div>' +
+            '<p><em>(Trong đó $h = SH$ là đường cao, $l = SA$ là độ dài đường xiên, $r = HA$ là hình chiếu của $SA$ trên đáy.)</em></p>',
           methodsHtml:
             '<ul>' +
-            '<li>Tìm giao điểm $A = d \\cap (P)$.</li>' +
-            '<li>Chọn $S \\in d$, hạ đường cao $SH \\perp (P)$ tại $H$.</li>' +
-            '<li>Góc cần tìm chính là $\\widehat{SAH}$ trong tam giác vuông $SHA$!</li>' +
+              '<li><strong>Quy trình 3 bước xác định góc $(SA, (P))$:</strong>' +
+                '<ol>' +
+                  '<li>Tìm giao điểm $A = SA \\cap (P)$ (điểm chạm đáy).</li>' +
+                  '<li>Từ điểm $S$ còn lại, xác định chân đường cao $H$ sao cho $SH \\perp (P)$ (nối $HA$ làm hình chiếu).</li>' +
+                  '<li>Kết luận góc $\\varphi = \\widehat{SAH}$ trong tam giác vuông $SHA$ (vuông tại $H$).</li>' +
+                '</ol>' +
+              '</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Dùng <strong>Mô hình 3</strong> trong Phòng 3D để xem từng bước dựng tam giác vuông $SAH$.</p>',
-          trap: 'Nhầm lẫn giữa góc $\\widehat{SAH}$ (góc với đáy) và $\\widehat{ASH}$ (phụ với góc cần tìm).',
-          labLink: { tab: 'solid3d', mode: 'angle', label: 'Xem dựng góc cạnh bên – đáy' }
+            '<p>Mở <strong>Phòng Hình 3D → Mô hình 3 (Góc đường – mặt)</strong> để xem từng bước dựng tam giác vuông tô sáng $SAH$.</p>',
+          trap: 'Hay chọn nhầm góc đỉnh $\\widehat{ASH}$ (góc phụ với $\\varphi$) thay vì góc chân đường xiên $\\widehat{SAH}$! Luôn đọc đúng đỉnh ở giữa là **giao điểm chạm đáy $A$**.',
+          labLink: { tab: 'solid3d', mode: 'angle', label: 'Mở 3D: Dựng góc đường – mặt' }
         },
         {
           id: 'ch7_l25',
           lessonNumber: 25,
           title: 'Bài 25: Hai mặt phẳng vuông góc',
           theoryHtml:
-            '<p><strong>Dấu hiệu:</strong> $(P) \\perp (Q) \\Leftrightarrow$ $(P)$ chứa một đường thẳng $a$ vuông góc với $(Q)$.</p>' +
-            '<p><strong>Góc phẳng nhị diện $[P, d, Q]$:</strong> Chọn $O \\in d$, kẻ $Ox \\subset (P), Oy \\subset (Q)$ cùng vuông góc với giao tuyến $d$; góc đó là $\\widehat{xOy} \\in [0^\\circ; 180^\\circ]$ (còn góc giữa 2 mặt phẳng luôn $\\le 90^\\circ$).</p>',
+            '<p><strong>Phân biệt Góc nhị diện và Góc giữa hai mặt phẳng:</strong></p>' +
+            '<ul>' +
+              '<li><strong>Góc phẳng nhị diện $[P, d, Q]$:</strong> Lấy $O \\in d$, kẻ $Ox \\subset (P), Oy \\subset (Q)$ cùng vuông góc với giao tuyến $d$ $\\Rightarrow \\alpha = \\widehat{xOy}$ thỏa <strong>$0^\\circ \\le \\alpha \\le 180^\\circ$</strong> (có thể tù!).</li>' +
+              '<li><strong>Góc giữa hai mặt phẳng $((P), (Q))$:</strong> Luôn thỏa <strong>$0^\\circ \\le ((P), (Q)) \\le 90^\\circ$</strong> (nếu nhị diện tù thì lấy $180^\\circ - \\alpha$).</li>' +
+            '</ul>' +
+            '<p><strong>Điều kiện &amp; 2 hệ quả tìm chân đường cao hình chóp:</strong></p>' +
+            '<div class="formula-block">$$(P) \\perp (Q) \\iff \\exists a \\subset (P): a \\perp (Q),\\qquad \\begin{cases} (P) \\perp (R),\\; (Q) \\perp (R) \\\\ (P) \\cap (Q) = d \\end{cases} \\implies d \\perp (R)$$</div>' +
+            '<p>Nếu hai mặt phẳng $(P) \\perp (Q)$ theo giao tuyến $d$, mọi đường nằm trong $(P)$ vuông góc với $d$ đều vuông góc với $(Q)$ (dùng khi mặt bên $(SAB) \\perp$ đáy).</p>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Khối hình chuẩn</th><th>Đặc điểm đường cao &amp; mặt</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td class="row-head">Lăng trụ đứng</td><td>Cạnh bên $\\perp$ đáy; các mặt bên là hình chữ nhật</td></tr>' +
+                '<tr><td class="row-head">Lăng trụ đều</td><td>Lăng trụ đứng có đáy là <strong>đa giác đều</strong></td></tr>' +
+                '<tr><td class="row-head">Hình hộp chữ nhật</td><td>6 mặt đều là hình chữ nhật; $d = \\sqrt{a^2+b^2+c^2}$</td></tr>' +
+                '<tr><td class="row-head">Hình lập phương</td><td>6 mặt là hình vuông cạnh $a$; $d = a\\sqrt{3}$</td></tr>' +
+                '<tr><td class="row-head">Hình chóp đều</td><td>Đáy đa giác đều; chân đường cao trùng tâm đáy $O$</td></tr>' +
+                '<tr><td class="row-head">Hình chóp cụt đều</td><td>2 đáy đa giác đều song song; mặt bên là hình thang cân</td></tr>' +
+              '</tbody>' +
+            '</table></div>',
           methodsHtml:
             '<ul>' +
-            '<li>Nếu $(P) \\perp (Q)$ theo giao tuyến $d$ thì mọi đường thẳng nằm trong $(P)$ vuông góc với $d$ đều vuông góc với $(Q)$.</li>' +
+              '<li><strong>Dựng góc nhị diện $[S, CD, O]$:</strong> (B1) Xác định giao tuyến $CD$; (B2) Từ chân đường cao $O$, kẻ $OE \\perp CD$; (B3) Nối $SE$ ($SE \\perp CD$ theo định lí 3 đường vuông góc). Góc cần tìm là $\\widehat{SEO}$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Xem <strong>Mô hình 4 (Nhị diện)</strong> trong Phòng 3D để hiểu trực quan 2 tia vuông góc giao tuyến.</p>',
-          trap: 'Hai tia tạo góc giữa 2 mặt phẳng phải <strong>cùng vuông góc với giao tuyến tại cùng một điểm</strong>.',
-          labLink: { tab: 'solid3d', mode: 'dihedral', label: 'Xem mô hình 3D Nhị diện' }
+            '<p>Mở <strong>Phòng Hình 3D → Mô hình 4 (Góc phẳng nhị diện)</strong> để xoay khối chóp đều và xem trực quan hai tia $EO, ES$ cùng vuông góc giao tuyến $CD$.</p>',
+          trap: 'Hay đánh đồng góc nhị diện $[P, d, Q]$ (có thể từ $90^\\circ$ đến $180^\\circ$) với góc giữa hai mặt phẳng (luôn $\\le 90^\\circ$)!',
+          labLink: { tab: 'solid3d', mode: 'dihedral', label: 'Mở 3D: Góc phẳng nhị diện' }
         },
         {
           id: 'ch7_l26',
           lessonNumber: 26,
           title: 'Bài 26: Khoảng cách',
           theoryHtml:
-            '<p>Bài toán gốc: tìm khoảng cách $d$ từ chân đường cao $H$ đến mặt bên $(SBC)$ (với $SH = h \\perp (ABC)$).</p>' +
+            '<p><strong>1. Khoảng cách từ chân đường cao $H$ đến mặt bên $(SBC)$ (Quy tắc 3 nét kẻ):</strong> Với $SH = h \\perp (ABC)$ và $HE = k \\perp BC$ ($E \\in BC$), kẻ $HF \\perp SE$ thì $d = HF = d(H, (SBC))$:</p>' +
             '<div class="formula-block">$$\\frac{1}{d^2} = \\frac{1}{h^2} + \\frac{1}{k^2} \\implies d = \\frac{h\\cdot k}{\\sqrt{h^2 + k^2}}$$</div>' +
-            '<p>Trong đó $k = HE$ là khoảng cách từ $H$ đến cạnh đáy $BC$, và $d = HF \\perp SE$.</p>',
+            '<p><strong>2. Công thức chuyển điểm (đưa điểm lạ $M$ về chân đường cao $H$):</strong></p>' +
+            '<ul>' +
+              '<li>Nếu $MH \\parallel (P)$ thì $d(M, (P)) = d(H, (P))$.</li>' +
+              '<li>Nếu $MH$ cắt $(P)$ tại $I$ thì: $\\frac{d(M, (P))}{d(H, (P))} = \\frac{MI}{HI}$.</li>' +
+            '</ul>' +
+            '<p><strong>3. Khoảng cách giữa hai đường thẳng chéo nhau $a, b$:</strong></p>' +
+            '<ul>' +
+              '<li><strong>Cách 1 (đoạn vuông góc chung):</strong> Tìm đoạn $MN$ sao cho $M \\in a, N \\in b$ và $MN \\perp a, MN \\perp b \\Rightarrow d(a, b) = MN$.</li>' +
+              '<li><strong>Cách 2 (mặt phẳng song song):</strong> Dựng mp $(P)$ chứa $b$ và song song với $a$, khi đó $d(a, b) = d(a, (P)) = d(A, (P))$ với $A \\in a$ bất kì.</li>' +
+            '</ul>',
           methodsHtml:
             '<ul>' +
-            '<li><strong>Quy tắc 3 nét kẻ:</strong> (1) Kẻ $HE \\perp BC$ tại đáy; (2) Nối $SE$; (3) Kẻ $HF \\perp SE$ thì $HF = d(H, (SBC))$.</li>' +
-            '<li>Nếu cần tìm khoảng cách từ điểm khác $M$, dùng tỉ số giao điểm của $MH$ với mặt phẳng $(SBC)$.</li>' +
+              '<li><strong>Thứ tự giải bài khoảng cách:</strong> (1) Xác định chân đường cao $H$; (2) Kiểm tra điểm cần tính có phải $H$ không — nếu không thì dùng tỉ số chuyển điểm về $H$; (3) Thực hiện 3 nét kẻ $HE \\perp BC \\to$ nối $SE \\to HF \\perp SE$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Mở <strong>Mô hình 5 (Khoảng cách 3 nét kẻ)</strong> trong Phòng 3D để xoay và nhớ ngay vị trí $H, E, F$.</p>',
-          trap: 'Kẻ thẳng từ $H$ vào trung điểm $BC$ khi $\\triangle HBC$ không cân tại $H$ là <strong>SAI</strong>!',
-          labLink: { tab: 'solid3d', mode: 'distance', label: 'Xem 3 nét kẻ khoảng cách 3D' }
+            '<p>Mở <strong>Phòng Hình 3D → Mô hình 5 (Khoảng cách 3 nét kẻ)</strong> để xoay đúng vị trí góc vuông tại $F$ ($OF \\perp SE$). Khi bấm máy tính $d$, gõ thẳng $\\frac{hk}{\\sqrt{h^2+k^2}}$ để tránh quên bước nghịch đảo.</p>',
+          trap: 'Kẻ thẳng từ $H$ tới trung điểm $BC$ khi $\\triangle HBC$ không cân tại $H$ là <strong>SAI</strong>! Phải kiểm tra đúng vị trí chân đường vuông góc $E$. Ngoài ra hay quên lấy căn bậc hai và nghịch đảo khi dùng $\\frac{1}{d^2}$.',
+          labLink: { tab: 'solid3d', mode: 'distance', label: 'Mở 3D: 3 nét kẻ khoảng cách' }
         },
         {
           id: 'ch7_l27',
           lessonNumber: 27,
           title: 'Bài 27: Thể tích',
           theoryHtml:
-            '<div class="formula-block">$$V_{\\text{chóp}} = \\frac{1}{3} S_{\\text{đáy}} \\cdot h,\\qquad V_{\\text{lăng trụ}} = S_{\\text{đáy}} \\cdot h,\\qquad V_{\\text{chóp cụt đều}} = \\frac{1}{3} h (S_1 + S_2 + \\sqrt{S_1 S_2})$$</div>',
+            '<div class="formula-block">$$V_{\\text{chóp}} = \\frac{1}{3} S\\cdot h,\\qquad V_{\\text{chóp cụt đều}} = \\frac{1}{3} h\\left(S + \\sqrt{S\\cdot S\'} + S\'\\right)$$</div>' +
+            '<div class="formula-block">$$V_{\\text{lăng trụ}} = S\\cdot h,\\qquad V_{\\text{hộp CN}} = a\\cdot b\\cdot c$$</div>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Công thức hình phẳng / đường chéo nhanh</th><th>Biểu thức</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td class="row-head">Đường cao tam giác đều cạnh $a$</td><td>$h = \\frac{a\\sqrt{3}}{2}$</td></tr>' +
+                '<tr><td class="row-head">Diện tích tam giác đều cạnh $a$</td><td>$S = \\frac{a^2\\sqrt{3}}{4}$</td></tr>' +
+                '<tr><td class="row-head">Đường chéo hình vuông cạnh $a$</td><td>$d = a\\sqrt{2}$</td></tr>' +
+                '<tr><td class="row-head">Đường chéo hình lập phương cạnh $a$</td><td>$d = a\\sqrt{3}$</td></tr>' +
+              '</tbody>' +
+            '</table></div>',
           methodsHtml:
             '<ul>' +
-            '<li><strong>Hình chóp đều $S.ABC$ hoặc $S.ABCD$:</strong> Chân đường cao trùng tâm $O$ của đáy.</li>' +
-            '<li><strong>Khối chóp $S.ABCD$ có mặt bên $(SAB) \\perp$ đáy:</strong> Đường cao $SH$ chính là đường cao của $\\triangle SAB$ hạ xuống giao tuyến $AB$.</li>' +
+              '<li><strong>Tính $V$ bằng công thức:</strong> Tách riêng 2 việc: (1) Tính diện tích đáy $S$; (2) Tìm chiều cao $h$ (dựa vào góc cạnh bên – đáy, góc mặt bên – đáy hoặc Pi-ta-go), rồi nhân $\\frac{1}{3}$ nếu là khối chóp.</li>' +
+              '<li><strong>Tỉ số thể tích chóp cụt đều:</strong> Đáy lớn $S$, đáy nhỏ $S\'$ — nhớ có đủ 3 số hạng trong ngoặc $(S + \\sqrt{S\\cdot S\'} + S\')$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Nhớ gõ hệ số $\\frac{1}{3}$ cho khối chóp và kiểm tra diện tích đáy ($\\triangle$ đều cạnh $a$: $S = \\frac{a^2\\sqrt{3}}{4}$).</p>',
-          trap: 'Quên nhân $\\frac{1}{3}$ khi tính thể tích khối chóp, hoặc tính nhầm $S_{\\text{đáy}}$ của tam giác đều.'
+            '<p>Bấm kiểm tra kết quả thể tích khi thay $a = 1$ để tách phần hệ số căn thức khỏi $a^3$. Luôn rà lại xem có thiếu $\\frac{1}{3}$ đối với khối chóp hay chóp cụt đều không.</p>',
+          trap: 'Hai lỗi sai phổ biến nhất Bài 27: (1) Quên hệ số $\\frac{1}{3}$ của khối chóp / chóp cụt đều; (2) Quên số hạng $\\sqrt{S\\cdot S\'}$ ở giữa công thức thể tích chóp cụt đều!',
+          labLink: { tab: 'solid3d', mode: 'distance', label: 'Mở 3D: Xem khối chóp & lăng trụ' }
         }
       ],
       flashcards: [
-        { id: 'fc_ch7_1', front: 'Góc giữa hai đường thẳng trong không gian thuộc đoạn nào?', back: '$[0^\\circ; 90^\\circ]$', note: 'Góc giữa đường và mặt cũng thuộc $[0^\\circ; 90^\\circ]$.', trap: 'Không bao giờ lấy góc tù.' },
-        { id: 'fc_ch7_2', front: 'Công thức khoảng cách từ chân đường cao $H$ đến mặt bên', back: '$\\frac{1}{d^2} = \\frac{1}{h^2} + \\frac{1}{k^2}$', note: '$h = SH$, $k = d(H, \\text{cạnh đáy})$.', trap: 'Nhớ lấy căn khi tìm $d$, đừng quên nghịch đảo.' },
-        { id: 'fc_ch7_3', front: 'Thể tích khối chóp $V_{\\text{chóp}}$', back: '$V = \\frac{1}{3} S_{\\text{đáy}} \\cdot h$', note: 'Còn khối lăng trụ: $V = S_{\\text{đáy}} \\cdot h$.', trap: 'Rất hay quên số $\\frac{1}{3}$.' },
-        { id: 'fc_ch7_4', front: 'Điều kiện đường thẳng $d \\perp (P)$', back: '$d$ vuông góc với **2 đường thẳng cắt nhau** nằm trong $(P)$', note: 'Giúp suy ra $d$ vuông góc mọi đường trong $(P)$.', trap: '1 đường vuông góc là chưa đủ.' },
-        { id: 'fc_ch7_5', front: 'Diện tích tam giác đều cạnh $a$', back: '$S = \\frac{a^2\\sqrt{3}}{4}$', note: 'Đường cao tam giác đều cạnh $a$: $h = \\frac{a\\sqrt{3}}{2}$.', trap: 'Nhầm mẫu $2$ với $4$.' }
+        { id: 'fc_ch7_1', front: 'Góc giữa hai đường thẳng $(a, b)$ trong không gian', back: '$0^\\circ \\le (a, b) \\le 90^\\circ$; $\\cos(a, b) = \\frac{|\\vec{u}_a\\cdot\\vec{u}_b|}{|\\vec{u}_a||\\vec{u}_b|}$', note: 'Nếu định lí cô-sin ra góc tù $\\alpha$ thì lấy $180^\\circ - \\alpha$.', trap: 'Không bao giờ kết luận góc tù!' },
+        { id: 'fc_ch7_2', front: 'Dấu hiệu nhận biết $d \\perp (\\alpha)$', back: '$d$ vuông góc với **2 đường thẳng cắt nhau** nằm trong $(\\alpha)$', note: 'Khi đó $d$ vuông góc mọi đường thẳng thuộc $(\\alpha)$.', trap: '1 đường hoặc 2 đường song song đều không đủ.' },
+        { id: 'fc_ch7_3', front: 'Định lí ba đường vuông góc ($a \\subset (\\alpha)$)', back: '$a \\perp b \\iff a \\perp b\'$ ($b\'$ là hình chiếu của $b$ lên $(\\alpha)$)', note: 'Công cụ chính để dựng góc nhị diện và khoảng cách.', trap: 'Nhớ $a$ phải nằm trong $(\\alpha)$.' },
+        { id: 'fc_ch7_4', front: 'Quy trình 3 bước tìm góc giữa $SA$ và $(P)$', back: 'Tìm giao $A$, hạ $SH \\perp (P)$, góc là $\\widehat{SAH} \\in [0^\\circ; 90^\\circ]$', note: '$\\sin\\varphi = \\frac{h}{l}$, $\\tan\\varphi = \\frac{h}{r}$.', trap: 'Không lấy nhầm góc đỉnh $\\widehat{ASH}$.' },
+        { id: 'fc_ch7_5', front: 'Phân biệt Góc nhị diện vs Góc giữa 2 mặt phẳng', back: 'Nhị diện: $[0^\\circ; 180^\\circ]$. Góc 2 mp: $[0^\\circ; 90^\\circ]$.', note: 'Nếu nhị diện tù $\\alpha$ thì góc giữa 2 mp là $180^\\circ - \\alpha$.', trap: 'Đừng đánh đồng hai phạm vi góc này.' },
+        { id: 'fc_ch7_6', front: 'Hệ quả khi 2 mặt bên cùng vuông góc đáy', back: 'Giao tuyến của chúng **vuông góc với mặt đáy**', note: 'Đây chính là đường cao của hình chóp.', trap: 'Hai mặt bên phải cắt nhau theo giao tuyến rõ ràng.' },
+        { id: 'fc_ch7_7', front: 'Khoảng cách 3 nét kẻ từ chân đường cao $H$ đến mặt bên', back: '$\\frac{1}{d^2} = \\frac{1}{h^2} + \\frac{1}{k^2} \\implies d = \\frac{h\\cdot k}{\\sqrt{h^2 + k^2}}$', note: '$h = SH$, $k = d(H, \\text{cạnh đáy})$.', trap: 'Đừng kẻ bừa vào trung điểm cạnh đáy nếu tam giác không cân!' },
+        { id: 'fc_ch7_8', front: 'Công thức chuyển điểm tính khoảng cách', back: '$MH \\parallel (P) \\Rightarrow d_M = d_H$; $MH \\cap (P) = I \\Rightarrow \\frac{d_M}{d_H} = \\frac{MI}{HI}$', note: 'Luôn chuyển điểm lạ $M$ về chân đường cao $H$.', trap: 'Lấy đúng đoạn từ điểm tới giao điểm $I$.' },
+        { id: 'fc_ch7_9', front: 'Hai cách tính khoảng cách 2 đường chéo nhau $a, b$', back: '(1) Đoạn vuông góc chung $MN$; (2) Dựng $(P) \\supset b, (P) \\parallel a$', note: 'Khi đó $d(a, b) = d(A, (P))$ với $A \\in a$.', trap: 'Nhớ phải chứng minh $a \\parallel (P)$ trước.' },
+        { id: 'fc_ch7_10', front: 'Thể tích khối chóp, lăng trụ &amp; hộp chữ nhật', back: '$V_{\\text{chóp}} = \\frac{1}{3}Sh$; $V_{\\text{lăng trụ}} = Sh$; $V_{\\text{hộp CN}} = abc$', note: 'Chung đáy, chung chiều cao thì $V_{\\text{chóp}} = \\frac{1}{3}V_{\\text{lăng trụ}}$.', trap: 'Rất hay quên số $\\frac{1}{3}$ của khối chóp!' },
+        { id: 'fc_ch7_11', front: 'Thể tích khối chóp cụt đều', back: '$V = \\frac{1}{3}h\\left(S + \\sqrt{S\\cdot S\'} + S\'\\right)$', note: '$S, S\'$ là diện tích hai đáy; $h$ là chiều cao.', trap: 'Hay quên số hạng $\\sqrt{S\\cdot S\'}$ ở giữa.' },
+        { id: 'fc_ch7_12', front: 'Bảng nhanh tam giác đều &amp; đường chéo (cạnh $a$)', back: '$h_\\triangle = \\frac{a\\sqrt{3}}{2}$; $S_\\triangle = \\frac{a^2\\sqrt{3}}{4}$; $d_{\\text{vuông}} = a\\sqrt{2}$; $d_{\\text{LP}} = a\\sqrt{3}$', note: 'Xuất hiện trong hầu hết bài tính thể tích/khoảng cách.', trap: 'Đừng nhầm $a\\sqrt{2}$ (đường chéo mặt) với $a\\sqrt{3}$ (đường chéo khối lập phương).' }
       ],
       questions: [
         {
@@ -1691,7 +1748,7 @@
           stem: 'Cho khối chóp có diện tích đáy $B = 12\\text{ cm}^2$ và chiều cao $h = 5\\text{ cm}$. Thể tích khối chóp là:',
           options: ['$60\\text{ cm}^3$', '$20\\text{ cm}^3$', '$30\\text{ cm}^3$', '$17\\text{ cm}^3$'],
           answer: 1,
-          hint: '$V = \\frac{1}{3}Bh$.',
+          hint: 'Dùng $V = \\frac{1}{3}Bh$.',
           trap: 'Đừng quên nhân $\\frac{1}{3}$.',
           explanation: '$V = \\frac{1}{3}\\cdot 12\\cdot 5 = 20\\text{ cm}^3$. Chọn **B**.'
         },
@@ -1700,7 +1757,7 @@
           stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a$. Góc giữa $SC$ và mặt phẳng $(ABCD)$ thỏa mãn $\\tan\\alpha$ bằng:',
           options: ['$1$', '$\\frac{\\sqrt{2}}{2}$', '$\\sqrt{2}$', '$\\frac{1}{2}$'],
           answer: 1,
-          hint: 'Hình chiếu của $SC$ lên $(ABCD)$ là $AC = a\\sqrt{2}$.',
+          hint: 'Hình chiếu của $SC$ lên $(ABCD)$ là đường chéo $AC = a\\sqrt{2}$.',
           trap: 'Lấy nhầm cạnh đáy $AB = a$ thay vì đường chéo $AC = a\\sqrt{2}$.',
           explanation: '$\\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{a}{a\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$. Chọn **B**.'
         },
@@ -1714,13 +1771,72 @@
           explanation: '$(AC, A\'D\') = \\widehat{CAD} = 45^\\circ$ (góc đường chéo hình vuông). Chọn **B**.'
         },
         {
-          id: 'q_ch7_m4', type: 'mcq', difficulty: 'Vận dụng',
-          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a\\sqrt{3}$. Khoảng cách từ $A$ đến mặt phẳng $(SBD)$ được tính theo công thức $\\frac{1}{d^2} = \\frac{1}{SA^2} + \\frac{1}{AO^2}$. Với $a = 2$, $SA = 2\\sqrt{3}$, $AO = \\sqrt{2}$, $d$ gần nhất với:',
+          id: 'q_ch7_m4', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông tâm $O$ và $SA \\perp (ABCD)$. Một góc phẳng của góc nhị diện $[S, BD, A]$ là góc nào?',
+          options: ['$\\widehat{SBA}$', '$\\widehat{SDA}$', '$\\widehat{SOA}$', '$\\widehat{SCA}$'],
+          answer: 2,
+          hint: 'Từ $O$ (giao điểm $AC, BD$), ta có $AO \\perp BD$ và $SO \\perp BD$.',
+          trap: 'Hai tia tạo góc phẳng nhị diện phải cùng vuông góc giao tuyến $BD$ tại $O$.',
+          explanation: 'Vì $AO \\perp BD$ và $BD \\perp SA \\Rightarrow BD \\perp (SAO) \\Rightarrow BD \\perp SO$. Vậy $\\widehat{SOA}$ là góc phẳng nhị diện $[S, BD, A]$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch7_m5', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a = 2$, $SA \\perp (ABCD)$ và $SA = 2\\sqrt{3}$. Khoảng cách từ $A$ đến $(SBD)$ gần nhất với:',
           options: ['$1{,}31$', '$1{,}73$', '$2{,}00$', '$0{,}95$'],
           answer: 0,
-          hint: '$\\frac{1}{d^2} = \\frac{1}{12} + \\frac{1}{2} = \\frac{7}{12}$.',
-          trap: 'Chân đường cao từ $A$ tới $BD$ là $O$, không phải $B$.',
-          explanation: '$d = \\sqrt{\\frac{12}{7}} \\approx 1{,}31$. Chọn **A**.'
+          hint: 'Với $AO = \\sqrt{2}$, áp dụng $\\frac{1}{d^2} = \\frac{1}{SA^2} + \\frac{1}{AO^2} = \\frac{1}{12} + \\frac{1}{2}$.',
+          trap: 'Chân đường vuông góc từ $A$ tới $BD$ là $O$, không phải $B$.',
+          explanation: '$\\frac{1}{d^2} = \\frac{1}{12} + \\frac{1}{2} = \\frac{7}{12} \\Rightarrow d = \\sqrt{\\frac{12}{7}} \\approx 1{,}31$. Chọn **A**.'
+        },
+        {
+          id: 'q_ch7_m6', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Phát biểu nào sau đây là **ĐÚNG** về số đo góc nhị diện $\\alpha = [P, d, Q]$ và góc $\\beta = ((P), (Q))$ giữa hai mặt phẳng?',
+          options: [
+            'Cả $\\alpha$ và $\\beta$ đều thuộc $[0^\\circ; 90^\\circ]$.',
+            'Cả $\\alpha$ và $\\beta$ đều thuộc $[0^\\circ; 180^\\circ]$.',
+            '$\\alpha \\in [0^\\circ; 90^\\circ]$ và $\\beta \\in [0^\\circ; 180^\\circ]$.',
+            '$\\alpha \\in [0^\\circ; 180^\\circ]$ và $\\beta \\in [0^\\circ; 90^\\circ]$.'
+          ],
+          answer: 3,
+          hint: 'Góc nhị diện có thể tù, còn góc giữa hai mặt phẳng luôn không vượt quá $90^\\circ$.',
+          trap: 'Rất dễ đảo ngược hai phạm vi này.',
+          explanation: 'Số đo góc nhị diện nằm trong $[0^\\circ; 180^\\circ]$, còn góc giữa hai mặt phẳng nằm trong $[0^\\circ; 90^\\circ]$. Chọn **D**.'
+        },
+        {
+          id: 'q_ch7_m7', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Nếu hai mặt phẳng phân biệt $(P)$ và $(Q)$ cùng vuông góc với mặt phẳng $(R)$ và cắt nhau theo giao tuyến $d$, thì:',
+          options: ['$d \\parallel (R)$', '$d \\perp (R)$', '$d \\subset (R)$', '$d$ tạo với $(R)$ góc $45^\\circ$'],
+          answer: 1,
+          hint: 'Áp dụng định lí hệ quả hai mặt phẳng vuông góc.',
+          trap: 'Đây là cách xác định đường cao của chóp có 2 mặt bên cùng $\\perp$ đáy.',
+          explanation: 'Giao tuyến $d$ của hai mặt phẳng cùng vuông góc với $(R)$ thì $d \\perp (R)$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch7_m8', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ có $SA \\perp (ABCD)$, $d(A, (SBC)) = 4$. Gọi $M$ là trung điểm $SA$. Khoảng cách $d(M, (SBC))$ bằng:',
+          options: ['$2$', '$4$', '$8$', '$1$'],
+          answer: 0,
+          hint: 'Đoạn $MA$ cắt $(SBC)$ tại $S$, dùng tỉ số $\\frac{d(M, (SBC))}{d(A, (SBC))} = \\frac{MS}{AS}$.',
+          trap: 'Lấy khoảng cách tới giao điểm $S$, không phải tới đáy.',
+          explanation: 'Vì $M$ là trung điểm $SA$ nên $\\frac{d(M, (SBC))}{d(A, (SBC))} = \\frac{MS}{AS} = \\frac{1}{2} \\Rightarrow d(M, (SBC)) = 2$. Chọn **A**.'
+        },
+        {
+          id: 'q_ch7_m9', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Độ dài đường chéo của hình lập phương cạnh $a$ bằng:',
+          options: ['$a\\sqrt{2}$', '$2a$', '$a\\sqrt{3}$', '$\\frac{a\\sqrt{3}}{2}$'],
+          answer: 2,
+          hint: 'Dùng $d = \\sqrt{a^2 + a^2 + a^2}$.',
+          trap: 'Đừng nhầm $a\\sqrt{2}$ (đường chéo mặt vuông) với $a\\sqrt{3}$ (đường chéo khối lập phương).',
+          explanation: '$d = \\sqrt{a^2 + a^2 + a^2} = a\\sqrt{3}$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch7_m10', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Trong hình lập phương $ABCD.A\'B\'C\'D\'$, góc giữa hai đường thẳng $A\'B$ và $CD$ bằng:',
+          options: ['$30^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'],
+          answer: 1,
+          hint: 'Thay $CD$ bằng đường thẳng song song $AB$.',
+          trap: 'Đừng nhầm là $90^\\circ$ vì $A\'B$ là đường chéo mặt vuông $ABB\'A\'$.',
+          explanation: 'Vì $CD \\parallel AB$ nên $(A\'B, CD) = (A\'B, AB) = \\widehat{A\'BA} = 45^\\circ$. Chọn **B**.'
         },
         {
           id: 'q_ch7_tf1', type: 'true_false', difficulty: 'Vận dụng',
@@ -1747,6 +1863,18 @@
           explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
         },
         {
+          id: 'q_ch7_tf3', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, hai mặt bên $(SAB)$ và $(SAD)$ cùng vuông góc với mặt phẳng đáy $(ABCD)$, $SA = a$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Đường thẳng $SA$ vuông góc với mặt phẳng đáy $(ABCD)$.', answer: true, explain: '$SA$ là giao tuyến của hai mp cùng vuông góc với đáy.' },
+            { label: 'b', text: 'Khoảng cách giữa hai đường thẳng chéo nhau $SA$ và $CD$ bằng $a$.', answer: true, explain: '$AD$ là đoạn vuông góc chung ($AD \\perp SA, AD \\perp CD$) nên $d(SA, CD) = AD = a$.' },
+            { label: 'c', text: 'Khoảng cách từ $B$ đến $(SAD)$ bằng $a\\sqrt{2}$.', answer: false, explain: '$BA \\perp (SAD)$ nên $d(B, (SAD)) = BA = a$, không phải $a\\sqrt{2}$.' },
+            { label: 'd', text: 'Hai mặt phẳng $(SCD)$ và $(SAD)$ vuông góc nhau.', answer: true, explain: '$CD \\perp AD$ và $CD \\perp SA \\Rightarrow CD \\perp (SAD)$, mà $CD \\subset (SCD)$.' }
+          ],
+          trap: 'Nhận diện nhanh đoạn vuông góc chung $AD$ giữa $SA$ và $CD$.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Sai, d Đúng.'
+        },
+        {
           id: 'q_ch7_s1', type: 'short_answer', difficulty: 'Thông hiểu',
           stem: 'Cho khối chóp $S.ABCD$ đáy hình vuông cạnh $3$, đường cao $SO = 4$. Tính thể tích khối chóp.',
           answer: 12, tolerance: 0.01,
@@ -1763,6 +1891,30 @@
           explanation: '$d = \\frac{3\\cdot 4}{5} = \\frac{12}{5} = 2{,}4$. Khi thi thật tô **2,4**.'
         },
         {
+          id: 'q_ch7_s3', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp cụt tứ giác đều có cạnh đáy lớn bằng $4$, cạnh đáy nhỏ bằng $2$ và chiều cao $h = 3$. Tính thể tích khối chóp cụt đó.',
+          answer: 28, tolerance: 0.01,
+          hint: 'Dùng $V = \\frac{1}{3}h(S + \\sqrt{S\\cdot S\'} + S\')$ với $S = 16, S\' = 4$.',
+          trap: 'Đừng quên số hạng $\\sqrt{16\\cdot 4} = 8$ ở giữa!',
+          explanation: '$V = \\frac{1}{3}\\cdot 3\\cdot (16 + \\sqrt{16\\cdot 4} + 4) = 16 + 8 + 4 = 28$. Đáp số: **28**.'
+        },
+        {
+          id: 'q_ch7_s4', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp $S.ABC$ có $SH \\perp (ABC)$ và $d(H, (P)) = 3$. Điểm $M$ là trung điểm $SH$ ($SH$ cắt mp $(P)$ tại $S$). Tính $d(M, (P))$.',
+          answer: 1.5, tolerance: 0.01,
+          hint: 'Dùng công thức chuyển điểm $\\frac{d(M, (P))}{d(H, (P))} = \\frac{MS}{HS}$.',
+          trap: 'Chia đôi được $1{,}5$, không phải giữ nguyên $3$.',
+          explanation: '$d(M, (P)) = \\frac{1}{2}\\cdot 3 = 1{,}5$. Khi thi thật tô **1,5**.'
+        },
+        {
+          id: 'q_ch7_s5', type: 'short_answer', difficulty: 'Nhận biết',
+          stem: 'Tính thể tích khối hộp chữ nhật có ba kích thước $3, 4, 5$.',
+          answer: 60, tolerance: 0.01,
+          hint: 'Dùng $V = abc$.',
+          trap: 'Hình hộp chữ nhật KHÔNG nhân $\\frac{1}{3}$.',
+          explanation: '$V = 3\\cdot 4\\cdot 5 = 60$. Đáp số: **60**.'
+        },
+        {
           id: 'q_ch7_e1', type: 'essay', difficulty: 'Vận dụng',
           stem: 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $a$, $SA \\perp (ABCD)$, $SA = a$. Tính khoảng cách từ $A$ đến $(SCD)$ và thể tích khối chóp $S.ABCD$.',
           hint: 'Trong $\\triangle SAD$ vuông cân tại $A$, hạ $AH \\perp SD$; chứng minh $CD \\perp (SAD) \\Rightarrow CD \\perp AH$.',
@@ -1773,6 +1925,19 @@
             'Tính đúng $V_{S.ABCD} = \\frac{a^3}{3}$ (0,3đ)'
           ],
           explanation: 'Vì $CD \\perp AD, CD \\perp SA \\Rightarrow CD \\perp (SAD)$. Hạ $AH \\perp SD$ thì $AH \\perp (SCD)$. Vì $\\triangle SAD$ vuông cân cạnh $a$ nên $AH = \\frac{a\\sqrt{2}}{2}$. Thể tích $V = \\frac{1}{3}a^2\\cdot a = \\frac{a^3}{3}$.'
+        },
+        {
+          id: 'q_ch7_e2', type: 'essay', difficulty: 'Vận dụng',
+          stem: 'Cho hình chóp tứ giác đều $S.ABCD$ đáy hình vuông cạnh $a$ tâm $O$, đường cao $SO = \\frac{a\\sqrt{3}}{2}$. (a) Xác định và tính số đo góc phẳng nhị diện $[S, CD, O]$; (b) Tính khoảng cách từ $O$ đến mặt bên $(SCD)$ theo $a$.',
+          hint: 'Gọi $E$ là trung điểm $CD$, ta có $OE = \\frac{a}{2} \\perp CD$ và $SE \\perp CD$.',
+          trap: 'Nhớ chứng minh $CD \\perp (SOE)$ trước khi kết luận $OF \\perp (SCD)$.',
+          rubric: [
+            'Ý (a): Dựng $E$ trung điểm $CD$, chứng minh $\\widehat{SEO}$ là góc phẳng nhị diện $[S, CD, O]$ (0,25đ)',
+            'Ý (a): Tính $\\tan\\widehat{SEO} = \\frac{SO}{OE} = \\sqrt{3} \\Rightarrow \\widehat{SEO} = 60^\\circ$ (0,25đ)',
+            'Ý (b): Hạ $OF \\perp SE$, chứng minh $OF \\perp (SCD)$ (0,25đ)',
+            'Ý (b): Tính $OF = OE\\sin 60^\\circ = \\frac{a\\sqrt{3}}{4}$ (0,25đ)'
+          ],
+          explanation: '(a) $OE \\perp CD$ và $SO \\perp CD \\Rightarrow CD \\perp (SOE) \\Rightarrow SE \\perp CD$. Do đó góc nhị diện $[S, CD, O]$ là $\\widehat{SEO}$. Có $OE = \\frac{a}{2} \\Rightarrow \\tan\\widehat{SEO} = \\frac{a\\sqrt{3}/2}{a/2} = \\sqrt{3} \\Rightarrow \\widehat{SEO} = 60^\\circ$. (b) Kẻ $OF \\perp SE$, vì $CD \\perp (SOE)$ nên $OF \\perp (SCD)$. Ta có $OF = OE\\sin 60^\\circ = \\frac{a}{2}\\cdot\\frac{\\sqrt{3}}{2} = \\frac{a\\sqrt{3}}{4}$.'
         }
       ]
     },
@@ -1784,7 +1949,7 @@
       semester: 'HK II',
       title: 'Các quy tắc tính xác suất',
       category: 'Thống kê & Xác suất',
-      subtitle: 'Biến cố hợp, giao, độc lập, công thức cộng và công thức nhân',
+      subtitle: 'Biến cố hợp/giao/độc lập, công thức cộng + Venn và công thức nhân + sơ đồ cây',
       lessons: [
         {
           id: 'ch8_l28',
@@ -1792,18 +1957,26 @@
           title: 'Bài 28: Biến cố hợp, biến cố giao, biến cố độc lập',
           theoryHtml:
             '<ul>' +
-            '<li><strong>Biến cố hợp $A \\cup B$:</strong> $A$ hoặc $B$ xảy ra.</li>' +
-            '<li><strong>Biến cố giao $AB$ ($A \\cap B$):</strong> cả $A$ và $B$ đồng thời xảy ra.</li>' +
-            '<li><strong>Hai biến cố xung khắc:</strong> $AB = \\emptyset$ (không thể đồng thời xảy ra).</li>' +
-            '<li><strong>Hai biến cố độc lập:</strong> việc xảy ra của biến cố này không ảnh hưởng đến xác suất xảy ra của biến cố kia $\\Leftrightarrow P(AB) = P(A)\\cdot P(B)$.</li>' +
-            '</ul>',
+              '<li><strong>Biến cố hợp $A \\cup B$:</strong> "ít nhất một trong hai biến cố $A, B$ xảy ra" ($A$ xảy ra, hoặc $B$ xảy ra, hoặc cả hai cùng xảy ra).</li>' +
+              '<li><strong>Biến cố giao $AB$ (hay $A \\cap B$):</strong> "cả hai biến cố $A$ và $B$ đồng thời xảy ra".</li>' +
+              '<li><strong>Biến cố độc lập:</strong> Việc xảy ra hay không của biến cố này không ảnh hưởng đến xác suất xảy ra của biến cố kia $\\Leftrightarrow P(AB) = P(A)\\cdot P(B)$.</li>' +
+              '<li><strong>Tính chất 4 cặp độc lập:</strong> Nếu $A$ và $B$ độc lập thì cả ba cặp $(A, \\overline{B})$, $(\\overline{A}, B)$, $(\\overline{A}, \\overline{B})$ <strong>cũng độc lập</strong>.</li>' +
+            '</ul>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Tiêu chí</th><th>Xung khắc</th><th>Độc lập</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td class="row-head">Định nghĩa</td><td>$A \\cap B = \\emptyset$ (không thể cùng xảy ra)</td><td>Không ảnh hưởng xác suất nhau</td></tr>' +
+                '<tr><td class="row-head">Hệ thức $P(AB)$</td><td>$P(AB) = 0$</td><td>$P(AB) = P(A)\\cdot P(B)$</td></tr>' +
+                '<tr><td class="row-head">Quan hệ</td><td colspan="2">Nếu $P(A) > 0, P(B) > 0$: <strong>xung khắc $\\Rightarrow$ KHÔNG độc lập!</strong></td></tr>' +
+              '</tbody>' +
+            '</table></div>',
           methodsHtml:
             '<ul>' +
-            '<li>Để kiểm tra $A, B$ có độc lập không, tính riêng $P(A), P(B), P(AB)$ rồi so sánh $P(AB)$ với $P(A)\\cdot P(B)$.</li>' +
+              '<li><strong>Kiểm tra tính độc lập bằng số liệu:</strong> Tính riêng 3 số $P(A), P(B), P(AB)$. Nếu $P(AB) = P(A)\\cdot P(B)$ thì độc lập; nếu khác thì không độc lập.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Nhấn phím <kbd>nCr</kbd> (<kbd>SHIFT</kbd> <kbd>÷</kbd>) để tính tổ hợp $C_n^k$ nhanh khi đếm không gian mẫu.</p>',
-          trap: 'Bẫy tư duy lớn nhất chương: đánh đồng <strong>Xung khắc</strong> ($AB = \\emptyset$) với <strong>Độc lập</strong> ($P(AB) = P(A)P(B)$)! Thực tế hai biến cố có xác suất $> 0$ mà xung khắc thì <strong>không bao giờ độc lập</strong>.'
+            '<p>Dùng phím <kbd>nCr</kbd> (<kbd>SHIFT</kbd> <kbd>÷</kbd>) tính nhanh tổ hợp $C_n^k$ khi đếm số phần tử không gian mẫu $\\Omega$.</p>',
+          trap: 'Bẫy tư duy lớn nhất Chương VIII: đánh đồng <strong>Xung khắc</strong> ($AB = \\emptyset \\Rightarrow P(AB) = 0$) với <strong>Độc lập</strong> ($P(AB) = P(A)P(B)$)! Hai biến cố có xác suất dương nếu đã xung khắc thì chắc chắn KHÔNG độc lập.'
         },
         {
           id: 'ch8_l29',
@@ -1811,39 +1984,51 @@
           title: 'Bài 29: Công thức cộng xác suất',
           theoryHtml:
             '<div class="formula-block">$$P(A \\cup B) = P(A) + P(B) - P(AB)$$</div>' +
-            '<p>Trường hợp đặc biệt ($A, B$ <strong>xung khắc</strong>): $P(A \\cup B) = P(A) + P(B)$.</p>' +
-            '<p>Biến cố đối: $P(\\overline{A}) = 1 - P(A)$.</p>',
+            '<ul>' +
+              '<li><strong>Trường hợp $A, B$ xung khắc ($AB = \\emptyset$):</strong> $P(A \\cup B) = P(A) + P(B)$.</li>' +
+              '<li><strong>Biến cố đối:</strong> $P(\\overline{A}) = 1 - P(A)$.</li>' +
+            '</ul>',
           methodsHtml:
             '<ul>' +
-            '<li>Mẹo gặp từ khóa "ít nhất 1": tính $1 - P(\\text{không có cái nào})$.</li>' +
-            '<li>Với bài toán chia hết, nhớ trừ phần giao (bội chung nhỏ nhất!).</li>' +
+              '<li><strong>Vẽ sơ đồ Venn cho bài toán thực tế (tuyển chọn / khảo sát):</strong> Vẽ 2 vòng tròn giao nhau: điền <em>phần giao</em> $n(A \\cap B)$ trước, sau đó trừ ra để được phần "chỉ $A$" $= n(A) - n(A \\cap B)$ và "chỉ $B$" $= n(B) - n(A \\cap B)$, cuối cùng trừ tổng khỏi $n(\\Omega)$ để ra phần "không $A$, không $B$".</li>' +
+              '<li><strong>Bài toán chia hết:</strong> Khi hỏi "chia hết cho $2$ hoặc $3$", phần giao là "chia hết cho $\\text{BCNN}(2, 3) = 6$".</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Dùng nút phân số trên Casio để giữ kết quả chính xác dạng phân số tối giản trước khi đổi thập phân 4 ký tự.</p>',
-          trap: 'Cộng thẳng $P(A) + P(B)$ mà quên trừ phần giao $P(AB)$ khi $A, B$ không xung khắc!'
+            '<p>Giữ dạng phân số trên Casio trong mọi bước cộng/trừ trung gian; chỉ bấm <kbd>S⇔D</kbd> ở bước cuối để đổi số thập phân tối đa 4 ký tự.</p>',
+          trap: 'Cộng thẳng $P(A) + P(B)$ mà quên trừ phần giao $P(AB)$ khi $A, B$ không xung khắc (thậm chí ra kết quả $> 1$!).'
         },
         {
           id: 'ch8_l30',
           lessonNumber: 30,
           title: 'Bài 30: Công thức nhân xác suất cho hai biến cố độc lập',
           theoryHtml:
-            '<div class="formula-block">$$P(AB) = P(A) \\cdot P(B)$$</div>' +
-            '<p>Nếu $A, B$ độc lập thì các cặp $(A, \\overline{B})$, $(\\overline{A}, B)$, $(\\overline{A}, \\overline{B})$ cũng độc lập.</p>',
+            '<div class="formula-block">$$P(AB) = P(A)\\cdot P(B),\\qquad P(\\text{ít nhất 1 lần}) = 1 - P(\\text{không lần nào})$$</div>' +
+            '<p>Nếu hai biến cố độc lập có xác suất $p_1, p_2$:</p>' +
+            '<ul>' +
+              '<li>Cả hai cùng xảy ra: $p_1\\cdot p_2$.</li>' +
+              '<li>Ít nhất một xảy ra: $1 - (1 - p_1)(1 - p_2)$.</li>' +
+              '<li>Đúng một xảy ra: $p_1(1 - p_2) + (1 - p_1)p_2$.</li>' +
+            '</ul>',
           methodsHtml:
             '<ul>' +
-            '<li><strong>Bài toán 2 người bắn trúng / 2 máy hoạt động tốt:</strong> Xác suất cả hai trúng $= p_1 p_2$; ít nhất một người trúng $= 1 - (1 - p_1)(1 - p_2)$; đúng một người trúng $= p_1(1-p_2) + (1-p_1)p_2$.</li>' +
+              '<li><strong>Sơ đồ hình cây xác suất:</strong> Vẽ nhánh lần 1 ($A$ / $\\overline{A}$), từ mỗi đầu vẽ nhánh lần 2 ($B$ / $\\overline{B}$). Quy tắc vàng: <strong>nhân xác suất dọc theo cùng một nhánh</strong>, và <strong>cộng xác suất giữa các nhánh rời nhau</strong>.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Kiểm tra tổng xác suất tất cả các trường hợp rời nhau (0 trúng + 1 trúng + 2 trúng) luôn phải đúng bằng $1$.</p>',
-          trap: 'Quên xét trường hợp đối (cả hai cùng trượt) khi gặp câu hỏi "có ít nhất một".'
+            '<p>Kiểm tra nhanh toàn bộ sơ đồ cây: tổng xác suất của mọi lá ở tầng cuối cùng luôn phải đúng bằng $1$.</p>',
+          trap: 'Quên dùng biến cố đối khi gặp cụm từ "có ít nhất 1" hoặc chỉ tính 1 nhánh khi hỏi "đúng 1 người trúng".'
         }
       ],
       flashcards: [
-        { id: 'fc_ch8_1', front: 'Công thức cộng tổng quát $P(A \\cup B)$', back: '$P(A) + P(B) - P(AB)$', note: 'Chỉ bỏ $-P(AB)$ khi $A, B$ xung khắc.', trap: 'Đừng quên trừ phần giao!' },
-        { id: 'fc_ch8_2', front: 'Công thức nhân khi $A, B$ độc lập', back: '$P(AB) = P(A) \\cdot P(B)$', note: 'Ví dụ tung 2 đồng xu độc lập: $P(SS) = 0{,}5\\cdot 0{,}5 = 0{,}25$.', trap: 'Không áp dụng khi 2 biến cố phụ thuộc nhau.' },
-        { id: 'fc_ch8_3', front: 'Phân biệt Xung khắc vs Độc lập', back: 'Xung khắc: $AB = \\emptyset$. Độc lập: $P(AB) = P(A)P(B)$.', note: 'Hai khái niệm hoàn toàn khác nhau!', trap: 'Nếu $P(A), P(B) > 0$ thì xung khắc $\\Rightarrow$ không độc lập.' },
-        { id: 'fc_ch8_4', front: 'Xác suất "ít nhất 1" khi 2 biến cố độc lập', back: '$1 - (1 - P(A))(1 - P(B))$', note: 'Lấy $1$ trừ đi trường hợp cả hai cùng không xảy ra.', trap: 'Đừng tính nhầm là $P(A) + P(B)$.' },
-        { id: 'fc_ch8_5', front: 'Xác suất "đúng 1 trong 2" ($A, B$ độc lập)', back: '$P(A)(1 - P(B)) + (1 - P(A))P(B)$', note: 'Cộng 2 trường hợp xung khắc: ($A$ được, $B$ trượt) và ngược lại.', trap: 'Thiếu 1 trong 2 số hạng.' }
+        { id: 'fc_ch8_1', front: 'Phát biểu biến cố hợp $A \\cup B$ và giao $AB$', back: '$A \\cup B$: ít nhất một xảy ra; $AB$: cả hai đồng thời xảy ra', note: 'Từ khóa "hoặc" $\\to$ hợp; "và / đồng thời" $\\to$ giao.', trap: 'Đừng nhầm "hoặc" với "chỉ một".' },
+        { id: 'fc_ch8_2', front: 'Phân biệt Xung khắc vs Độc lập', back: 'Xung khắc: $AB = \\emptyset \\Rightarrow P(AB) = 0$. Độc lập: $P(AB) = P(A)P(B)$.', note: 'Nếu $P(A), P(B) > 0$: xung khắc chắc chắn KHÔNG độc lập.', trap: 'Bẫy lý thuyết số 1 của Chương VIII!' },
+        { id: 'fc_ch8_3', front: 'Nếu $A, B$ độc lập thì các cặp nào độc lập?', back: '$(A, \\overline{B})$, $(\\overline{A}, B)$ và $(\\overline{A}, \\overline{B})$ đều độc lập', note: 'Dùng nhiều khi tính $P(\\text{cả 2 cùng trượt}) = P(\\overline{A})P(\\overline{B})$.', trap: 'Chỉ đúng khi $A, B$ độc lập.' },
+        { id: 'fc_ch8_4', front: 'Công thức cộng khi $A, B$ xung khắc', back: '$P(A \\cup B) = P(A) + P(B)$', note: 'Vì $A \\cap B = \\emptyset$ nên $P(AB) = 0$.', trap: 'Không áp dụng nếu $A, B$ có thể cùng xảy ra.' },
+        { id: 'fc_ch8_5', front: 'Công thức cộng tổng quát &amp; mẹo Venn', back: '$P(A \\cup B) = P(A) + P(B) - P(AB)$', note: 'Sơ đồ Venn: luôn điền số liệu phần giao $A \\cap B$ trước.', trap: 'Quên trừ $P(AB)$ dễ ra kết quả $> 1$.' },
+        { id: 'fc_ch8_6', front: 'Công thức biến cố đối $P(\\overline{A})$', back: '$P(\\overline{A}) = 1 - P(A)$', note: 'Tổng xác suất của biến cố và biến cố đối luôn bằng $1$.', trap: 'Xác suất mọi biến cố luôn nằm trong $[0; 1]$.' },
+        { id: 'fc_ch8_7', front: 'Công thức nhân khi $A, B$ độc lập', back: '$P(AB) = P(A)\\cdot P(B)$', note: 'Ví dụ 2 đồng xu độc lập: $P(SS) = 0{,}5\\cdot 0{,}5 = 0{,}25$.', trap: 'Không áp dụng khi phép thử không hoàn lại.' },
+        { id: 'fc_ch8_8', front: 'Xác suất "ít nhất 1 lần" trong $n$ phép thử độc lập', back: '$1 - P(\\text{không lần nào})$', note: 'Với 2 người bắn: $1 - (1 - p_1)(1 - p_2)$.', trap: 'Tuyệt đối không cộng thẳng $p_1 + p_2$.' },
+        { id: 'fc_ch8_9', front: 'Xác suất "đúng 1 trong 2" ($A, B$ độc lập)', back: '$P(A)(1 - P(B)) + (1 - P(A))P(B)$', note: 'Gồm 2 trường hợp rời nhau: ($A$ được, $B$ trượt) và ngược lại.', trap: 'Hay bị sót mất 1 trong 2 số hạng.' },
+        { id: 'fc_ch8_10', front: 'Quy tắc dùng sơ đồ hình cây xác suất', back: '**Nhân** dọc theo nhánh; **Cộng** giữa các nhánh rời nhau', note: 'Tổng xác suất các lá cuối luôn bằng $1$.', trap: 'Kiểm tra kỹ nhãn xác suất bù $(1 - p)$ trên nhánh trượt.' }
       ],
       questions: [
         {
@@ -1871,7 +2056,7 @@
           answer: 1,
           hint: 'Lấy $1$ trừ xác suất cả hai cùng trượt.',
           trap: 'Không cộng $0{,}8 + 0{,}7 = 1{,}5$ (xác suất không thể $> 1$!).',
-          explanation: '$P = 1 - (1 - 0{,}8)(1 - 0{,}7) = 1 - 0{,}2\\cdot 0{,}3 = 1 - 0{,}06 = 0{,}94$. Chọn **B**.'
+          explanation: '$P = 1 - (1 - 0{,}8)(1 - 0{,}7) = 1 - 0{,}2\\cdot 0{,}3 = 0{,}94$. Chọn **B**.'
         },
         {
           id: 'q_ch8_m4', type: 'mcq', difficulty: 'Vận dụng',
@@ -1884,8 +2069,44 @@
           ],
           answer: 1,
           hint: 'Nếu độc lập thì $P(AB) = P(A)P(B) > 0$, nên $AB \\neq \\emptyset$.',
-          trap: 'Xung khắc và độc lập là hai khái niệm đối lập khi $P(A), P(B) > 0$!',
-          explanation: 'Vì $P(AB) = P(A)P(B) > 0$ nên $A \\cap B \\neq \\emptyset$, do đó $A, B$ không xung khắc. Chọn **B**.'
+          trap: 'Xung khắc và độc lập là hai khái niệm khác hẳn nhau!',
+          explanation: 'Vì $P(AB) = P(A)P(B) > 0$ nên $A \\cap B \\neq \\emptyset$, suy ra $A, B$ không xung khắc. Chọn **B**.'
+        },
+        {
+          id: 'q_ch8_m5', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Cho hai biến cố **xung khắc** $A, B$ với $P(A) = 0{,}35$ và $P(B) = 0{,}45$. Xác suất $P(A \\cup B)$ bằng:',
+          options: ['$0{,}10$', '$0{,}1575$', '$0{,}80$', '$0{,}6425$'],
+          answer: 2,
+          hint: 'Xung khắc nên $P(AB) = 0$.',
+          trap: 'Không trừ tích $P(A)P(B)$ khi hai biến cố xung khắc!',
+          explanation: 'Vì $A, B$ xung khắc nên $P(A \\cup B) = P(A) + P(B) = 0{,}35 + 0{,}45 = 0{,}80$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch8_m6', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Gieo một đồng xu cân đối 3 lần liên tiếp. Xác suất để xuất hiện **ít nhất một mặt sấp** bằng:',
+          options: ['$\\frac{1}{8}$', '$\\frac{3}{8}$', '$\\frac{5}{8}$', '$\\frac{7}{8}$'],
+          answer: 3,
+          hint: 'Biến cố đối là cả 3 lần đều ra mặt ngửa.',
+          trap: 'Lấy $1 - (\\frac{1}{2})^3$, đừng nhầm thành $\\frac{3}{8}$.',
+          explanation: '$P = 1 - \\left(\\frac{1}{2}\\right)^3 = 1 - \\frac{1}{8} = \\frac{7}{8}$. Chọn **D**.'
+        },
+        {
+          id: 'q_ch8_m7', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Cho $A, B$ độc lập với $P(A) = 0{,}6, P(B) = 0{,}7$. Xác suất $P(\\overline{A}\\overline{B})$ (cả hai đều không xảy ra) là:',
+          options: ['$0{,}12$', '$0{,}42$', '$0{,}70$', '$0{,}88$'],
+          answer: 0,
+          hint: 'Cặp $(\\overline{A}, \\overline{B})$ cũng độc lập.',
+          trap: 'Không lấy $1 - P(A)P(B) = 0{,}58$.',
+          explanation: '$P(\\overline{A}\\overline{B}) = (1 - 0{,}6)(1 - 0{,}7) = 0{,}4 \\cdot 0{,}3 = 0{,}12$. Chọn **A**.'
+        },
+        {
+          id: 'q_ch8_m8', type: 'mcq', difficulty: 'Vận dụng',
+          stem: 'Gieo một con xúc xắc cân đối. Gọi $A$: "xuất hiện mặt chẵn", $B$: "số chấm chia hết cho $3$". Xác suất $P(A \\cup B)$ bằng:',
+          options: ['$\\frac{5}{6}$', '$\\frac{1}{6}$', '$\\frac{2}{3}$', '$\\frac{1}{2}$'],
+          answer: 2,
+          hint: '$A = \\{2; 4; 6\\}, B = \\{3; 6\\}$, nhớ trừ giao $AB = \\{6\\}$.',
+          trap: 'Đừng quên mặt $6$ xuất hiện ở cả $A$ lẫn $B$!',
+          explanation: '$P(A \\cup B) = \\frac{3}{6} + \\frac{2}{6} - \\frac{1}{6} = \\frac{4}{6} = \\frac{2}{3}$. Chọn **C**.'
         },
         {
           id: 'q_ch8_tf1', type: 'true_false', difficulty: 'Vận dụng',
@@ -1894,9 +2115,21 @@
             { label: 'a', text: '$P(A) = 0{,}625$ và $P(B) = 0{,}5$.', answer: true, explain: '$\\frac{25}{40} = 0{,}625$, $\\frac{20}{40} = 0{,}5$.' },
             { label: 'b', text: '$P(AB) = 0{,}25$.', answer: true, explain: '$\\frac{10}{40} = 0{,}25$.' },
             { label: 'c', text: 'Xác suất học sinh thích ít nhất 1 trong 2 môn là $0{,}875$.', answer: true, explain: '$P(A \\cup B) = 0{,}625 + 0{,}5 - 0{,}25 = 0{,}875$.' },
-            { label: 'd', text: 'Hai biến cố $A$ và $B$ độc lập nhau.', answer: false, explain: '$P(A)P(B) = 0{,}625\\cdot 0{,}5 = 0{,}3125 \\neq 0{,}25 = P(AB)$.' }
+            { label: 'd', text: 'Hai biến cố $A$ và $B$ độc lập nhau.', answer: false, explain: '$P(A)P(B) = 0{,}3125 \\neq 0{,}25 = P(AB)$.' }
           ],
           trap: 'Phải so sánh $P(AB)$ với $P(A)\\cdot P(B)$ mới kết luận được độc lập.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'q_ch8_tf2', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Một hộp chứa 4 bi đỏ và 6 bi xanh. Lấy ngẫu nhiên 1 bi, ghi màu rồi **bỏ lại hộp**; sau đó lấy tiếp lần 2 một bi. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Hai biến cố lấy được bi đỏ ở lần 1 và lần 2 là độc lập.', answer: true, explain: 'Vì có hoàn lại nên không gian mẫu lần 2 không đổi.' },
+            { label: 'b', text: 'Xác suất cả hai lần đều lấy được bi đỏ là $0{,}16$.', answer: true, explain: '$0{,}4 \\cdot 0{,}4 = 0{,}16$.' },
+            { label: 'c', text: 'Xác suất cả hai lần đều lấy được bi xanh là $0{,}36$.', answer: true, explain: '$0{,}6 \\cdot 0{,}6 = 0{,}36$.' },
+            { label: 'd', text: 'Xác suất hai lần lấy được bi khác màu là $0{,}24$.', answer: false, explain: 'Phải cộng 2 nhánh (Đ-X và X-Đ): $0{,}4\\cdot 0{,}6 + 0{,}6\\cdot 0{,}4 = 0{,}48$.' }
+          ],
+          trap: 'Khác màu có 2 nhánh trên sơ đồ cây nên phải nhân đôi $0{,}24 \\to 0{,}48$.',
           explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
         },
         {
@@ -1916,6 +2149,22 @@
           explanation: '$P = 0{,}6\\cdot(1-0{,}5) + (1-0{,}6)\\cdot 0{,}5 = 0{,}3 + 0{,}2 = 0{,}5$. Khi thi thật tô **0,5**.'
         },
         {
+          id: 'q_ch8_s3', type: 'short_answer', difficulty: 'Thông hiểu',
+          stem: 'Cho hai biến cố $A, B$ có $P(A) = 0{,}5$, $P(B) = 0{,}45$ và $P(AB) = 0{,}2$. Tính $P(A \\cup B)$.',
+          answer: 0.75, tolerance: 0.005,
+          hint: 'Dùng công thức cộng tổng quát.',
+          trap: 'Đừng quên trừ phần giao $P(AB) = 0{,}2$.',
+          explanation: '$P(A \\cup B) = 0{,}5 + 0{,}45 - 0{,}2 = 0{,}75$. Khi thi thật tô **0,75**.'
+        },
+        {
+          id: 'q_ch8_s4', type: 'short_answer', difficulty: 'Thông hiểu',
+          stem: 'Hai biến cố độc lập $A, B$ có $P(A) = 0{,}5$ và $P(B) = 0{,}2$. Tính xác suất có ít nhất một biến cố xảy ra.',
+          answer: 0.6, tolerance: 0.005,
+          hint: '$1 - (1 - P(A))(1 - P(B))$.',
+          trap: 'Không cộng thẳng $0{,}5 + 0{,}2 = 0{,}7$.',
+          explanation: '$P = 1 - 0{,}5\\cdot 0{,}8 = 1 - 0{,}4 = 0{,}6$. Khi thi thật tô **0,6**.'
+        },
+        {
           id: 'q_ch8_e1', type: 'essay', difficulty: 'Vận dụng',
           stem: 'Hai bạn An và Bình thi giải một bài toán độc lập. Xác suất giải được của An là $0{,}7$, của Bình là $0{,}6$. Tính xác suất: (a) Cả hai đều giải được; (b) Bài toán được giải.',
           hint: 'Bài toán được giải $\\Leftrightarrow$ ít nhất một trong hai bạn giải được.',
@@ -1925,6 +2174,18 @@
             'Ý (b): $P(A \\cup B) = 0{,}7 + 0{,}6 - 0{,}42 = 0{,}88$ (hoặc $1 - 0{,}3\\cdot 0{,}4 = 0{,}88$) (0,6đ)'
           ],
           explanation: '(a) $P(AB) = 0{,}7 \\cdot 0{,}6 = 0{,}42$. (b) $P(A \\cup B) = 1 - (1-0{,}7)(1-0{,}6) = 1 - 0{,}12 = 0{,}88$.'
+        },
+        {
+          id: 'q_ch8_e2', type: 'essay', difficulty: 'Vận dụng',
+          stem: 'Hộp 1 có 3 bi đỏ, 2 bi xanh. Hộp 2 có 4 bi đỏ, 1 bi xanh. Lấy ngẫu nhiên từ mỗi hộp 1 viên bi. Dùng sơ đồ hình cây tính xác suất: (a) Cả hai bi đều màu đỏ; (b) Hai bi khác màu.',
+          hint: 'Hai phép thử độc lập, xác suất mỗi hộp lần lượt $\\frac{3}{5}, \\frac{2}{5}$ và $\\frac{4}{5}, \\frac{1}{5}$.',
+          trap: 'Ở ý (b) có 2 nhánh rời nhau: (Đỏ hộp 1 – Xanh hộp 2) và (Xanh hộp 1 – Đỏ hộp 2).',
+          rubric: [
+            'Lập đúng xác suất từng nhánh trên sơ đồ cây (0,3đ)',
+            'Ý (a): $P(\\text{ĐĐ}) = \\frac{3}{5}\\cdot\\frac{4}{5} = \\frac{12}{25} = 0{,}48$ (0,3đ)',
+            'Ý (b): $P(\\text{ĐX}) + P(\\text{XĐ}) = \\frac{3}{5}\\cdot\\frac{1}{5} + \\frac{2}{5}\\cdot\\frac{4}{5} = \\frac{11}{25} = 0{,}44$ (0,4đ)'
+          ],
+          explanation: '(a) Hai lần lấy độc lập nên $P(\\text{ĐĐ}) = \\frac{3}{5}\\cdot\\frac{4}{5} = \\frac{12}{25} = 0{,}48$. (b) $P(\\text{khác màu}) = \\frac{3}{5}\\cdot\\frac{1}{5} + \\frac{2}{5}\\cdot\\frac{4}{5} = \\frac{3 + 8}{25} = \\frac{11}{25} = 0{,}44$.'
         }
       ]
     },
@@ -1936,25 +2197,32 @@
       semester: 'HK II',
       title: 'Đạo hàm',
       category: 'Đại số & Giải tích',
-      subtitle: 'Ý nghĩa hình học/cơ học, quy tắc tính đạo hàm, tiếp tuyến và đạo hàm cấp hai',
+      subtitle: 'Định nghĩa, 3 bài toán tiếp tuyến, bảng đạo hàm hàm hợp đầy đủ và đạo hàm cấp hai',
       lessons: [
         {
           id: 'ch9_l31',
           lessonNumber: 31,
           title: 'Bài 31: Định nghĩa và ý nghĩa của đạo hàm',
           theoryHtml:
-            '<div class="formula-block">$$f\'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0}$$</div>' +
-            '<p><strong>Ý nghĩa hình học:</strong> $f\'(x_0)$ là hệ số góc $k$ của tiếp tuyến với đồ thị $y = f(x)$ tại $M(x_0; y_0)$. Phương trình tiếp tuyến:</p>' +
+            '<p><strong>Số gia &amp; định nghĩa đạo hàm tại điểm $x_0$:</strong> Đặt $\\Delta x = x - x_0$, $\\Delta y = f(x_0 + \\Delta x) - f(x_0)$:</p>' +
+            '<div class="formula-block">$$f\'(x_0) = \\lim_{x \\to x_0} \\frac{f(x) - f(x_0)}{x - x_0} = \\lim_{\\Delta x \\to 0} \\frac{\\Delta y}{\\Delta x}$$</div>' +
+            '<p><strong>Mối liên hệ với tính liên tục:</strong> Có đạo hàm tại $x_0$ $\\implies$ <strong>liên tục</strong> tại $x_0$. Chiều ngược lại <em>không đúng</em> (phản ví dụ kinh điển: $y = |x|$ liên tục tại $x = 0$ nhưng không có đạo hàm tại $0$ vì đạo hàm phải $= 1 \\neq -1 =$ đạo hàm trái).</p>' +
+            '<p><strong>Ý nghĩa hình học &amp; phương trình tiếp tuyến:</strong> $k = f\'(x_0)$ là hệ số góc tiếp tuyến của đồ thị $y = f(x)$ tại $M(x_0; y_0)$:</p>' +
             '<div class="formula-block">$$y = f\'(x_0)(x - x_0) + y_0$$</div>' +
-            '<p><strong>Ý nghĩa vật lí:</strong> Vận tốc tức thời $v(t) = s\'(t)$.</p>',
+            '<p><strong>Ý nghĩa vật lí:</strong> Vận tốc tức thời $v(t) = s\'(t)$; cường độ dòng điện tức thời $I(t) = q\'(t)$.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Viết phương trình tiếp tuyến tại điểm $(x_0; y_0)$: tính $y_0 = f(x_0)$, tính $f\'(x_0)$, thế vào $y = f\'(x_0)(x - x_0) + y_0$.</li>' +
-            '<li>Nếu đề cho "tiếp tuyến song song với đường thẳng $y = ax + b$": giải $f\'(x_0) = a$.</li>' +
+              '<li><strong>3 dạng bài toán viết phương trình tiếp tuyến:</strong>' +
+                '<ol>' +
+                  '<li><strong>Tại điểm $M(x_0; y_0)$:</strong> Tính $y_0 = f(x_0)$ (nếu chưa cho) và $k = f\'(x_0)$, thế vào $y = k(x - x_0) + y_0$.</li>' +
+                  '<li><strong>Biết hệ số góc $k$:</strong> Nếu song song đường thẳng $y = ax + b$ thì giải $f\'(x_0) = a$ (nhớ loại đường <em>trùng</em>!); nếu vuông góc thì giải $f\'(x_0) = -\\frac{1}{a}$.</li>' +
+                  '<li><strong>Đi qua điểm $A(x_A; y_A)$:</strong> Gọi tiếp điểm $M(x_0; f(x_0))$, lập $y_A = f\'(x_0)(x_A - x_0) + f(x_0)$ rồi giải tìm $x_0$.</li>' +
+                '</ol>' +
+              '</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Dùng phím <kbd>SHIFT</kbd> <kbd>∫</kbd> ($\\left.\\frac{d}{dx}\\right|_{x=x_0}$) để kiểm tra ngay hệ số góc tiếp tuyến $f\'(x_0)$!',
-          trap: 'Khi viết PT tiếp tuyến tại $x_0$, nhớ thay $x_0$ vào hàm gốc $f$ tìm $y_0$, KHÔNG thay vào $f\'$.',
+            '<p>Dùng phím <kbd>SHIFT</kbd> <kbd>∫</kbd> ($\\left.\\frac{d}{dx}\\right|_{x=x_0}$) để bấm thẳng hệ số góc tiếp tuyến $f\'(x_0)$ và đối chiếu trên đồ thị động.</p>',
+          trap: 'Khi viết tiếp tuyến tại $x_0$, nhớ tính $y_0 = f(x_0)$ từ hàm gốc, KHÔNG thay vào $f\'$. Ở dạng "song song đường thẳng $d$", bắt buộc kiểm tra để loại tiếp tuyến bị <strong>trùng</strong> với $d$.',
           labLink: { tab: 'graph2d', mode: 'tangent', label: 'Mở đồ thị Tiếp tuyến Đạo hàm' }
         },
         {
@@ -1962,39 +2230,63 @@
           lessonNumber: 32,
           title: 'Bài 32: Các quy tắc tính đạo hàm',
           theoryHtml:
-            '<div class="formula-block">$$(uv)\' = u\'v + uv\',\\qquad \\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2},\\qquad [f(u(x))]\' = u\'(x)\\cdot f\'(u)$$</div>' +
-            '<p><strong>Bảng đạo hàm nhanh:</strong> $(x^n)\' = nx^{n-1}$; $(\\sqrt{x})\' = \\frac{1}{2\\sqrt{x}}$; $(\\sin x)\' = \\cos x$; $(\\cos x)\' = -\\sin x$; $(\\tan x)\' = \\frac{1}{\\cos^2 x}$; $(e^x)\' = e^x$; $(\\ln x)\' = \\frac{1}{x}$; $(\\log_a x)\' = \\frac{1}{x\\ln a}$.</p>',
+            '<div class="formula-block">$$(u \\pm v)\' = u\' \\pm v\',\\quad (uv)\' = u\'v + uv\',\\quad \\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2},\\quad y\'_x = y\'_u \\cdot u\'_x$$</div>' +
+            '<p><strong>Công thức tính nhanh phân thức bậc nhất / bậc nhất:</strong> $\\left(\\frac{ax + b}{cx + d}\\right)\' = \\frac{ad - bc}{(cx + d)^2}$.</p>' +
+            '<div class="table-scroll"><table class="stats-table">' +
+              '<thead><tr><th>Hàm sơ cấp</th><th>Hàm hợp $u = u(x)$</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td>$(x^\\alpha)\' = \\alpha x^{\\alpha-1}$</td><td>$(u^\\alpha)\' = \\alpha u^{\\alpha-1}\\cdot u\'$</td></tr>' +
+                '<tr><td>$(\\sqrt{x})\' = \\frac{1}{2\\sqrt{x}}$</td><td>$(\\sqrt{u})\' = \\frac{u\'}{2\\sqrt{u}}$</td></tr>' +
+                '<tr><td>$\\left(\\frac{1}{x}\\right)\' = -\\frac{1}{x^2}$</td><td>$\\left(\\frac{1}{u}\\right)\' = -\\frac{u\'}{u^2}$</td></tr>' +
+                '<tr><td>$(\\sin x)\' = \\cos x$</td><td>$(\\sin u)\' = u\'\\cos u$</td></tr>' +
+                '<tr><td>$(\\cos x)\' = -\\sin x$</td><td>$(\\cos u)\' = -u\'\\sin u$</td></tr>' +
+                '<tr><td>$(\\tan x)\' = \\frac{1}{\\cos^2 x}$</td><td>$(\\tan u)\' = \\frac{u\'}{\\cos^2 u}$</td></tr>' +
+                '<tr><td>$(\\cot x)\' = -\\frac{1}{\\sin^2 x}$</td><td>$(\\cot u)\' = -\\frac{u\'}{\\sin^2 u}$</td></tr>' +
+                '<tr><td>$(e^x)\' = e^x$</td><td>$(e^u)\' = u\'\\cdot e^u$</td></tr>' +
+                '<tr><td>$(a^x)\' = a^x\\ln a$</td><td>$(a^u)\' = u\'\\cdot a^u\\ln a$</td></tr>' +
+                '<tr><td>$(\\ln x)\' = \\frac{1}{x}$</td><td>$(\\ln u)\' = \\frac{u\'}{u}$</td></tr>' +
+                '<tr><td>$(\\log_a x)\' = \\frac{1}{x\\ln a}$</td><td>$(\\log_a u)\' = \\frac{u\'}{u\\ln a}$</td></tr>' +
+              '</tbody>' +
+            '</table></div>',
           methodsHtml:
             '<ul>' +
-            '<li>Với hàm hợp: LUÔN nhân thêm $u\'(x)$ ở cuối (VD: $(\\sin 2x)\' = 2\\cos 2x$, $(e^{3x})\' = 3e^{3x}$).</li>' +
-            '<li>Phân thức bậc 1/bậc 1: $\\left(\\frac{ax+b}{cx+d}\\right)\' = \\frac{ad - bc}{(cx+d)^2}$.</li>' +
+              '<li><strong>Hàm hợp:</strong> Luôn nhớ nhân thêm $u\'(x)$ ở cuối (VD: $(\\sin 2x)\' = 2\\cos 2x$, $(e^{3x})\' = 3e^{3x}$, $(\\ln(x^2+1))\' = \\frac{2x}{x^2+1}$).</li>' +
+              '<li><strong>Đạo hàm thương:</strong> Sắp xếp đúng thứ tự biến $x$ trước hằng số trong $\\frac{ax+b}{cx+d}$ trước khi tính $ad - bc$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Kiểm tra đạo hàm bằng Casio: tính $\\left.\\frac{d}{dx}(f(x))\\right|_{x=1{,}2} - g(1{,}2)$ với $g(x)$ là kết quả đạo hàm em vừa tính; ra $0$ là chuẩn.</p>',
-          trap: 'Hay quên dấu trừ của $(\\cos x)\' = -\\sin x$, và hay quên nhân thêm $u\'(x)$ khi đạo hàm hàm hợp!'
+            '<p>Kiểm tra đạo hàm bằng Casio: tính $\\left.\\frac{d}{dx}(f(x))\\right|_{x=1{,}2} - g(1{,}2)$ với $g(x)$ là kết quả đạo hàm em vừa tính; ra $0$ (cỡ $10^{-10}$) là chuẩn. Nhớ bật chế độ <strong>Radian</strong> khi có lượng giác!</p>',
+          trap: 'Hay quên dấu trừ ở $(\\cos u)\', (\\cot u)\', (\\frac{1}{u})\'$; quên nhân thêm $u\'$; và nhầm $(a^x)\' = x\\cdot a^{x-1}$ (đúng là $a^x\\ln a$).'
         },
         {
           id: 'ch9_l33',
           lessonNumber: 33,
           title: 'Bài 33: Đạo hàm cấp hai',
           theoryHtml:
-            '<div class="formula-block">$$f\'\'(x) = (f\'(x))\',\\qquad a(t) = v\'(t) = s\'\'(t)$$</div>' +
-            '<p>Trong cơ học, đạo hàm cấp hai của quãng đường $s(t)$ theo thời gian chính là <strong>gia tốc tức thời</strong> $a(t)$.</p>',
+            '<div class="formula-block">$$f\'\'(x) = [f\'(x)]\',\\qquad a(t) = v\'(t) = s\'\'(t)$$</div>' +
+            '<p><strong>Ý nghĩa cơ học:</strong> Đạo hàm cấp hai của quãng đường $s(t)$ theo thời gian chính là <strong>gia tốc tức thời</strong> $a(t)$ của chuyển động.</p>' +
+            '<p><strong>Công thức nhanh dao động điều hòa:</strong> Nếu $s(t) = A\\cos(\\omega t + \\varphi)$ thì $v(t) = -\\omega A\\sin(\\omega t + \\varphi)$ và $a(t) = -\\omega^2 A\\cos(\\omega t + \\varphi) = -\\omega^2 s(t)$.</p>',
           methodsHtml:
             '<ul>' +
-            '<li>Muốn tìm gia tốc tại thời điểm $t_0$: tính $v(t) = s\'(t)$, sau đó tính $a(t) = v\'(t)$, cuối cùng thế $t = t_0$.</li>' +
+              '<li><strong>Quy trình 3 bước tính $f\'\'(x_0)$:</strong> (B1) Tính đạo hàm cấp một $f\'(x)$ và rút gọn; (B2) Đạo hàm tiếp $f\'(x)$ để được $f\'\'(x)$; (B3) Thế $x = x_0$ vào $f\'\'(x)$.</li>' +
             '</ul>',
           casioTipsHtml:
-            '<p>Có thể lấy đạo hàm bậc nhất tại $t_0$ của hàm $v(t)$ bằng <kbd>SHIFT</kbd> <kbd>∫</kbd> để đối chiếu kết quả $a(t_0)$.</p>',
-          trap: 'Đạo hàm 2 lần liên tiếp bị sót hằng số hoặc nhầm dấu ở $(\\sin(\\omega t))\' = \\omega\\cos(\\omega t)$ và $(\\cos(\\omega t))\' = -\\omega\\sin(\\omega t)$.'
+            '<p>Muốn kiểm tra gia tốc $a(t_0)$ trên Casio, nhập biểu thức vận tốc $v(t)$ rồi bấm <kbd>SHIFT</kbd> <kbd>∫</kbd> tại $t = t_0$ để đối chiếu trực tiếp.</p>',
+          trap: 'Thay $t_0$ vào $s\'(t)$ (vận tốc) khi đề hỏi gia tốc $a(t_0) = s\'\'(t_0)$, hoặc thiếu nhân hệ số $\\omega$ hai lần khi đạo hàm $\\sin(\\omega t), \\cos(\\omega t)$.'
         }
       ],
       flashcards: [
-        { id: 'fc_ch9_1', front: 'Đạo hàm của $u = \\frac{ax+b}{cx+d}$', back: '$\\frac{ad - bc}{(cx + d)^2}$', note: 'Quy tắc đường chéo huyền trừ sắc chia bình phương mẫu.', trap: 'Đừng viết $ad + bc$.' },
-        { id: 'fc_ch9_2', front: 'Đạo hàm của $\\cos(3x)$', back: '$-3\\sin(3x)$', note: 'Nhân $u\' = 3$ và giữ dấu trừ của $(\\cos)\'$.', trap: 'Hay quên dấu trừ hoặc số $3$.' },
-        { id: 'fc_ch9_3', front: 'Đạo hàm của $\\ln(2x + 1)$', back: '$\\frac{2}{2x + 1}$', note: '$(\\ln u)\' = \\frac{u\'}{u}$.', trap: 'Quên nhân $u\' = 2$ trên tử.' },
-        { id: 'fc_ch9_4', front: 'Phương trình tiếp tuyến tại $M(x_0; y_0)$', back: '$y = f\'(x_0)(x - x_0) + y_0$', note: 'Hệ số góc $k = f\'(x_0)$.', trap: 'Nhớ tính $y_0 = f(x_0)$, không phải $f\'(x_0)$.' },
-        { id: 'fc_ch9_5', front: 'Ý nghĩa cơ học của $s\'(t)$ và $s\'\'(t)$', back: '$v(t) = s\'(t)$, $a(t) = s\'\'(t)$', note: 'Vận tốc = đạo hàm cấp 1; Gia tốc = đạo hàm cấp 2.', trap: 'Đừng thế $t_0$ vào $s\'$ khi đề hỏi gia tốc!' }
+        { id: 'fc_ch9_1', front: 'Định nghĩa $f\'(x_0)$ và phản ví dụ liên tục $\\nRightarrow$ có đạo hàm', back: '$f\'(x_0) = \\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{x-x_0}$; VD $y = |x|$ tại $0$', note: 'Có đạo hàm tại $x_0 \\Rightarrow$ liên tục tại $x_0$ (đúng).', trap: '$y = |x|$ liên tục tại $0$ nhưng KHÔNG có đạo hàm tại $0$.' },
+        { id: 'fc_ch9_2', front: '3 dạng toán viết phương trình tiếp tuyến $y = f\'(x_0)(x - x_0) + y_0$', back: '(1) Tại điểm; (2) Biết hệ số góc $k$; (3) Đi qua điểm $A$', note: 'Song song $y=ax+b$: $f\'(x_0) = a$; vuông góc: $f\'(x_0) = -\\frac{1}{a}$.', trap: 'Nhớ loại tiếp tuyến bị trùng đường thẳng đã cho.' },
+        { id: 'fc_ch9_3', front: 'Ý nghĩa vật lí của đạo hàm cấp một', back: 'Vận tốc $v(t) = s\'(t)$; cường độ dòng điện $I(t) = q\'(t)$', note: 'Đạo hàm của đại lượng theo thời gian là tốc độ biến thiên tức thời.', trap: 'Thay $t_0$ vào $s\'$, không phải $s$.' },
+        { id: 'fc_ch9_4', front: 'Đạo hàm tích, thương &amp; phân thức $\\frac{ax+b}{cx+d}$', back: '$(uv)\'=u\'v+uv\'$; $\\left(\\frac{u}{v}\\right)\'=\\frac{u\'v-uv\'}{v^2}$; $\\left(\\frac{ax+b}{cx+d}\\right)\'=\\frac{ad-bc}{(cx+d)^2}$', note: 'Tự sắp xếp $x$ trước hằng số rồi mới tính $ad - bc$.', trap: 'Đừng viết $ad + bc$ hoặc quên bình phương mẫu.' },
+        { id: 'fc_ch9_5', front: 'Đạo hàm hàm hợp $u^\\alpha$, $\\sqrt{u}$, $\\frac{1}{u}$', back: '$\\alpha u^{\\alpha-1}u\'$; $\\frac{u\'}{2\\sqrt{u}}$; $-\\frac{u\'}{u^2}$', note: 'Mọi hàm hợp đều kết thúc bằng nhân $u\'$.', trap: 'Hay quên dấu trừ của $\\left(\\frac{1}{u}\\right)\'$.' },
+        { id: 'fc_ch9_6', front: 'Đạo hàm $\\sin u$ và $\\cos u$', back: '$(\\sin u)\' = u\'\\cos u$; $(\\cos u)\' = -u\'\\sin u$', note: 'VD: $(\\cos 3x)\' = -3\\sin 3x$.', trap: 'Cực kì hay quên dấu trừ của $(\\cos u)\'$.' },
+        { id: 'fc_ch9_7', front: 'Đạo hàm $\\tan u$ và $\\cot u$', back: '$(\\tan u)\' = \\frac{u\'}{\\cos^2 u}$; $(\\cot u)\' = -\\frac{u\'}{\\sin^2 u}$', note: 'Tất cả hàm có chữ "co" ($\\cos, \\cot$) đều có dấu trừ!', trap: 'Đừng nhầm mẫu $\\sin^2 u$ với $\\cos^2 u$.' },
+        { id: 'fc_ch9_8', front: 'Đạo hàm $e^u$ và $a^u$ ($0 < a \\neq 1$)', back: '$(e^u)\' = u\'\\cdot e^u$; $(a^u)\' = u\'\\cdot a^u\\ln a$', note: 'Vì $\\ln e = 1$ nên $(e^u)\'$ không có hệ số $\\ln$.', trap: 'Quên nhân $\\ln a$ khi cơ số khác $e$.' },
+        { id: 'fc_ch9_9', front: 'Đạo hàm $\\ln u$ và $\\log_a u$ ($u > 0$)', back: '$(\\ln u)\' = \\frac{u\'}{u}$; $(\\log_a u)\' = \\frac{u\'}{u\\ln a}$', note: 'VD: $(\\ln(2x+1))\' = \\frac{2}{2x+1}$.', trap: 'Nhầm $\\ln a$ nằm trên tử thay vì dưới mẫu.' },
+        { id: 'fc_ch9_10', front: 'Phân biệt $(a^x)\'$ và $(x^a)\'$', back: '$(a^x)\' = a^x\\ln a$ (ẩn ở mũ); $(x^a)\' = a\\cdot x^{a-1}$ (ẩn ở cơ số)', note: 'So sánh nhanh $(2^x)\' = 2^x\\ln 2$ và $(x^2)\' = 2x$.', trap: 'Rất hay lấy nhầm $(2^x)\' = x\\cdot 2^{x-1}$!' },
+        { id: 'fc_ch9_11', front: 'Đạo hàm cấp hai &amp; ý nghĩa cơ học', back: '$f\'\'(x) = [f\'(x)]\'$; gia tốc $a(t) = v\'(t) = s\'\'(t)$', note: 'Tính xong $f\'(x)$ rồi mới lấy đạo hàm tiếp lần nữa.', trap: 'Đừng dừng lại ở $s\'(t_0)$ khi đề hỏi gia tốc.' },
+        { id: 'fc_ch9_12', front: 'Gia tốc dao động điều hòa $s(t) = A\\cos(\\omega t + \\varphi)$', back: '$a(t) = -\\omega^2 A\\cos(\\omega t + \\varphi) = -\\omega^2 s(t)$', note: 'Liên kết trực tiếp với Vật lí 11 (Dao động điều hòa).', trap: 'Quên bình phương $\\omega$ hoặc quên dấu trừ.' }
       ],
       questions: [
         {
@@ -2034,6 +2326,56 @@
           explanation: '$f\'(x) = 2x - 2 \\Rightarrow f\'(2) = 2, f(2) = 3$. PT: $y = 2(x - 2) + 3 = 2x - 1$. Chọn **A**.'
         },
         {
+          id: 'q_ch9_m5', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Khẳng định nào sau đây là **ĐÚNG** về hàm số $y = |x|$ tại điểm $x_0 = 0$?',
+          options: [
+            'Không liên tục và không có đạo hàm tại $x_0 = 0$.',
+            'Liên tục và có đạo hàm bằng $1$ tại $x_0 = 0$.',
+            'Liên tục tại $x_0 = 0$ nhưng không có đạo hàm tại $x_0 = 0$.',
+            'Có đạo hàm bằng $0$ tại $x_0 = 0$.'
+          ],
+          answer: 2,
+          hint: 'So sánh giới hạn phải ($+1$) và giới hạn trái ($-1$) của $\\frac{|x|}{x}$.',
+          trap: 'Đây là phản ví dụ chứng minh "liên tục $\\nRightarrow$ có đạo hàm".',
+          explanation: 'Ta có $\\lim_{x\\to 0} |x| = 0 = y(0)$ (liên tục), nhưng $\\lim_{x\\to 0^+}\\frac{|x|}{x} = 1 \\neq -1 = \\lim_{x\\to 0^-}\\frac{|x|}{x}$ nên không có đạo hàm tại $0$. Chọn **C**.'
+        },
+        {
+          id: 'q_ch9_m6', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Đạo hàm của hàm số $y = e^{3x}$ là:',
+          options: ['$e^{3x}$', '$3e^{3x}$', '$3x e^{3x-1}$', '$\\frac{1}{3}e^{3x}$'],
+          answer: 1,
+          hint: 'Dùng $(e^u)\' = u\'\\cdot e^u$.',
+          trap: 'Quên nhân $u\' = 3$.',
+          explanation: '$y\' = (3x)\'e^{3x} = 3e^{3x}$. Chọn **B**.'
+        },
+        {
+          id: 'q_ch9_m7', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Đạo hàm của hàm số $y = 2^x$ là:',
+          options: ['$x\\cdot 2^{x-1}$', '$2^x$', '$\\frac{2^x}{\\ln 2}$', '$2^x\\ln 2$'],
+          answer: 3,
+          hint: 'Dùng $(a^x)\' = a^x\\ln a$ với $a = 2$.',
+          trap: 'Đừng nhầm với công thức hàm lũy thừa $(x^2)\' = 2x$!',
+          explanation: '$y\' = 2^x\\ln 2$. Chọn **D**.'
+        },
+        {
+          id: 'q_ch9_m8', type: 'mcq', difficulty: 'Thông hiểu',
+          stem: 'Đạo hàm của hàm số $y = \\ln(x^2 + 1)$ là:',
+          options: ['$\\frac{2x}{x^2 + 1}$', '$\\frac{1}{x^2 + 1}$', '$\\frac{x}{x^2 + 1}$', '$\\frac{2x}{(x^2 + 1)^2}$'],
+          answer: 0,
+          hint: 'Dùng $(\\ln u)\' = \\frac{u\'}{u}$ với $u = x^2 + 1$.',
+          trap: 'Quên nhân $u\' = 2x$ trên tử số.',
+          explanation: '$y\' = \\frac{(x^2 + 1)\'}{x^2 + 1} = \\frac{2x}{x^2 + 1}$. Chọn **A**.'
+        },
+        {
+          id: 'q_ch9_m9', type: 'mcq', difficulty: 'Nhận biết',
+          stem: 'Với $\\cos x \\neq 0$, đạo hàm của hàm số $y = \\tan x$ là:',
+          options: ['$-\\frac{1}{\\cos^2 x}$', '$\\frac{1}{\\sin^2 x}$', '$\\frac{1}{\\cos^2 x}$', '$-\\frac{1}{\\sin^2 x}$'],
+          answer: 2,
+          hint: 'Đạo hàm của $\\tan x$ luôn dương.',
+          trap: 'Phân biệt $(\\tan x)\' = \\frac{1}{\\cos^2 x}$ và $(\\cot x)\' = -\\frac{1}{\\sin^2 x}$.',
+          explanation: '$(\\tan x)\' = \\frac{1}{\\cos^2 x}$. Chọn **C**.'
+        },
+        {
           id: 'q_ch9_tf1', type: 'true_false', difficulty: 'Vận dụng',
           stem: 'Một chất điểm chuyển động có phương trình $s(t) = t^3 - 3t^2 + 9t + 2$ ($s$ tính bằng mét, $t$ tính bằng giây). Xét tính đúng sai:',
           statements: [
@@ -2043,6 +2385,30 @@
             { label: 'd', text: 'Vận tốc tại thời điểm $t = 0$ bằng $0$.', answer: false, explain: '$v(0) = 9\\text{ m/s}$ (số $2$ mới là vị trí ban đầu $s(0)$).' }
           ],
           trap: 'Phân biệt $s(0)$ (vị trí), $v(0) = s\'(0)$ (vận tốc) và $a(0) = s\'\'(0)$ (gia tốc).',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'q_ch9_tf2', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hàm số $f(x) = \\cos(2x)$. Xét tính đúng sai của các mệnh đề sau:',
+          statements: [
+            { label: 'a', text: 'Đạo hàm cấp một là $f\'(x) = -2\\sin(2x)$.', answer: true, explain: '$(\\cos u)\' = -u\'\\sin u$ với $u = 2x$.' },
+            { label: 'b', text: 'Đạo hàm cấp hai là $f\'\'(x) = -4\\cos(2x)$.', answer: true, explain: '$f\'\'(x) = (-2\\sin 2x)\' = -4\\cos(2x)$.' },
+            { label: 'c', text: 'Luôn có đẳng thức $f\'\'(x) + 4f(x) = 0$.', answer: true, explain: '$-4\\cos(2x) + 4\\cos(2x) = 0$.' },
+            { label: 'd', text: 'Hệ số góc tiếp tuyến của đồ thị tại $x = 0$ bằng $2$.', answer: false, explain: '$f\'(0) = -2\\sin 0 = 0$, không phải $2$.' }
+          ],
+          trap: 'Chú ý dấu trừ và nhân thêm $\\omega = 2$ ở mỗi lần lấy đạo hàm.',
+          explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
+        },
+        {
+          id: 'q_ch9_tf3', type: 'true_false', difficulty: 'Vận dụng',
+          stem: 'Cho hàm số $y = \\frac{x + 1}{x - 1}$ có đồ thị $(C)$. Xét tính đúng sai:',
+          statements: [
+            { label: 'a', text: 'Đạo hàm là $y\' = \\frac{-2}{(x - 1)^2}$ với mọi $x \\neq 1$.', answer: true, explain: '$ad - bc = 1(-1) - 1(1) = -2$.' },
+            { label: 'b', text: 'Hệ số góc tiếp tuyến của $(C)$ tại $x_0 = 2$ bằng $-2$.', answer: true, explain: '$y\'(2) = \\frac{-2}{(2-1)^2} = -2$.' },
+            { label: 'c', text: 'Tiếp tuyến tại điểm $M(2; 3)$ có phương trình là $y = -2x + 7$.', answer: true, explain: '$y = -2(x - 2) + 3 = -2x + 7$.' },
+            { label: 'd', text: 'Tồn tại tiếp tuyến của $(C)$ có hệ số góc bằng $1$.', answer: false, explain: 'Vì $y\' = \\frac{-2}{(x-1)^2} < 0$ với mọi $x \\neq 1$ nên không thể bằng $1$.' }
+          ],
+          trap: 'Dấu của đạo hàm $y\'$ cho biết ngay dấu của hệ số góc mọi tiếp tuyến.',
           explanation: 'Kết quả: a Đúng, b Đúng, c Đúng, d Sai.'
         },
         {
@@ -2062,6 +2428,22 @@
           explanation: '$s\'\'(1) = 12\\cdot 1 = 12$. Đáp số: **12**.'
         },
         {
+          id: 'q_ch9_s3', type: 'short_answer', difficulty: 'Vận dụng',
+          stem: 'Cho hàm số $f(x) = \\frac{x - 2}{x + 1}$. Tính $f\'(1)$ (dạng số thập phân).',
+          answer: 0.75, tolerance: 0.005,
+          hint: 'Dùng $\\left(\\frac{ax+b}{cx+d}\\right)\' = \\frac{ad - bc}{(cx+d)^2}$.',
+          trap: 'Cẩn thận dấu âm trong $1\\cdot 1 - (-2)\\cdot 1 = 3$.',
+          explanation: '$f\'(x) = \\frac{3}{(x+1)^2} \\Rightarrow f\'(1) = \\frac{3}{4} = 0{,}75$. Khi thi thật tô **0,75**.'
+        },
+        {
+          id: 'q_ch9_s4', type: 'short_answer', difficulty: 'Thông hiểu',
+          stem: 'Điện lượng truyền trong dây dẫn có phương trình $q(t) = t^2 + 3t$ (tính bằng C, $t$ tính bằng giây). Tính cường độ dòng điện tức thời $I(2)$ (A).',
+          answer: 7, tolerance: 0.01,
+          hint: 'Dùng $I(t) = q\'(t)$.',
+          trap: 'Không thay $t = 2$ trực tiếp vào $q(t) = 10$.',
+          explanation: '$I(t) = q\'(t) = 2t + 3 \\Rightarrow I(2) = 2\\cdot 2 + 3 = 7\\text{ A}$. Đáp số: **7**.'
+        },
+        {
           id: 'q_ch9_e1', type: 'essay', difficulty: 'Vận dụng',
           stem: 'Viết phương trình tiếp tuyến của đồ thị hàm số $y = x^3 - 3x + 1$ biết tiếp tuyến song song với đường thẳng $d: y = 9x + 2$.',
           hint: 'Hệ số góc tiếp tuyến bằng $9$, giải $y\'(x_0) = 9$.',
@@ -2072,6 +2454,18 @@
             'Tại $x_0 = -2, y_0 = -1$: $y = 9(x+2)-1 = 9x + 17$ (thỏa mãn) (0,3đ)'
           ],
           explanation: 'Cả hai đường thẳng $y = 9x - 15$ và $y = 9x + 17$ đều khác $d: y = 9x + 2$, nên nhận cả hai tiếp tuyến.'
+        },
+        {
+          id: 'q_ch9_e2', type: 'essay', difficulty: 'Vận dụng',
+          stem: 'Viết phương trình tiếp tuyến của đồ thị $(C): y = \\frac{x + 1}{x - 1}$, biết tiếp tuyến vuông góc với đường thẳng $\\Delta: y = \\frac{1}{2}x + 3$.',
+          hint: 'Hai đường vuông góc có tích hai hệ số góc bằng $-1$, nên $k = -2$.',
+          trap: 'Đừng giải nhầm $y\'(x_0) = \\frac{1}{2}$ (song song) thay vì $y\'(x_0) = -2$ (vuông góc).',
+          rubric: [
+            'Suy ra hệ số góc tiếp tuyến $k = -\\frac{1}{1/2} = -2$ (0,2đ)',
+            'Tính $y\' = \\frac{-2}{(x-1)^2}$, giải $\\frac{-2}{(x_0-1)^2} = -2 \\Leftrightarrow x_0 = 2$ hoặc $x_0 = 0$ (0,4đ)',
+            'Viết đúng hai tiếp tuyến: $y = -2x + 7$ và $y = -2x - 1$ (0,4đ)'
+          ],
+          explanation: 'Vì tiếp tuyến $\\perp \\Delta$ nên $k = -2$. Giải $y\'(x_0) = -2 \\Leftrightarrow (x_0 - 1)^2 = 1 \\Leftrightarrow x_0 = 2$ ($y_0 = 3$) hoặc $x_0 = 0$ ($y_0 = -1$). Hai tiếp tuyến là $y = -2(x - 2) + 3 = -2x + 7$ và $y = -2(x - 0) - 1 = -2x - 1$.'
         }
       ]
     }
