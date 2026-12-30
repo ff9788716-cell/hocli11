@@ -453,12 +453,12 @@ a {
 .app-main {
   max-width: 64rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 6.5rem;
+  padding: 1.25rem 1rem 8rem;
 }
 
 @media (min-width: 640px) {
   .app-main {
-    padding: 1.75rem 1.5rem 6.5rem;
+    padding: 1.75rem 1.5rem 8rem;
   }
 }
 
@@ -957,6 +957,12 @@ a {
   overflow-x: auto;
   padding-bottom: 0.25rem;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chip-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .chip {
@@ -1570,16 +1576,17 @@ kbd {
    ========================================================= */
 .scratchpad-fab {
   position: fixed;
-  right: 16px;
-  bottom: 84px;
+  right: 12px;
+  bottom: 72px;
   z-index: 42;
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   border: 2px solid var(--bg-card);
   background-color: var(--accent-ch1);
   color: var(--accent-ch1-ink);
   box-shadow: var(--shadow-md);
+  opacity: 0.92;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1588,8 +1595,11 @@ kbd {
 
 @media (min-width: 768px) {
   .scratchpad-fab {
+    width: 52px;
+    height: 52px;
     bottom: 24px;
     right: 24px;
+    opacity: 1;
   }
 }
 

@@ -220,6 +220,25 @@
     };
   }
 
+  var SPECIAL_TRIG_TEX = {
+    0:   { s: '0', c: '1', t: '0', ct: '\\text{KXD}' },
+    30:  { s: '\\frac{1}{2}', c: '\\frac{\\sqrt{3}}{2}', t: '\\frac{\\sqrt{3}}{3}', ct: '\\sqrt{3}' },
+    45:  { s: '\\frac{\\sqrt{2}}{2}', c: '\\frac{\\sqrt{2}}{2}', t: '1', ct: '1' },
+    60:  { s: '\\frac{\\sqrt{3}}{2}', c: '\\frac{1}{2}', t: '\\sqrt{3}', ct: '\\frac{\\sqrt{3}}{3}' },
+    90:  { s: '1', c: '0', t: '\\text{KXD}', ct: '0' },
+    120: { s: '\\frac{\\sqrt{3}}{2}', c: '-\\frac{1}{2}', t: '-\\sqrt{3}', ct: '-\\frac{\\sqrt{3}}{3}' },
+    135: { s: '\\frac{\\sqrt{2}}{2}', c: '-\\frac{\\sqrt{2}}{2}', t: '-1', ct: '-1' },
+    150: { s: '\\frac{1}{2}', c: '-\\frac{\\sqrt{3}}{2}', t: '-\\frac{\\sqrt{3}}{3}', ct: '-\\sqrt{3}' },
+    180: { s: '0', c: '-1', t: '0', ct: '\\text{KXD}' },
+    210: { s: '-\\frac{1}{2}', c: '-\\frac{\\sqrt{3}}{2}', t: '\\frac{\\sqrt{3}}{3}', ct: '\\sqrt{3}' },
+    225: { s: '-\\frac{\\sqrt{2}}{2}', c: '-\\frac{\\sqrt{2}}{2}', t: '1', ct: '1' },
+    240: { s: '-\\frac{\\sqrt{3}}{2}', c: '-\\frac{1}{2}', t: '\\sqrt{3}', ct: '\\frac{\\sqrt{3}}{3}' },
+    270: { s: '-1', c: '0', t: '\\text{KXD}', ct: '0' },
+    300: { s: '-\\frac{\\sqrt{3}}{2}', c: '\\frac{1}{2}', t: '-\\sqrt{3}', ct: '-\\frac{\\sqrt{3}}{3}' },
+    315: { s: '-\\frac{\\sqrt{2}}{2}', c: '\\frac{\\sqrt{2}}{2}', t: '-1', ct: '-1' },
+    330: { s: '-\\frac{1}{2}', c: '\\frac{\\sqrt{3}}{2}', t: '-\\frac{\\sqrt{3}}{3}', ct: '-\\sqrt{3}' }
+  };
+
   function convertAngle(value, unit) {
     var v = Number(value);
     if (!isFinite(v)) return null;
@@ -246,7 +265,26 @@
     var cosV = Math.cos(rad);
     var tanV = Math.abs(cosV) < 1e-9 ? null : sinV / cosV;
     var cotV = Math.abs(sinV) < 1e-9 ? null : cosV / sinV;
-    return { deg: roundNum(deg, 3), rad: roundNum(rad, 5), piText: piText, sin: sinV, cos: cosV, tan: tanV, cot: cotV };
+    var degMod = ((deg % 360) + 360) % 360;
+    var exact = null;
+    var specialKeys = Object.keys(SPECIAL_TRIG_TEX);
+    for (var si = 0; si < specialKeys.length; si++) {
+      var sk = Number(specialKeys[si]);
+      if (Math.abs(degMod - sk) < 1e-4) { exact = SPECIAL_TRIG_TEX[sk]; break; }
+    }
+    return {
+      deg: roundNum(deg, 3),
+      rad: roundNum(rad, 5),
+      piText: piText,
+      sin: sinV,
+      cos: cosV,
+      tan: tanV,
+      cot: cotV,
+      sinTex: exact ? exact.s : fmtVi(sinV, 4),
+      cosTex: exact ? exact.c : fmtVi(cosV, 4),
+      tanTex: exact ? exact.t : (tanV === null ? '\\text{KXD}' : fmtVi(tanV, 4)),
+      cotTex: exact ? exact.ct : (cotV === null ? '\\text{KXD}' : fmtVi(cotV, 4))
+    };
   }
 
   /* =========================================================
@@ -333,7 +371,7 @@
         ['S', 'B', 'A']
       ],
       altitude: ['S', 'O'],
-      extraPoints: { O: [0, -0.85, 0], E: [0, -0.85, 0.85], F: [0, -0.2, 0.6] },
+      extraPoints: { O: [0, -0.85, 0], E: [0, -0.85, 0.85], F: [0, -0.5642, 0.7396] },
       auxO: [['A', 'C'], ['B', 'D']],
       angleTri: ['S', 'O', 'C'],
       sectionPoly: [
@@ -620,7 +658,9 @@
     solveGroupedStats: solveGroupedStats,
     convertAngle: convertAngle,
     computeFaceNormal: computeFaceNormal,
-    generateParametricQuestion: generateParametricQuestion
+    generateParametricQuestion: generateParametricQuestion,
+    renderRichInline: renderRichInline,
+    evalTangentFn: evalTangentFn
   };
 
   if (typeof document === 'undefined') return;
@@ -637,12 +677,33 @@
       .replace(/'/g, '&#39;');
   }
 
+  function evalTangentFn(fnKey, x) {
+    if (fnKey === 'quad') return { y: x * x - 2 * x, k: 2 * x - 2 };
+    if (fnKey === 'sin') return { y: Math.sin(x), k: Math.cos(x) };
+    if (fnKey === 'exp') { var e = Math.exp(Math.min(x, 4)); return { y: e, k: e }; }
+    if (fnKey === 'rat') {
+      var denom = x - 1;
+      if (Math.abs(denom) < 1e-4) return { y: NaN, k: NaN };
+      return { y: (x + 1) / denom, k: -2 / (denom * denom) };
+    }
+    return { y: x * x * x - 3 * x, k: 3 * x * x - 3 };
+  }
+
   function renderRichInline(text) {
-    var safe = escapeHtml(text || '');
-    // Safe minimal markdown bold/italic outside math
-    return safe
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+    var src = String(text || '');
+    var parts = src.split(/(\$\$[\s\S]*?\$\$|\$[^$]+\$)/g);
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      if (i % 2 === 1) {
+        // Math segment: escape HTML chars only, never alter '*' inside KaTeX
+        out += escapeHtml(p);
+      } else {
+        out += escapeHtml(p).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      }
+    }
+    return out;
   }
 
   function renderMath(el) {
@@ -785,6 +846,7 @@
     sgOnlyWrong: false,
     sgRevealed: {},
     sgKeyOpen: false,
+    sgShowKeyText: false,
     sgStaged: [],
     sgDraftTitle: '',
     // Casio Modal
@@ -831,6 +893,7 @@
     // Scratchpad
     scratchStrokes: {},     // contextKey -> array of strokes
     scratchColor: '#2563eb',
+    scratchWidth: 2.5,
     scratchErasing: false
   };
 
@@ -941,12 +1004,69 @@
     return { pct: pct, doneLessons: doneL, totalLessons: totalL, correctQ: solvedQ, totalQ: totalQ };
   }
 
+  var IDB_NAME = 'math11_kntt_idb';
+  var IDB_STORE = 'kv';
+  var IDB_KEY = 'study_guides';
+
+  function idbOpen() {
+    return new Promise(function (resolve, reject) {
+      if (typeof indexedDB === 'undefined') { reject(new Error('No IDB')); return; }
+      var req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('IDB error')); };
+    });
+  }
+
+  function idbGet(key) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(IDB_STORE, 'readonly');
+        var req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = function () { resolve(req.result); db.close(); };
+        req.onerror = function () { reject(req.error); db.close(); };
+      });
+    });
+  }
+
+  function idbSet(key, val) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        var req = tx.objectStore(IDB_STORE).put(val, key);
+        req.onsuccess = function () { resolve(); db.close(); };
+        req.onerror = function () { reject(req.error); db.close(); };
+      });
+    });
+  }
+
   function loadStudyDecks() {
-    state.sgDecks = readJson('study_guides', []);
+    var legacy = readJson('study_guides', null);
+    state.sgDecks = Array.isArray(legacy) ? legacy : [];
+    idbGet(IDB_KEY).then(function (val) {
+      if (Array.isArray(val) && val.length > 0) {
+        state.sgDecks = val;
+        try { localStorage.removeItem(STORAGE_PREFIX + 'study_guides'); } catch (e) {}
+      } else if (Array.isArray(legacy) && legacy.length > 0) {
+        idbSet(IDB_KEY, legacy).then(function () {
+          try { localStorage.removeItem(STORAGE_PREFIX + 'study_guides'); } catch (e) {}
+        }).catch(function () {});
+      }
+      if (state.subView === 'study_guide') render();
+    }).catch(function () {
+      // Fallback already populated from localStorage
+    });
   }
 
   function saveStudyDecks() {
-    writeJson('study_guides', state.sgDecks);
+    idbSet(IDB_KEY, state.sgDecks).then(function () {
+      try { localStorage.removeItem(STORAGE_PREFIX + 'study_guides'); } catch (e) {}
+    }).catch(function () {
+      writeJson('study_guides', state.sgDecks);
+    });
   }
 
   /* =========================================================
@@ -1295,7 +1415,7 @@
                   ? '<div class="accordion-body">' +
                       '<div class="lesson-block"><h4>1. Định nghĩa &amp; Định lý cốt lõi</h4>' + l.theoryHtml + '</div>' +
                       '<div class="lesson-block"><h4>2. Các dạng toán &amp; Phương pháp giải nhanh</h4>' + l.methodsHtml + '</div>' +
-                      '<div class="trap-box"><div class="trap-title">' + icon('warn', 16) + '<span>Bẫy Mất Điểm Toán 11</span></div><div>' + l.trap + '</div></div>' +
+                      '<div class="trap-box"><div class="trap-title">' + icon('warn', 16) + '<span>Bẫy Mất Điểm Toán 11</span></div><div>' + renderRichInline(l.trap) + '</div></div>' +
                       '<div class="casio-box"><div class="casio-title">' + icon('calc', 16) + '<span>Mẹo bấm máy Casio fx-580VN X / 880BTG</span></div><div>' + l.casioTipsHtml + '</div></div>' +
                       '<div class="row-wrap">' +
                         '<button type="button" class="btn ' + (isDone ? 'btn-success' : 'btn-primary') + ' btn-sm" data-mark-lesson="' + l.id + '">' +
@@ -1381,7 +1501,7 @@
           cls += ' is-selected';
         }
         return '<button type="button" class="' + cls + '" data-q-mcq="' + escapeHtml(q.id) + '" data-opt="' + i + '"' + (checked ? ' disabled' : '') + '>' +
-          '<span class="option-key">' + letters[i] + '</span><span>' + opt + '</span></button>';
+          '<span class="option-key">' + letters[i] + '</span><span>' + renderRichInline(opt) + '</span></button>';
       }).join('') + '</div>';
     } else if (q.type === 'true_false') {
       var tfMap = ans && typeof ans === 'object' ? ans : {};
@@ -1393,8 +1513,8 @@
         }
         return '<div class="' + rowCls + '">' +
           '<div class="stack-xs" style="flex:1; min-width:0;">' +
-            '<div class="text-sm"><span class="tf-label">' + st.label + ')</span>' + st.text + '</div>' +
-            (checked ? '<div class="text-xs text-muted"><strong>Đáp án: ' + (st.answer ? 'Đúng' : 'Sai') + '.</strong> ' + st.explain + '</div>' : '') +
+            '<div class="text-sm"><span class="tf-label">' + st.label + ')</span>' + renderRichInline(st.text) + '</div>' +
+            (checked ? '<div class="text-xs text-muted"><strong>Đáp án: ' + (st.answer ? 'Đúng' : 'Sai') + '.</strong> ' + renderRichInline(st.explain) + '</div>' : '') +
           '</div>' +
           '<div class="tf-toggles">' +
             '<button type="button" class="tf-btn ' + (val === true ? 'is-true-active' : '') + '" data-q-tf="' + escapeHtml(q.id) + '" data-tf-lbl="' + st.label + '" data-tf-val="true"' + (checked ? ' disabled' : '') + '>Đúng</button>' +
@@ -1443,9 +1563,9 @@
             (checked.message ? '<span class="text-sm font-semibold" style="color:' + (checked.formatReminder ? 'var(--color-warn)' : checked.ok ? 'var(--color-success)' : 'var(--color-error)') + ';">' + escapeHtml(checked.message) + '</span>' : '') +
           '</div>' +
           '<div class="solution-box"><strong>Hướng dẫn giải chi tiết:</strong> ' + renderRichInline(q.explanation) +
-            (q.rubric ? '<ul style="margin:6px 0 0; padding-left:1.25rem;">' + q.rubric.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' : '') +
+            (q.rubric ? '<ul style="margin:6px 0 0; padding-left:1.25rem;">' + q.rubric.map(function (r) { return '<li>' + renderRichInline(r) + '</li>'; }).join('') + '</ul>' : '') +
           '</div>' +
-          (q.trap ? '<div class="trap-box"><div class="trap-title">' + icon('warn', 16) + '<span>Bẫy Mất Điểm Toán 11</span></div><div>' + q.trap + '</div></div>' : '') +
+          (q.trap ? '<div class="trap-box"><div class="trap-title">' + icon('warn', 16) + '<span>Bẫy Mất Điểm Toán 11</span></div><div>' + renderRichInline(q.trap) + '</div></div>' : '') +
         '</div>';
     }
 
@@ -1469,7 +1589,7 @@
             '</div>'
           : '') +
         (!isExam && showHint && !checked && q.hint
-          ? '<div class="trap-box"><div class="trap-title">' + icon('bulb', 16) + '<span>Gợi ý bước đầu</span></div><div>' + q.hint + '</div></div>'
+          ? '<div class="trap-box"><div class="trap-title">' + icon('bulb', 16) + '<span>Gợi ý bước đầu</span></div><div>' + renderRichInline(q.hint) + '</div></div>'
           : '') +
         feedbackHtml +
       '</article>'
@@ -1680,8 +1800,11 @@
       rawScore: roundNum(rawScore, 2),
       rawMax: roundNum(rawMax, 2),
       p1Score: roundNum(p1Score, 2),
+      p1Max: roundNum(mcqCount * p1Weight, 2),
       p2Score: roundNum(p2Score, 2),
+      p2Max: roundNum(tfCount * 1.0, 2),
       p3Score: roundNum(p3Score, 2),
+      p3Max: roundNum(saCount * p3Weight, 2),
       elapsedSec: ex.minutes * 60 - Math.max(0, ex.remainingSec),
       checkedMap: checkedMap
     };
@@ -1771,10 +1894,10 @@
             '<h1 class="page-title tabular-nums" style="font-size:2rem; color:var(--accent-ch1);">' + fmtVi(r.score10, 2) + ' / 10</h1>' +
             '<p class="text-sm text-muted" style="margin:0;">' + escapeHtml(ex.title) + ' · Hoàn thành trong ' + fmtClock(r.elapsedSec) + '</p>' +
             '<div class="lab-stats" style="margin-top:8px;">' +
-              '<div class="stat-tile"><div class="stat-label">Phần I (MCQ)</div><div class="stat-value">' + fmtVi(r.p1Score, 2) + 'đ</div></div>' +
-              '<div class="stat-tile"><div class="stat-label">Phần II (Đ/S)</div><div class="stat-value">' + fmtVi(r.p2Score, 2) + 'đ</div></div>' +
-              '<div class="stat-tile"><div class="stat-label">Phần III (TLN)</div><div class="stat-value">' + fmtVi(r.p3Score, 2) + 'đ</div></div>' +
-              '<div class="stat-tile"><div class="stat-label">Điểm quy đổi</div><div class="stat-value">' + fmtVi(r.score10, 2) + 'đ</div></div>' +
+              '<div class="stat-tile"><div class="stat-label">Phần I (MCQ)</div><div class="stat-value">' + fmtVi(r.p1Score, 2) + '/' + fmtVi(r.p1Max, 2) + 'đ</div></div>' +
+              '<div class="stat-tile"><div class="stat-label">Phần II (Đ/S)</div><div class="stat-value">' + fmtVi(r.p2Score, 2) + '/' + fmtVi(r.p2Max, 2) + 'đ</div></div>' +
+              '<div class="stat-tile"><div class="stat-label">Phần III (TLN)</div><div class="stat-value">' + fmtVi(r.p3Score, 2) + '/' + fmtVi(r.p3Max, 2) + 'đ</div></div>' +
+              '<div class="stat-tile"><div class="stat-label">Điểm quy đổi</div><div class="stat-value">' + fmtVi(r.score10, 2) + '/10</div></div>' +
             '</div>' +
             '<button type="button" class="btn btn-primary" id="btn-exit-exam" style="margin-top:8px;">Quay lại chọn đề</button>' +
           '</div>' +
@@ -1864,7 +1987,7 @@
           '<button type="button" class="btn ' + (state.formulaOnlyStar ? 'btn-primary' : 'btn-subtle') + ' btn-sm" id="btn-fc-staronly">' + icon('star', 16) + '<span>Đã đánh dấu</span></button>' +
         '</div>' +
 
-        '<input type="search" id="formula-search" class="input" placeholder="Tìm công thức lượng giác, cấp số, đạo hàm..." value="' + escapeHtml(state.formulaQuery) + '" />' +
+        '<input type="search" id="formula-search" class="input" placeholder="Tìm công thức, định lý..." value="' + escapeHtml(state.formulaQuery) + '" />' +
         '<div class="chip-scroll">' +
           '<button type="button" class="chip ' + (state.formulaChapter === 'all' ? 'is-active' : '') + '" data-fm-ch="all">Tất cả</button>' +
           chapters.map(function (c) {
@@ -1881,10 +2004,10 @@
                   '<span class="badge badge-brand">' + escapeHtml(fc.chapterNumber) + '</span>' +
                   '<button type="button" class="btn btn-subtle btn-sm" data-star-fm="' + fc.id + '" aria-pressed="' + starred + '" style="' + (starred ? 'color:var(--color-warn); border-color:var(--color-warn);' : '') + '">' + icon('star', 15) + '</button>' +
                 '</div>' +
-                '<strong class="text-sm">' + fc.front + '</strong>' +
-                '<div class="formula-block" style="margin:4px 0;">' + fc.back + '</div>' +
-                '<span class="text-xs text-muted">' + fc.note + '</span>' +
-                (fc.trap ? '<div class="trap-box" style="padding:0.5rem 0.65rem; font-size:0.78rem;"><strong>Bẫy:</strong> ' + fc.trap + '</div>' : '') +
+                '<strong class="text-sm">' + renderRichInline(fc.front) + '</strong>' +
+                '<div class="formula-block" style="margin:4px 0;">' + renderRichInline(fc.back) + '</div>' +
+                '<span class="text-xs text-muted">' + renderRichInline(fc.note) + '</span>' +
+                (fc.trap ? '<div class="trap-box" style="padding:0.5rem 0.65rem; font-size:0.78rem;"><strong>Bẫy:</strong> ' + renderRichInline(fc.trap) + '</div>' : '') +
               '</div>'
             );
           }).join('') +
@@ -2023,14 +2146,14 @@
                     '<div class="flashcard-inner ' + (state.fcFlipped ? 'is-flipped' : '') + '" id="fc-card-el" tabindex="0" role="button" aria-label="Lật thẻ ghi nhớ">' +
                       '<div class="flashcard-face">' +
                         '<div class="row-between"><span class="badge badge-brand">' + escapeHtml(card.chapterNumber) + '</span><span class="badge">' + (state.fcStatus[card.id] === 'known' ? 'Đã thuộc' : state.fcStatus[card.id] === 'forgot' ? 'Hay quên' : 'Mới') + '</span></div>' +
-                        '<div style="text-align:center; font-size:1.125rem; font-weight:700; margin:auto 0;">' + card.front + '</div>' +
+                        '<div style="text-align:center; font-size:1.125rem; font-weight:700; margin:auto 0;">' + renderRichInline(card.front) + '</div>' +
                         '<span class="text-xs text-muted" style="text-align:center;">Chạm để xem công thức đầy đủ</span>' +
                       '</div>' +
                       '<div class="flashcard-face flashcard-back">' +
                         '<span class="badge badge-success" style="align-self:flex-start;">Mặt sau · ' + escapeHtml(card.chapterNumber) + '</span>' +
-                        '<div class="formula-block" style="margin:auto 0; text-align:center; font-size:1.05rem;">' + card.back + '</div>' +
-                        '<div class="text-xs text-muted">' + card.note + '</div>' +
-                        (card.trap ? '<div class="trap-box" style="padding:0.5rem 0.65rem; font-size:0.78rem;"><strong>Bẫy:</strong> ' + card.trap + '</div>' : '') +
+                        '<div class="formula-block" style="margin:auto 0; text-align:center; font-size:1.05rem;">' + renderRichInline(card.back) + '</div>' +
+                        '<div class="text-xs text-muted">' + renderRichInline(card.note) + '</div>' +
+                        (card.trap ? '<div class="trap-box" style="padding:0.5rem 0.65rem; font-size:0.78rem;"><strong>Bẫy:</strong> ' + renderRichInline(card.trap) + '</div>' : '') +
                       '</div>' +
                     '</div>' +
                   '</div>' +
@@ -2314,8 +2437,12 @@
       '<div class="stack-md">' +
         '<div class="row-between">' +
           '<button type="button" class="btn btn-subtle btn-sm" id="sg-back-list">← Danh sách ảnh</button>' +
-          '<span class="text-sm font-bold">' + escapeHtml(deck.title) + '</span>' +
+          '<div class="row">' +
+            '<label class="btn btn-subtle btn-sm" style="cursor:pointer;">+ Thêm trang<input type="file" id="sg-add-page" accept="image/*" multiple class="hidden" /></label>' +
+            '<button type="button" class="btn ' + (page.mastered ? 'btn-success' : 'btn-subtle') + ' btn-sm" id="sg-mark-mastered">' + icon('check', 14) + '<span>' + (page.mastered ? 'Đã thuộc' : 'Chưa thuộc') + '</span></button>' +
+          '</div>' +
         '</div>' +
+        '<div class="text-sm font-bold">' + escapeHtml(deck.title) + '</div>' +
         '<div class="card stack-xs">' +
           '<div class="row-between">' +
             '<div class="row">' +
@@ -2353,7 +2480,8 @@
                   (page.items.length > 0 ? '<button type="button" class="btn btn-primary btn-sm" id="sg-btn-grade">' + (state.sgShowGraded ? 'Ẩn điểm' : 'Chấm điểm') + '</button>' : '') +
                 '</div>' +
                 (state.sgKeyOpen
-                  ? '<div class="row-wrap"><input type="password" id="sg-key-input" class="input" style="flex:1;" placeholder="VD: 1A 2B 3C 4D hoặc BCAD" />' +
+                  ? '<div class="row-wrap"><input type="' + (state.sgShowKeyText ? 'text' : 'password') + '" id="sg-key-input" class="input" style="flex:1;" autocomplete="off" placeholder="VD: 1A 2B 3C 4D hoặc BCAD" />' +
+                    '<button type="button" class="btn btn-subtle btn-sm" id="sg-toggle-key-vis">' + (state.sgShowKeyText ? 'Ẩn chữ' : 'Hiện chữ') + '</button>' +
                     '<button type="button" class="btn btn-primary btn-sm" id="sg-save-key">Khóa ẩn</button></div>'
                   : '') +
                 (state.sgShowGraded
@@ -2406,7 +2534,7 @@
       var info = convertAngle(state.lab2dAlpha, 'deg');
       controls =
         '<div class="card stack-xs">' +
-          '<label class="text-xs font-bold">Góc α: <span class="tabular-nums" style="color:var(--accent-ch1);">' + state.lab2dAlpha + '° (' + info.piText + ')</span>' +
+          '<label class="text-xs font-bold">Góc α: <span id="lab2d-alpha-val" class="tabular-nums" style="color:var(--accent-ch1);">' + state.lab2dAlpha + '° (' + info.piText + ')</span>' +
             '<input type="range" id="lab2d-alpha" min="-360" max="720" step="1" value="' + state.lab2dAlpha + '" style="width:100%;" /></label>' +
           '<div class="row-wrap">' +
             '<select id="lab2d-wavefn" class="select" style="width:140px;">' +
@@ -2414,22 +2542,23 @@
               '<option value="cos"' + (state.lab2dWaveFn === 'cos' ? ' selected' : '') + '>y = A·cos(ωx)</option>' +
               '<option value="tan"' + (state.lab2dWaveFn === 'tan' ? ' selected' : '') + '>y = tan(x)</option>' +
             '</select>' +
-            '<label class="text-xs font-semibold" style="flex:1;">Biên độ A=' + state.lab2dWaveA + '<input type="range" id="lab2d-amp" min="0.5" max="2" step="0.5" value="' + state.lab2dWaveA + '" style="width:100%;"></label>' +
-            '<label class="text-xs font-semibold" style="flex:1;">Đường y=m (' + fmtVi(state.lab2dWaveM, 2) + ')<input type="range" id="lab2d-m" min="-2" max="2" step="0.1" value="' + state.lab2dWaveM + '" style="width:100%;"></label>' +
+            '<label class="text-xs font-semibold" style="flex:1; min-width:85px;">A=<span id="lab2d-amp-val" class="tabular-nums">' + state.lab2dWaveA + '</span><input type="range" id="lab2d-amp" min="0.5" max="2" step="0.5" value="' + state.lab2dWaveA + '" style="width:100%;"></label>' +
+            '<label class="text-xs font-semibold" style="flex:1; min-width:85px;">ω=<span id="lab2d-w-val" class="tabular-nums">' + state.lab2dWaveW + '</span><input type="range" id="lab2d-w" min="0.5" max="3" step="0.5" value="' + state.lab2dWaveW + '" style="width:100%;"></label>' +
+            '<label class="text-xs font-semibold" style="flex:1; min-width:95px;">y=m (<span id="lab2d-m-val" class="tabular-nums">' + fmtVi(state.lab2dWaveM, 2) + '</span>)<input type="range" id="lab2d-m" min="-2" max="2" step="0.1" value="' + state.lab2dWaveM + '" style="width:100%;"></label>' +
           '</div>' +
           '<div class="lab-stats">' +
-            '<div class="stat-tile"><div class="stat-label" style="color:#dc2626;">sin α</div><div class="stat-value">' + fmtVi(info.sin, 3) + '</div></div>' +
-            '<div class="stat-tile"><div class="stat-label" style="color:#2563eb;">cos α</div><div class="stat-value">' + fmtVi(info.cos, 3) + '</div></div>' +
-            '<div class="stat-tile"><div class="stat-label" style="color:#059669;">tan α</div><div class="stat-value">' + (info.tan === null ? 'KXD' : fmtVi(info.tan, 3)) + '</div></div>' +
-            '<div class="stat-tile"><div class="stat-label" style="color:#d97706;">cot α</div><div class="stat-value">' + (info.cot === null ? 'KXD' : fmtVi(info.cot, 3)) + '</div></div>' +
+            '<div class="stat-tile"><div class="stat-label" style="color:#dc2626;">sin α</div><div class="stat-value" id="lab2d-sin-val">' + fmtVi(info.sin, 3) + '</div></div>' +
+            '<div class="stat-tile"><div class="stat-label" style="color:#2563eb;">cos α</div><div class="stat-value" id="lab2d-cos-val">' + fmtVi(info.cos, 3) + '</div></div>' +
+            '<div class="stat-tile"><div class="stat-label" style="color:#059669;">tan α</div><div class="stat-value" id="lab2d-tan-val">' + (info.tan === null ? 'KXD' : fmtVi(info.tan, 3)) + '</div></div>' +
+            '<div class="stat-tile"><div class="stat-label" style="color:#d97706;">cot α</div><div class="stat-value" id="lab2d-cot-val">' + (info.cot === null ? 'KXD' : fmtVi(info.cot, 3)) + '</div></div>' +
           '</div>' +
         '</div>';
     } else if (state.lab2dMode === 'explog') {
       var isInc = state.lab2dBaseA > 1;
       controls =
         '<div class="card stack-xs">' +
-          '<label class="text-xs font-bold">Cơ số a = <span class="tabular-nums" style="color:var(--accent-ch1);">' + fmtVi(state.lab2dBaseA, 2) + '</span> ' +
-            '<span class="badge ' + (isInc ? 'badge-success' : 'badge-warn') + '">' + (isInc ? 'a > 1 · Đồng biến' : '0 < a < 1 · Nghịch biến') + '</span>' +
+          '<label class="text-xs font-bold">Cơ số a = <span id="lab2d-base-val" class="tabular-nums" style="color:var(--accent-ch1);">' + fmtVi(state.lab2dBaseA, 2) + '</span> ' +
+            '<span id="lab2d-base-badge" class="badge ' + (isInc ? 'badge-success' : 'badge-warn') + '">' + (isInc ? 'a > 1 · Đồng biến' : '0 < a < 1 · Nghịch biến') + '</span>' +
             '<input type="range" id="lab2d-base-a" min="0.2" max="4" step="0.05" value="' + state.lab2dBaseA + '" style="width:100%;" /></label>' +
           '<div class="row-wrap">' +
             '<button type="button" class="btn btn-subtle btn-sm" data-set-a="0.5">a = 0,5</button>' +
@@ -2441,7 +2570,7 @@
     } else {
       var td = evalTangentFn(state.lab2dTangFn, state.lab2dTangX0);
       var bVal = td.y - td.k * state.lab2dTangX0;
-      var eqStr = 'y = ' + fmtVi(td.k, 2) + 'x ' + (bVal >= 0 ? '+ ' + fmtVi(bVal, 2) : '- ' + fmtVi(Math.abs(bVal), 2));
+      var eqStr = isFinite(td.y) ? ('y = ' + fmtVi(td.k, 2) + 'x ' + (bVal >= 0 ? '+ ' + fmtVi(bVal, 2) : '- ' + fmtVi(Math.abs(bVal), 2))) : 'Không xác định tại x₀ = 1';
       controls =
         '<div class="card stack-xs">' +
           '<div class="row-wrap">' +
@@ -2449,14 +2578,15 @@
               '<option value="cubic"' + (state.lab2dTangFn === 'cubic' ? ' selected' : '') + '>f(x) = x³ − 3x</option>' +
               '<option value="quad"' + (state.lab2dTangFn === 'quad' ? ' selected' : '') + '>f(x) = x² − 2x</option>' +
               '<option value="sin"' + (state.lab2dTangFn === 'sin' ? ' selected' : '') + '>f(x) = sin(x)</option>' +
+              '<option value="rat"' + (state.lab2dTangFn === 'rat' ? ' selected' : '') + '>f(x) = (x+1)/(x−1)</option>' +
               '<option value="exp"' + (state.lab2dTangFn === 'exp' ? ' selected' : '') + '>f(x) = eˣ</option>' +
             '</select>' +
-            '<label class="text-xs font-bold" style="flex:1;">x₀ = <span class="tabular-nums">' + fmtVi(state.lab2dTangX0, 2) + '</span><input type="range" id="lab2d-x0" min="-2.5" max="2.5" step="0.05" value="' + state.lab2dTangX0 + '" style="width:100%;"></label>' +
+            '<label class="text-xs font-bold" style="flex:1;">x₀ = <span id="lab2d-x0-val" class="tabular-nums">' + fmtVi(state.lab2dTangX0, 2) + '</span><input type="range" id="lab2d-x0" min="-2.5" max="2.5" step="0.05" value="' + state.lab2dTangX0 + '" style="width:100%;"></label>' +
           '</div>' +
           '<div class="lab-stats">' +
-            '<div class="stat-tile"><div class="stat-label">f(x₀)</div><div class="stat-value">' + fmtVi(td.y, 2) + '</div></div>' +
-            '<div class="stat-tile"><div class="stat-label">Hệ số góc k = f\'(x₀)</div><div class="stat-value">' + fmtVi(td.k, 2) + '</div></div>' +
-            '<div class="stat-tile" style="grid-column: span 2;"><div class="stat-label">Phương trình tiếp tuyến</div><div class="stat-value" style="font-size:0.95rem;">' + escapeHtml(eqStr) + '</div></div>' +
+            '<div class="stat-tile"><div class="stat-label">f(x₀)</div><div class="stat-value" id="lab2d-ty-val">' + (isFinite(td.y) ? fmtVi(td.y, 2) : 'KXD') + '</div></div>' +
+            '<div class="stat-tile"><div class="stat-label">Hệ số góc k = f\'(x₀)</div><div class="stat-value" id="lab2d-tk-val">' + (isFinite(td.k) ? fmtVi(td.k, 2) : 'KXD') + '</div></div>' +
+            '<div class="stat-tile" style="grid-column: span 2;"><div class="stat-label">Phương trình tiếp tuyến</div><div class="stat-value" id="lab2d-teq-val" style="font-size:0.95rem;">' + escapeHtml(eqStr) + '</div></div>' +
           '</div>' +
         '</div>';
     }
@@ -2469,13 +2599,6 @@
         controls +
       '</div>'
     );
-  }
-
-  function evalTangentFn(fnKey, x) {
-    if (fnKey === 'quad') return { y: x * x - 2 * x, k: 2 * x - 2 };
-    if (fnKey === 'sin') return { y: Math.sin(x), k: Math.cos(x) };
-    if (fnKey === 'exp') { var e = Math.exp(Math.min(x, 4)); return { y: e, k: e }; }
-    return { y: x * x * x - 3 * x, k: 3 * x * x - 3 };
   }
 
   function draw2DLab() {
@@ -2515,6 +2638,28 @@
       // Circle
       ctx.strokeStyle = dark ? '#475569' : '#94a3b8'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      // Tangent axis (x = 1, green) & Cotangent axis (y = 1, amber)
+      var tanVal = Math.abs(Math.cos(rad)) > 0.08 ? Math.sin(rad) / Math.cos(rad) : null;
+      var cotVal = Math.abs(Math.sin(rad)) > 0.08 ? Math.cos(rad) / Math.sin(rad) : null;
+      ctx.strokeStyle = dark ? '#334155' : '#cbd5e1'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx + r, 16); ctx.lineTo(cx + r, h - 16); ctx.moveTo(12, cy - r); ctx.lineTo(split - 12, cy - r); ctx.stroke();
+      ctx.setLineDash([]);
+      if (tanVal !== null && Math.abs(tanVal) <= 2.2) {
+        var ty = cy - tanVal * r;
+        ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(cx + r, cy); ctx.lineTo(cx + r, ty); ctx.stroke();
+        ctx.strokeStyle = 'rgba(5,150,105,0.45)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + r, ty); ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (cotVal !== null && Math.abs(cotVal) <= 1.8) {
+        var ctxX = cx + cotVal * r;
+        if (ctxX >= 10 && ctxX <= split - 10) {
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(ctxX, cy - r); ctx.stroke();
+          ctx.strokeStyle = 'rgba(217,119,6,0.45)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ctxX, cy - r); ctx.stroke(); ctx.setLineDash([]);
+        }
+      }
       // cos projection (blue)
       ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
@@ -2553,34 +2698,48 @@
       ctx.strokeStyle = axisCol; ctx.lineWidth = 1.25;
       ctx.beginPath(); ctx.moveTo(gx0, gcy); ctx.lineTo(w - 10, gcy); ctx.stroke();
 
-      // Function curve
+      // Function curve + root intersections with y = m
       ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.2; ctx.beginPath();
       var started = false;
+      var prevDiff = null;
+      var roots = [];
       for (var i = 0; i <= gw; i += 2) {
         var sx2 = gx0 + i;
         var xMath = (sx2 - (gx0 + 18) - state.lab2dPanX) / scaleX;
-        var yMath = state.lab2dWaveFn === 'cos' ? state.lab2dWaveA * Math.cos(xMath)
+        var yMath = state.lab2dWaveFn === 'cos' ? state.lab2dWaveA * Math.cos(state.lab2dWaveW * xMath)
           : state.lab2dWaveFn === 'tan' ? Math.tan(xMath)
-          : state.lab2dWaveA * Math.sin(xMath);
-        if (state.lab2dWaveFn === 'tan' && Math.abs(yMath) > 6) { started = false; continue; }
+          : state.lab2dWaveA * Math.sin(state.lab2dWaveW * xMath);
+        if (state.lab2dWaveFn === 'tan' && Math.abs(yMath) > 6) { started = false; prevDiff = null; continue; }
         var sy2 = gcy - yMath * scaleY;
+        var diff = yMath - state.lab2dWaveM;
+        if (prevDiff !== null && prevDiff * diff <= 0 && Math.abs(diff - prevDiff) < 3) {
+          roots.push([sx2 - 1, gcy - state.lab2dWaveM * scaleY]);
+        }
+        prevDiff = diff;
         if (!started) { ctx.moveTo(sx2, sy2); started = true; } else ctx.lineTo(sx2, sy2);
       }
       ctx.stroke();
 
-      // Horizontal line y = m
+      // Horizontal line y = m (right-aligned label so it never overlaps the red dot)
       var my = gcy - state.lab2dWaveM * scaleY;
       ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]);
       ctx.beginPath(); ctx.moveTo(gx0, my); ctx.lineTo(w - 10, my); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = '#d97706'; ctx.font = 'bold 11px sans-serif';
-      ctx.fillText('y=' + fmtVi(state.lab2dWaveM, 1), gx0 + 4, my - 5);
+      var mLabel = 'y=' + fmtVi(state.lab2dWaveM, 1);
+      ctx.fillText(mLabel, Math.max(gx0 + 4, w - 52), my > 20 ? my - 6 : my + 14);
+
+      // Intersection dots on y = m
+      ctx.fillStyle = '#d97706';
+      for (var ri = 0; ri < roots.length; ri++) {
+        ctx.beginPath(); ctx.arc(roots[ri][0], roots[ri][1], 4, 0, Math.PI * 2); ctx.fill();
+      }
 
       // Synced point for α
       var normRad = ((rad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       var syncX = gx0 + 18 + normRad * scaleX + state.lab2dPanX;
-      var syncYVal = state.lab2dWaveFn === 'cos' ? state.lab2dWaveA * Math.cos(normRad)
-        : state.lab2dWaveFn === 'tan' ? Math.tan(normRad) : state.lab2dWaveA * Math.sin(normRad);
+      var syncYVal = state.lab2dWaveFn === 'cos' ? state.lab2dWaveA * Math.cos(state.lab2dWaveW * normRad)
+        : state.lab2dWaveFn === 'tan' ? Math.tan(normRad) : state.lab2dWaveA * Math.sin(state.lab2dWaveW * normRad);
       var syncY = gcy - syncYVal * scaleY;
       if (syncX >= gx0 && syncX <= w - 10 && Math.abs(syncYVal) <= 3.5) {
         ctx.fillStyle = '#dc2626';
@@ -2606,7 +2765,9 @@
     for (var gj = minJ; gj <= maxJ; gj++) {
       var gy = oy - gj * unit;
       ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
-      if (gj !== 0) { ctx.fillStyle = txtCol; ctx.font = '10px sans-serif'; ctx.fillText(String(gj), ox + 4, gy - 3); }
+      if (gj !== 0 && gy >= 15 && gy <= h - 8) {
+        ctx.fillStyle = txtCol; ctx.font = '10px sans-serif'; ctx.fillText(String(gj), ox + 4, gy + 3);
+      }
     }
     ctx.strokeStyle = axisCol; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
@@ -2654,22 +2815,25 @@
       var stT = false;
       for (var xt = 0; xt <= w; xt += 2) {
         var xm = (xt - ox) / unit;
+        if (state.lab2dTangFn === 'rat' && Math.abs(xm - 1) < 0.08) { stT = false; continue; }
         var res = evalTangentFn(state.lab2dTangFn, xm);
-        if (Math.abs(res.y) > 20) { stT = false; continue; }
+        if (!isFinite(res.y) || Math.abs(res.y) > 20) { stT = false; continue; }
         var syT = oy - res.y * unit;
         if (!stT) { ctx.moveTo(xt, syT); stT = true; } else ctx.lineTo(xt, syT);
       }
       ctx.stroke();
       var pt = evalTangentFn(state.lab2dTangFn, state.lab2dTangX0);
-      var xL = (-ox) / unit, xR = (w - ox) / unit;
-      var yL = pt.k * (xL - state.lab2dTangX0) + pt.y;
-      var yR = pt.k * (xR - state.lab2dTangX0) + pt.y;
-      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(0, oy - yL * unit); ctx.lineTo(w, oy - yR * unit); ctx.stroke();
-      ctx.fillStyle = '#dc2626';
-      ctx.beginPath(); ctx.arc(ox + state.lab2dTangX0 * unit, oy - pt.y * unit, 5.5, 0, Math.PI * 2); ctx.fill();
-      ctx.font = 'bold 12px sans-serif';
-      ctx.fillText('M', ox + state.lab2dTangX0 * unit + 7, oy - pt.y * unit - 6);
+      if (isFinite(pt.y) && isFinite(pt.k)) {
+        var xL = (-ox) / unit, xR = (w - ox) / unit;
+        var yL = pt.k * (xL - state.lab2dTangX0) + pt.y;
+        var yR = pt.k * (xR - state.lab2dTangX0) + pt.y;
+        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, oy - yL * unit); ctx.lineTo(w, oy - yR * unit); ctx.stroke();
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.arc(ox + state.lab2dTangX0 * unit, oy - pt.y * unit, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('M', ox + state.lab2dTangX0 * unit + 7, oy - pt.y * unit - 6);
+      }
     }
   }
 
@@ -2712,7 +2876,7 @@
             }).join('') +
           '</div>' +
           '<div class="card-subtle stack-xs text-sm">' +
-            guide.steps.slice(0, state.lab3dStep).map(function (txt) { return '<div>' + txt + '</div>'; }).join('') +
+            guide.steps.slice(0, state.lab3dStep).map(function (txt) { return '<div>' + renderRichInline(txt) + '</div>'; }).join('') +
           '</div>' +
         '</div>' +
       '</div>'
@@ -2847,24 +3011,81 @@
       }
     }
 
-    // Step-by-step construction highlights for distance / dihedral
-    if (state.lab3dShowAngle && (state.lab3dGuide === 'distance' || state.lab3dGuide === 'dihedral')) {
+    // Step-by-step construction highlights for all 5 models
+    if (state.lab3dShowAngle) {
       var hPt = pt2(model.altitude ? model.altitude[1] : 'O');
       var ePt = pt2('E');
       var sPt = pt2('S') || pt2("A'");
       var fPt = pt2('F');
-      ctx.setLineDash([]);
-      if (hPt && ePt && state.lab3dStep >= 1) {
-        ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(hPt[0], hPt[1]); ctx.lineTo(ePt[0], ePt[1]); ctx.stroke();
-      }
-      if (sPt && ePt && state.lab3dStep >= 2) {
-        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(sPt[0], sPt[1]); ctx.lineTo(ePt[0], ePt[1]); ctx.stroke();
-      }
-      if (state.lab3dGuide === 'distance' && hPt && fPt && state.lab3dStep >= 3) {
-        ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.moveTo(hPt[0], hPt[1]); ctx.lineTo(fPt[0], fPt[1]); ctx.stroke();
+      var oPt = pt2('O');
+
+      if (state.lab3dGuide === 'intersection') {
+        if (sPt && state.lab3dStep >= 1) {
+          ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(sPt[0], sPt[1], 6, 0, Math.PI * 2); ctx.fill();
+        }
+        if (state.lab3dStep >= 2 && model.auxO) {
+          ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 1.8; ctx.setLineDash([4, 4]);
+          model.auxO.forEach(function (seg) {
+            var a = pt2(seg[0]), b = pt2(seg[1]);
+            if (a && b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+          });
+          ctx.setLineDash([]);
+        }
+        if (sPt && oPt && state.lab3dStep >= 3) {
+          ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.8; ctx.setLineDash([]);
+          ctx.beginPath(); ctx.moveTo(sPt[0], sPt[1]); ctx.lineTo(oPt[0], oPt[1]); ctx.stroke();
+        }
+      } else if (state.lab3dGuide === 'section' && model.sectionPoly) {
+        var sp2 = model.sectionPoly.map(function (p) {
+          var rp = rotate3D(p, state.lab3dYaw, state.lab3dPitch);
+          return [cx + rp[0] * scale, cy - rp[1] * scale];
+        });
+        if (state.lab3dStep >= 1 && sp2[0]) {
+          ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(sp2[0][0], sp2[0][1], 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText('M', sp2[0][0] - 14, sp2[0][1] - 4);
+        }
+        if (state.lab3dStep >= 2) {
+          ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          sp2.forEach(function (p, idx) { if (idx === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+          ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
+        }
+        if (state.lab3dStep >= 3) {
+          ctx.fillStyle = 'rgba(37, 99, 235, 0.24)';
+          ctx.beginPath();
+          sp2.forEach(function (p, idx) { if (idx === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); });
+          ctx.closePath(); ctx.fill();
+        }
+      } else if (state.lab3dGuide === 'angle' && model.angleTri) {
+        var aT = model.angleTri.map(pt2);
+        if (aT[2] && state.lab3dStep >= 1) {
+          ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(aT[2][0], aT[2][1], 5.5, 0, Math.PI * 2); ctx.fill();
+        }
+        if (aT[0] && aT[1] && aT[2] && state.lab3dStep >= 2) {
+          ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2; ctx.setLineDash([]);
+          ctx.beginPath(); ctx.moveTo(aT[1][0], aT[1][1]); ctx.lineTo(aT[2][0], aT[2][1]); ctx.stroke();
+        }
+        if (aT[0] && aT[1] && aT[2] && state.lab3dStep >= 3) {
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.4; ctx.setLineDash([]);
+          ctx.beginPath(); ctx.moveTo(aT[0][0], aT[0][1]); ctx.lineTo(aT[2][0], aT[2][1]); ctx.stroke();
+        }
+      } else if (state.lab3dGuide === 'distance' || state.lab3dGuide === 'dihedral') {
+        ctx.setLineDash([]);
+        if (hPt && ePt && state.lab3dStep >= 1) {
+          ctx.strokeStyle = '#059669'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(hPt[0], hPt[1]); ctx.lineTo(ePt[0], ePt[1]); ctx.stroke();
+        }
+        if (sPt && ePt && state.lab3dStep >= 2) {
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(sPt[0], sPt[1]); ctx.lineTo(ePt[0], ePt[1]); ctx.stroke();
+        }
+        if (state.lab3dGuide === 'distance' && hPt && fPt && state.lab3dStep >= 3) {
+          ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(hPt[0], hPt[1]); ctx.lineTo(fPt[0], fPt[1]); ctx.stroke();
+          // Small right-angle marker at F
+          ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(fPt[0], fPt[1], 6, 0, Math.PI * 2); ctx.stroke();
+        }
       }
     }
 
@@ -2965,6 +3186,7 @@
             '</tbody></table></div>' +
             '<div class="row-wrap">' +
               '<button type="button" class="btn btn-subtle btn-sm" id="btn-sr-add">+ Thêm nhóm</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" id="btn-sr-sample">Nạp mẫu SGK</button>' +
               '<button type="button" class="btn btn-primary btn-sm" id="btn-calc-stats">Tính x̄, Me, Q1, Q3, Mo</button>' +
             '</div>' +
             '<div id="stats-result" class="card-subtle text-sm">Bấm <strong>Tính</strong> để xem đầy đủ lời giải từng bước.</div>' +
@@ -3000,9 +3222,10 @@
       var n = document.getElementById('csc-n').value;
       var r = solveArithmeticProgression(u1, d, n);
       var out = document.getElementById('csc-result');
+      var dTex = r.d < 0 ? '(' + r.d + ')' : String(r.d);
       out.innerHTML = r.error ? escapeHtml(r.error)
-        : '<div><strong>Cấp số cộng:</strong> $u_n = u_1 + (n-1)d = ' + r.u1 + ' + (' + r.n + '-1)\\cdot ' + r.d + ' = ' + r.un + '$</div>' +
-          '<div>$S_{' + r.n + '} = \\frac{' + r.n + '(' + r.u1 + ' + ' + r.un + ')}{2} = ' + r.sn + '$</div>';
+        : '<div><strong>Cấp số cộng:</strong> $u_n = u_1 + (n-1)d = ' + r.u1 + ' + (' + r.n + '-1)\\cdot ' + dTex + ' = ' + r.un + '$</div>' +
+          '<div>$S_{' + r.n + '} = \\frac{' + r.n + '(' + r.u1 + ' + ' + (r.un < 0 ? '(' + r.un + ')' : r.un) + ')}{2} = ' + r.sn + '$</div>';
       renderMath(out);
     });
     if (bCsn) bCsn.addEventListener('click', function () {
@@ -3041,6 +3264,16 @@
       state.statsRows.push({ a: last ? last.b : 0, b: (last ? last.b : 0) + step, n: 5 });
       renderCasioModal();
     });
+    var sampleStatsBtn = document.getElementById('btn-sr-sample');
+    if (sampleStatsBtn) sampleStatsBtn.addEventListener('click', function () {
+      state.statsRows = [
+        { a: 0, b: 5, n: 6 },
+        { a: 5, b: 10, n: 14 },
+        { a: 10, b: 15, n: 12 },
+        { a: 15, b: 20, n: 8 }
+      ];
+      renderCasioModal();
+    });
     var bStats = document.getElementById('btn-calc-stats');
     if (bStats) bStats.addEventListener('click', function () {
       var r = solveGroupedStats(state.statsRows);
@@ -3062,7 +3295,8 @@
       if (!r || !out) return;
       out.innerHTML =
         '<div><strong>Kết quả:</strong> ' + fmtVi(r.deg, 2) + '° = <strong>' + escapeHtml(r.piText) + '</strong> (' + fmtVi(r.rad, 4) + ' rad)</div>' +
-        '<div style="margin-top:4px;">sin = <strong>' + fmtVi(r.sin, 4) + '</strong> · cos = <strong>' + fmtVi(r.cos, 4) + '</strong> · tan = <strong>' + (r.tan === null ? 'KXD' : fmtVi(r.tan, 4)) + '</strong> · cot = <strong>' + (r.cot === null ? 'KXD' : fmtVi(r.cot, 4)) + '</strong></div>';
+        '<div style="margin-top:6px;">$\\sin = ' + r.sinTex + ',\\quad \\cos = ' + r.cosTex + ',\\quad \\tan = ' + r.tanTex + ',\\quad \\cot = ' + r.cotTex + '$</div>';
+      renderMath(out);
     }
     var bAng = document.getElementById('btn-calc-ang');
     if (bAng) { bAng.addEventListener('click', runAngle); runAngle(); }
@@ -3078,6 +3312,9 @@
     if (state.tab === 'exam' && state.examSession) {
       var q = state.examSession.questions[state.examSession.currentIdx];
       return 'exam_' + (q ? q.id : '0');
+    }
+    if (state.tab === 'practice') {
+      return 'prac_' + state.practiceMode + '_' + state.practiceChapter + '_' + state.practiceChunkIdx;
     }
     return state.tab + '_' + (state.subView || 'main');
   }
@@ -3099,7 +3336,7 @@
       ctx.save();
       ctx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
       ctx.strokeStyle = st.color;
-      ctx.lineWidth = st.erase ? 22 : 2.5;
+      ctx.lineWidth = st.erase ? 22 : (st.width || 2.5);
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
@@ -3132,6 +3369,13 @@
       arr.pop();
       redrawScratchpad();
     });
+    var widthBtn = document.getElementById('scratchpad-width');
+    if (widthBtn) {
+      widthBtn.addEventListener('click', function () {
+        state.scratchWidth = state.scratchWidth > 3 ? 2.5 : 5.5;
+        widthBtn.textContent = state.scratchWidth > 3 ? 'Vừa' : 'Mảnh';
+      });
+    }
     var eraserBtn = document.getElementById('scratchpad-eraser');
     eraserBtn.addEventListener('click', function () {
       state.scratchErasing = !state.scratchErasing;
@@ -3155,13 +3399,28 @@
       scratchDrawing = true;
       var k = scratchKey();
       if (!state.scratchStrokes[k]) state.scratchStrokes[k] = [];
-      scratchCur = { color: state.scratchColor, erase: state.scratchErasing, points: [getPt(e)] };
+      scratchCur = { color: state.scratchColor, width: state.scratchWidth, erase: state.scratchErasing, points: [getPt(e)] };
       state.scratchStrokes[k].push(scratchCur);
     });
     cv.addEventListener('pointermove', function (e) {
       if (!scratchDrawing || !scratchCur) return;
-      scratchCur.points.push(getPt(e));
-      redrawScratchpad();
+      var pt = getPt(e);
+      var prev = scratchCur.points[scratchCur.points.length - 1];
+      scratchCur.points.push(pt);
+      var ctx = cv.getContext('2d');
+      var dpr = window.devicePixelRatio || 1;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = scratchCur.erase ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = scratchCur.color;
+      ctx.lineWidth = scratchCur.erase ? 22 : (scratchCur.width || 2.5);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(prev[0], prev[1]);
+      ctx.lineTo(pt[0], pt[1]);
+      ctx.stroke();
+      ctx.restore();
     });
     cv.addEventListener('pointerup', function () { scratchDrawing = false; scratchCur = null; });
     cv.addEventListener('pointercancel', function () { scratchDrawing = false; scratchCur = null; });
@@ -3275,22 +3534,71 @@
         if (el) el.addEventListener('input', function () { state[prop] = parse(el.value); draw2DLab(); var sp = el.parentElement.querySelector('span'); if (id === 'lab2d-alpha') { var inf = convertAngle(state.lab2dAlpha, 'deg'); if (sp) sp.textContent = state.lab2dAlpha + '° (' + inf.piText + ')'; } });
       };
       var alphaEl = document.getElementById('lab2d-alpha');
-      if (alphaEl) alphaEl.addEventListener('input', function () { state.lab2dAlpha = Number(alphaEl.value); render(); });
+      if (alphaEl) alphaEl.addEventListener('input', function () {
+        state.lab2dAlpha = Number(alphaEl.value);
+        var inf = convertAngle(state.lab2dAlpha, 'deg');
+        var elA = document.getElementById('lab2d-alpha-val'); if (elA) elA.textContent = state.lab2dAlpha + '° (' + inf.piText + ')';
+        var elS = document.getElementById('lab2d-sin-val'); if (elS) elS.textContent = fmtVi(inf.sin, 3);
+        var elC = document.getElementById('lab2d-cos-val'); if (elC) elC.textContent = fmtVi(inf.cos, 3);
+        var elT = document.getElementById('lab2d-tan-val'); if (elT) elT.textContent = inf.tan === null ? 'KXD' : fmtVi(inf.tan, 3);
+        var elCt = document.getElementById('lab2d-cot-val'); if (elCt) elCt.textContent = inf.cot === null ? 'KXD' : fmtVi(inf.cot, 3);
+        draw2DLab();
+      });
       var wfn = document.getElementById('lab2d-wavefn');
       if (wfn) wfn.addEventListener('change', function () { state.lab2dWaveFn = wfn.value; draw2DLab(); });
       var amp = document.getElementById('lab2d-amp');
-      if (amp) amp.addEventListener('input', function () { state.lab2dWaveA = Number(amp.value); draw2DLab(); });
+      if (amp) amp.addEventListener('input', function () {
+        state.lab2dWaveA = Number(amp.value);
+        var elAmp = document.getElementById('lab2d-amp-val'); if (elAmp) elAmp.textContent = String(state.lab2dWaveA);
+        draw2DLab();
+      });
+      var ww = document.getElementById('lab2d-w');
+      if (ww) ww.addEventListener('input', function () {
+        state.lab2dWaveW = Number(ww.value);
+        var elW = document.getElementById('lab2d-w-val'); if (elW) elW.textContent = String(state.lab2dWaveW);
+        draw2DLab();
+      });
       var mm = document.getElementById('lab2d-m');
-      if (mm) mm.addEventListener('input', function () { state.lab2dWaveM = Number(mm.value); draw2DLab(); });
+      if (mm) mm.addEventListener('input', function () {
+        state.lab2dWaveM = Number(mm.value);
+        var elM = document.getElementById('lab2d-m-val'); if (elM) elM.textContent = fmtVi(state.lab2dWaveM, 2);
+        draw2DLab();
+      });
       var ba = document.getElementById('lab2d-base-a');
-      if (ba) ba.addEventListener('input', function () { state.lab2dBaseA = Number(ba.value); render(); });
+      if (ba) ba.addEventListener('input', function () {
+        state.lab2dBaseA = Number(ba.value);
+        var isInc = state.lab2dBaseA > 1;
+        var elB = document.getElementById('lab2d-base-val'); if (elB) elB.textContent = fmtVi(state.lab2dBaseA, 2);
+        var elBg = document.getElementById('lab2d-base-badge');
+        if (elBg) {
+          elBg.textContent = isInc ? 'a > 1 · Đồng biến' : '0 < a < 1 · Nghịch biến';
+          elBg.className = 'badge ' + (isInc ? 'badge-success' : 'badge-warn');
+        }
+        draw2DLab();
+      });
       main.querySelectorAll('[data-set-a]').forEach(function (b) {
         b.addEventListener('click', function () { state.lab2dBaseA = Number(b.getAttribute('data-set-a')); render(); });
       });
       var tfn = document.getElementById('lab2d-tang-fn');
       if (tfn) tfn.addEventListener('change', function () { state.lab2dTangFn = tfn.value; render(); });
       var tx0 = document.getElementById('lab2d-x0');
-      if (tx0) tx0.addEventListener('input', function () { state.lab2dTangX0 = Number(tx0.value); render(); });
+      if (tx0) tx0.addEventListener('input', function () {
+        state.lab2dTangX0 = Number(tx0.value);
+        var td = evalTangentFn(state.lab2dTangFn, state.lab2dTangX0);
+        var elX = document.getElementById('lab2d-x0-val'); if (elX) elX.textContent = fmtVi(state.lab2dTangX0, 2);
+        var elY = document.getElementById('lab2d-ty-val'); if (elY) elY.textContent = isFinite(td.y) ? fmtVi(td.y, 2) : 'KXD';
+        var elK = document.getElementById('lab2d-tk-val'); if (elK) elK.textContent = isFinite(td.k) ? fmtVi(td.k, 2) : 'KXD';
+        var elEq = document.getElementById('lab2d-teq-val');
+        if (elEq) {
+          if (isFinite(td.y)) {
+            var bV = td.y - td.k * state.lab2dTangX0;
+            elEq.textContent = 'y = ' + fmtVi(td.k, 2) + 'x ' + (bV >= 0 ? '+ ' + fmtVi(bV, 2) : '- ' + fmtVi(Math.abs(bV), 2));
+          } else {
+            elEq.textContent = 'Không xác định tại x₀ = 1';
+          }
+        }
+        draw2DLab();
+      });
       var rst2 = document.getElementById('lab2d-reset');
       if (rst2) rst2.addEventListener('click', function () { state.lab2dPanX = 0; state.lab2dPanY = 0; state.lab2dZoom = 1; draw2DLab(); });
       var cv2 = document.getElementById('lab2d-canvas');
@@ -3400,9 +3708,15 @@
       inp.addEventListener('input', function () {
         var ctx = getActiveQ(inp.getAttribute('data-q-sa'));
         if (!ctx) return;
-        if (ctx.target === 'fcDyn') state.fcDynamicAns = inp.value;
-        else if (ctx.target === 'exam') state.examSession.answers[ctx.q.id] = inp.value;
-        else state.practiceAnswers[ctx.q.id] = inp.value;
+        if (ctx.target === 'exam') {
+          var filtered = inp.value.replace(/[^0-9,.-]/g, '').slice(0, 4);
+          if (filtered !== inp.value) inp.value = filtered;
+          state.examSession.answers[ctx.q.id] = filtered;
+        } else if (ctx.target === 'fcDyn') {
+          state.fcDynamicAns = inp.value;
+        } else {
+          state.practiceAnswers[ctx.q.id] = inp.value;
+        }
         var badge = inp.parentElement.querySelector('.badge');
         if (badge) { badge.textContent = inp.value.length + '/4'; badge.classList.toggle('badge-warn', inp.value.length > 4); }
       });
@@ -3631,11 +3945,35 @@
       render();
     });
     var sgPaste = document.getElementById('sg-btn-paste');
-    if (sgPaste) sgPaste.addEventListener('click', function () { showToast('Nhấn Ctrl+V để dán ảnh chụp màn hình đề cương nhé.'); });
+    if (sgPaste) sgPaste.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.read) {
+        navigator.clipboard.read().then(function (clipItems) {
+          var blobs = [];
+          var tasks = clipItems.map(function (ci) {
+            var imgType = ci.types.find(function (t) { return t.indexOf('image/') === 0; });
+            if (imgType) return ci.getType(imgType).then(function (b) { blobs.push(b); });
+            return Promise.resolve();
+          });
+          return Promise.all(tasks).then(function () { return blobs; });
+        }).then(function (blobs) {
+          if (blobs.length === 0) { showToast('Chưa thấy ảnh trong bộ nhớ tạm — nhấn Ctrl+V để dán nhé.'); return; }
+          Promise.all(blobs.map(compressImageFile)).then(function (urls) {
+            state.sgStaged = state.sgStaged.concat(urls.filter(Boolean));
+            showToast('Đã dán ' + urls.length + ' ảnh đề cương!');
+            render();
+          });
+        }).catch(function () {
+          showToast('Trình duyệt chưa cấp quyền clipboard — hãy nhấn Ctrl+V hoặc Chọn ảnh.');
+        });
+      } else {
+        showToast('Nhấn Ctrl+V để dán ảnh chụp màn hình đề cương nhé.');
+      }
+    });
     ['sg-file-upload', 'sg-file-cam'].forEach(function (id) {
       var inp = document.getElementById(id);
       if (inp) inp.addEventListener('change', function () {
         var files = Array.prototype.slice.call(inp.files || []);
+        inp.value = '';
         Promise.all(files.map(compressImageFile)).then(function (urls) {
           state.sgStaged = state.sgStaged.concat(urls.filter(Boolean));
           render();
@@ -3665,11 +4003,40 @@
         saveStudyDecks(); render();
       });
     });
-    var sgBack = document.getElementById('sg-back-list');
-    if (sgBack) sgBack.addEventListener('click', function () { state.sgActiveDeckId = null; render(); });
-    var activeDeck = state.sgDecks.find(function (d) { return d.id === state.sgActiveDeckId; });
-    if (activeDeck) {
-      var curPage = activeDeck.pages[state.sgPageIdx] || activeDeck.pages[0];
+      var sgBack = document.getElementById('sg-back-list');
+      if (sgBack) sgBack.addEventListener('click', function () { state.sgActiveDeckId = null; render(); });
+      var activeDeck = state.sgDecks.find(function (d) { return d.id === state.sgActiveDeckId; });
+      if (activeDeck) {
+        var curPage = activeDeck.pages[state.sgPageIdx] || activeDeck.pages[0];
+        var sgAddPg = document.getElementById('sg-add-page');
+        if (sgAddPg) sgAddPg.addEventListener('change', function () {
+          var files = Array.prototype.slice.call(sgAddPg.files || []);
+          sgAddPg.value = '';
+          Promise.all(files.map(compressImageFile)).then(function (urls) {
+            urls.filter(Boolean).forEach(function (u) {
+              activeDeck.pages.push({ dataUrl: u, note: '', items: [] });
+            });
+            saveStudyDecks();
+            state.sgPageIdx = activeDeck.pages.length - 1;
+            showToast('Đã thêm ' + urls.filter(Boolean).length + ' trang ảnh!');
+            render();
+          });
+        });
+        var sgMaster = document.getElementById('sg-mark-mastered');
+        if (sgMaster) sgMaster.addEventListener('click', function () {
+          curPage.mastered = !curPage.mastered;
+          saveStudyDecks();
+          render();
+        });
+        var sgTkVis = document.getElementById('sg-toggle-key-vis');
+        if (sgTkVis) sgTkVis.addEventListener('click', function () {
+          var inp = document.getElementById('sg-key-input');
+          var keep = inp ? inp.value : '';
+          state.sgShowKeyText = !state.sgShowKeyText;
+          render();
+          var inp2 = document.getElementById('sg-key-input');
+          if (inp2) inp2.value = keep;
+        });
       var sgp = document.getElementById('sg-pg-prev'); if (sgp) sgp.addEventListener('click', function () { state.sgPageIdx = Math.max(0, state.sgPageIdx - 1); state.sgShowGraded = false; render(); });
       var sgn = document.getElementById('sg-pg-next'); if (sgn) sgn.addEventListener('click', function () { state.sgPageIdx = Math.min(activeDeck.pages.length - 1, state.sgPageIdx + 1); state.sgShowGraded = false; render(); });
       var sgz = document.getElementById('sg-zoom-btn'); if (sgz) sgz.addEventListener('click', function () { state.sgZoom = state.sgZoom === 100 ? 150 : state.sgZoom === 150 ? 200 : 100; render(); });

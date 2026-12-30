@@ -254,10 +254,51 @@ describe('Toán 11 KNTT Static Vanilla SPA', () => {
     expect(stats.q3.value).toBe(21.6667);
     expect(stats.mode.value).toBe(16);
 
-    // Angle converter
+    // Angle converter (exact radical/fraction LaTeX + decimal)
     const ang = hooks.convertAngle(150, 'deg');
     expect(ang.piText).toBe('5π/6');
     expect(ang.sin).toBeCloseTo(0.5, 5);
+    expect(ang.sinTex).toBe('\\frac{1}{2}');
+    expect(ang.cosTex).toBe('-\\frac{\\sqrt{3}}{2}');
+    expect(ang.tanTex).toBe('-\\frac{\\sqrt{3}}{3}');
+    const ang90 = hooks.convertAngle(90, 'deg');
+    expect(ang90.tanTex).toBe('\\text{KXD}');
+    expect(ang90.cotTex).toBe('0');
+
+    // renderRichInline: converts ** outside math, preserves * inside math, escapes HTML
+    const rendered = hooks.renderRichInline('Tập $\\mathbb{N}^*$ và **cắt nhau** <script>');
+    expect(rendered).toContain('$\\mathbb{N}^*$');
+    expect(rendered).toContain('<strong>cắt nhau</strong>');
+    expect(rendered).not.toContain('**');
+    expect(rendered).toContain('&lt;script&gt;');
+
+    // Ensure zero leftover ** after renderRichInline on all flashcards
+    for (const ch of data) {
+      for (const fc of ch.flashcards) {
+        expect(hooks.renderRichInline(fc.front)).not.toContain('**');
+        expect(hooks.renderRichInline(fc.back)).not.toContain('**');
+        expect(hooks.renderRichInline(fc.note)).not.toContain('**');
+        expect(hooks.renderRichInline(fc.trap)).not.toContain('**');
+      }
+    }
+
+    // 3D pyr_reg exact perpendicularity: OF ⊥ SE and F lies on line SE
+    const pr = hooks.GEOMETRY_MODELS.pyr_reg;
+    const S = pr.vertices.S as number[];
+    const O = pr.extraPoints.O as number[];
+    const E = pr.extraPoints.E as number[];
+    const F = pr.extraPoints.F as number[];
+    const SE = [E[0] - S[0], E[1] - S[1], E[2] - S[2]];
+    const OF = [F[0] - O[0], F[1] - O[1], F[2] - O[2]];
+    const dotOFSE = SE[0] * OF[0] + SE[1] * OF[1] + SE[2] * OF[2];
+    expect(Math.abs(dotOFSE)).toBeLessThan(0.002);
+    const tF = (F[1] - S[1]) / SE[1];
+    expect(F[2]).toBeCloseTo(S[2] + tF * SE[2], 3);
+
+    // Rational function derivative tangent at x = 2
+    const rat = hooks.evalTangentFn('rat', 2);
+    expect(rat.y).toBeCloseTo(3, 5);
+    expect(rat.k).toBeCloseTo(-2, 5);
 
     // Parametric generator
     for (const kind of ['csc_un', 'csc_sn', 'csn_un', 'lim_frac', 'log_eq', 'exp_eq', 'prob_both', 'prob_atleast', 'deriv_at', 'pyr_vol']) {
