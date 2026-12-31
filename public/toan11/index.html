@@ -59,7 +59,7 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="./style.css?v=20261231a" />
+    <link rel="stylesheet" href="./style.css?v=20261231b" />
   </head>
   <body>
     <!-- Top Bar Header -->
@@ -216,6 +216,36 @@
       </div>
     </div>
 
+    <!-- Floating Casio Button (shown on Practice / Exam / Diagnostic) -->
+    <button
+      type="button"
+      class="scratchpad-fab casio-fab hidden"
+      id="casio-fab"
+      aria-label="Mở máy tính Casio nổi"
+      title="Máy tính Casio nổi"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+        <line x1="8" y1="6" x2="16" y2="6"></line>
+        <line x1="8" y1="11" x2="10" y2="11"></line>
+        <line x1="14" y1="11" x2="16" y2="11"></line>
+        <line x1="8" y1="15" x2="10" y2="15"></line>
+        <line x1="14" y1="15" x2="16" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- Draggable Floating Casio Panel -->
+    <div class="casio-float hidden" id="casio-float" role="dialog" aria-label="Máy tính Casio nổi">
+      <div class="casio-float-header" id="casio-float-handle">
+        <strong class="text-xs">Casio fx-580VN X (kéo thả)</strong>
+        <div class="row" style="gap:4px;">
+          <button type="button" class="btn btn-subtle btn-sm" id="casio-float-expand" style="padding:2px 8px; font-size:0.72rem;">Phóng to</button>
+          <button type="button" class="btn btn-subtle btn-sm" id="casio-float-close" style="padding:2px 8px; font-size:0.72rem;">Đóng</button>
+        </div>
+      </div>
+      <div class="casio-float-body" id="casio-float-body"></div>
+    </div>
+
     <!-- Floating Scratchpad Button (shown on Practice / Exam / Diagnostic) -->
     <button
       type="button"
@@ -253,8 +283,11 @@
     <!-- Toast -->
     <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
 
-    <script src="./data.js?v=20261231a"></script>
-    <script src="./engine.js?v=20261231a"></script>
-    <script src="./app.js?v=20261231a"></script>
+    <script src="./data.js?v=20261231b"></script>
+    <script src="./engine.js?v=20261231b"></script>
+    <script src="./casio.js?v=20261231b"></script>
+    <script src="./labs.js?v=20261231b"></script>
+    <script src="./parser.js?v=20261231b"></script>
+    <script src="./app.js?v=20261231b"></script>
   </body>
 </html>

@@ -1687,6 +1687,7 @@
     diagResult: readJson('diag_result', null),
     // Scratchpad
     scratchStrokes: {},     // contextKey -> array of strokes
+    scratchBg: {},          // contextKey -> dataUrl image (from 2D/3D labs)
     scratchColor: '#2563eb',
     scratchWidth: 2.5,
     scratchErasing: false
@@ -1939,8 +1940,15 @@
     if (meta) meta.setAttribute('content', next === 'dark' ? '#0B1120' : '#F8FAFC');
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
     applyThemeIcon();
-    if (state.tab === 'learn' && state.learnSubTab === 'graph2d') draw2DLab();
-    if (state.tab === 'learn' && state.learnSubTab === 'solid3d') draw3DLab();
+    if (state.tab === 'learn' && state.learnSubTab === 'graph2d') {
+      if (global.MATH11_LABS) global.MATH11_LABS.draw2D(); else draw2DLab();
+    }
+    if (state.tab === 'learn' && state.learnSubTab === 'solid3d') {
+      if (global.MATH11_LABS) global.MATH11_LABS.draw3D(); else draw3DLab();
+    }
+    if (state.tab === 'learn' && state.learnSubTab === 'parser' && global.MATH11_PARSER) {
+      global.MATH11_PARSER.drawParserCanvas();
+    }
   }
 
   function getCurrentFontScale() {
@@ -2007,12 +2015,13 @@
 
   function updateScratchpadFab() {
     var fab = document.getElementById('scratchpad-fab');
-    if (!fab) return;
+    var cFab = document.getElementById('casio-fab');
     var show =
       state.tab === 'practice' ||
       (state.tab === 'exam' && state.examSession) ||
       state.subView === 'diagnostic';
-    fab.classList.toggle('hidden', !show);
+    if (fab) fab.classList.toggle('hidden', !show);
+    if (cFab) cFab.classList.toggle('hidden', !show);
   }
 
   function navigate(tab, subView) {
@@ -2161,10 +2170,21 @@
           '<button type="button" class="banner-card" id="btn-quick-lab3d">' +
             '<span class="row" style="min-width:0;">' +
               '<span class="bento-icon" style="flex-shrink:0;">' + icon('cube', 18) + '</span>' +
-              '<span style="text-align:left;"><span class="font-bold text-sm" style="display:block;">Hình không gian 3D</span><span class="text-xs text-muted">Xoay nét đứt &amp; 3 nét kẻ</span></span>' +
+              '<span style="text-align:left;"><span class="font-bold text-sm" style="display:block;">Hình không gian 3D</span><span class="text-xs text-muted">Xoay nét đứt &amp; 8 kịch bản</span></span>' +
             '</span>' +
           '</button>' +
         '</div>' +
+
+        '<button type="button" class="banner-card" id="btn-quick-parser">' +
+          '<span class="row" style="min-width:0; flex:1;">' +
+            '<span class="bento-icon" style="flex-shrink:0;">' + icon('bulb', 18) + '</span>' +
+            '<span style="min-width:0; text-align:left;">' +
+              '<span class="font-bold text-sm" style="display:block;">Nhập đề Toán tiếng Việt để tự dựng hình 2D / 3D</span>' +
+              '<span class="text-xs text-muted" style="display:block;">Phân tích Offline · Tự vẽ hình &amp; tính đáp số kiểm chứng</span>' +
+            '</span>' +
+          '</span>' +
+          '<span style="color:var(--accent-ch1); flex-shrink:0;">' + icon('arrow', 18) + '</span>' +
+        '</button>' +
 
         /* Full-year Syllabus (9 chapters · 33 lessons) */
         '<section class="stack-sm">' +
@@ -2203,17 +2223,23 @@
      ========================================================= */
   function renderLearnView() {
     var subTabs =
-      '<div class="segmented segmented-3" role="tablist">' +
-        '<button type="button" class="seg-btn ' + (state.learnSubTab === 'lessons' ? 'is-active' : '') + '" data-learn-tab="lessons">33 Bài học SGK</button>' +
+      '<div class="segmented segmented-4" role="tablist">' +
+        '<button type="button" class="seg-btn ' + (state.learnSubTab === 'lessons' ? 'is-active' : '') + '" data-learn-tab="lessons">33 Bài</button>' +
         '<button type="button" class="seg-btn ' + (state.learnSubTab === 'graph2d' ? 'is-active' : '') + '" data-learn-tab="graph2d">Đồ thị 2D</button>' +
         '<button type="button" class="seg-btn ' + (state.learnSubTab === 'solid3d' ? 'is-active' : '') + '" data-learn-tab="solid3d">Hình 3D</button>' +
+        '<button type="button" class="seg-btn ' + (state.learnSubTab === 'parser' ? 'is-active' : '') + '" data-learn-tab="parser">Tự dựng</button>' +
       '</div>';
 
     if (state.learnSubTab === 'graph2d') {
-      return '<div class="stack-md"><h1 class="page-title">Xưởng Đồ Thị Tương Tác 2D</h1>' + subTabs + render2DLabHtml() + '</div>';
+      var h2 = global.MATH11_LABS ? global.MATH11_LABS.render2D({ onSendToScratchpad: sendImageToScratchpad }) : render2DLabHtml();
+      return '<div class="stack-md"><h1 class="page-title">Xưởng Đồ Thị Tương Tác 2D</h1>' + subTabs + h2 + '</div>';
     }
     if (state.learnSubTab === 'solid3d') {
-      return '<div class="stack-md"><h1 class="page-title">Phòng Hình Không Gian 3D</h1>' + subTabs + render3DLabHtml() + '</div>';
+      var h3 = global.MATH11_LABS ? global.MATH11_LABS.render3D({ onSendToScratchpad: sendImageToScratchpad }) : render3DLabHtml();
+      return '<div class="stack-md"><h1 class="page-title">Phòng Hình Không Gian 3D</h1>' + subTabs + h3 + '</div>';
+    }
+    if (state.learnSubTab === 'parser' && global.MATH11_PARSER) {
+      return '<div class="stack-md"><h1 class="page-title">Đọc đề Toán &amp; Tự dựng hình</h1>' + subTabs + global.MATH11_PARSER.renderParserHtml() + '</div>';
     }
 
     var chapters = getAllChapters();
@@ -4195,7 +4221,44 @@
   /* =========================================================
      MODAL: TRẠM TOÁN CỤ & CASIO 580VN X
      ========================================================= */
+  function casioCallbacks() {
+    return {
+      renderMath: renderMath,
+      showToast: showToast,
+      onOpen2D: function (expr, x0) {
+        closeCasioModal();
+        var fl = document.getElementById('casio-float');
+        if (fl) fl.classList.add('hidden');
+        if (global.MATH11_LABS) global.MATH11_LABS.openFunction(expr, x0);
+        state.learnSubTab = 'graph2d';
+        navigate('learn', null);
+      },
+      onDockFloat: function () {
+        closeCasioModal();
+        var fl = document.getElementById('casio-float');
+        var fb = document.getElementById('casio-float-body');
+        if (fl && fb && global.MATH11_CASIO) {
+          fl.classList.remove('hidden');
+          global.MATH11_CASIO.render(fb, casioCallbacks());
+        }
+      }
+    };
+  }
+
+  function sendImageToScratchpad(dataUrl, label) {
+    var key = scratchKey();
+    state.scratchBg[key] = dataUrl;
+    var ov = document.getElementById('scratchpad-overlay');
+    var lbl = document.getElementById('scratchpad-label');
+    if (ov) ov.classList.remove('hidden');
+    if (lbl) lbl.textContent = 'Nháp đè · ' + (label || 'Hình');
+    redrawScratchpad();
+    showToast('Đã đẩy hình sang Bảng nháp — vẽ đè trực tiếp!');
+  }
+
   function openCasioModal() {
+    var fl = document.getElementById('casio-float');
+    if (fl) fl.classList.add('hidden');
     document.getElementById('casio-modal').classList.remove('hidden');
     renderCasioModal();
   }
@@ -4207,6 +4270,10 @@
   function renderCasioModal() {
     var body = document.getElementById('casio-modal-body');
     if (!body) return;
+    if (global.MATH11_CASIO) {
+      global.MATH11_CASIO.render(body, casioCallbacks());
+      return;
+    }
     var tabs =
       '<div class="segmented segmented-2">' +
         '<button type="button" class="seg-btn ' + (state.casioTab === 'calc' ? 'is-active' : '') + '" data-cs-tab="calc">Bộ Tính &amp; Kiểm Chứng</button>' +
@@ -4401,21 +4468,36 @@
     var ctx = cv.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, rect.width, rect.height);
-    var strokes = state.scratchStrokes[scratchKey()] || [];
-    for (var i = 0; i < strokes.length; i++) {
-      var st = strokes[i];
-      if (st.points.length < 2) continue;
-      ctx.save();
-      ctx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
-      ctx.strokeStyle = st.color;
-      ctx.lineWidth = st.erase ? 22 : (st.width || 2.5);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(st.points[0][0], st.points[0][1]);
-      for (var j = 1; j < st.points.length; j++) ctx.lineTo(st.points[j][0], st.points[j][1]);
-      ctx.stroke();
-      ctx.restore();
+    var bgUrl = state.scratchBg && state.scratchBg[scratchKey()];
+    function drawInk() {
+      var strokes = state.scratchStrokes[scratchKey()] || [];
+      for (var i = 0; i < strokes.length; i++) {
+        var st = strokes[i];
+        if (st.points.length < 2) continue;
+        ctx.save();
+        ctx.globalCompositeOperation = st.erase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = st.erase ? 22 : (st.width || 2.5);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(st.points[0][0], st.points[0][1]);
+        for (var j = 1; j < st.points.length; j++) ctx.lineTo(st.points[j][0], st.points[j][1]);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    if (bgUrl) {
+      var img = new Image();
+      img.onload = function () {
+        var ratio = Math.min(rect.width / img.width, rect.height / img.height);
+        var dw = img.width * ratio, dh = img.height * ratio;
+        ctx.drawImage(img, (rect.width - dw) / 2, (rect.height - dh) / 2, dw, dh);
+        drawInk();
+      };
+      img.src = bgUrl;
+    } else {
+      drawInk();
     }
   }
 
@@ -4537,6 +4619,8 @@
     if (ql2) ql2.addEventListener('click', function () { state.learnSubTab = 'graph2d'; navigate('learn', null); });
     var ql3 = document.getElementById('btn-quick-lab3d');
     if (ql3) ql3.addEventListener('click', function () { state.learnSubTab = 'solid3d'; navigate('learn', null); });
+    var qlp = document.getElementById('btn-quick-parser');
+    if (qlp) qlp.addEventListener('click', function () { state.learnSubTab = 'parser'; navigate('learn', null); });
     var viewAll = document.getElementById('btn-view-all-lessons');
     if (viewAll) viewAll.addEventListener('click', function () { state.learnSubTab = 'lessons'; state.learnChapter = 'all'; state.learnQuery = ''; navigate('learn', null); });
     main.querySelectorAll('[data-open-chapter]').forEach(function (b) {
@@ -4601,6 +4685,30 @@
 
     // 2D Lab events
     if (state.tab === 'learn' && state.learnSubTab === 'graph2d') {
+      if (global.MATH11_LABS) {
+        global.MATH11_LABS.bind2D(main, function () { render(); });
+      } else {
+        draw2DLab();
+      }
+    }
+    if (state.tab === 'learn' && state.learnSubTab === 'solid3d') {
+      if (global.MATH11_LABS) {
+        global.MATH11_LABS.bind3D(main, function () { render(); });
+      } else {
+        draw3DLab();
+      }
+    }
+    if (state.tab === 'learn' && state.learnSubTab === 'parser' && global.MATH11_PARSER) {
+      global.MATH11_PARSER.bindParser(main, {
+        onReRender: function () { render(); },
+        onOpen2D: function (expr, x0) {
+          if (global.MATH11_LABS) global.MATH11_LABS.openFunction(expr, x0);
+          state.learnSubTab = 'graph2d';
+          render();
+        }
+      });
+    }
+    if (false && state.tab === 'learn' && state.learnSubTab === 'graph2d') {
       draw2DLab();
       main.querySelectorAll('[data-2d-mode]').forEach(function (b) {
         b.addEventListener('click', function () { state.lab2dMode = b.getAttribute('data-2d-mode'); state.lab2dPanX = 0; state.lab2dPanY = 0; state.lab2dZoom = 1; render(); });
@@ -4689,7 +4797,7 @@
     }
 
     // 3D Lab events
-    if (state.tab === 'learn' && state.learnSubTab === 'solid3d') {
+    if (false && state.tab === 'learn' && state.learnSubTab === 'solid3d') {
       draw3DLab();
       var ms = document.getElementById('lab3d-model-sel');
       if (ms) ms.addEventListener('change', function () { state.lab3dModel = ms.value; render(); });
@@ -5408,6 +5516,27 @@
     document.getElementById('casio-modal').addEventListener('click', function (e) {
       if (e.target.id === 'casio-modal') closeCasioModal();
     });
+    var cFab = document.getElementById('casio-fab');
+    var cFloat = document.getElementById('casio-float');
+    var cFloatBody = document.getElementById('casio-float-body');
+    var cFloatHandle = document.getElementById('casio-float-handle');
+    if (cFab && cFloat && cFloatBody) {
+      cFab.addEventListener('click', function () {
+        if (cFloat.classList.contains('hidden')) {
+          cFloat.classList.remove('hidden');
+          if (global.MATH11_CASIO) global.MATH11_CASIO.render(cFloatBody, casioCallbacks());
+        } else {
+          cFloat.classList.add('hidden');
+        }
+      });
+    }
+    var cFloatExp = document.getElementById('casio-float-expand');
+    if (cFloatExp) cFloatExp.addEventListener('click', openCasioModal);
+    var cFloatCls = document.getElementById('casio-float-close');
+    if (cFloatCls && cFloat) cFloatCls.addEventListener('click', function () { cFloat.classList.add('hidden'); });
+    if (cFloat && cFloatHandle && global.MATH11_CASIO) {
+      global.MATH11_CASIO.setupFloatingDrag(cFloat, cFloatHandle);
+    }
 
     // Close dropdowns on outside click
     document.addEventListener('click', function (e) {

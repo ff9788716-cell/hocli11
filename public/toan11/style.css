@@ -1745,3 +1745,348 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   NÂNG CẤP CASIO fx-580VN X, LAB 2D/3D RETINA & PARSER
+   ========================================================= */
+.segmented-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.calc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calc-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.casio-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.casio-lcd {
+  background-color: #dce7d5;
+  color: #14221a;
+  border: 2px solid #7d8f75;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .casio-lcd {
+  background-color: #1c2c24;
+  color: #e4f3ea;
+  border-color: #3f5d4b;
+}
+
+.casio-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.casio-flag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  opacity: 0.35;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.casio-flag.is-on {
+  opacity: 1;
+  border-color: currentColor;
+}
+
+.casio-flag.is-shift {
+  opacity: 1;
+  background: #d97706;
+  color: #ffffff;
+}
+
+.casio-flag.is-alpha {
+  opacity: 1;
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.casio-menu-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.12);
+  font-weight: 700;
+}
+
+html.dark .casio-menu-tag {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.casio-lcd-expr {
+  min-height: 28px;
+  font-size: 0.96rem;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.casio-raw-input {
+  width: 100%;
+  border: 1px dashed rgba(20, 34, 26, 0.25);
+  background: rgba(255, 255, 255, 0.45);
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html.dark .casio-raw-input {
+  border-color: rgba(228, 243, 234, 0.25);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.casio-lcd-res {
+  text-align: right;
+  font-size: 1.12rem;
+  font-weight: 700;
+  min-height: 28px;
+  margin-top: 4px;
+  overflow-x: auto;
+}
+
+.casio-lcd-res.is-err {
+  color: #be123c;
+  font-size: 0.85rem;
+}
+
+.casio-lcd-meta {
+  text-align: right;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.casio-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.casio-menubtns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.casio-mbtn {
+  padding: 5px 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.casio-mbtn.is-active {
+  background-color: var(--accent-ch1);
+  border-color: var(--accent-ch1);
+  color: #ffffff;
+}
+
+.casio-fn-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.casio-num-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.ck {
+  min-width: 0;
+  padding: 7px 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.06s ease;
+  user-select: none;
+}
+
+.ck:active {
+  transform: scale(0.95);
+}
+
+.ck-fn {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.ck-shift {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.ck-alpha {
+  background-color: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.ck-nav {
+  background-color: #334155;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+.ck-sd {
+  background-color: var(--accent-ch1);
+  border-color: var(--accent-ch1);
+  color: #ffffff;
+}
+
+.ck-num {
+  padding: 9px 2px;
+  font-size: 0.9rem;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.ck-op {
+  padding: 9px 2px;
+  font-size: 0.95rem;
+  background-color: var(--bg-card);
+  color: var(--accent-ch1);
+}
+
+.ck-del {
+  background-color: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.ck-ac {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+.ck-eq {
+  background-color: #059669;
+  border-color: #059669;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.casio-table tr.is-max {
+  background-color: rgba(5, 150, 105, 0.14);
+  font-weight: 700;
+}
+
+.casio-table tr.is-min {
+  background-color: rgba(217, 119, 6, 0.16);
+  font-weight: 700;
+}
+
+.casio-table tr.is-sign {
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+.casio-fab {
+  bottom: 138px;
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+}
+
+@media (min-width: 768px) {
+  .casio-fab {
+    bottom: 84px;
+  }
+}
+
+.casio-float {
+  position: fixed;
+  right: 10px;
+  bottom: 76px;
+  z-index: 72;
+  width: min(340px, calc(100vw - 20px));
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.casio-float-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: move;
+  touch-action: none;
+}
+
+.casio-float-body {
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.canvas-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-card);
+}
+
+.lab-canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+
+@media (max-width: 400px) {
+  .segmented-4 .seg-btn {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 0.72rem;
+  }
+  .ck {
+    font-size: 0.68rem;
+    padding: 6px 1px;
+  }
+}
