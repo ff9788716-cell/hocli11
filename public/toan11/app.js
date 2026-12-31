@@ -1557,6 +1557,7 @@
       trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
       download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
       upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
       cube: '<path d="m21 16-9 5-9-5V8l9-5 9 5z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>'
     };
     return (
@@ -2628,6 +2629,7 @@
       title: ex.title,
       minutes: ex.minutes,
       examId: ex.examId || null,
+      examCode: ex.examCode || null,
       questions: ex.questions,
       answers: ex.answers,
       flags: ex.flags,
@@ -2648,6 +2650,7 @@
       title: title,
       minutes: minutes,
       examId: opts.examId || null,
+      examCode: opts.examCode || null,
       questions: questions,
       answers: opts.answers ? Object.assign({}, opts.answers) : {},
       flags: opts.flags ? Object.assign({}, opts.flags) : {},
@@ -2943,7 +2946,10 @@
               '<div class="stat-tile"><div class="stat-label">Phần III (TLN)</div><div class="stat-value">' + fmtVi(r.p3Score, 2) + '/' + fmtVi(r.p3Max, 2) + 'đ</div></div>' +
               '<div class="stat-tile"><div class="stat-label">Điểm quy đổi</div><div class="stat-value">' + fmtVi(r.score10, 2) + '/10</div></div>' +
             '</div>' +
-            '<button type="button" class="btn btn-primary" id="btn-exit-exam" style="margin-top:8px;">Quay lại chọn đề</button>' +
+            '<div class="row-wrap" style="justify-content:center; margin-top:8px;">' +
+              (ex.examCode ? '<button type="button" class="btn btn-subtle btn-sm" data-copy-code="' + escapeHtml(ex.examCode) + '">' + icon('copy', 15) + '<span>Sao chép mã ' + escapeHtml(ex.examCode) + '</span></button>' : '') +
+              '<button type="button" class="btn btn-primary" id="btn-exit-exam">Quay lại chọn đề</button>' +
+            '</div>' +
           '</div>' +
           (chRows ? '<div class="card stack-xs"><h2 class="section-title">Phân tích theo Chương (câu sai đã lưu vào Giỏ sai)</h2>' + chRows + '</div>' : '') +
           '<h2 class="section-title">Xem lại lời giải chi tiết</h2>' +
@@ -2993,7 +2999,10 @@
         '<div class="card row-between" style="padding:0.75rem 1rem;">' +
           '<div class="stack-xs" style="min-width:0;">' +
             '<strong class="text-sm">' + escapeHtml(ex.title) + '</strong>' +
-            '<span class="text-xs text-muted tabular-nums">Câu ' + (ex.currentIdx + 1) + '/' + ex.questions.length + '</span>' +
+            '<div class="row-wrap" style="gap:6px; align-items:center;">' +
+              '<span class="text-xs text-muted tabular-nums">Câu ' + (ex.currentIdx + 1) + '/' + ex.questions.length + '</span>' +
+              (ex.examCode ? '<button type="button" class="btn btn-subtle btn-sm" style="padding:2px 8px; font-size:0.72rem;" data-copy-code="' + escapeHtml(ex.examCode) + '">' + icon('copy', 13) + '<span>Sao chép mã ' + escapeHtml(ex.examCode) + '</span></button>' : '') +
+            '</div>' +
           '</div>' +
           '<div class="row">' +
             '<span class="exam-timer ' + (ex.remainingSec <= 300 ? 'is-urgent' : '') + '">' + icon('clock', 16) + '<span id="exam-timer-val">' + fmtClock(ex.remainingSec) + '</span></span>' +
@@ -3162,7 +3171,10 @@
     var chapters = getAllChapters();
     var card = state.fcQueue[state.fcIndex];
     if (state.fcMode === 'dynamic' && !state.fcDynamicQ) {
-      state.fcDynamicQ = generateParametricQuestion();
+      var engFc = global.MATH11_ENGINE;
+      var fcTypes = ['mcq', 'true_false', 'short_answer'];
+      state.fcDynamicQ = (engFc && engFc.generate({ type: fcTypes[randInt(0, 2)] })) || generateParametricQuestion();
+      state.fcDynamicAns = null;
     }
 
     return (
@@ -4781,6 +4793,7 @@
         if (!ctx) return;
         var opt = Number(b.getAttribute('data-opt'));
         if (ctx.target === 'exam') { state.examSession.answers[ctx.q.id] = opt; saveExamDraft(); }
+        else if (ctx.target === 'fcDyn') { state.fcDynamicAns = opt; }
         else state.practiceAnswers[ctx.q.id] = opt;
         render();
       });
@@ -4791,10 +4804,17 @@
         if (!ctx) return;
         var lbl = b.getAttribute('data-tf-lbl');
         var val = b.getAttribute('data-tf-val') === 'true';
-        var store = ctx.target === 'exam' ? state.examSession.answers : state.practiceAnswers;
-        if (!store[ctx.q.id] || typeof store[ctx.q.id] !== 'object') store[ctx.q.id] = {};
-        store[ctx.q.id][lbl] = val;
-        if (ctx.target === 'exam') saveExamDraft();
+        if (ctx.target === 'fcDyn') {
+          if (!state.fcDynamicAns || typeof state.fcDynamicAns !== 'object' || Array.isArray(state.fcDynamicAns)) {
+            state.fcDynamicAns = {};
+          }
+          state.fcDynamicAns[lbl] = val;
+        } else {
+          var store = ctx.target === 'exam' ? state.examSession.answers : state.practiceAnswers;
+          if (!store[ctx.q.id] || typeof store[ctx.q.id] !== 'object') store[ctx.q.id] = {};
+          store[ctx.q.id][lbl] = val;
+          if (ctx.target === 'exam') saveExamDraft();
+        }
         render();
       });
     });
@@ -4844,7 +4864,25 @@
         if (!ctx) return;
         var q = ctx.q;
         if (ctx.target === 'fcDyn') {
-          state.fcDynamicRes = checkShortAnswer(state.fcDynamicAns, q.answer, q.tolerance, true);
+          if (q.type === 'mcq') {
+            if (state.fcDynamicAns === null || state.fcDynamicAns === undefined || state.fcDynamicAns === '') {
+              showToast('Hãy chọn 1 đáp án A, B, C hoặc D trước nhé.');
+              return;
+            }
+            var fcOk = state.fcDynamicAns === q.answer;
+            state.fcDynamicRes = { ok: fcOk };
+            recordQuestionAttempt(q, fcOk);
+          } else if (q.type === 'true_false') {
+            var fcTfAns = state.fcDynamicAns && typeof state.fcDynamicAns === 'object' && !Array.isArray(state.fcDynamicAns) ? state.fcDynamicAns : {};
+            var fcTfRes = scoreTrueFalse(q.statements, fcTfAns);
+            state.fcDynamicRes = { ok: fcTfRes.matched === 4, matched: fcTfRes.matched, points: fcTfRes.points };
+            recordQuestionAttempt(q, fcTfRes.matched === 4);
+          } else {
+            var fcSaRes = checkShortAnswer(state.fcDynamicAns == null ? '' : String(state.fcDynamicAns), q.answer, q.tolerance, true);
+            if (fcSaRes.invalid) { showToast(fcSaRes.message); return; }
+            state.fcDynamicRes = fcSaRes;
+            recordQuestionAttempt(q, fcSaRes.ok);
+          }
           render();
           return;
         }
@@ -4878,6 +4916,7 @@
       if (!dr || !Array.isArray(dr.questions)) return;
       startExamSession(dr.title, dr.minutes, dr.questions, {
         examId: dr.examId,
+        examCode: dr.examCode || null,
         answers: dr.answers,
         flags: dr.flags,
         currentIdx: dr.currentIdx,
@@ -4912,7 +4951,7 @@
       if (!ENG) return;
       var exm = ENG.composePreset(document.getElementById('auto-exam-preset').value);
       if (!exm.questions.length) { showToast('Chưa sinh được đề, hãy thử lại.'); return; }
-      startExamSession(exm.title, exm.minutes, exm.questions);
+      startExamSession(exm.title, exm.minutes, exm.questions, { examCode: exm.code });
     });
     var bAutoCode = document.getElementById('btn-auto-exam-code');
     if (bAutoCode) bAutoCode.addEventListener('click', function () {
@@ -4920,7 +4959,7 @@
       if (!ENG) return;
       var exm = ENG.composeFromCode(document.getElementById('auto-exam-code').value);
       if (!exm) { showToast('Mã đề không hợp lệ. Mã có dạng #T11-H8492A.'); return; }
-      startExamSession(exm.title, exm.minutes, exm.questions);
+      startExamSession(exm.title, exm.minutes, exm.questions, { examCode: exm.code });
     });
     var bc = document.getElementById('btn-start-custom');
     if (bc) bc.addEventListener('click', function () {
@@ -4939,7 +4978,7 @@
         if (seedTxt && !pc) { showToast('Mã đề không hợp lệ. Mã có dạng #T11-Z8492A.'); return; }
         var cx = ENG.composeCustom({ chapters: chs, mcq: nM, tf: nT, sa: nS, lv: lv, minutes: min, seed: pc ? pc.seed : 0 });
         if (cx.questions.length === 0) { showToast('Hãy nhập số câu lớn hơn 0.'); return; }
-        startExamSession(cx.title, min, cx.questions);
+        startExamSession(cx.title, min, cx.questions, { examCode: cx.code });
         return;
       }
       var pool = getAllQuestions().filter(function (q) { return chs.indexOf(q.chapterId) !== -1; });
@@ -4973,6 +5012,33 @@
     if (subEx) subEx.addEventListener('click', function () { if (global.confirm('Nộp bài và chấm điểm ngay?')) submitExam(); });
     var exitEx = document.getElementById('btn-exit-exam');
     if (exitEx) exitEx.addEventListener('click', function () { state.examSession = null; render(); });
+    main.querySelectorAll('[data-copy-code]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var code = b.getAttribute('data-copy-code');
+        if (!code) return;
+        function fallbackCopy() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = code;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (e) {}
+          showToast('Đã sao chép mã đề ' + code);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            showToast('Đã sao chép mã đề ' + code);
+          }, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    });
 
     // Formulas bindings
     var fSearch = document.getElementById('formula-search');
@@ -5030,8 +5096,21 @@
     });
     var rDyn = document.getElementById('btn-fc-regen');
     var nDyn = document.getElementById('btn-fc-nextdyn');
-    [rDyn, nDyn].forEach(function (b) {
-      if (b) b.addEventListener('click', function () { state.fcDynamicQ = generateParametricQuestion(); state.fcDynamicAns = ''; state.fcDynamicRes = null; render(); });
+    if (rDyn) rDyn.addEventListener('click', function () {
+      var engR = global.MATH11_ENGINE;
+      var nextQ = engR && state.fcDynamicQ ? engR.reroll(state.fcDynamicQ) : null;
+      state.fcDynamicQ = nextQ || generateParametricQuestion();
+      state.fcDynamicAns = null;
+      state.fcDynamicRes = null;
+      render();
+    });
+    if (nDyn) nDyn.addEventListener('click', function () {
+      var engN = global.MATH11_ENGINE;
+      var fcTypesN = ['mcq', 'true_false', 'short_answer'];
+      state.fcDynamicQ = (engN && engN.generate({ type: fcTypesN[randInt(0, 2)] })) || generateParametricQuestion();
+      state.fcDynamicAns = null;
+      state.fcDynamicRes = null;
+      render();
     });
 
     // Sprint bindings
