@@ -36,8 +36,8 @@
       prefix: 'phys11_kntt_',
       chaptersLabel: '4 chương · 26 bài',
       totalLessons: 26,
-      href: '/',
-      examHref: '/thi',
+      href: '../vatli11/',
+      examHref: '../vatli11/',
       color: '#0284c7'
     },
     {
