@@ -34,13 +34,22 @@ export const SUBJECTS: SubjectConfig[] = [
     name: 'Hóa Học 11',
     shortName: 'Hóa Học 11',
     glyph: 'H',
-    bookLabel: 'Nitrogen & Sulfur (HK I)',
+    bookLabel: 'SGK Kết nối tri thức',
     homePath: '/hoa',
     hasFormulaTools: false,
   },
 ];
 
 export const EXTERNAL_SUBJECTS = [
+  {
+    id: 'portal11',
+    name: 'Portal Lớp 11',
+    shortName: 'Portal 11',
+    glyph: '11',
+    bookLabel: 'Lịch tổ hợp & Thi liên hoàn',
+    href: '/portal/',
+    badgeClass: 'bg-[#0f172a] text-white',
+  },
   {
     id: 'toan11',
     name: 'Toán 11',

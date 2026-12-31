@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F8FAFC" id="meta-theme-color" />
+    <meta
+      name="description"
+      content="Portal Tổng Hợp Lớp 11 · Kết Nối Tri Thức — Kết nối Toán 11, Vật Lí 11, Hóa Học 11 và Tiếng Anh 11 (Global Success), lập lịch ôn tổ hợp và thi thử liên hoàn offline."
+    />
+    <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+    <title>Portal Lớp 11 · Kết nối tri thức</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hub11_global_theme') || localStorage.getItem('vatli11_theme') || 'system';
+          var isDark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', isDark ? '#0B1120' : '#F8FAFC');
+          var scale = localStorage.getItem('hub11_global_fontScale') || localStorage.getItem('vatli11_font_scale');
+          var allowed = ['0.875', '0.9375', '1', '1.0625', '1.125', '1.25', '1.375'];
+          if (allowed.indexOf(scale) !== -1) root.style.setProperty('--font-scale', scale);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./style.css?v=20261231c" />
+    <link rel="stylesheet" href="../shared/print.css?v=20261231c" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-wrap">
+          <span class="brand-badge" aria-hidden="true">11</span>
+          <div class="brand-labels">
+            <span class="brand-kicker">Kết nối tri thức</span>
+            <span class="brand-title">Portal Lớp 11</span>
+          </div>
+        </div>
+
+        <div class="header-pill">
+          <div class="font-wrap">
+            <button type="button" class="pill-btn" id="btn-font-menu" aria-haspopup="dialog" aria-expanded="false" aria-label="Cỡ chữ">
+              <span class="pill-aa">Aa</span>
+            </button>
+            <div class="font-popover hidden" id="font-popover" role="dialog" aria-label="Chọn cỡ chữ">
+              <div class="row-between">
+                <strong class="text-xs">Cỡ chữ hiển thị</strong>
+                <span class="text-xs text-muted tabular-nums" id="font-current-label">16px</span>
+              </div>
+              <div class="font-grid" id="font-grid"></div>
+            </div>
+          </div>
+          <button type="button" class="pill-btn" id="btn-theme-toggle" aria-label="Đổi giao diện Sáng / Tối">
+            <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container" id="portal-main"></main>
+
+    <nav class="bottom-nav" aria-label="Điều hướng Portal">
+      <ul class="bottom-nav-list" id="portal-nav"></ul>
+    </nav>
+
+    <div class="toast hidden" id="portal-toast" role="status" aria-live="polite"></div>
+
+    <script src="../shared/hub.js?v=20261231c"></script>
+    <script src="./app.js?v=20261231c"></script>
+  </body>
+</html>

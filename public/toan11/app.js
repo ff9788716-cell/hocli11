@@ -1725,6 +1725,12 @@
         out.push(Object.assign({ chapterNumber: ch ? ch.number : '', semester: ch ? ch.semester : '' }, qs[j]));
       }
     }
+    var snaps = readJson('mistake_snaps', {});
+    var seen = {};
+    out.forEach(function (q) { seen[q.id] = 1; });
+    Object.keys(snaps).forEach(function (id) {
+      if (!seen[id] && snaps[id]) out.push(snaps[id]);
+    });
     return out;
   }
 
@@ -1765,6 +1771,7 @@
     }
     state.streak.lastDate = today;
     writeJson('streak', state.streak);
+    if (global.HUB11 && global.HUB11.touchGlobalStreak) global.HUB11.touchGlobalStreak();
   }
 
   function computeDaysUntilExam(dateStr) {
@@ -1812,6 +1819,27 @@
       if (cs.total > 40) { cs.ok = Math.round(cs.ok * 30 / cs.total); cs.total = 30; }
       gs[q.chapterId] = cs;
       writeJson('gen_stats', gs);
+      // Lưu snapshot câu tự sinh bị sai để không bao giờ mất khỏi Giỏ câu sai
+      var snaps = readJson('mistake_snaps', {});
+      if (!isCorrect) {
+        snaps[q.id] = q;
+        writeJson('mistake_snaps', snaps);
+        var gm = state.mistakes[q.id] || { count: 0, consecutiveCorrect: 0, lastAt: 0 };
+        gm.count += 1;
+        gm.consecutiveCorrect = 0;
+        gm.lastAt = Date.now();
+        state.mistakes[q.id] = gm;
+        writeJson('mistakes', state.mistakes);
+      } else if (state.mistakes[q.id]) {
+        state.mistakes[q.id].consecutiveCorrect = (state.mistakes[q.id].consecutiveCorrect || 0) + 1;
+        if (state.mistakes[q.id].consecutiveCorrect >= 2) {
+          delete state.mistakes[q.id];
+          delete snaps[q.id];
+          writeJson('mistake_snaps', snaps);
+          showToast('Đã trả lời đúng 2 lần liên tiếp — xóa khỏi Giỏ câu sai!');
+        }
+        writeJson('mistakes', state.mistakes);
+      }
     }
   }
 
@@ -2974,6 +3002,8 @@
             '</div>' +
             '<div class="row-wrap" style="justify-content:center; margin-top:8px;">' +
               (ex.examCode ? '<button type="button" class="btn btn-subtle btn-sm" data-copy-code="' + escapeHtml(ex.examCode) + '">' + icon('copy', 15) + '<span>Sao chép mã ' + escapeHtml(ex.examCode) + '</span></button>' : '') +
+              '<button type="button" class="btn btn-subtle btn-sm" id="btn-print-exam">In đề A4</button>' +
+              '<button type="button" class="btn btn-subtle btn-sm" id="btn-print-exam-key">In kèm đáp án</button>' +
               '<button type="button" class="btn btn-primary" id="btn-exit-exam">Quay lại chọn đề</button>' +
             '</div>' +
           '</div>' +
@@ -3028,6 +3058,7 @@
             '<div class="row-wrap" style="gap:6px; align-items:center;">' +
               '<span class="text-xs text-muted tabular-nums">Câu ' + (ex.currentIdx + 1) + '/' + ex.questions.length + '</span>' +
               (ex.examCode ? '<button type="button" class="btn btn-subtle btn-sm" style="padding:2px 8px; font-size:0.72rem;" data-copy-code="' + escapeHtml(ex.examCode) + '">' + icon('copy', 13) + '<span>Sao chép mã ' + escapeHtml(ex.examCode) + '</span></button>' : '') +
+              '<button type="button" class="btn btn-subtle btn-sm" style="padding:2px 8px; font-size:0.72rem;" id="btn-print-exam">In đề A4</button>' +
             '</div>' +
           '</div>' +
           '<div class="row">' +
@@ -3165,11 +3196,14 @@
               }).join('')) +
         '</div>' +
 
+        (global.HUB11 ? global.HUB11.renderPomodoroCard() : '') +
+
         '<div class="card stack-sm">' +
           '<h2 class="section-title">Sao lưu &amp; Khôi phục dữ liệu (JSON)</h2>' +
           '<p class="text-xs text-muted" style="margin:0;">Toàn bộ tiến độ lưu độc lập dưới khóa <code>math11_kntt_</code>.</p>' +
           '<div class="row-wrap">' +
-            '<button type="button" class="btn btn-secondary" id="btn-export-json">' + icon('download', 16) + '<span>Xuất JSON sao lưu</span></button>' +
+            '<button type="button" class="btn btn-secondary" id="btn-export-json">' + icon('download', 16) + '<span>Xuất JSON Toán 11</span></button>' +
+            (global.HUB11 ? '<button type="button" class="btn btn-primary" id="btn-export-hub-json">' + icon('download', 16) + '<span>Sao lưu gộp cả 4 môn (.json)</span></button>' : '') +
             '<label class="btn btn-secondary" style="cursor:pointer;">' + icon('upload', 16) + '<span>Nhập JSON khôi phục</span><input type="file" id="input-import-json" accept="application/json" class="hidden" /></label>' +
             '<button type="button" class="btn btn-danger" id="btn-reset-all">' + icon('trash', 16) + '<span>Xóa dữ liệu Toán 11</span></button>' +
           '</div>' +
@@ -4598,6 +4632,7 @@
     if (dateInp) dateInp.addEventListener('change', function () {
       state.examDate = dateInp.value;
       writeJson('exam_date', state.examDate);
+      if (global.HUB11 && global.HUB11.setTargetExamDate) global.HUB11.setTargetExamDate(state.examDate);
       render();
     });
     var cta = document.getElementById('cta-start-practice');
@@ -5120,6 +5155,14 @@
     if (subEx) subEx.addEventListener('click', function () { if (global.confirm('Nộp bài và chấm điểm ngay?')) submitExam(); });
     var exitEx = document.getElementById('btn-exit-exam');
     if (exitEx) exitEx.addEventListener('click', function () { state.examSession = null; render(); });
+    var prEx = document.getElementById('btn-print-exam');
+    if (prEx && state.examSession && global.HUB11) prEx.addEventListener('click', function () {
+      global.HUB11.printExamA4(state.examSession.title, state.examSession.questions, { minutes: state.examSession.minutes, examCode: state.examSession.examCode, includeKey: false });
+    });
+    var prExKey = document.getElementById('btn-print-exam-key');
+    if (prExKey && state.examSession && global.HUB11) prExKey.addEventListener('click', function () {
+      global.HUB11.printExamA4(state.examSession.title, state.examSession.questions, { minutes: state.examSession.minutes, examCode: state.examSession.examCode, includeKey: true });
+    });
     main.querySelectorAll('[data-copy-code]').forEach(function (b) {
       b.addEventListener('click', function () {
         var code = b.getAttribute('data-copy-code');
@@ -5419,6 +5462,17 @@
     // Profile bindings
     var pm = document.getElementById('btn-prof-mistakes');
     if (pm) pm.addEventListener('click', function () { state.practiceMode = 'mistakes'; navigate('practice', null); });
+    if (global.HUB11 && state.tab === 'profile') global.HUB11.bindPomodoro(main, showToast);
+    var exHub = document.getElementById('btn-export-hub-json');
+    if (exHub && global.HUB11) exHub.addEventListener('click', function () {
+      var blob = new Blob([global.HUB11.exportEcosystemJson()], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'lop11-backup-4mon-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Đã xuất file backup JSON cho cả 4 môn.');
+    });
     var exJ = document.getElementById('btn-export-json');
     if (exJ) exJ.addEventListener('click', function () {
       var dump = {};

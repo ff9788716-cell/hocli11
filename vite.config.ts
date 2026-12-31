@@ -34,7 +34,15 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2,ttf}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        navigateFallbackDenylist: [/^\/toan11(\/|$)/, /^\/api(\/|$)/],
+        navigateFallbackDenylist: [
+          /^\/portal(\/|$)/,
+          /^\/shared(\/|$)/,
+          /^\/toan11(\/|$)/,
+          /^\/vatli11(\/|$)/,
+          /^\/hoahoc11(\/|$)/,
+          /^\/tienganh11(\/|$)/,
+          /^\/api(\/|$)/,
+        ],
         cleanupOutdatedCaches: true,
       },
       devOptions: {

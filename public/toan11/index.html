@@ -59,7 +59,8 @@
       })();
     </script>
 
-    <link rel="stylesheet" href="./style.css?v=20261231b" />
+    <link rel="stylesheet" href="../shared/print.css?v=20261231c" />
+    <link rel="stylesheet" href="./style.css?v=20261231c" />
   </head>
   <body>
     <!-- Top Bar Header -->
@@ -87,6 +88,15 @@
 
           <div class="dropdown-panel dropdown-left hidden" id="subject-dropdown" role="dialog" aria-label="Chọn môn học Lớp 11">
             <div class="dropdown-heading">Lớp 11 · Chọn môn</div>
+            <a href="../portal/" class="dropdown-item" data-subject-link="portal">
+              <span class="dropdown-item-left">
+                <span class="subject-badge" style="background:#0f172a; color:#fff;" aria-hidden="true">11</span>
+                <span>
+                  <span class="dropdown-item-title">Portal Tổng Hợp</span>
+                  <span class="dropdown-item-sub">Lịch tổ hợp &amp; Thi liên hoàn</span>
+                </span>
+              </span>
+            </a>
             <button type="button" class="dropdown-item is-active" id="switch-to-math" aria-current="true">
               <span class="dropdown-item-left">
                 <span class="subject-badge badge-math" aria-hidden="true">&#8721;</span>
@@ -283,11 +293,12 @@
     <!-- Toast -->
     <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
 
-    <script src="./data.js?v=20261231b"></script>
-    <script src="./engine.js?v=20261231b"></script>
-    <script src="./casio.js?v=20261231b"></script>
-    <script src="./labs.js?v=20261231b"></script>
-    <script src="./parser.js?v=20261231b"></script>
-    <script src="./app.js?v=20261231b"></script>
+    <script src="../shared/hub.js?v=20261231c"></script>
+    <script src="./data.js?v=20261231c"></script>
+    <script src="./engine.js?v=20261231c"></script>
+    <script src="./casio.js?v=20261231c"></script>
+    <script src="./labs.js?v=20261231c"></script>
+    <script src="./parser.js?v=20261231c"></script>
+    <script src="./app.js?v=20261231c"></script>
   </body>
 </html>

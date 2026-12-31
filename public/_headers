@@ -15,17 +15,20 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-/toan11/
+/portal/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/toan11/index.html
+/shared/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/toan11/style.css
+/toan11/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/toan11/app.js
+/vatli11/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/toan11/data.js
+/hoahoc11/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tienganh11/*
   Cache-Control: public, max-age=0, must-revalidate
