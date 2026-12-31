@@ -44,12 +44,12 @@
       id: 'hoahoc11',
       name: 'Hóa Học 11',
       book: 'SGK Kết nối tri thức',
-      glyph: 'H',
+      glyph: '⌬',
       prefix: 'chem11_kntt_',
       chaptersLabel: '6 chương · 25 bài',
       totalLessons: 25,
-      href: '/hoa',
-      examHref: '/hoa/thi',
+      href: '../hoahoc11/',
+      examHref: '../hoahoc11/',
       color: '#0f766e'
     },
     {
