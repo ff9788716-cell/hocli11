@@ -612,4 +612,10 @@
     bindPomodoro: bindPomodoro,
     printExamA4: printExamA4
   };
+
+  if (typeof window !== 'undefined' && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
+  }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -35,7 +35,8 @@
     return String(w || '').toLowerCase().replace(/[^a-z'-]/g, '').trim();
   }
 
-  function lookupWord(raw) {
+  function lookupWord(raw, opts) {
+    opts = opts || {};
     var w = normWord(raw);
     if (!w) return [];
     var items = (global.ENG11_VOCAB && global.ENG11_VOCAB.items) || [];
@@ -50,7 +51,7 @@
       var iw = normWord(it.word);
       return cands.indexOf(iw) !== -1;
     });
-    if (exact.length) return exact.slice(0, 12);
+    if (exact.length || opts.exactOnly) return exact.slice(0, 12);
     return items.filter(function (it) {
       return it.word.toLowerCase().indexOf(w) !== -1 || it.mean.toLowerCase().indexOf(raw.trim().toLowerCase()) !== -1;
     }).slice(0, 20);

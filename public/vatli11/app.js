@@ -731,7 +731,7 @@
     var dgn = main.querySelector('#dg-next'); if (dgn) dgn.addEventListener('click', function () { if (state.diagIdx >= (global.PHYS11_DIAGNOSTIC || []).length - 1) state.diagDone = true; else state.diagIdx++; render(); });
     main.querySelectorAll('[data-sp]').forEach(function (chk) { chk.addEventListener('change', function () { state.sprintDone[chk.getAttribute('data-sp')] = chk.checked; writeJson('sprint_done', state.sprintDone); touchStreak(); }); });
     var sgf = main.querySelector('#sg-file'); if (sgf) sgf.addEventListener('change', function () {
-      Array.prototype.forEach.call(sgf.files || [], function (f) { var rd = new FileReader(); rd.onload = function () { state.sgPages.push(String(rd.result)); try { writeJson('sg_pages', state.sgPages); } catch (e) {} render(); }; rd.readAsDataURL(f); });
+      Array.prototype.forEach.call(sgf.files || [], addSgFile);
     });
     var sgr = main.querySelector('#sg-rot'); if (sgr) sgr.addEventListener('click', function () { state.sgRot = (state.sgRot + 90) % 360; render(); });
     var sgzi = main.querySelector('#sg-zin'); if (sgzi) sgzi.addEventListener('click', function () { state.sgZoom = Math.min(200, state.sgZoom + 25); render(); });
@@ -751,6 +751,16 @@
       var del = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PFX) === 0) del.push(k); }
       del.forEach(function (k) { localStorage.removeItem(k); }); location.reload();
     });
+  }
+
+  function addSgFile(f) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      state.sgPages.push(String(rd.result));
+      try { writeJson('sg_pages', state.sgPages); } catch (e) { showToast('Bộ nhớ ảnh gần đầy.'); }
+      render();
+    };
+    rd.readAsDataURL(f);
   }
 
   function init() {
@@ -773,6 +783,14 @@
     document.getElementById('phys-float-expand').addEventListener('click', function () { pFl.classList.add('hidden'); document.getElementById('phys-modal').classList.remove('hidden'); if (global.PHYS11_TOOLS) global.PHYS11_TOOLS.render(document.getElementById('phys-modal-body'), toolsCallbacks()); });
     document.getElementById('phys-float-close').addEventListener('click', function () { pFl.classList.add('hidden'); });
     if (global.MATH11_CASIO) global.MATH11_CASIO.setupFloatingDrag(pFl, document.getElementById('phys-float-handle'));
+
+    // Ctrl+V paste support on Study Guide
+    document.addEventListener('paste', function (e) {
+      if (state.subView !== 'study_guide' || !e.clipboardData) return;
+      Array.prototype.forEach.call(e.clipboardData.items || [], function (it) {
+        if (it.type && it.type.indexOf('image/') === 0) { var f = it.getAsFile(); if (f) addSgFile(f); }
+      });
+    });
 
     // Scratchpad
     var sf = document.getElementById('scratchpad-fab'), ov = document.getElementById('scratchpad-overlay'), cv = document.getElementById('scratchpad-canvas');

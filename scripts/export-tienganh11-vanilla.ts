@@ -263,6 +263,18 @@ const VOCAB_ITEMS = [
   ...ASEAN_ESSAY_VOCAB.dis.map((v, i) => ({
     id: `ae_d${i}`, unit: 4, pos: 'Phrase', word: clean(v.en), ipa: '', mean: clean(v.vi), tip: 'Thách thức ASEAN (Writing U4)',
   })),
+  ...[
+    { word: 'habit', ipa: '/ˈhæbɪt/', mean: 'thói quen', unit: 1, pos: 'n' },
+    { word: 'energetic', ipa: '/ˌenəˈdʒetɪk/', mean: 'tràn đầy năng lượng', unit: 1, pos: 'adj' },
+    { word: 'vegetable', ipa: '/ˈvedʒtəbl/', mean: 'rau củ', unit: 1, pos: 'n' },
+    { word: 'breakfast', ipa: '/ˈbrekfəst/', mean: 'bữa sáng', unit: 1, pos: 'n' },
+    { word: 'routine', ipa: '/ruːˈtiːn/', mean: 'thói quen sinh hoạt hằng ngày', unit: 1, pos: 'n' },
+    { word: 'calmly', ipa: '/ˈkɑːmli/', mean: 'một cách bình tĩnh', unit: 2, pos: 'adv' },
+    { word: 'volunteer', ipa: '/ˌvɒlənˈtɪə/', mean: 'tình nguyện viên', unit: 3, pos: 'n' },
+    { word: 'mangrove', ipa: '/ˈmæŋɡrəʊv/', mean: 'rừng ngập mặn', unit: 10, pos: 'n' },
+    { word: 'shelter', ipa: '/ˈʃeltə/', mean: 'nơi trú ẩn', unit: 10, pos: 'n' },
+    { word: 'biodiversity', ipa: '/ˌbaɪəʊdaɪˈvɜːsəti/', mean: 'đa dạng sinh học', unit: 10, pos: 'n' },
+  ].map((v, i) => ({ id: `rd_x${i}`, unit: v.unit, pos: v.pos, word: v.word, ipa: v.ipa, mean: v.mean, tip: '' })),
 ];
 
 // Build exact 14 syllabus items: Unit 1..3, Review 1, Unit 4..5, Review 2, Unit 6..8, Review 3, Unit 9..10, Review 4

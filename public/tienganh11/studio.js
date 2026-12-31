@@ -47,7 +47,7 @@
 
       var pop = '';
       if (state.activeWord) {
-        var matches = global.ENG11_TOOLS ? global.ENG11_TOOLS.lookupWord(state.activeWord) : [];
+        var matches = global.ENG11_TOOLS ? global.ENG11_TOOLS.lookupWord(state.activeWord, { exactOnly: true }) : [];
         var m = matches[0];
         pop = '<div class="solution-box row-between text-xs" style="gap:8px;">' +
           '<div><strong>' + esc(state.activeWord) + '</strong>' + (m ? ' <span class="text-muted">' + esc(m.ipa) + '</span> — ' + esc(m.mean) : ' — Chưa có trong từ điển Unit.') + '</div>' +
