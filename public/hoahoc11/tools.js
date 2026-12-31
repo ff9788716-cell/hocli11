@@ -308,15 +308,13 @@
     if (callbacks) cb = callbacks;
     var isFloat = container.id === 'chem-float-body';
     var topTabs =
-      '<div class="row-between" style="gap:6px; flex-wrap:wrap;">' +
-        '<div class="segmented" style="flex:1; grid-template-columns:repeat(5, minmax(0, 1fr));">' +
-          '<button type="button" class="seg-btn ' + (state.tab === 'bth' ? 'is-active' : '') + '" data-ct-tab="bth">BTH</button>' +
-          '<button type="button" class="seg-btn ' + (state.tab === 'mass' ? 'is-active' : '') + '" data-ct-tab="mass">M &amp; k</button>' +
-          '<button type="button" class="seg-btn ' + (state.tab === 'balance' ? 'is-active' : '') + '" data-ct-tab="balance">Cân bằng</button>' +
-          '<button type="button" class="seg-btn ' + (state.tab === 'irph' ? 'is-active' : '') + '" data-ct-tab="irph">IR/pH</button>' +
-          '<button type="button" class="seg-btn ' + (state.tab === 'casio' ? 'is-active' : '') + '" data-ct-tab="casio">Casio</button>' +
-        '</div>' +
-        (!isFloat && cb.onDockFloat ? '<button type="button" class="btn btn-subtle btn-sm" id="ct-btn-dock">Thu gọn nổi</button>' : '') +
+      (!isFloat && cb.onDockFloat ? '<div class="row-between" style="justify-content:flex-end;"><button type="button" class="btn btn-subtle btn-sm" id="ct-btn-dock">Thu gọn nổi</button></div>' : '') +
+      '<div class="segmented" style="grid-template-columns:repeat(5, minmax(0, 1fr)); width:100%;">' +
+        '<button type="button" class="seg-btn ' + (state.tab === 'bth' ? 'is-active' : '') + '" data-ct-tab="bth" style="font-size:0.72rem; padding:6px 2px;">BTH</button>' +
+        '<button type="button" class="seg-btn ' + (state.tab === 'mass' ? 'is-active' : '') + '" data-ct-tab="mass" style="font-size:0.72rem; padding:6px 2px;">M &amp; k</button>' +
+        '<button type="button" class="seg-btn ' + (state.tab === 'balance' ? 'is-active' : '') + '" data-ct-tab="balance" style="font-size:0.72rem; padding:6px 2px;">Cân bằng</button>' +
+        '<button type="button" class="seg-btn ' + (state.tab === 'irph' ? 'is-active' : '') + '" data-ct-tab="irph" style="font-size:0.72rem; padding:6px 2px;">IR/pH</button>' +
+        '<button type="button" class="seg-btn ' + (state.tab === 'casio' ? 'is-active' : '') + '" data-ct-tab="casio" style="font-size:0.72rem; padding:6px 2px;">Casio</button>' +
       '</div>';
 
     if (state.tab === 'casio' && global.MATH11_CASIO) {

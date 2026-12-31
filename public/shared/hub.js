@@ -60,8 +60,8 @@
       prefix: 'eng11_gs_',
       chaptersLabel: '10 Units · 4 Reviews',
       totalLessons: 14,
-      href: '/anh',
-      examHref: '/anh/thi',
+      href: '../tienganh11/',
+      examHref: '../tienganh11/',
       color: '#c2410c'
     }
   ];
