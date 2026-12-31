@@ -248,7 +248,7 @@
     var dl = daysUntil(ed);
     return (
       '<div class="stack-md">' +
-        '<section class="hero-card stack-sm">' +
+        '<section class="card stack-md">' +
           '<div class="row-between" style="flex-wrap:wrap; gap:8px;">' +
             '<div><h1 class="page-title">Vật Lí 11 · Kết nối tri thức</h1>' +
             '<p class="text-sm text-muted" style="margin:4px 0 0;">Chọn một chuyên đề hoặc cụm 5 câu bài tập tự luyện để bắt đầu.</p></div>' +
@@ -261,8 +261,8 @@
               (dl !== null ? '<span class="badge ' + (dl <= 7 ? 'badge-warn' : 'badge-success') + ' tabular-nums">' + (dl >= 0 ? 'Còn ' + dl + ' ngày' : 'Đã qua') + '</span>' : '<span class="badge">Chưa đặt</span>') +
             '</div>' +
           '</div>' +
-          '<button type="button" class="hero-cta" id="cta-start">' +
-            '<span style="text-align:left;"><span class="hero-cta-sub">Cụm 5 câu · Đủ 4 dạng bài</span><strong class="hero-cta-main">Bắt đầu luyện tập</strong></span>' +
+          '<button type="button" class="cta-hero" id="cta-start">' +
+            '<span style="text-align:left;"><span class="cta-hero-sub">Cụm 5 câu · Đủ 4 dạng bài</span><strong class="cta-hero-main">Bắt đầu luyện tập</strong></span>' +
             icon('arrow', 20) +
           '</button>' +
         '</section>' +
@@ -318,7 +318,7 @@
           if (!ls.length) return '';
           return '<div class="stack-xs"><strong class="text-sm">' + esc(c.number + ': ' + c.title) + '</strong>' + ls.map(function (l) {
             var open = state.openLesson === l.id, done = !!state.doneLessons[l.id];
-            return '<div class="accordion-item">' +
+            return '<div class="accordion">' +
               '<button type="button" class="accordion-head" data-tog-l="' + l.id + '"><span style="text-align:left;"><strong class="text-sm">' + esc(l.title) + '</strong><br><span class="text-xs text-muted">' + esc(l.subtitle || '') + '</span></span>' +
               '<span class="badge ' + (done ? 'badge-success' : '') + '">' + (done ? 'Đã học' : 'Mở') + '</span></button>' +
               (open ? '<div class="accordion-body stack-sm">' +
@@ -482,7 +482,7 @@
     }).join('');
     return '<div class="stack-md"><div class="card row-between" style="padding:0.75rem;"><div class="stack-xs" style="min-width:0;"><strong class="text-sm">' + esc(ex.title) + '</strong><div class="row-wrap" style="gap:6px;"><span class="text-xs text-muted tabular-nums">Câu ' + (ex.idx + 1) + '/' + ex.questions.length + '</span>' + (ex.examCode ? '<button type="button" class="btn btn-subtle btn-sm" style="padding:2px 6px; font-size:0.72rem;" data-copy="' + esc(ex.examCode) + '">Sao chép mã</button>' : '') + '<button type="button" class="btn btn-subtle btn-sm" style="padding:2px 6px; font-size:0.72rem;" id="ex-print">In đề A4</button></div></div><div class="row"><span class="exam-timer">' + icon('clock', 15) + '<span id="exam-clk">' + fmtClock(ex.rem) + '</span></span><button type="button" class="btn btn-primary btn-sm" id="ex-submit">Nộp bài</button></div></div>' +
       renderQCard(q, 'Câu ' + (ex.idx + 1), { isExam: true, answer: ex.answers[q.id], extra: '<button type="button" class="btn ' + (fl ? 'btn-danger' : 'btn-subtle') + ' btn-sm" id="ex-flag">' + icon('flag', 14) + '<span>' + (fl ? 'Đã cắm cờ' : 'Phân vân') + '</span></button>' }) +
-      '<div class="row-between"><button type="button" class="btn btn-secondary" id="ex-prev"' + (ex.idx === 0 ? ' disabled' : '') + '>Trước</button><button type="button" class="btn btn-secondary" id="ex-next"' + (ex.idx >= ex.questions.length - 1 ? ' disabled' : '') + '>Tiếp</button></div>' +
+      '<div class="row-between" style="padding-right:56px;"><button type="button" class="btn btn-secondary" id="ex-prev"' + (ex.idx === 0 ? ' disabled' : '') + '>Trước</button><button type="button" class="btn btn-secondary" id="ex-next"' + (ex.idx >= ex.questions.length - 1 ? ' disabled' : '') + '>Tiếp</button></div>' +
       '<div class="card stack-xs"><span class="text-xs font-bold text-muted">Bảng câu hỏi</span><div class="palette-grid">' + pal + '</div></div></div>';
   }
 
